@@ -1,0 +1,20 @@
+{
+  "name": "personal-manufacturing",
+  "owner": {
+    "name": "Zimu Li",
+    "url": "https://github.com/neuroZ68"
+  },
+  "metadata": {
+    "description": "Personal Manufacturing: think twice, print once."
+  },
+  "plugins": [
+    {
+      "name": "personal-manufacturing",
+      "source": "./",
+      "description": "Take a physical object from a concept to a working printed product with your agent, from fit tests to print-ready files to a product someone else can receive.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": ["3d-printing", "manufacturing", "prototyping", "cad"]
+    }
+  ]
+}

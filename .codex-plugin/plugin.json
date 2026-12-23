@@ -1,0 +1,34 @@
+{
+  "name": "personal-manufacturing",
+  "version": "0.1.0",
+  "description": "Take a physical object from a concept to a working printed product with your agent.",
+  "author": {
+    "name": "Zimu Li",
+    "url": "https://github.com/neuroZ68"
+  },
+  "homepage": "https://github.com/neuroZ68/personal-manufacturing",
+  "repository": "https://github.com/neuroZ68/personal-manufacturing",
+  "license": "MIT",
+  "keywords": ["3d-printing", "manufacturing", "cad", "prototyping", "fdm", "slicing", "gcode", "hardware"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Personal Manufacturing",
+    "shortDescription": "Think twice, print once",
+    "longDescription": "Personal Manufacturing helps an agent take a physical object from a concept to a working printed product. It covers the brief, showing a design before long runs, fit and tolerance tests for one specific printer, joints and mechanisms, strength and print orientation, materials and multi-material joins, command-line slicing, checking a sliced file against the design, and the step from a working print to a product someone else can receive. Its knowledge is labelled by kind (fact, agreement, proof, practice, scaffold), so a more capable agent can tell what the world requires from what was only one way of doing it.",
+    "developerName": "Zimu Li",
+    "category": "Productivity",
+    "capabilities": ["Product design", "3D printing", "Print file checks"],
+    "websiteURL": "https://github.com/neuroZ68/personal-manufacturing",
+    "supportURL": "https://github.com/neuroZ68/personal-manufacturing/issues",
+    "termsOfServiceURL": "https://github.com/neuroZ68/personal-manufacturing/blob/main/LICENSE",
+    "defaultPrompt": [
+      "I want to make a clip that holds two cables on the edge of my desk. Take it from the idea to a print file.",
+      "The lid that fit on my old printer is too tight on the new one. Work out what to change.",
+      "Check this sliced file against the design before I print it."
+    ],
+    "brandColor": "#E8590C",
+    "brandColorDark": "#FFA94D",
+    "composerIcon": "./assets/logo-128.png",
+    "logo": "./assets/logo.png"
+  }
+}

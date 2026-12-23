@@ -1,0 +1,20 @@
+{
+  "name": "personal-manufacturing",
+  "interface": {
+    "displayName": "Personal Manufacturing"
+  },
+  "plugins": [
+    {
+      "name": "personal-manufacturing",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

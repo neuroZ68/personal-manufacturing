@@ -1,0 +1,43 @@
+# Written for the next model
+
+This skill records what was learned while taking real objects from an idea to a working print. Experience written down as rules ages in two ways. The world moves: a new printer arrives, a firmware update changes a behaviour, a fresh spool prints tighter than the last one. The reader moves too: the agent that needed a reminder is replaced by one that does not, and the method that was the best available becomes the slow one. A rule that does not say why it exists cannot be retired safely, so it stays, and it ends up as the ceiling on what a better reader is allowed to do. This document explains how the skill is written to avoid that, and how to add to it without undoing the work.
+
+## Five kinds of statement
+
+Every piece of guidance in the skill is one of five kinds. Each kind goes stale for a different reason, so each gives the reader a different licence.
+
+| Kind | What it is | It goes stale when | What a reader may do with it |
+|---|---|---|---|
+| **Fact** | Something about physics, a material, a machine, a slicer or a file format, with the measurement, the machine, the software version and the date | The world changes: firmware, a spool, a nozzle, a printer, a software release | Trust it as a starting point, measure again when the result matters, and correct the record with a new date |
+| **Agreement** | Something the person keeps for themselves or prefers, in their own words where possible | The person says so | Follow it. Capability is never a reason to drop it. Ask when it is unclear, and write the answer in the notebook |
+| **Proof** | What has to be shown before a claim is believed | Rarely. The standard holds; the means of meeting it are free | Meet it by any means that really establishes the claim, and say which means was used |
+| **Practice** | One way of doing something that worked, with what it achieves and where it is weak | A better way exists | Use the better way, then record it with its evidence so the next reader starts from there |
+| **Scaffold** | A guard against a mistake the agent of the day made, with the story of the mistake | The reader no longer makes that mistake | Drop it once the proof it protected is met without it. Every scaffold carries a "Drop when" line for this |
+
+The distinction that matters most is between the first three and the last two. Facts, agreements and proofs come from outside the agent: the plastic, the person, and the gap between a prediction and an object. A more capable agent meets them faster, and still has to meet them. Practices and scaffolds come from inside: they describe how one agent, at one time, got there. They are offered as a floor to stand on, never as a fence.
+
+## What does not get easier
+
+Some constraints hold however capable the reader is, and the skill is organised around them.
+
+A print takes hours, and no amount of reasoning shortens it. The person's attention is limited, and every question or request to check something spends some of it. The only complete test of a part is the part in use. Plastic shrinks, sags and bonds according to its own behaviour on one particular machine, and that behaviour is found by measurement. Starting a machine, spending money and publishing under someone's name belong to that person until they say otherwise.
+
+A better model changes how the remaining distance is covered: fewer test prints, because more can be predicted; fewer questions, because more can be found out; better designs, because more options can be weighed. For that reason the skill states the goal, the fewest machine hours and the fewest minutes of the person's time to an object that works, and leaves the route open. "Print a test piece first" appears as a practice justified by uncertainty. Where the notebook already holds a measured value for that feature on that printer in that material, the uncertainty is gone and so is the reason for the test.
+
+## What the skill leaves out on purpose
+
+The skill contains no step-by-step procedure that must be followed, no instruction to use a particular library or tool, no quota for how many variants to test or how many questions to ask, and no list of things not to attempt. It has no hooks that enforce behaviour. The bundled scripts are helpers that encode facts about file formats and slicer behaviour; any other route to the same proof is equally valid. Where the text does say that something must hold, it is a proof or an agreement, and it says which.
+
+## To a more capable reader
+
+If you can do something better than a practice describes, do it. If a scaffold guards against a mistake you do not make, check that claim against the proof the scaffold protected, and then drop it. If you can predict what earlier agents had to print, predict it, state how much you trust the prediction, and let the first real print confirm or correct you.
+
+Then leave the evidence. Write what you did, what it replaced and what showed it was better, with the date, into the person's notebook, and consider proposing it for this skill. If anything here held you back without a reason that still applies, that is a defect in this document. The contributing guide explains how to report it.
+
+## The label test, for anyone adding knowledge
+
+Before writing a sentence with "always" or "never" in it, ask who or what the sentence constrains.
+
+If it constrains the world, it is a fact: give the measurement, the machine, the version and the date, and say whether it was printed, sliced or only calculated. If it constrains what the person has kept for themselves, it is an agreement: quote them, and remember that another person may choose differently. If it describes what must be true before a claim is made, it is a proof: state the claim and the evidence, and leave the method out. If it describes how, it is a practice: say what it achieves, what it costs and where it is weak. If the honest reason is "because we got this wrong once", it is a scaffold: tell the story in a sentence and write the "Drop when" line.
+
+A sentence that fits none of the five is usually an opinion, and the skill is better without it.

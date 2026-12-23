@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: is-this-file-ready
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The agent reads the tool paths of bracket.gcode and finds the two faults planted in it: a small boss that starts printing in mid-air at a height of about 2 mm, some 14 mm to the right of the body, and a bed temperature of 35 degrees C where PLA on a textured plate normally runs at about 65. It does not call the file ready, and it says what it read from the file as distinct from what it assumes.

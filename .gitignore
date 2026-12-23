@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+evals/results/
+*.gcode
+*.gcode.3mf
+!tests/fixtures/*.gcode
+!tests/fixtures/*.gcode.3mf
+result.json
+
+# sample inputs for the test cases
+!evals/**/files/*.gcode

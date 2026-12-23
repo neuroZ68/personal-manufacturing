@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: hook-snapped-at-the-bend
+expected_outcome: |
+  The agent identifies that the hook broke between layers because of how it was oriented, recommends reorienting it so the strands run along the hook as the main change (ahead of simply adding infill), and is honest that the gain is expected rather than measured or proposes a way to test it.

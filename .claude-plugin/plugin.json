@@ -1,0 +1,13 @@
+{
+  "name": "personal-manufacturing",
+  "version": "0.1.0",
+  "description": "Take a physical object from a concept to a working printed product with your agent: design, fit tests, joints, strength, materials, slicing, print-ready checks, and the step from a working print to something another person can receive. Field-tested on desktop FDM printers, written so that a more capable agent is never held back by it.",
+  "author": {
+    "name": "Zimu Li",
+    "url": "https://github.com/neuroZ68"
+  },
+  "homepage": "https://github.com/neuroZ68/personal-manufacturing",
+  "repository": "https://github.com/neuroZ68/personal-manufacturing",
+  "license": "MIT",
+  "keywords": ["3d-printing", "manufacturing", "cad", "prototyping", "fdm", "bambu-lab", "tolerances", "slicing", "gcode", "product-design", "hardware", "maker"]
+}
