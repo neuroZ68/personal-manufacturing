@@ -1,0 +1,10 @@
+partdown 3
+assembly "Servo bracket" {
+  use bracket = part("bracket.part")
+  use servo = part("servo.part")
+  use screws = part("screw.part", copies: 2)
+  joint servo_in = fixed(bracket.servo_seat, servo.seat, same_way: true)
+  joint screws_in = fixed(bracket.screw_seats, screws.seat, same_way: true)
+  check no_collisions(sweep: [])
+  check clearance(bracket, servo) >= 0
+}

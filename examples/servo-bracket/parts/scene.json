@@ -1,0 +1,21 @@
+{
+ "title": "assembly",
+ "parts": [
+  {
+   "name": "Bracket",
+   "file": "bracket.stl"
+  },
+  {
+   "name": "SG90 servo",
+   "file": "sg90-servo.stl"
+  },
+  {
+   "name": "Base screw, left",
+   "file": "base-screw-left.stl"
+  },
+  {
+   "name": "Base screw, right",
+   "file": "base-screw-right.stl"
+  }
+ ]
+}

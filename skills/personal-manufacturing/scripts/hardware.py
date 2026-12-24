@@ -8,7 +8,7 @@
                         [--axis upright|level] [--load light|loaded] [--length MM] [--wall MM]
                         [--fit FIT] [--pocket open|buried|down]
                         [--mate TEETH] [--centre MM] [--belt TEETH]
-    hardware.py model PART -o FILE.stl [--cutter] [--length MM] [--through MM]
+    hardware.py model PART -o FILE.stl|FILE.step|FILE.part [--cutter] [--length MM] [--through MM]
                         [--head sunk|proud] [--fit FIT] [--pocket open|buried|down]
                         [--segments N] [--ascii]
     hardware.py bom ITEM [ITEM ...] [--md]
@@ -18,7 +18,7 @@
 Name a bought part in plain words ("M3x8 socket", "608ZZ", "NEMA17",
 "magnet 6x3") and get what a design needs from it: its dimensions with their
 source and standing, the printed feature to draw for it (hole, counterbore,
-pocket, seat, cut-out or mounting pattern), a stand-in STL of the part or
+pocket, seat, cut-out or mounting pattern), a stand-in model of the part or
 the volume to cut for its feature, and a line in a parts list. The tool
 reports numbers and where each one comes from. It sets no pass marks.
 
@@ -70,8 +70,9 @@ Commands
             its standard, notes and source.
   feature   the printed feature or features to draw. Every number derived
             from a rule is followed by where the rule comes from.
-  model     a stand-in STL of the part, or with --cutter the volume to
-            cut from a body for its feature.
+  model     a stand-in model of the part, or with --cutter the volume to
+            cut from a body for its feature, as STL, STEP or a part for
+            Claude 3D Builds: the file's ending says which.
   bom       a parts list from items such as "4x M3x8 socket" "2x 608ZZ"
             "1 NEMA17" "M3 insert". Identical items are merged. A number
             in front is a quantity unless it is part of a size, as in
@@ -90,6 +91,11 @@ Features, by kind of part
             length instead. Countersunk screws are measured over the head,
             all others under it. A hexagon head is sunk in a round hole
             over its corners; its wrench needs more room than that.
+  wood_screw
+            a screw into a wall or into wood ("wood screw 4 mm",
+            "chipboard screw 4x40", "wood screw #8"): the hole through the part, the countersink, and a
+            keyhole to hang the part on it. model --cutter writes the
+            keyhole as one volume, wall side at z = 0, slot toward +y.
   nut       the pocket, a drop-in pocket, a nut buried at a pause.
   washer    its sizes and the flat seat it needs.
   insert    the hole to draw, its depth, the boss, and the clearance hole
@@ -108,7 +114,8 @@ Features, by kind of part
   component a motor, servo, fan, board or module: the frame its numbers
             are given in, the envelope and the room to leave, the mounting
             holes with what the printed part needs at each, shaft and
-            pilot openings, and the wall opening for every port.
+            pilot openings, and the wall opening for every port. Openings
+            that would leave no wall between them, or a thin one, are named.
   sensor    the same as a component, then the opening over the element that
             senses. With --wall MM and a known field of view, also the
             opening at the outer face of that wall: the opening + 2 x wall
@@ -122,13 +129,21 @@ Features, by kind of part
             facts to read with show; they have no feature and no model.
 
 Models
-  model writes a binary STL in millimetres (--ascii for text) and prints the
-  bounding box, the volume and where the origin is. A model can hold several
-  closed solids that touch or overlap; uniting them is the caller's job, and
-  the volume printed counts an overlap twice. A stand-in has no thread and
+  The ending of the file picks the form.
+    .stl         triangles, binary (--ascii for text). For slicers, meshes, pictures.
+    .step .stp   a solid with true circles, for any CAD program.
+    .part.txt    a Partdown 3 part for Claude 3D Builds (.part too): sketches and
+                 extrusions, the designation and mass, comments that give the
+                 source, a // rough: comment where sellers differ, and a frame
+                 called seat at the point the part mounts by.
+  model prints the bounding box, the volume and where the origin is. A model
+  can hold several closed solids that touch or overlap. Claude 3D Builds
+  unites them; elsewhere that is the caller's job. The volume printed counts
+  an overlap twice. A stand-in has no thread and
   no drive recess. A component whose body is one box, such as a fan, has
-  its through holes and its round opening cut out. Round stand-ins have their corners on the true circle.
-  Round cutters have their flats on it, so a cut hole is never under size.
+  its through holes and its round opening cut out. In an STL a round stand-in
+  has its corners on the true circle, and a round cutter has its flats on it,
+  so a cut hole is never under size.
   Where things sit:
     screw      underside of the head at z = 0, shank toward -z. A countersunk
                head has its top at z = 0.
@@ -162,6 +177,8 @@ Useful calls
   hardware.py feature SENSOR --wall 2.4
   hardware.py model M3x12 socket -o screw.stl
   hardware.py model 608 -o seat.stl --cutter
+  hardware.py model SG90 -o servo.step
+  hardware.py model SG90 -o servo.part.txt
   hardware.py bom "4x M3x8 socket" "4x M3 insert" "2x 608ZZ" --md
   hardware.py feature rod 8 --set turning_hole_extra_d=0.25,0.35
 
@@ -182,6 +199,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cad_files  # noqa: E402
 import gcode_reader  # noqa: E402
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hardware_data")
@@ -1119,6 +1137,8 @@ def order_name(part):
         if part.length is not None:
             return "%s x %s %s%s" % (part.pid, fnum(part.length), one, tail)
         return "%s %s%s" % (part.pid, one, tail)
+    if kind == "wood_screw" and part.length is not None:
+        return "%s x %s mm" % (part.pid[:-3] if part.pid.endswith(" mm") else part.pid, fnum(part.length))
     if kind in ("nut", "washer", "thread"):
         return "%s %s%s" % (part.pid, one, tail)
     if kind == "insert":
@@ -1568,12 +1588,55 @@ def resolve(cat, text):
     return part
 
 
+WOOD_SCREW = re.compile(r"(?:wood|chipboard|drywall|wall|particle ?board) ?screws?")
+WOOD_SIZE = re.compile(r"(#|no\.? ?|number )?(\d+(?:\.\d+)?) ?(mm)?(?: ?x ?(\d+(?:\.\d+)?) ?(?:mm)?)?")
+
+
+def _wood_screw(cat, raw):
+    """A screw for wood or a wall by its size: 4 mm, 4x40 and 4.0 are metric, #8 and no. 8 are gauge numbers.
+
+    A bare number that is both, such as 4, is asked about: a #4 is 2.8 mm thick.
+    """
+    text = " ".join(raw.lower().replace(u"\u00d7", "x").replace("-", " ").split())
+    said = WOOD_SCREW.search(text)
+    size = said and WOOD_SIZE.fullmatch((text[:said.start()] + " " + text[said.end():]).strip())
+    if not size:
+        return None
+    gauge, number, mm, length = size.group(1), float(size.group(2)), size.group(3), size.group(4)
+    length = float(length) if length else None
+    metric, inch = [], []
+    for fid, fam in cat.families.items():
+        if fam.get("kind") == "wood_screw":
+            for pid, rec in fam["parts"].items():
+                part = Part(cat, fid, pid, rec, length=length)
+                if "#" in pid:
+                    inch.append((float(pid.split("#")[1]), part))
+                else:
+                    metric.append((rec["d"], part))
+    if gauge:
+        tables = [inch]
+    elif mm or length or "." in size.group(2):
+        tables = [metric]
+    else:
+        tables = [metric, inch]
+    hits = [p for table in tables for n, p in table if abs(n - number) < 1e-6]
+    if len(hits) > 1:
+        raise Ambiguous("%r is a size in millimetres and a gauge number. Say which:" % raw, _describe(hits))
+    if not hits and any(tables):
+        near = sorted((abs(n - number), k, p) for table in tables for k, (n, p) in enumerate(table))
+        raise Choice("no part is named %r in the data. Nearest:" % raw, _describe([p for _, _, p in near[:3]]))
+    return hits[0] if hits else None
+
+
 def _resolve(cat, raw):
     if "/" in raw:
         left, right = raw.split("/", 1)
         fid = cat.family_named(left)
         if fid is not None:
             return _in_family(cat, fid, right, raw)
+    part = _wood_screw(cat, raw)
+    if part is not None:
+        return part
     q = norm(raw)
     toks = q.split()
     qc = q.replace(" ", "")
@@ -2724,6 +2787,50 @@ def feature_magnet(cat, part, opts, rep):
         rep.note("no pull is listed for this size")
 
 
+def feature_wood_screw(cat, part, opts, rep):
+    """A screw into a wall or a board, through a printed part: a plain hole, a sunk head, or a keyhole to hang from."""
+    unused(rep, opts, "wood_screw", ("through",))
+    R = cat.rules
+    rec = part.rec
+    d = part.num("d")
+    e = R.amount("wood_screw_hole_extra_d")
+    s = rep.section("through_hole", "hole the screw passes through")
+    s.add("d", "diameter", plus(d, e), source=R.source("wood_screw_hole_extra_d"), how="thread %s + %s" % (fnum(d), ftext(e)))
+    s.add("under_head", "least solid plastic under the head", R.amount("wood_screw_under_head"),
+          source=R.source("wood_screw_under_head"))
+    angle = rec.get("chipboard_countersunk_angle", rec.get("head_angle"))
+    if _is_num(rec.get("head_d")):
+        s = rep.section("countersink", "countersink for a flat head")
+        more = R.amount("countersink_extra_d")
+        s.add("d", "diameter at the surface", plus(rec["head_d"], more), source=R.source("countersink_extra_d"),
+              how="head %s + %s" % (fnum(rec["head_d"]), ftext(more)))
+        if _is_num(angle):
+            s.add("angle", "angle", angle, unit="degrees", how="the head's angle in the data")
+    head_d = rec.get("chipboard_pan_head_d", rec.get("head_d_round"))
+    head_h = rec.get("chipboard_pan_head_h")
+    if _is_num(head_d):
+        s = rep.section("keyhole", "keyhole for a round or pan head, so the part hangs and lifts off")
+        a, b, c = [R.amount("keyhole_%s" % k) for k in ("entry_extra_d", "slot_extra_d", "cavity_extra_depth")]
+        entry = plus(head_d, a)
+        s.add("entry", "round hole the head passes", entry, source=R.source("keyhole_entry_extra_d"),
+              how="head %s + %s" % (fnum(head_d), ftext(a)))
+        s.add("slot", "slot above it, for the shank", plus(d, b), source=R.source("keyhole_slot_extra_d"),
+              how="thread %s + %s" % (fnum(d), ftext(b)))
+        s.add("travel", "from the round hole's centre to the slot's end centre, at least", tidy((mid(entry) + head_d) / 2.0),
+              how="half the round hole + half the head, so the whole head is behind plastic")
+        s.add("lip", "plastic the head hangs behind", R.amount("wood_screw_under_head"),
+              source=R.source("wood_screw_under_head"))
+        if _is_num(head_h):
+            s.add("cavity", "depth behind that plastic, for the head", plus(head_h, c),
+                  source=R.source("keyhole_cavity_extra_depth"), how="head %s + %s" % (fnum(head_h), ftext(c)))
+        s.say("the slot points up on the wall, and the screw stands out by the lip plus a little")
+        s.say("a push from below lifts the part off: tighten the screw once it hangs, or lock it with a second one, "
+              "where plugs are pushed in or a drawer is worked")
+    s = rep.section("pilot", "pilot hole, for a screw driven into the plastic itself")
+    f = R.amount("wood_screw_pilot_factor")
+    s.add("d", "diameter", times(d, f), source=R.source("wood_screw_pilot_factor"), how="thread %s x %s" % (fnum(d), ftext(f)))
+
+
 def feature_clip(cat, part, opts, rep):
     unused(rep, opts, "clip", ())
     rec = part.rec
@@ -3105,6 +3212,36 @@ def port_opening(cat, port):
             zc, "%s + %s per side" % (how, ftext(c)))
 
 
+WOOD_SCREW_LENGTH = 30.0               # mm, drawn when no length is given
+PORT_WORDS = {"w": "width", "h": "height", "depth": "depth"}
+CABLE_WORDS = ("hdmi", "usb", "ethernet", "rj45", "jack", "barrel")
+THIN_WALL = 1.6                        # mm between two openings; below this a rib is four lines or fewer and breaks
+
+
+def words_of(keys):
+    """"width, height and depth" from the keys of a port."""
+    names = [PORT_WORDS.get(k, k) for k in keys]
+    return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else "".join(names)
+
+
+def thin_walls(cat, ports):
+    """Neighbouring openings in one wall with too little plastic between them: (name, name, mm left)."""
+    spans = {}
+    for k, port in enumerate(ports):
+        got = port_opening(cat, port)
+        if got and got[2] is not None:
+            w = hi(got[0])
+            spans.setdefault(port.get("edge"), []).append((got[2] - w / 2.0, got[2] + w / 2.0,
+                                                           port.get("name") or "port %d" % (k + 1)))
+    out = []
+    for row in spans.values():
+        row.sort()
+        for a, b in zip(row, row[1:]):
+            if b[0] - a[1] < THIN_WALL:
+                out.append((a[2], b[2], tidy(b[0] - a[1])))
+    return out
+
+
 def mounting(cat, part, opts, rep):
     """What a component and a sensor share: the frame, the envelope, the mounting holes, the openings and the ports."""
     R = cat.rules
@@ -3200,7 +3337,14 @@ def mounting(cat, part, opts, rep):
         s = rep.section("port_%d" % (k + 1), "port: %s, on %s" % (port.get("name") or "port %d" % (k + 1),
                                                                  EDGES.get(port.get("edge"), "an edge not named")))
         s.say(port_text(port))
+        if port.get("typical"):
+            s.say("%s: not in the maker's drawing; taken from %s, so check it on the board"
+                  % (words_of(port["typical"]), port.get("like") or "a common part"),
+                  typical=port["typical"])
         got = port_opening(cat, port)
+        if got and not port.get("plug") and any(w in str(port.get("name")).lower() for w in CABLE_WORDS):
+            s.say("this opening clears the socket only: the plastic body of the plug is larger and is not in the data, "
+                  "so measure your cable's and open the wall to that plus the same room", plug_unknown=True)
         if got:
             w, h, centre, zc, how = got
             where = []
@@ -3216,6 +3360,10 @@ def mounting(cat, part, opts, rep):
                 s.values["z_centre"] = {"value": zc}
         if _is_amount(port.get("overhang")):
             s.add("overhang", "overhangs the edge by", port["overhang"])
+    for one, other, wall in thin_walls(cat, ports):
+        rep.note("the openings for %s and %s %s: draw them as one opening" % (
+            one, other, "meet" if abs(wall) < 1e-9 else "overlap by %s mm" % fnum(-wall) if wall < 0
+            else "leave only %s mm of wall between them" % fnum(wall)))
 
 
 def housing_needs(part, rep):
@@ -3302,7 +3450,7 @@ FEATURES = {
     "screw": feature_screw, "nut": feature_nut, "washer": feature_washer, "insert": feature_insert,
     "ring": feature_ring, "rod": feature_rod, "magnet": feature_magnet, "clip": feature_clip,
     "pulley": feature_pulley, "thread": feature_thread, "cell": feature_cell, "cutout": feature_cutout,
-    "component": feature_component, "sensor": feature_sensor,
+    "component": feature_component, "sensor": feature_sensor, "wood_screw": feature_wood_screw,
 }
 
 
@@ -3327,24 +3475,46 @@ class GeometryError(HardwareError):
     """A solid could not be built from the sizes given."""
 
 
-class Solid(object):
-    """One closed surface: corner points in mm, each stored once, and triangles that face outward."""
+class Outline(list):
+    """The corners of a flat shape that also remembers the shape they stand for.
 
-    def __init__(self, points, tris, name=""):
+    The STL is written from the corners. A CAD file is written from `shape`,
+    so a circle stays a circle: ("circle", d, cx, cy) or ("dee", d, flat).
+    """
+
+    def __init__(self, points, shape):
+        list.__init__(self, points)
+        self.shape = shape
+
+
+class Solid(object):
+    """One closed surface: corner points in mm, each stored once, and triangles that face outward.
+
+    `recipe` is how it was made, for a CAD file: ("prism", outline shape,
+    [hole shapes], z0, z1) or ("turn", [(r, z), ...]), in the axes it was
+    built in. `turns` counts the cyclic turns of those axes (0: z stays z,
+    1: z lies along x, 2: z lies along y) and `shift` is the move after them.
+    """
+
+    def __init__(self, points, tris, name="", recipe=None, turns=0, shift=(0.0, 0.0, 0.0)):
         self.points = points
         self.tris = tris
         self.name = name
+        self.recipe = recipe
+        self.turns = turns
+        self.shift = shift
 
     def moved(self, at=(0.0, 0.0, 0.0), axis="z"):
         """The solid with its z axis laid along x, y or z, then shifted by at."""
-        a = str(axis).lower()
-        if a == "x":
-            pts = [(z + at[0], x + at[1], y + at[2]) for x, y, z in self.points]
-        elif a == "y":
-            pts = [(y + at[0], z + at[1], x + at[2]) for x, y, z in self.points]
-        else:
-            pts = [(x + at[0], y + at[1], z + at[2]) for x, y, z in self.points]
-        return Solid(pts, self.tris, self.name)
+        more = {"x": 1, "y": 2}.get(str(axis).lower(), 0)
+
+        def place(p):
+            for _ in range(more):
+                p = (p[2], p[0], p[1])
+            return (p[0] + at[0], p[1] + at[1], p[2] + at[2])
+
+        return Solid([place(p) for p in self.points], self.tris, self.name, self.recipe,
+                     (self.turns + more) % 3, place(self.shift))
 
     def volume(self):
         """Enclosed volume in mm3; positive when every triangle faces outward."""
@@ -3396,13 +3566,14 @@ def circle(d, segments, cx=0.0, cy=0.0, outside=False, phase=0.0):
     r = d / 2.0
     if outside:
         r /= math.cos(math.pi / segments)
-    return [(cx + r * math.cos(phase + 2.0 * math.pi * k / segments),
-             cy + r * math.sin(phase + 2.0 * math.pi * k / segments)) for k in range(segments)]
+    return Outline([(cx + r * math.cos(phase + 2.0 * math.pi * k / segments),
+                     cy + r * math.sin(phase + 2.0 * math.pi * k / segments)) for k in range(segments)],
+                   ("circle", d, cx, cy))
 
 
 def ngon(n, across_flats, phase=0.0):
     """A regular polygon of a size across its flats; a corner points along x when phase is 0."""
-    return circle(across_flats / math.cos(math.pi / n), n, phase=phase)
+    return list(circle(across_flats / math.cos(math.pi / n), n, phase=phase))
 
 
 def d_section(d, flat, segments):
@@ -3415,8 +3586,8 @@ def d_section(d, flat, segments):
         raise GeometryError("a flat of %s mm leaves nothing of a %s mm shaft" % (fnum(flat), fnum(d)))
     t0 = math.acos(c / r)
     n = max(6, int(round(segments * (2.0 * math.pi - 2.0 * t0) / (2.0 * math.pi))))
-    return [(r * math.cos(t0 + (2.0 * math.pi - 2.0 * t0) * k / n),
-             r * math.sin(t0 + (2.0 * math.pi - 2.0 * t0) * k / n)) for k in range(n + 1)]
+    return Outline([(r * math.cos(t0 + (2.0 * math.pi - 2.0 * t0) * k / n),
+                     r * math.sin(t0 + (2.0 * math.pi - 2.0 * t0) * k / n)) for k in range(n + 1)], ("dee", d, flat))
 
 
 def revolve(profile, segments=DEFAULT_SEGMENTS, outside=False, name=""):
@@ -3460,7 +3631,7 @@ def revolve(profile, segments=DEFAULT_SEGMENTS, outside=False, name=""):
                 tris.append((a, d, c))
             if r2 > 1e-9:
                 tris.append((a, c, b))
-    return Solid(points, tris, name)
+    return Solid(points, tris, name, ("turn", list(prof)))
 
 
 def _orient(a, b, c):
@@ -3587,6 +3758,11 @@ def triangulate(outline, holes=()):
     return pts, outer, loops, tris
 
 
+def shape_of(outline):
+    """What a flat shape is: the circle or D it was drawn as, or its corners."""
+    return getattr(outline, "shape", None) or ("poly", [(float(x), float(y)) for x, y in outline])
+
+
 def extrude(outline, holes=(), z0=0.0, z1=1.0, name=""):
     """A prism along z from a polygon with holes."""
     if z1 < z0:
@@ -3605,7 +3781,7 @@ def extrude(outline, holes=(), z0=0.0, z1=1.0, name=""):
             p, q = loop[k], loop[(k + 1) % len(loop)]
             tris.append((p, q, q + n))
             tris.append((p, q + n, p + n))
-    return Solid(points, tris, name)
+    return Solid(points, tris, name, ("prism", shape_of(outline), [shape_of(h) for h in holes], z0, z1))
 
 
 def box(size, centre=(0.0, 0.0, 0.0), name=""):
@@ -3619,7 +3795,7 @@ def box(size, centre=(0.0, 0.0, 0.0), name=""):
     for a, b, c, d in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
         tris.append((a, b, c))
         tris.append((a, c, d))
-    return Solid(v, tris, name)
+    return Solid(v, tris, name, ("prism", ("rect", x1 - x0, y1 - y0, centre[0], centre[1]), [], z0, z1))
 
 
 def cylinder(d, z0, z1, segments=DEFAULT_SEGMENTS, outside=False, name=""):
@@ -3627,7 +3803,9 @@ def cylinder(d, z0, z1, segments=DEFAULT_SEGMENTS, outside=False, name=""):
     if d <= 1e-9 or abs(z1 - z0) < 1e-9:
         raise GeometryError("a cylinder needs a diameter and a length above 0")
     lo_z, hi_z = min(z0, z1), max(z0, z1)
-    return revolve([(0.0, lo_z), (d / 2.0, lo_z), (d / 2.0, hi_z), (0.0, hi_z)], segments, outside, name)
+    solid = revolve([(0.0, lo_z), (d / 2.0, lo_z), (d / 2.0, hi_z), (0.0, hi_z)], segments, outside, name)
+    solid.recipe = ("prism", ("circle", d, 0.0, 0.0), [], lo_z, hi_z)
+    return solid
 
 
 def tube(d_in, d_out, z0, z1, segments=DEFAULT_SEGMENTS, name=""):
@@ -3637,7 +3815,9 @@ def tube(d_in, d_out, z0, z1, segments=DEFAULT_SEGMENTS, name=""):
     if d_out <= d_in + 1e-9:
         raise GeometryError("a ring needs an outside diameter above its bore (%s and %s mm)" % (fnum(d_out), fnum(d_in)))
     lo_z, hi_z = min(z0, z1), max(z0, z1)
-    return revolve([(d_in / 2.0, lo_z), (d_out / 2.0, lo_z), (d_out / 2.0, hi_z), (d_in / 2.0, hi_z)], segments, name=name)
+    solid = revolve([(d_in / 2.0, lo_z), (d_out / 2.0, lo_z), (d_out / 2.0, hi_z), (d_in / 2.0, hi_z)], segments, name=name)
+    solid.recipe = ("prism", ("circle", d_out, 0.0, 0.0), [("circle", d_in, 0.0, 0.0)], lo_z, hi_z)
+    return solid
 
 
 def write_stl(path, solids, ascii=False, title="hardware.py"):
@@ -3768,7 +3948,18 @@ def screw_solids(cat, part, length, seg, notes):
     return [revolve(prof, seg, name="screw")], origin
 
 
-def plate_with_holes(size, holes, seg, notes, name="board", corner=(0.0, 0.0, 0.0)):
+def rounded(w, h, cx, cy, r, seg):
+    """A rectangle with round corners, which a CAD file gets as lines and arcs."""
+    pts = []
+    n = max(2, int(math.ceil(seg / 4.0)))
+    for turn, (sx, sy) in enumerate(((1, -1), (1, 1), (-1, 1), (-1, -1))):
+        for k in range(n + 1):
+            a = math.radians(90.0 * (turn - 1) + 90.0 * k / n)
+            pts.append((cx + sx * (w / 2.0 - r) + r * math.cos(a), cy + sy * (h / 2.0 - r) + r * math.sin(a)))
+    return Outline(pts, ("rect", w, h, cx, cy, r))
+
+
+def plate_with_holes(size, holes, seg, notes, name="board", corner=(0.0, 0.0, 0.0), corner_r=0.0):
     """A board, or a body that is one box: a plate from its lowest corner with round holes (x, y, d) cut through."""
     x0, y0, z0 = corner
     x1, y1, z1 = x0 + size[0], y0 + size[1], z0 + size[2]
@@ -3785,7 +3976,10 @@ def plate_with_holes(size, holes, seg, notes, name="board", corner=(0.0, 0.0, 0.
             continue
         kept.append((x, y, r))
         cuts.append(circle(d, max(12, seg if d > 10 else seg // 2), x, y))
-    return extrude([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], cuts, z0, z1, name=name)
+    outline = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    if _is_num(corner_r) and 0 < corner_r < 0.5 * min(size[0], size[1]) - 1e-6:
+        outline = rounded(size[0], size[1], 0.5 * (x0 + x1), 0.5 * (y0 + y1), corner_r, seg)
+    return extrude(outline, cuts, z0, z1, name=name)
 
 
 def hole_diameter(cat, spec):
@@ -3879,7 +4073,7 @@ def component_solids(cat, part, seg, notes):
             d = hole_diameter(cat, h)
             if d:
                 cuts.append((h["x"], h["y"], d))
-        solids.append(plate_with_holes(board, cuts, seg, notes))
+        solids.append(plate_with_holes(board, cuts, seg, notes, corner_r=rec.get("corner_r") or 0.0))
         if any(_is_amount(rec.get(k)) and hi(rec[k]) > 0 for k in ("height_above", "height")):
             notes.append("what stands on the board is not drawn: `feature` gives the whole envelope")
     elif len(holes) > drilled:
@@ -3893,14 +4087,23 @@ def component_solids(cat, part, seg, notes):
     shaft = rec.get("shaft") if isinstance(rec.get("shaft"), dict) else None
     if shaft and _is_num(shaft.get("d")) and _is_num(shaft.get("length")) and shaft["length"] > 0:
         at = place_of(shaft, "shaft", notes)
+        foot = 0.0
+        if at:
+            under = [s.bounds() for s in solids]
+            tops = [b[1][2] for b in under if b[0][0] <= at[0] <= b[1][0] and b[0][1] <= at[1] <= b[1][1]]
+            gap = at[2] - max(tops) if tops else 0.0
+            if gap > 1e-6:                             # a boss carries it, and the data gives no size for that
+                foot = -gap
+                notes.append("the shaft starts %s mm above the body, on something the data gives no size for: it is "
+                             "drawn down to the body" % fnum(gap))
         if not at:
             pass
         elif _is_num(shaft.get("flat")) and shaft["flat"] < shaft["d"]:
-            solids.append(extrude(d_section(shaft["d"], shaft["flat"], seg), (), 0.0, shaft["length"],
+            solids.append(extrude(d_section(shaft["d"], shaft["flat"], seg), (), foot, shaft["length"],
                                   name="shaft").moved(at))
             notes.append("the flat is drawn along the whole shaft")
         else:
-            solids.append(cylinder(shaft["d"], 0.0, shaft["length"], seg, name="shaft").moved(at))
+            solids.append(cylinder(shaft["d"], foot, shaft["length"], seg, name="shaft").moved(at))
     for port in rec.get("ports") or []:
         if not isinstance(port, dict):
             continue
@@ -3910,6 +4113,10 @@ def component_solids(cat, part, seg, notes):
             notes.append("the port %s cannot be placed from the data and is left out" % (port.get("name") or "?"))
             continue
         solids.append(box(got[0], got[1], name="port"))
+        if port.get("typical"):
+            notes.append("the port %s is drawn with the %s of %s" % (
+                port.get("name") or "?", words_of(port["typical"]),
+                port.get("like") or "a common part"))
         if not _is_num(port.get("depth")):
             notes.append("the depth of the port %s is not in the data: drawn as deep as it is wide"
                          % (port.get("name") or "?"))
@@ -4040,6 +4247,17 @@ def standin(cat, part, opts, seg):
         if _is_num(rec.get("flange_d")):
             notes.append("the flange (%s mm) is not drawn" % fraw(rec["flange_d"]))
         return solids, "front face of the panel at z = 0; the part's front toward +z, its body toward -z", notes
+    if kind == "wood_screw":
+        d, length = part.num("d"), opt(opts, "length") or part.length or WOOD_SCREW_LENGTH
+        hd, hh = rec.get("chipboard_pan_head_d", rec.get("head_d_round")), rec.get("chipboard_pan_head_h")
+        if opt(opts, "length") is None and part.length is None:
+            notes.append("no length was given: drawn %s mm long" % fnum(length))
+        if not _is_num(hh):
+            hh = 0.35 * hd
+            notes.append("the head's height is not in the data: drawn %s mm" % fnum(hh))
+        notes.append("drawn with a pan head, without thread, point or recess")
+        prof = [(0, -length), (d / 2.0, -length), (d / 2.0, 0), (hd / 2.0, 0), (hd / 2.0, hh), (0, hh)]
+        return [revolve(prof, seg, name="screw")], "axis along z, underside of the head at z = 0, shank toward -z", notes
     raise HardwareError("%s is of the kind '%s', which has no stand-in model" % (part.ref(), kind))
 
 
@@ -4268,8 +4486,85 @@ def cutter(cat, part, opts, seg):
                      "port openings run outward from the edge")
         origin = fam["frame"] if isinstance(fam.get("frame"), str) else "as the data gives it; the family states no frame"
         return solids, origin, notes
+    if kind == "wood_screw":
+        hd, hh = rec.get("chipboard_pan_head_d", rec.get("head_d_round")), rec.get("chipboard_pan_head_h")
+        if not (_is_num(hd) and _is_num(hh)):
+            raise HardwareError("the pan head's sizes are not in the data for %s, so its keyhole cannot be drawn; `feature` "
+                                "gives what is known" % part.ref())
+        d, lip = part.num("d"), mid(R.amount("wood_screw_under_head"))
+        entry = one(plus(hd, R.amount("keyhole_entry_extra_d")), "the round hole")
+        slot = one(plus(d, R.amount("keyhole_slot_extra_d")), "the slot")
+        deep = lip + one(plus(hh, R.amount("keyhole_cavity_extra_depth")), "the space for the head")
+        travel = (entry + hd) / 2.0
+        notes.append("round hole %s mm, slot %s mm, %s mm from centre to centre, behind a lip of %s mm"
+                     % (fnum(entry), fnum(slot), fnum(travel), fnum(lip)))
+        return ([cylinder(entry, 0.0, deep, seg, outside=True, name="entry"),
+                 box([slot, travel, lip], (0, travel / 2.0, lip / 2.0), name="slot"),
+                 cylinder(slot, 0.0, lip, seg, outside=True, name="slot end").moved((0, travel, 0)),
+                 box([entry, travel, deep - lip], (0, travel / 2.0, (lip + deep) / 2.0), name="room for the head"),
+                 cylinder(entry, lip, deep, seg, outside=True, name="end of the room").moved((0, travel, 0))],
+                "keyhole: the face against the wall at z = 0, into the part toward +z, slot toward +y (up on the wall)", notes)
     raise HardwareError("--cutter: no cut volume is worked out for the kind '%s' (%s); `feature` gives its sizes"
                         % (kind, part.ref()))
+
+
+def model_format(path):
+    """stl, step or partdown, by the end of the file's name; a name without an ending means stl."""
+    low = str(path).lower()
+    for ends, form in (((".stl",), "stl"), ((".step", ".stp"), "step"), ((".part", ".part.txt"), "partdown")):
+        if low.endswith(ends):
+            return form
+    if not os.path.splitext(low)[1]:
+        return "stl"                                       # no ending at all: what this command wrote before it knew others
+    raise HardwareError("the file's name says what to write: .stl, .step (any CAD program) or .part "
+                        "(Claude 3D Builds); %s is none of them" % path)
+
+
+def colour_of(part):
+    """A plain colour for a stand-in: boards green, cells blue, dark for bodies of plastic, steel for the rest."""
+    if part.kind in ("component", "sensor"):
+        return "#2f7d57" if board_of(part.rec) else "#3f454d"
+    return {"cell": "#4a6f9c", "cutout": "#3f454d", "insert": "#c29a45"}.get(part.kind, "#8d949c")
+
+
+STEEL = 0.00785                        # grams per cubic millimetre
+STEEL_KINDS = ("screw", "nut", "washer")  # solid steel as a rule; a bearing is mostly air
+
+
+def write_cad(cat, part, solids, form, path, origin, notes, cut):
+    """A stand-in or a cut volume as STEP, or as a part of Claude 3D Builds with the frames an assembly joins to."""
+    name = order_name(part)
+    part = settled(part, "middle", lambda line: None)      # `notes` already holds what this settles
+    standing = part.standing()
+    said = "%s; %s" % (name, "standing %s, %s" % (standing, STANDINGS[standing]) if standing in STANDINGS
+                       else "no standing in the data")
+    if form == "step":
+        title = ("cut for " if cut else "") + name
+        text = cad_files.step_text(solids, title, "%s; origin: %s" % (said, origin))
+    else:
+        why = ["from hardware.py, %s" % said, "origin: %s" % origin]
+        rough = [n for n in notes]
+        if standing == "typical" and not cut:
+            rough.insert(0, "sizes vary between sellers: measure the real part")
+        weight = None
+        if not cut:
+            weight = next((mid(part.rec[k]) for k in ("weight_g", "mass_g") if _is_amount(part.rec.get(k))), None)
+            if weight is None and part.kind in STEEL_KINDS:
+                weight = sum(s.volume() for s in solids) * STEEL
+                why.append("the weight is worked out from the volume, as steel")
+        frames = [("seat", (0, 0, 0), (0, 0, 1), (1, 0, 0))]
+        board = board_of(part.rec)
+        if board and not cut:                              # a screw's own seat joins to these
+            frames += [("hole_%d" % (k + 1), (h["x"], h["y"], board[2]), (0, 0, 1), (1, 0, 0))
+                       for k, h in enumerate(h for h in part.rec.get("holes") or [] if isinstance(h, dict)
+                                             and _is_num(h.get("x")) and _is_num(h.get("y")))]
+        shaft = part.rec.get("shaft") if isinstance(part.rec.get("shaft"), dict) else None
+        if shaft and not cut and any(s.name == "shaft" for s in solids):
+            frames.append(("shaft_foot", place_of(shaft, "shaft"), (0, 0, 1), (1, 0, 0)))
+        text = cad_files.partdown_text(solids, ("Cut for " if cut else "") + name, "" if cut else name, why, rough,
+                                       weight, None if cut else colour_of(part), not cut, frames)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
 
 
 def cmd_model(cat, args):
@@ -4282,10 +4577,19 @@ def cmd_model(cat, args):
         if s.edge_faults() or s.volume() <= 0:
             raise GeometryError("the model of %s did not close; this is a fault in the tool, not in the input"
                                 % part.ref())
+    form = model_format(args.output)
+    if args.ascii and form != "stl":
+        raise HardwareError("--ascii is for STL files")
+    count = None
     try:
-        count = write_stl(args.output, solids, ascii=args.ascii, title=part.ref())
+        if form == "stl":
+            count = write_stl(args.output, solids, ascii=args.ascii, title=part.ref())
+        else:
+            write_cad(cat, part, solids, form, args.output, origin, notes, bool(args.cutter))
     except (IOError, OSError) as ex:
         raise HardwareError("cannot write %s: %s" % (args.output, ex))
+    except cad_files.CadError as ex:
+        raise GeometryError("%s cannot be written as %s: %s" % (part.ref(), form, ex))
     notes += [line for line in cat.said if line not in notes]
     low = [min(s.bounds()[0][i] for s in solids) for i in range(3)]
     high = [max(s.bounds()[1][i] for s in solids) for i in range(3)]
@@ -4295,22 +4599,25 @@ def cmd_model(cat, args):
     info = dict(rep.head)
     info.update({
         "output": args.output, "model": "cutter" if args.cutter else "stand-in",
-        "format": "ascii" if args.ascii else "binary", "triangles": count, "solids": len(solids),
+        "format": form if form != "stl" else "ascii" if args.ascii else "binary", "triangles": count,
+        "solids": len(solids),
         "bbox_mm": {"min": [tidy(v) for v in low], "max": [tidy(v) for v in high]},
         "size_mm": [tidy(high[i] - low[i]) for i in range(3)], "volume_mm3": round(volume, 3),
         "origin": origin, "segments": seg, "notes": list(rep.top) + notes,
     })
-    lines = ["Wrote %s: %s of %s, %d triangles in %d closed solid%s, %s STL in mm."
-             % (args.output, what, order_name(part), count, len(solids), "" if len(solids) == 1 else "s",
-                info["format"])]
+    lines = ["Wrote %s: %s of %s, %s%d closed solid%s, %s in mm."
+             % (args.output, what, order_name(part), "" if count is None else "%d triangles in " % count, len(solids),
+                "" if len(solids) == 1 else "s",
+                {"step": "STEP with true circles", "partdown": "a Partdown part for Claude 3D Builds"}.get(
+                    form, "%s STL" % info["format"]))]
     lines.append("  bounding box: x %s to %s, y %s to %s, z %s to %s (%s mm)"
                  % (fnum(low[0]), fnum(high[0]), fnum(low[1]), fnum(high[1]), fnum(low[2]), fnum(high[2]),
                     " x ".join(fnum(v) for v in info["size_mm"])))
     lines.append("  volume: %s mm3" % fnum(volume))
     lines.append("  origin: %s" % origin)
     if len(solids) > 1:
-        lines.append("  the solids may touch or overlap: unite them yourself, and note the volume counts an "
-                     "overlap twice")
+        lines.append("  the solids may touch or overlap: %s, and note the volume counts an overlap twice"
+                     % ("3D Builds unites them" if form == "partdown" else "unite them yourself"))
     lines += ["  " + t for t in rep.top] + ["  note: " + n for n in notes]
     return info, lines
 
@@ -4475,7 +4782,7 @@ def cmd_bom(cat, args):
             notes.append(TYPICAL_NOTE)
         if part.assumed:
             notes.append("kind not named: the data's default is taken")
-        if part.kind == "screw" and part.length is None:
+        if part.kind in ("screw", "wood_screw") and part.length is None:
             notes.append("length not given")
         if part.is_stock_rod():
             if part.length is None:
@@ -4594,9 +4901,11 @@ def build_parser():
     p.add_argument("--belt", type=int, metavar="TEETH", help="pulley: the belt's tooth count, for the centre distance")
     common(p, False)
 
-    p = sub.add_parser("model", help="a stand-in STL of a part, or the volume to cut for its feature")
+    p = sub.add_parser("model", help="a stand-in model of a part, or the volume to cut for its feature, as STL, STEP or a 3D Builds part")
     p.add_argument("part", nargs="+", metavar="PART", help="the part in plain words, or family_id/part_id")
-    p.add_argument("-o", "--output", required=True, metavar="FILE.stl", help="STL file to write")
+    p.add_argument("-o", "--output", required=True, metavar="FILE",
+                   help="file to write; its name says the format: .stl, .step (any CAD program), or .part and "
+                        ".part.txt (Claude 3D Builds)")
     p.add_argument("--cutter", action="store_true", help="write the volume to remove for the part's feature")
     p.add_argument("--length", type=float, metavar="MM", help="screw or rod: its length. Ring sold in several lengths: the length bought")
     p.add_argument("--through", type=float, metavar="MM", help="with --cutter: the wall the cut passes through")
@@ -4607,7 +4916,7 @@ def build_parser():
                         "loose, exact, press")
     p.add_argument("--pocket", choices=["open", "buried", "down"], help="magnet with --cutter: the pocket (default open)")
     p.add_argument("--segments", type=int, metavar="N", help="sides of a drawn circle (default %d)" % DEFAULT_SEGMENTS)
-    p.add_argument("--ascii", action="store_true", help="write a text STL")
+    p.add_argument("--ascii", action="store_true", help="with .stl: write a text STL")
     common(p, False)
 
     p = sub.add_parser("bom", help="a parts list")

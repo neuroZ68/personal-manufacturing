@@ -1,0 +1,40 @@
+partdown 3
+part "Servo bracket" {
+  material "PETG"
+  color "#e8590c"
+  made by print(walls: 4, infill: 30)
+
+  param wall = 4 mm in 3..6 mm "Wall and base thickness"
+  param depth = 30 mm in 24..45 mm "Depth of the base"
+  param height = 26 mm in 24..40 mm "Height of the wall"
+  let width = 44 mm
+  // why: the middle of the servo stands this high, so its body clears the base by 3.9 mm
+  let axis_height = 14 mm
+
+  sketch base_plan on xy { outline = rect(width, depth, center: [0, depth / 2], corner: [0, 0, 3 mm, 3 mm]) }
+  base = extrude(base_plan, wall)
+  sketch wall_plan on xz(-wall) { outline = rect(width, height, center: [0, height / 2]) }
+  upright = extrude(wall_plan, wall)
+
+  sketch rib_plan on yz(-width / 2) {
+    outline = polygon([[0, 0], [depth - 4 mm, 0], [depth - 4 mm, wall], [wall, height], [0, height]])
+  }
+  left_rib = extrude(rib_plan, 3 mm)
+  right_rib = mirror(left_rib, across: yz)
+
+  // why: 23 x 12.5 is hardware.py's opening for an SG90 body, 22.7 x 12.2 plus 0.3
+  // rough: servos sold as SG90 vary by half a millimetre. Measure the real one before printing
+  param slot_l = 23 mm in 22.5..24 mm "Servo opening, length"
+  param slot_w = 12.5 mm in 12..13.5 mm "Servo opening, height"
+  sketch opening_plan on upright.front { outline = rect(slot_l, slot_w, center: [0, axis_height]) }
+  opening = cut(opening_plan, depth: wall)
+  // why: 2 mm holes let the servo's own self-tapping screws cut their thread
+  tab_holes = hole(upright.front, at: [[-13.5 mm, axis_height], [13.5 mm, axis_height]], d: 2 mm, depth: wall)
+  // why: 3.4 mm is the medium clearance hole for M3, ISO 273
+  base_holes = hole(base.top, at: [[-12 mm, depth - 7 mm], [12 mm, depth - 7 mm]], d: 3.4 mm)
+
+  // why: strength is no reason to pick a side (fea_run.py: safety factor 4.7 or more all three ways); on its base it needs no supports
+  frame print_bed = place(base.bottom, at: [0, 0])
+  frame servo_seat = place(upright.front, at: [0, axis_height])
+  frame screw_seats = axis(base_holes, at: base.top)
+}

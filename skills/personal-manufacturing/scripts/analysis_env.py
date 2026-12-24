@@ -14,7 +14,8 @@ What it looks for
   ccx         CalculiX, the solver. Looked for in $CCX, beside the Python
               being checked, then on the PATH (as ccx or ccx_VERSION).
   numpy       arrays; every analysis step needs it
-  gmsh        meshes STEP files (the Python package)
+  gmsh        meshes STEP files and takes an assembly apart; a program can also
+              draw parts with it (the Python package)
   pytetwild   meshes STL files (fTetWild)
   pyvista     pictures without a window, and .vtu files
   meshio      reads and writes other mesh formats
@@ -35,7 +36,9 @@ What it looks for
 Readiness, one line per family
   stress analysis   fea_mesh.py, fea_run.py     numpy, ccx, pyvista, and gmsh
                                                 (STEP) or pytetwild (STL)
+  STEP assemblies   step_parts.py               gmsh
   motion sweep      motion_sweep.py             numpy, manifold3d
+  model check       stl_check.py                numpy, manifold3d
   physics           mujoco_scene.py             numpy, mujoco
   animation         blender_animate.py          Blender (ffmpeg for a GIF)
   airfoil and wing  aero_estimate.py            numpy, aerosandbox, neuralfoil
@@ -84,7 +87,9 @@ PACKAGES = [                    # import name, distribution name, what it is for
 
 FAMILIES = [                    # name, scripts, what all of it needs, what one of is enough, what is optional
     ("stress analysis", "fea_mesh.py, fea_run.py", ["numpy", "ccx", "pyvista"], ["gmsh", "pytetwild"], []),
+    ("STEP assemblies", "step_parts.py", ["gmsh"], [], []),
     ("motion sweep", "motion_sweep.py", ["numpy", "manifold3d"], [], []),
+    ("model check", "stl_check.py", ["numpy", "manifold3d"], [], []),
     ("physics", "mujoco_scene.py", ["numpy", "mujoco"], [], []),
     ("animation", "blender_animate.py", ["blender"], [], ["ffmpeg"]),
     ("airfoil and wing", "aero_estimate.py", ["numpy", "aerosandbox", "neuralfoil"], [], []),

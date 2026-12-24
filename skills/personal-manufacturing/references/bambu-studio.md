@@ -28,6 +28,7 @@ On macOS the program is `/Applications/BambuStudio.app/Contents/MacOS/BambuStudi
 | Symptom | Cause | What fixed it | Seen |
 |---|---|---|---|
 | Settings missing, and the printer's long start sequence absent | The command line resolves neither `inherits` nor `include` in a preset file | Merge the whole preset chain into one file first, reading the application's live preset folder (in the user's application-support folder), which is newer than the copy inside the application bundle | 02.09.01.70, November |
+| No process or filament preset seems to exist for the printer | Presets are named after one printer and list the others they serve inside: the P1S uses those named X1C | `bambu_presets.py list process --for "P1S 0.4"` reads that list, and `list machine --for P1S` names the usual process | 24 December |
 | Bed at 35 °C | No plate type given | Pass `--curr-bed-type` with the plate's name, and confirm with the person which plate is on the printer | November |
 | Output written somewhere unexpected | `--export-3mf` is relative to `--outputdir` | Give a path relative to the output folder | November |
 | The person's print ignores every change | The application reloads stock presets by name on its own slice | List each changed key in the project's `different_settings_to_system` (in order: process, each filament, printer) | 10 November |

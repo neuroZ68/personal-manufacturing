@@ -33,7 +33,7 @@ Facts this tool encodes (Bambu Studio 02.09.01.70 in November 2026 and 02.09.02.
 
 Commands:
 
-  bambu_presets.py list [machine|process|filament] [--match TEXT]
+  bambu_presets.py list [machine|process|filament] [--match TEXT] [--for "PRINTER 0.4"]
   bambu_presets.py flatten KIND "PRESET NAME" -o out.json [--set key=value ...] [--name NEW]
                    [--colour '#RRGGBB']
   bambu_presets.py changes profile.json
@@ -384,8 +384,25 @@ class PresetStore(object):
         chain.append(entry)
         return merged, chain
 
-    def listing(self, kind, match=None, everything=False):
-        """[(name, entry, shadowed labels)] of presets that can be chosen, the winning copy each."""
+    def printers_of(self, name, entry):
+        """The printers a process or filament preset says it is for, its own list or a parent's."""
+        try:
+            data = self.load(entry)
+            if "compatible_printers" not in data:
+                data = self.resolve(entry.kind, name, entry.vendor)[0]
+        except PresetError:
+            return []
+        return [str(p) for p in data.get("compatible_printers") or []]
+
+    def listing(self, kind, match=None, everything=False, printer=None):
+        """[(name, entry, shadowed labels)] of presets that can be chosen, the winning copy each.
+
+        With `printer`, only presets made for a printer whose name holds every word of it."""
+        words = (printer or "").lower().split()
+
+        def fits(printer_name):
+            have = printer_name.lower().split()
+            return all(w in have for w in words)
         seen, order = {}, []
         for entry in self.entries(kind):
             try:
@@ -400,6 +417,8 @@ class PresetStore(object):
                 continue
             name = data["name"]
             if match and match.lower() not in name.lower():
+                continue
+            if words and not (fits(name) if kind == "machine" else any(fits(p) for p in self.printers_of(name, entry))):
                 continue
             key = (name, entry.vendor)
             if key in seen:
@@ -629,13 +648,21 @@ def cmd_list(args):
     kinds = [args.kind] if args.kind else list(KINDS)
     total = 0
     for kind in kinds:
-        for name, entry, shadowed in store.listing(kind, args.match, args.all):
+        for name, entry, shadowed in store.listing(kind, args.match, args.all, args.for_printer):
             if args.vendor and entry.vendor.lower() != args.vendor.lower():
                 continue
             also = " (also in: %s)" % ", ".join(shadowed) if shadowed else ""
-            print("%s\t%s\t[%s]%s" % (kind, name, entry.where(), also))
+            usual = ""
+            if kind == "machine":
+                try:
+                    usual = store.resolve(kind, name, entry.vendor)[0].get("default_print_profile") or ""
+                except PresetError:
+                    pass
+            print("%s\t%s\t[%s]%s%s" % (kind, name, entry.where(), also, "\tusual process: %s" % usual if usual else ""))
             total += 1
     print("# %d presets" % total)
+    if not total and args.match and not args.for_printer:
+        print("# a preset is often named after another printer it also serves: try --for \"%s\"" % args.match)
     return 0
 
 
@@ -791,6 +818,9 @@ def build_parser():
                        description="List preset names and the folder each one comes from.")
     p.add_argument("kind", nargs="?", choices=KINDS, help="only this kind")
     p.add_argument("--match", metavar="TEXT", help="only names that contain TEXT (any case)")
+    p.add_argument("--for", dest="for_printer", metavar="PRINTER",
+                   help="only presets made for this printer, by the list in the preset itself: every "
+                        "word must be in the printer's name, for example \"P1S 0.4\"")
     p.add_argument("--all", action="store_true",
                    help="also show base presets and templates that cannot be chosen directly")
     p.set_defaults(func=cmd_list)

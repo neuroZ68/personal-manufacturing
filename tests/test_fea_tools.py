@@ -442,13 +442,14 @@ class CommandLines(unittest.TestCase):
         for name in ("ccx", "blender", "ffmpeg", "openfoam"):
             self.assertIn(name, rep["programs"])
         self.assertEqual([f["name"] for f in rep["families"]],
-                         ["stress analysis", "motion sweep", "physics", "animation", "airfoil and wing",
+                         ["stress analysis", "STEP assemblies", "motion sweep", "model check", "physics", "animation", "airfoil and wing",
                           "wind tunnel"])
         for fam in rep["families"]:
             self.assertEqual(fam["ready"], not fam["missing"])
-        stress = rep["families"][0]
+        by_name = dict((f["name"], f) for f in rep["families"])
+        stress = by_name["stress analysis"]
         self.assertEqual(stress["ready"], HAVE_SOLVER and HAVE_PYVISTA and (HAVE_GMSH or HAVE_TETWILD))
-        self.assertEqual(rep["families"][5]["ready"], rep["programs"]["openfoam"]["present"])
+        self.assertEqual(by_name["wind tunnel"]["ready"], rep["programs"]["openfoam"]["present"])
         self.assertIn("analysis-environment.yml", rep["create_command"])
         self.assertEqual(rep["packages"]["numpy"]["present"], HAVE_NUMPY)
         self.assertTrue(os.path.isfile(rep["environment_file"]))

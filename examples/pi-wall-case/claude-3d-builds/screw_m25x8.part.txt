@@ -1,0 +1,14 @@
+partdown 3
+part "M2.5 x 8 socket head cap screw, ISO 4762 (DIN 912)" {
+  // why: from hardware.py, M2.5 x 8 socket head cap screw, ISO 4762 (DIN 912); standing standard, a published standard
+  // why: origin: axis along z, underside of the head at z = 0, shank toward -z
+  // rough: no thread and no drive recess are drawn
+  bought
+  designation "M2.5 x 8 socket head cap screw, ISO 4762 (DIN 912)"
+  color "#8d949c"
+  sketch screw_plan on xz {
+    half = polygon([[0, -8 mm], [1.25 mm, -8 mm], [1.25 mm, 0], [2.25 mm, 0], [2.25 mm, 2.5 mm], [0, 2.5 mm]])
+  }
+  screw = revolve(screw_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,70 @@
+fit.json: 4 parts (3 move), 2 segments, 24 positions (steps 0 to 23). The files show the end of the motion.
+Geometry only: rigid parts as drawn, no forces, no flex, no friction. A snap, a detent or a press fit that is meant to interfere shows as overlap; judging that is left to you.
+Computed with manifold3d 4.0.0, numpy 2.5.5.
+
+parts
+  Bracket            fixed  parts/bracket.stl, 3020 triangles, volume 9341.25 mm3, x -22 to 22, y 0 to 30, z 0 to 26
+  SG90 servo         moves  parts/sg90-servo.stl, 570 triangles, volume 7847.26 mm3, x -16.15 to 16.15, y -14.95 to 17, z 7.9 to 20.1
+  Base screw, left   moves  parts/base-screw-left.stl, 1662 triangles, volume 140.385 mm3, x -14.75 to -9.25, y 20.252 to 25.747, z -6 to 7
+  Base screw, right  moves  parts/base-screw-right.stl, 1660 triangles, volume 140.369 mm3, x 9.25 to 14.75, y 20.254 to 25.748, z -6 to 7
+
+segments
+  1  steps 1 to 15  SG90 servo: translate (0, 30, 0) mm  "The servo slides in from the front"
+  2  steps 16 to 23  Base screw, left, Base screw, right: translate (0, 0, -16) mm  "The screws go down"
+
+per step, all 6 pairs together (overlap summed; the smallest clearance and its pair; every pair is in the result file)
+  step  seg  travel                     overlap mm3  depth mm  clearance mm  where (x, y, z) mm
+     0    -  start                                0         -        over 2
+     1    1  2 of 30 mm                           0         -        over 2
+     2    1  4 of 30 mm                           0         -        over 2
+     3    1  6 of 30 mm                           0         -        over 2
+     4    1  8 of 30 mm                           0         -        over 2
+     5    1  10 of 30 mm                          0         -        over 2
+     6    1  12 of 30 mm                          0         -         1.011  (11.3, -0.5, 20.1) SG90 servo and Bracket
+     7    1  14 of 30 mm                          0         -         0.150  (11.3, 1, 20.1) SG90 servo and Bracket
+     8    1  16 of 30 mm                          0         -         0.150  (11.3, 3, 20.1) SG90 servo and Bracket
+     9    1  18 of 30 mm                          0         -         0.150  (11.3, 3.9, 20.1) SG90 servo and Bracket
+    10    1  20 of 30 mm                          0         -         0.150  (11.3, 3.9, 20.1) SG90 servo and Bracket
+    11    1  22 of 30 mm                          0         -         0.150  (11.3, 3.9, 20.1) SG90 servo and Bracket
+    12    1  24 of 30 mm                          0         -         0.150  (11.3, 3.9, 20.1) SG90 servo and Bracket
+    13    1  26 of 30 mm                          0         -         0.150  (11.3, 3.9, 20.1) SG90 servo and Bracket
+    14    1  28 of 30 mm                          0         -         0.150  (11.3, 4, 20.1) SG90 servo and Bracket
+    15    1  30 of 30 mm                          0         -      touching  (16.1, 0, 20) SG90 servo and Bracket
+    16    2  2 of 16 mm                           0         -      touching  (16.1, 0, 20) SG90 servo and Bracket
+    17    2  4 of 16 mm                           0         -      touching  (16.1, 0, 20) SG90 servo and Bracket
+    18    2  6 of 16 mm                           0         -      touching  (16.1, 0, 20) SG90 servo and Bracket
+    19    2  8 of 16 mm                           0         -      touching  (16.1, 0, 20) SG90 servo and Bracket
+    20    2  10 of 16 mm                          0         -      touching  (16.1, 0, 20) SG90 servo and Bracket
+    21    2  12 of 16 mm                          0         -      touching  (16.1, 0, 20) SG90 servo and Bracket
+    22    2  14 of 16 mm                          0         -      touching  (16.1, 0, 20) SG90 servo and Bracket
+    23    2  16 of 16 mm                          0         -      touching  (16.1, 0, 20) SG90 servo and Bracket
+
+overall
+  first step that collides: none. Nothing overlaps by more than 0.001 mm3 at any step.
+  smallest clearance: none, SG90 servo and Bracket touch (first at step 15, 30 of 30 mm) near (16.1, 0, 20)
+
+SG90 servo against Bracket
+  first step that collides: none. Nothing overlaps by more than 0.001 mm3 at any step.
+  smallest clearance: none, SG90 servo and Bracket touch (first at step 15, 30 of 30 mm) near (16.1, 0, 20)
+
+Base screw, left against Bracket
+  first step that collides: none. Nothing overlaps by more than 0.001 mm3 at any step.
+  smallest clearance: none, Base screw, left and Bracket touch (first at step 23, 16 of 16 mm) near (-10, 24.9, 4)
+
+Base screw, right against Bracket
+  first step that collides: none. Nothing overlaps by more than 0.001 mm3 at any step.
+  smallest clearance: none, Base screw, right and Bracket touch (first at step 23, 16 of 16 mm) near (14, 24.9, 4)
+
+SG90 servo against Base screw, left
+  first step that collides: none. Nothing overlaps by more than 0.001 mm3 at any step.
+  smallest clearance: over 2 mm at every step (raise --search to measure it)
+
+SG90 servo against Base screw, right
+  first step that collides: none. Nothing overlaps by more than 0.001 mm3 at any step.
+  smallest clearance: over 2 mm at every step (raise --search to measure it)
+
+Base screw, left against Base screw, right
+  first step that collides: none. Nothing overlaps by more than 0.001 mm3 at any step.
+  smallest clearance: over 2 mm at every step (raise --search to measure it)
+
+Parts that rest on each other (a lid on its rim) read as touching at every step and hide the clearance of everything else in that pair. To measure a feature on its own, export it as its own solid, let it move with its part, and put the two in "ignore".

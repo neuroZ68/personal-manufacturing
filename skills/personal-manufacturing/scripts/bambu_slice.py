@@ -47,6 +47,9 @@ Facts this tool encodes (Bambu Studio 02.09.01.70 in November 2026 and 02.09.02.
   and a Manual map in the plate is honoured only once the cached slice is out of the project.
   On the X2D, 1 is the main nozzle (left, direct drive) and 2 the auxiliary nozzle (right,
   Bowden).
+- A 3MF from Claude 3D Builds holds shapes, places and settings for single parts, and no
+  project. The command line takes it with the profiles given here, and the walls, infill and
+  layer height in it were in the sliced result (02.09.02.65, December 2026).
 - A project made for a one-nozzle printer needs its purge matrix repeated for the second nozzle.
 - A filament that is loaded but not used made the application move everything to the auxiliary
   nozzle. Load only the filaments the plate uses. The one exception is a first slice whose only
@@ -90,6 +93,8 @@ import struct
 import subprocess
 import sys
 import tempfile
+import zipfile
+from xml.etree import ElementTree
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bambu_presets  # noqa: E402
@@ -362,6 +367,38 @@ def used_maps(path):
 # One job
 # --------------------------------------------------------------------------------------------
 
+def model_only_settings(path):
+    """None for a slicer project; for a plain 3MF, the settings it carries for single parts, one line per part."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            names = set(z.namelist())
+            if "Metadata/project_settings.config" in names or not any(n.lower().endswith(".model") for n in names):
+                return None
+            read = {n: z.read(n) for n in ("Metadata/model_settings.config", "Metadata/layer_config_ranges.xml")
+                    if n in names}
+    except (OSError, zipfile.BadZipFile):
+        return None                                 # the project reader says what is wrong with it
+    parts = []
+    try:
+        if "Metadata/model_settings.config" in read:
+            for obj in ElementTree.fromstring(read["Metadata/model_settings.config"]).iter("object"):
+                kept = {m.get("key"): m.get("value") for m in obj.findall("metadata") if m.get("key")}
+                parts.append((kept.pop("name", None) or "object %s" % obj.get("id"), kept))
+        if "Metadata/layer_config_ranges.xml" in read:
+            for k, obj in enumerate(ElementTree.fromstring(read["Metadata/layer_config_ranges.xml"]).iter("object")):
+                at = int(obj.get("id") or k + 1) - 1
+                while len(parts) <= at:
+                    parts.append(("object %d" % (len(parts) + 1), {}))
+                for span in obj.findall("range"):
+                    for o in span.findall("option"):
+                        if o.get("opt_key") != "extruder":
+                            parts[at][1].setdefault(o.get("opt_key"), (o.text or "").strip())
+    except (ElementTree.ParseError, ValueError):
+        return []
+    return ["%s: %s" % (name, ", ".join("%s %s" % kv for kv in sorted(kept.items())))
+            for name, kept in parts if [k for k in kept if k != "extruder"]]
+
+
 def slice_job(args, say=print):
     presets, project_tools = bambu_presets, bambu_project
     try:
@@ -457,8 +494,10 @@ def slice_job(args, say=print):
             source = absolute(args.project)
             if not os.path.isfile(source):
                 raise SliceError("--project: no such file: %s" % source)
+            carried = model_only_settings(source)
             try:
-                slots_in_project = project_tools.filament_count(project_tools.read_project_settings(source))
+                slots_in_project = None if carried is not None else project_tools.filament_count(
+                    project_tools.read_project_settings(source))
                 if slots_in_project is not None and slots_in_project > len(filaments):
                     raise SliceError(
                         "the project has %d filament slots and only %d filament profiles were "
@@ -472,10 +511,18 @@ def slice_job(args, say=print):
                         "loaded (--stl or --parts), which gives a project with that many slots."
                         % (slots_in_project, len(filaments), slots_in_project))
                 prepared = os.path.join(work, "input_prepared.3mf")
-                report = project_tools.edit_project(source, prepared, strip=True,
-                                                    purge_matrix=nozzles > 1, nozzles=nozzles)
-                for note in report["notes"]:
-                    say("note: " + note)
+                if carried is not None:
+                    # A 3MF from a CAD program or Claude 3D Builds: shapes, places and settings of single parts
+                    shutil.copyfile(source, prepared)
+                    say("note: %s is a model file with no slicer project in it, so the profiles given apply"
+                        % os.path.basename(source))
+                    for line in carried:
+                        say("note: the file's own settings win over the process profile for %s" % line)
+                else:
+                    report = project_tools.edit_project(source, prepared, strip=True,
+                                                        purge_matrix=nozzles > 1, nozzles=nozzles)
+                    for note in report["notes"]:
+                        say("note: " + note)
             except project_tools.ProjectError as exc:
                 raise SliceError("--project: %s" % exc)
 
@@ -660,9 +707,11 @@ def build_parser():
                              "the plate uses.")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--project", metavar="IN.3mf",
-                        help="an existing project. Its parts stay where they are. A cached slice "
-                             "in it is dropped from a working copy first; the file itself is "
-                             "not changed.")
+                        help="an existing project, or a 3MF from a CAD program or Claude 3D "
+                             "Builds. Its parts stay where they are. A cached slice in it is "
+                             "dropped from a working copy first; the file itself is not "
+                             "changed. Settings that a model file carries for its parts (walls, "
+                             "infill, layer height) win over the process profile and are listed.")
     source.add_argument("--parts", metavar="LIST.json",
                         help="an assemble list in the slicer's own format (see below)")
     source.add_argument("--stl", nargs="+", metavar="PART.stl[:filament]",

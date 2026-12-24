@@ -11,3 +11,8 @@ result.json
 
 # sample inputs for the test cases
 !evals/**/files/*.gcode
+
+# what the examples rebuild
+examples/*/work/
+examples/desk-fan-arm/print/
+examples/desk-fan-arm/fan-arm.html

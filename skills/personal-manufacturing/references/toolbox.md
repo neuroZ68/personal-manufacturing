@@ -6,15 +6,17 @@ Read this when deciding how to model, check, picture or lay out a part, and you 
 
 **Practice: build solids in code.** Most parts were written as short programs using a solid-modelling library with boolean operations, with a mesh library alongside for reading, measuring and splitting other people's models. What this achieved: every dimension is a named number that a fit test can change, a model can be rebuilt after any change, and checks (closed solid, no overlap, layer-by-layer slices) run on the same objects. Its weakness is organic shape; faces and figures came from an image-to-shape model on a rented graphics card, which was slow and poor at faces.
 
+**Practice: let the model live where the person can reach it.** With Claude 3D Builds that is a live design; without it, a program with named dimensions and a page from `model_viewer.py`. [modelling-with-or-without-3d-builds.md](modelling-with-or-without-3d-builds.md) has both routes and the files that pass between them.
+
 **Practice: edit a downloaded project without touching its mesh.** A designer's file often carries per-part settings, paint and print-in-place joints that would be lost if the meshes were rebuilt. Copies, scaling, dropped plates, colour changes at a height and hole compensation were all done by editing the project's own text files. The bundled `bambu_project.py` covers the common cases for one slicer.
 
 **Practice: measure the real mating part.** A photo from the person with something of known size in the frame (a coin, a row of holes at a standard pitch) gave dimensions good to a few hundredths of a millimetre. The printer maker's own parts list gave the exact screw where a copied number had been wrong.
 
 ## Checking before a print
 
-**Practice: slice the model in layers and look for plastic with nothing under it.** Run on the solid in its print pose, at the real layer height, this found tips filled point-down, standoffs starting in the air and a hidden floor strip. On the sliced file the same question is answered by the bundled `print_check.py`. The mesh version needs the modelling library; the sliced version needs nothing.
+**Practice: slice the model in layers and look for plastic with nothing under it.** Run on the solid in its print pose, at the real layer height, this found tips filled point-down, standoffs starting in the air and a hidden floor strip. The bundled `stl_check.py` does this on an STL, with bridges, ledges, thin walls and the six ways of standing the part. On the sliced file the same question is answered by `print_check.py`. The mesh version needs two Python packages; the sliced version needs nothing.
 
-**Practice: assemble the parts in the computer and move them.** For any joint that slides, turns or clicks, the parts were placed together and stepped through their travel, with the overlap volume reported at each step, and again with every surface grown by the amount this printer tends to over-print. This caught a hook that rubbed and a test piece that jammed for reasons the real part did not share.
+**Practice: assemble the parts in the computer and move them.** For any joint that slides, turns or clicks, the parts were placed together and stepped through their travel, with the overlap volume reported at each step, and again with every surface grown by the amount this printer tends to over-print. This caught a hook that rubbed and a test piece that jammed for reasons the real part did not share. `motion_sweep.py` does it for any number of parts; with `--grow`, add `--skip-resting` so that faces meant to touch are not reported as collisions.
 
 **Practice: replay a print that builds parts one after another.** When parts are printed in sequence the head comes down beside finished ones. Replaying the tool paths against a height map of what is already built, using the head and rail dimensions the printer's profile publishes, showed whether the head and its rail clear every finished part.
 
@@ -48,10 +50,10 @@ Read this when deciding how to model, check, picture or lay out a part, and you 
 
 **Practice: analyse with the bundled tools.** Stress, airflow and motion each have a tool that runs an open solver without a screen and reports checked numbers with pictures ([analysis-structural.md](analysis-structural.md), [analysis-flow.md](analysis-flow.md), [analysis-motion.md](analysis-motion.md)). They were built after two months in which every strength and force in this workshop was a hand calculation, and the first runs corrected two of those.
 
-**Scaffold: software point-cloud renderers were written because the agent had no way to view a model.** Drop when you can view or render the model directly, which the bundled `model_picture.py` now does for STL files.
+**Scaffold: software point-cloud renderers were written because the agent had no way to view a model.** Drop when you can view or render the model directly, which the bundled `model_picture.py` and `model_viewer.py` now do for STL files.
 
 **Scaffold: a script rebuilt a Python environment from a download cache because a temporary folder was cleared on every restart.** Drop when the environment lives in the project folder.
 
 ## Not yet tried
 
-A parametric CAD kernel with true fillets and threads, a physics simulation of a snap or a spring, and an orientation search driven by strength were not used in this workshop. Each would replace a calculation in this skill with something better.
+Of the CAD kernels only OpenCASCADE through Gmsh was used, for fillets and booleans; threads drawn in one, and CadQuery, build123d, OpenSCAD and FreeCAD, were not. Nor were a physics simulation of a snap or a spring, or an orientation search driven by strength. Each would replace a calculation in this skill with something better.

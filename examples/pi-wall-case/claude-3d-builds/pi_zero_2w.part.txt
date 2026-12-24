@@ -1,0 +1,36 @@
+partdown 3
+part "Raspberry Pi Zero 2 W" {
+  // why: outline, hole places and socket centres are from the maker's drawing (raspberry-pi-zero-2-w-mechanical-drawing)
+  // why: origin: lower left corner of the board seen from the parts side, on its underside
+  // why: corner radius 3, hole 2.75 and the card at 16.9 are from the maker's drawing of the first Zero, which has the same outline
+  // rough: 1.6 is the usual board thickness, the drawing gives none
+  // rough: socket and card sizes, and how far they stick out, are typical ones. Measure your board
+  bought
+  designation "Raspberry Pi Zero 2 W"
+  mass 11 g
+  color "#2e6b45"
+  sketch board_plan on xy { outline = rect(65 mm, 30 mm, center: [32.5 mm, 15 mm], corner: 3 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  mounting = hole(board.top, at: [[3.5 mm, 3.5 mm], [61.5 mm, 3.5 mm], [61.5 mm, 26.5 mm], [3.5 mm, 26.5 mm]], d: 2.75 mm)
+
+  // rough: mini HDMI socket, 11.2 x 7.5 x 3.3, sticking out 1
+  sketch hdmi_plan on board.top { outline = rect(11.2 mm, 7.5 mm, center: [12.4 mm, 2.75 mm]) }
+  hdmi = extrude(hdmi_plan, 3.3 mm)
+  // rough: micro USB sockets, 7.4 x 5.5 x 2.35, sticking out 1
+  sketch usb_plan on board.top { outline = rect(7.4 mm, 5.5 mm, center: [41.4 mm, 1.75 mm]) }
+  usb_data = extrude(usb_plan, 2.35 mm)
+  sketch power_plan on board.top { outline = rect(7.4 mm, 5.5 mm, center: [54 mm, 1.75 mm]) }
+  usb_power = extrude(power_plan, 2.35 mm)
+  // rough: card socket, 13.5 x 12 x 1.5
+  sketch socket_plan on board.top { outline = rect(13.5 mm, 12 mm, center: [7.2 mm, 16.9 mm]) }
+  card_socket = extrude(socket_plan, 1.5 mm)
+  sketch slot_plan on card_socket.left { slot = rect(11.3 mm, 0.9 mm, center: [-16.9 mm, 2.5 mm]) }
+  card_way = cut(slot_plan, depth: 12.9 mm)
+  color hdmi "#b9bec4"
+  color usb_data "#b9bec4"
+  color usb_power "#b9bec4"
+  color card_socket "#b9bec4"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame card_slot = place(origin: [0, 16.9 mm, 2.5 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame screw_seats = axis(mounting, at: board.top)
+}

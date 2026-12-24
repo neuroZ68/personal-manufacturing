@@ -1,0 +1,12 @@
+partdown 3
+part "microSD card" {
+  // why: 11 x 15 x 0.7 is the card's standard size
+  bought
+  designation "microSD card"
+  mass 0.3 g
+  color "#22262b"
+  sketch card_plan on xy { outline = rect(15 mm, 11 mm, center: [5.2 mm, 0], corner: 0.8 mm) }
+  card = extrude(card_plan, 0.7 mm, both: true)
+  // rough: how far a pushed-in card stands out differs between sockets. 2.3 is typical
+  frame edge = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

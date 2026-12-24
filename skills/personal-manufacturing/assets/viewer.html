@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#f4f3f0;--panel:#ffffff;--ink:#1d2126;--soft:#626a73;--line:#dcdad4;--accent:#c2410c;--on:#ffffff;--stage:#eceae5;--grid:#cfccc4;--edge:0.24}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--ink:#eceae5;--soft:#a2aab3;--line:#343a42;--accent:#ff9a4d;--on:#1d2126;--stage:#22272d;--grid:#3a414a;--edge:0.42}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 320px;height:100dvh}
+#stage{position:relative;background:var(--stage);overflow:hidden;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas.held{cursor:grabbing}canvas.pick{cursor:crosshair}
+#over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#over text{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+#over line{stroke:var(--accent);stroke-width:1.75}
+#over circle{fill:var(--accent)}
+#views{position:absolute;left:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 28px)}
+#scale{position:absolute;right:16px;bottom:18px;color:var(--soft);font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+#scale i{display:block;height:6px;border:1.5px solid var(--soft);border-top:0;margin-bottom:3px}
+aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:20px 20px 24px}
+h1{font-size:19px;line-height:1.25;margin:0 0 4px;text-wrap:balance}
+#note{color:var(--soft);margin:0 0 16px;font-size:14px}
+section{border-top:1px solid var(--line);padding:14px 0 12px}
+section[hidden]{display:none}
+h2{font-size:13px;margin:0 0 8px;font-weight:650}
+button{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer;min-height:32px}
+button:hover{border-color:var(--soft)}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.part{display:grid;grid-template-columns:auto 14px 1fr;gap:9px;align-items:start;padding:5px 4px;border-radius:6px;cursor:pointer}
+.part.lit{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.part input{margin:4px 0 0;accent-color:var(--accent)}
+.part i{width:14px;height:14px;border-radius:4px;margin-top:4px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.part small{display:block;color:var(--soft);font-size:12.5px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);margin:6px 0 2px;height:24px}
+.read{color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums;min-height:1.4em;margin:2px 0 0}
+#foot{color:var(--soft);font-size:12.5px;border-top:1px solid var(--line);padding-top:12px}
+#fail{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
+#fail[hidden]{display:none}
+@media (max-width:760px){body{display:block;height:auto}#stage{height:62dvh}aside{border-left:0;border-top:1px solid var(--line)}button{min-height:40px}#scale{top:12px;bottom:auto}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" tabindex="0" aria-label="3D model. Drag to turn, scroll or pinch to zoom, right-drag or two fingers to move."></canvas>
+  <svg id="over" aria-hidden="true"></svg>
+  <div id="views" class="row" role="group" aria-label="Views"></div>
+  <div id="scale"><i></i><span></span></div>
+  <div id="fail" hidden></div>
+</div>
+<aside>
+  <h1 id="title"></h1>
+  <p id="note"></p>
+  <section id="s-options" hidden><h2>Options</h2><div class="row" id="options"></div></section>
+  <section id="s-motion" hidden><h2>Movement</h2>
+    <div class="row"><button id="play">Play</button></div>
+    <input id="move" type="range" min="0" max="1" step="0.001" value="0" aria-label="Position in the movement"><p class="read" id="moveread"></p></section>
+  <section id="s-explode" hidden><h2>Pull apart</h2><input id="explode" type="range" min="0" max="1" step="0.005" value="0" aria-label="Pull the parts apart"></section>
+  <section><h2>Cut open</h2>
+    <div class="row" id="axes"></div>
+    <input id="cut" type="range" min="0" max="1" step="0.002" value="0.5" aria-label="Place of the cut" disabled><p class="read" id="cutread"></p></section>
+  <section><h2>Measure and show</h2>
+    <div class="row" id="tools"></div><p class="read" id="measured"></p></section>
+  <section><h2>Parts</h2><div id="parts"></div></section>
+  <p id="foot"></p>
+</aside>
+<script type="application/json" id="scene">__SCENE__</script>
+<script>
+"use strict";
+const S = JSON.parse(document.getElementById("scene").textContent);
+const $ = id => document.getElementById(id);
+const canvas = $("gl"), over = $("over"), NS = "http://www.w3.org/2000/svg";
+const gl = canvas.getContext("webgl2", {antialias: true, stencil: true, preserveDrawingBuffer: false});
+$("title").textContent = S.title; $("note").textContent = S.note || ""; $("note").hidden = !S.note;
+$("foot").textContent = S.foot;
+if (!gl) { $("fail").hidden = false; $("fail").textContent = "This browser cannot draw 3D here (it has no WebGL 2). Open the file in a current Chrome, Edge, Firefox or Safari."; }
+
+// ---- geometry: corner normals that keep sharp edges sharp, and the lines along those edges
+const bytes = t => { const s = atob(t), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; };
+function geometry(p) {
+  const V = new Float32Array(bytes(p.v)), I = new Uint32Array(bytes(p.i)), nf = I.length / 3, nv = V.length / 3;
+  const N = new Float32Array(nf * 3), A = new Float32Array(nf);
+  for (let f = 0; f < nf; f++) {
+    const a = I[3*f]*3, b = I[3*f+1]*3, c = I[3*f+2]*3;
+    const ux = V[b]-V[a], uy = V[b+1]-V[a+1], uz = V[b+2]-V[a+2], vx = V[c]-V[a], vy = V[c+1]-V[a+1], vz = V[c+2]-V[a+2];
+    const x = uy*vz-uz*vy, y = uz*vx-ux*vz, z = ux*vy-uy*vx, l = Math.hypot(x, y, z) || 1;
+    N[3*f] = x/l; N[3*f+1] = y/l; N[3*f+2] = z/l; A[f] = l;
+  }
+  const start = new Uint32Array(nv + 1), at = new Uint32Array(nf * 3);
+  for (const k of I) start[k+1]++;
+  for (let k = 0; k < nv; k++) start[k+1] += start[k];
+  const fill = start.slice();
+  for (let k = 0; k < I.length; k++) at[fill[I[k]]++] = (k / 3) | 0;
+  const pos = new Float32Array(nf * 9), nor = new Float32Array(nf * 9);
+  for (let k = 0; k < I.length; k++) {
+    const f = (k / 3) | 0, v = I[k], fx = N[3*f], fy = N[3*f+1], fz = N[3*f+2];
+    let x = 0, y = 0, z = 0;
+    for (let j = start[v]; j < start[v+1]; j++) {
+      const g = at[j], gx = N[3*g], gy = N[3*g+1], gz = N[3*g+2];
+      if (gx*fx + gy*fy + gz*fz > 0.8) { x += gx*A[g]; y += gy*A[g]; z += gz*A[g]; }
+    }
+    const l = Math.hypot(x, y, z) || 1;
+    pos.set([V[3*v], V[3*v+1], V[3*v+2]], 3*k); nor.set([x/l, y/l, z/l], 3*k);
+  }
+  const seen = new Map(), lines = [];
+  for (let f = 0; f < nf; f++) for (let e = 0; e < 3; e++) {
+    const a = I[3*f+e], b = I[3*f+(e+1)%3], key = Math.min(a, b) * nv + Math.max(a, b), g = seen.get(key);
+    if (g === undefined) seen.set(key, f);
+    else { if (N[3*f]*N[3*g] + N[3*f+1]*N[3*g+1] + N[3*f+2]*N[3*g+2] < 0.8) lines.push(a, b); seen.set(key, -1 - g); }
+  }
+  for (const [key, g] of seen) if (g >= 0) lines.push(Math.floor(key / nv), key % nv);
+  const edge = new Float32Array(lines.length * 3);
+  lines.forEach((v, k) => edge.set([V[3*v], V[3*v+1], V[3*v+2]], 3*k));
+  return {V, I, pos, nor, edge};
+}
+
+const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16) / 255);
+const VS = `#version 300 es
+in vec3 p; in vec3 n; uniform mat4 M, C; out vec3 w, wn; out float up; uniform vec3 pup;
+void main(){ vec4 q = M*vec4(p,1.); w = q.xyz; wn = mat3(M)*n; up = dot(p,pup); gl_Position = C*q; }`;
+const FS = `#version 300 es
+precision highp float; in vec3 w, wn; in float up; out vec4 o;
+uniform vec3 col, eye, camR, camU, cutN; uniform float cutD, layer, lit, flat_; uniform int mode;
+void main(){
+  if (cutN != vec3(0.) && dot(w,cutN) > cutD) discard;
+  if (mode == 1) { o = vec4(col,1.); return; }
+  if (mode == 2) { float s = fract((gl_FragCoord.x + flat_*gl_FragCoord.y)/9.); o = vec4(mix(col*.72, col, smoothstep(.0,.12,abs(s-.5)-.08)),1.); return; }
+  vec3 n = normalize(gl_FrontFacing ? wn : -wn);
+  float a = max(dot(n, normalize(eye*.75 + camU*.7 - camR*.5)), 0.), b = max(dot(n, normalize(eye - camU*.3 + camR*.8)), 0.);
+  float k = .40 + .50*a + .36*b;
+  if (layer > 0.) { float f = up/layer, d = fwidth(f); float s = abs(fract(f)-.5)*2.; k *= 1. - .22*(1.-smoothstep(.25,.9,d))*smoothstep(.55,1.,s); }
+  vec3 c = k < 1. ? col*k : mix(col, vec3(1.), (k-1.)*.6);
+  o = vec4(mix(c, vec3(1.,.55,.2), lit*.35),1.);
+}`;
+let prog, U = {};
+const parts = S.parts.map((p, k) => ({...p, k, on: true, rgb: rgb(p.color), g: gl ? geometry(p) : null}));
+function program() {
+  prog = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
+    const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h);
+    if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h));
+    gl.attachShader(prog, h);
+  }
+  gl.bindAttribLocation(prog, 0, "p"); gl.bindAttribLocation(prog, 1, "n"); gl.linkProgram(prog); gl.useProgram(prog);
+  for (const u of ["M","C","pup","col","eye","camR","camU","cutN","cutD","layer","lit","flat_","mode"]) U[u] = gl.getUniformLocation(prog, u);
+}
+function vao(pos, nor) {
+  const a = gl.createVertexArray(); gl.bindVertexArray(a);
+  [pos, nor].forEach((d, k) => { if (!d) { gl.disableVertexAttribArray(k); gl.vertexAttrib3f(k, 0, 0, 1); return; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, 3, gl.FLOAT, false, 0, 0); });
+  gl.bindVertexArray(null); return a;
+}
+let gridVao, gridCount, quad, quadBuf;
+
+// ---- state
+const st = {az: 45, el: 35.264, zoom: 1, t: [0, 0, 0], move: S.motion ? S.motion.show : 0, explode: 0, axis: null, cut: 0, flip: 1, layer: false,
+  edges: true, grid: true, dims: true, measure: false, picks: [], option: 0, lit: -1};
+const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+const shown = () => parts.filter(p => p.on && (p.option < 0 || p.option === st.option));
+function pose(p) {                                   // where a part's own points are now: 12 numbers, row by row
+  let m = [1,0,0,0, 0,1,0,0, 0,0,1,0];
+  const track = S.motion && S.motion.tracks[p.k];
+  if (track) { const s = st.move * (track.length - 1), a = Math.min(Math.floor(s), track.length - 2), f = s - a;
+    m = track[a].map((v, k) => v + (track[a+1][k] - v) * f); }
+  const e = st.explode; return m.map((v, k) => k % 4 === 3 ? v + p.explode[(k - 3) / 4] * e : v);
+}
+const apply = (m, v) => [0, 4, 8].map(r => m[r]*v[0] + m[r+1]*v[1] + m[r+2]*v[2] + m[r+3]);
+const unapply = (m, v) => { const d = [v[0]-m[3], v[1]-m[7], v[2]-m[11]]; return [0,1,2].map(c => m[c]*d[0] + m[4+c]*d[1] + m[8+c]*d[2]); };
+function bounds(list) {
+  const lo = [1e9,1e9,1e9], hi = [-1e9,-1e9,-1e9];
+  for (const p of list) { const m = pose(p); for (let c = 0; c < 8; c++) {
+    const q = apply(m, [0,1,2].map(k => (c >> k & 1) ? p.hi[k] : p.lo[k]));
+    for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], q[k]); hi[k] = Math.max(hi[k], q[k]); } } }
+  return list.length ? {lo, hi} : {lo: [-10,-10,0], hi: [10,10,10]};
+}
+function camera() {
+  const a = st.az*Math.PI/180, e = st.el*Math.PI/180, W = canvas.clientWidth, H = canvas.clientHeight;
+  const eye = [Math.sin(a)*Math.cos(e), -Math.cos(a)*Math.cos(e), Math.sin(e)], R = [Math.cos(a), Math.sin(a), 0];
+  const up = [-Math.sin(a)*Math.sin(e), Math.cos(a)*Math.sin(e), Math.cos(e)];
+  return {eye, R, up, W, H, s: st.zoom};
+}
+function fit() {
+  const b = bounds(shown()), c = camera(); st.t = [0,1,2].map(k => (b.lo[k] + b.hi[k]) / 2);
+  let w = 1, h = 1;
+  for (let k = 0; k < 8; k++) { const v = [0,1,2].map(i => ((k >> i & 1) ? b.hi[i] : b.lo[i]) - st.t[i]);
+    w = Math.max(w, Math.abs(dot(v, c.R))); h = Math.max(h, Math.abs(dot(v, c.up))); }
+  st.zoom = Math.min((c.W - 70) / (2*w), (c.H - 120) / (2*h));
+}
+const screen = (q, c) => { const v = [0,1,2].map(k => q[k] - st.t[k]); return [c.W/2 + dot(v, c.R)*c.s, c.H/2 - dot(v, c.up)*c.s]; };
+function cutPlane() {
+  if (st.axis === null) return null;
+  const b = bounds(shown()), k = st.axis, at = st.cut, n = [0,0,0]; n[k] = st.flip;
+  return {n, d: at * st.flip, at, k, b};
+}
+
+// ---- drawing
+let queued = false; const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function draw() {
+  if (!gl) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2), c = camera(), w = Math.round(c.W*dpr), h = Math.round(c.H*dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  gl.viewport(0, 0, w, h);
+  const bg = rgb(css("--stage")); gl.clearColor(...bg, 1); gl.stencilMask(255); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+  const list = shown(), b = bounds(list), reach = Math.hypot(...b.hi.map((v, k) => v - b.lo[k])) * 2 + 200, X = 2*c.s/c.W, Y = 2*c.s/c.H, Z = -1/reach;
+  const row = (v, s) => [v[0]*s, v[1]*s, v[2]*s, -dot(v, st.t)*s], r0 = row(c.R, X), r1 = row(c.up, Y), r2 = row(c.eye, Z);
+  gl.uniformMatrix4fv(U.C, false, [r0[0],r1[0],r2[0],0, r0[1],r1[1],r2[1],0, r0[2],r1[2],r2[2],0, r0[3],r1[3],r2[3],1]);
+  gl.uniform3fv(U.eye, c.eye); gl.uniform3fv(U.camR, c.R); gl.uniform3fv(U.camU, c.up);
+  const cut = cutPlane(); gl.uniform3fv(U.cutN, cut ? cut.n : [0,0,0]); gl.uniform1f(U.cutD, cut ? cut.d : 0);
+  const mat = m => gl.uniformMatrix4fv(U.M, false, [m[0],m[4],m[8],0, m[1],m[5],m[9],0, m[2],m[6],m[10],0, m[3],m[7],m[11],1]);
+  const dark = parseFloat(css("--edge"));
+  if (st.grid) {
+    gl.uniform3fv(U.cutN, [0,0,0]); const cx = Math.round((b.lo[0]+b.hi[0])/20)*10, cy = Math.round((b.lo[1]+b.hi[1])/20)*10;
+    mat([1,0,0,cx, 0,1,0,cy, 0,0,1,b.lo[2]-0.02]); gl.uniform1i(U.mode, 1); gl.uniform3fv(U.col, rgb(css("--grid")));
+    gl.bindVertexArray(gridVao); gl.drawArrays(gl.LINES, 0, gridCount); gl.uniform3fv(U.cutN, cut ? cut.n : [0,0,0]);
+  }
+  gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
+  for (const p of list) {
+    mat(pose(p)); gl.uniform1i(U.mode, 0); gl.uniform3fv(U.col, p.rgb); gl.uniform1f(U.lit, st.lit === p.k ? 1 : 0);
+    gl.uniform1f(U.layer, st.layer && !p.bought && !p.context ? S.layer : 0); gl.uniform3fv(U.pup, p.print_up);
+    gl.bindVertexArray(p.vao); gl.drawArrays(gl.TRIANGLES, 0, p.g.pos.length / 3);
+  }
+  gl.disable(gl.POLYGON_OFFSET_FILL);
+  if (st.edges) for (const p of list) {
+    mat(pose(p)); gl.uniform1i(U.mode, 1); gl.uniform3fv(U.col, p.rgb.map(v => v * dark)); gl.bindVertexArray(p.lines); gl.drawArrays(gl.LINES, 0, p.g.edge.length / 3);
+  }
+  if (cut) list.forEach((p, n) => {                  // the cut face of each part, found by counting its surfaces along the view
+    gl.enable(gl.STENCIL_TEST); gl.clear(gl.STENCIL_BUFFER_BIT); gl.colorMask(false,false,false,false); gl.depthMask(false); gl.disable(gl.DEPTH_TEST);
+    gl.stencilFunc(gl.ALWAYS, 0, 255); gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, gl.DECR_WRAP); gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, gl.INCR_WRAP);
+    mat(pose(p)); gl.uniform3fv(U.cutN, cut.n); gl.uniform1i(U.mode, 1); gl.bindVertexArray(p.vao); gl.drawArrays(gl.TRIANGLES, 0, p.g.pos.length / 3);
+    gl.colorMask(true,true,true,true); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); gl.stencilFunc(gl.NOTEQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
+    const k = cut.k, i = (k+1)%3, j = (k+2)%3, q = [], pad = 5;
+    for (const [s, t] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]) { const v = [0,0,0]; v[k] = cut.at; v[i] = s ? b.hi[i]+pad : b.lo[i]-pad; v[j] = t ? b.hi[j]+pad : b.lo[j]-pad; q.push(...v); }
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(q)); mat([1,0,0,0, 0,1,0,0, 0,0,1,0]);
+    gl.uniform3fv(U.cutN, [0,0,0]); gl.uniform1i(U.mode, 2); gl.uniform3fv(U.col, p.rgb.map(v => 0.25 + v*0.75)); gl.uniform1f(U.flat_, n % 2 ? 1 : -1);
+    gl.bindVertexArray(quad); gl.drawArrays(gl.TRIANGLES, 0, 6); gl.disable(gl.STENCIL_TEST);
+  });
+  gl.bindVertexArray(null); overlay(c);
+}
+function overlay(c) {
+  over.replaceChildren(); over.setAttribute("viewBox", `0 0 ${c.W} ${c.H}`);
+  const add = (tag, a, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text) e.textContent = text; over.append(e); };
+  const span = (p, q, label) => { const a = screen(p, c), b = screen(q, c); add("line", {x1: a[0], y1: a[1], x2: b[0], y2: b[1]}); for (const e of [a, b]) add("circle", {cx: e[0], cy: e[1], r: 3});
+    const dx = b[0]-a[0], dy = b[1]-a[1], l = Math.hypot(dx, dy) || 1, s = Math.abs(dx) > Math.abs(dy); add("text", {x: (a[0]+b[0])/2 + (s ? 0 : 9), y: (a[1]+b[1])/2 - (s ? 8 : -4), "text-anchor": s ? "middle" : "start"}, label); };
+  const slice = cutPlane(), kept = q => !slice || dot(q, slice.n) <= slice.d + 1e-6;    // a dimension goes with the half it measures
+  if (st.dims) for (const d of S.dimensions) {
+    const own = d.on < 0 ? null : parts[d.on]; if (own ? !own.on : st.explode > 0) continue;         // without a part to ride on it only holds while nothing is pulled apart
+    const [a, b] = [d.from, d.to].map(q => own ? apply(pose(own), q) : q);
+    if ((d.option < 0 || d.option === st.option) && kept(a) && kept(b)) span(a, b, d.label);
+  }
+  if (st.picks.length === 1) { const a = screen(st.picks[0], c); add("circle", {cx: a[0], cy: a[1], r: 4}); }
+  if (st.picks.length === 2) span(st.picks[0], st.picks[1], length(st.picks[0], st.picks[1]).toFixed(2) + " mm");
+  let mm = 1; for (const v of [1,2,5,10,20,50,100,200,500]) if (v * c.s <= 130) mm = v;
+  $("scale").firstElementChild.style.width = mm * c.s + "px"; $("scale").lastElementChild.textContent = mm + " mm";
+  $("cutread").textContent = slice ? `${"xyz"[slice.k]} = ${slice.at.toFixed(1)} mm` : "Off. Pick a direction to look inside.";
+}
+const length = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]);
+
+// ---- picking a point on the surface, for measuring
+function pick(x, y) {
+  const c = camera(), u = (x - c.W/2)/c.s, v = (c.H/2 - y)/c.s, cut = cutPlane(); let best = null, far = 1e5;
+  const o = [0,1,2].map(k => st.t[k] + c.R[k]*u + c.up[k]*v + c.eye[k]*far), d = c.eye.map(e => -e);
+  for (const p of shown()) {
+    const m = pose(p), oo = unapply(m, o), dd = [0,1,2].map(k => m[k]*d[0] + m[4+k]*d[1] + m[8+k]*d[2]), P = p.g.pos;
+    for (let k = 0; k < P.length; k += 9) {
+      const e1x = P[k+3]-P[k], e1y = P[k+4]-P[k+1], e1z = P[k+5]-P[k+2], e2x = P[k+6]-P[k], e2y = P[k+7]-P[k+1], e2z = P[k+8]-P[k+2];
+      const px = dd[1]*e2z-dd[2]*e2y, py = dd[2]*e2x-dd[0]*e2z, pz = dd[0]*e2y-dd[1]*e2x, det = e1x*px + e1y*py + e1z*pz;
+      if (Math.abs(det) < 1e-12) continue;
+      const tx = oo[0]-P[k], ty = oo[1]-P[k+1], tz = oo[2]-P[k+2], a = (tx*px + ty*py + tz*pz)/det; if (a < 0 || a > 1) continue;
+      const qx = ty*e1z-tz*e1y, qy = tz*e1x-tx*e1z, qz = tx*e1y-ty*e1x, b = (dd[0]*qx + dd[1]*qy + dd[2]*qz)/det; if (b < 0 || a + b > 1) continue;
+      const t = (e2x*qx + e2y*qy + e2z*qz)/det; if (best && t >= best.t) continue;
+      const hit = [0,1,2].map(i => o[i] + d[i]*t); if (cut && dot(hit, cut.n) > cut.d) continue;
+      best = {t, hit, p, tri: [0,3,6].map(i => apply(m, [P[k+i], P[k+i+1], P[k+i+2]]))};
+    }
+  }
+  if (best) for (const q of best.tri) { const s = screen(q, c); if (Math.hypot(s[0]-x, s[1]-y) < 10) { best.hit = q; break; } }
+  return best;
+}
+function measured() {
+  const [a, b] = st.picks;
+  $("measured").textContent = !st.measure && !a ? "" : !a ? "Click two points on the model. It catches corners." : !b ? "Now the second point." :
+    `${length(a, b).toFixed(2)} mm  (x ${Math.abs(a[0]-b[0]).toFixed(2)}, y ${Math.abs(a[1]-b[1]).toFixed(2)}, z ${Math.abs(a[2]-b[2]).toFixed(2)})`;
+}
+const forget = () => { st.picks = []; measured(); };
+
+// ---- controls
+const press = (b, on) => b.setAttribute("aria-pressed", on);
+const button = (where, text, act, pressed) => { const b = document.createElement("button"); b.textContent = text; if (pressed !== undefined) press(b, pressed); b.onclick = () => act(b); $(where).append(b); return b; };
+const VIEWS = {"3D": [45, 35.264], Front: [0, 0], Right: [90, 0], Back: [180, 0], Left: [-90, 0], Top: [0, 90], Bottom: [180, -90]};
+for (const v in VIEWS) button("views", v, () => { [st.az, st.el] = VIEWS[v]; fit(); redraw(); });
+if (S.options.length > 1) { $("s-options").hidden = false; const all = S.options.map((o, k) => button("options", o, () => { st.option = k; all.forEach((b, j) => press(b, j === k)); forget(); list(); place(); fit(); redraw(); }, k === 0)); }
+const apart = () => { $("s-explode").hidden = parts.filter(p => p.option < 0 || p.option === st.option).length < 2; };
+function list() {
+  apart();
+  $("parts").replaceChildren(...parts.filter(p => p.option < 0 || p.option === st.option).sort((a, b) => a.context - b.context || a.k - b.k).map(p => {
+    const l = document.createElement("label"); l.className = "part"; const box = document.createElement("input"); box.type = "checkbox"; box.checked = p.on;
+    box.onchange = () => { p.on = box.checked; redraw(); }; const dotc = document.createElement("i"); dotc.style.background = p.color;
+    const t = document.createElement("span"); t.textContent = p.name; const s = document.createElement("small"); s.textContent = p.says; t.append(s);
+    l.append(box, dotc, t); l.onmouseenter = () => { st.lit = p.k; redraw(); }; l.onmouseleave = () => { st.lit = -1; redraw(); }; p.row = l; return l; }));
+}
+if (S.motion) {
+  $("s-motion").hidden = false; const m = $("move"); let playing = null; m.value = st.move;
+  const read = () => { const n = S.motion.steps.length - 1, s = S.motion.steps[Math.round(st.move * n)]; $("moveread").textContent = [s.label, s.travel].filter(Boolean).join(": "); };
+  const stop = () => { playing = null; $("play").textContent = "Play"; };
+  m.oninput = () => { stop(); st.move = +m.value; forget(); read(); redraw(); };
+  $("play").onclick = () => { if (playing) return stop(); if (st.move >= 1) st.move = 0; forget(); const from = performance.now() - st.move * S.motion.seconds * 1000; $("play").textContent = "Pause";
+    const tick = playing = now => { if (playing !== tick) return; st.move = Math.min(1, Math.max(0, (now - from) / (S.motion.seconds * 1000))); m.value = st.move; read(); draw(); st.move < 1 ? requestAnimationFrame(tick) : stop(); }; requestAnimationFrame(tick); };
+  read();
+}
+$("explode").oninput = e => { st.explode = +e.target.value; forget(); redraw(); };
+const place = () => { if (st.axis === null) return; const b = bounds(shown()), k = st.axis; st.cut = b.lo[k] + (b.hi[k] - b.lo[k]) * +$("cut").value; };   // in mm, so it stays put while parts move
+const axes = ["x", "y", "z"].map((n, k) => button("axes", n.toUpperCase(), () => { st.axis = st.axis === k ? null : k; if (st.axis !== null) st.flip = camera().eye[k] >= 0 ? 1 : -1; axes.forEach((b, j) => press(b, st.axis === j)); place(); $("cut").disabled = flip.disabled = st.axis === null; redraw(); }, false));
+const flip = button("axes", "Other side", () => { st.flip *= -1; redraw(); }); flip.disabled = true;
+$("cut").oninput = () => { place(); redraw(); };
+const toggle = (text, key, after) => button("tools", text, b => { st[key] = !st[key]; press(b, st[key]); if (after) after(); redraw(); }, st[key]);
+toggle("Measure", "measure", () => { canvas.classList.toggle("pick", st.measure); forget(); });
+if (S.dimensions.length) toggle("Dimensions", "dims");
+if (S.layer) toggle("Layer lines", "layer");
+toggle("Edges", "edges"); toggle("10 mm grid", "grid");
+button("tools", "Save picture", () => { draw(); canvas.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "model.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }); });
+
+const down = new Map(); let moved = 0, two = null;
+canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); down.set(e.pointerId, [e.offsetX, e.offsetY]); moved = 0; canvas.classList.add("held"); };
+canvas.onpointermove = e => {
+  const was = down.get(e.pointerId); if (!was) return; const now = [e.offsetX, e.offsetY], dx = now[0]-was[0], dy = now[1]-was[1]; moved += Math.abs(dx) + Math.abs(dy);
+  const c = camera(), pan = (x, y) => { for (let k = 0; k < 3; k++) st.t[k] -= (c.R[k]*x - c.up[k]*y) / c.s; };
+  if (down.size === 2) { const o = [...down].find(([i]) => i !== e.pointerId)[1], a = Math.hypot(was[0]-o[0], was[1]-o[1]), b = Math.hypot(now[0]-o[0], now[1]-o[1]); if (a > 5) st.zoom *= b / a; pan(dx/2, dy/2); }
+  else if (e.buttons & 6 || e.shiftKey) pan(dx, dy);
+  else { st.az -= dx * 0.45; st.el = Math.max(-90, Math.min(90, st.el + dy * 0.45)); }
+  down.set(e.pointerId, now); redraw();
+};
+canvas.onpointerup = canvas.onpointercancel = e => {
+  down.delete(e.pointerId); canvas.classList.remove("held"); if (moved > 4 || e.type === "pointercancel" || e.button) return;
+  const h = pick(e.offsetX, e.offsetY);
+  if (st.measure) { if (!h) return; if (st.picks.length === 2) st.picks = []; st.picks.push(h.hit); measured(); redraw(); return; }
+  document.querySelectorAll(".part.lit").forEach(r => r.classList.remove("lit")); st.lit = h ? h.p.k : -1; if (h) { h.p.row.classList.add("lit"); h.p.row.scrollIntoView({block: "nearest"}); } redraw();
+};
+canvas.oncontextmenu = e => e.preventDefault();
+canvas.addEventListener("wheel", e => { e.preventDefault(); const c = camera(), f = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), x = (e.offsetX - c.W/2)/c.s, y = (c.H/2 - e.offsetY)/c.s;
+  for (let k = 0; k < 3; k++) st.t[k] += (c.R[k]*x + c.up[k]*y) * (1 - 1/f); st.zoom *= f; redraw(); }, {passive: false});
+canvas.onkeydown = e => { const k = {ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, 8], ArrowDown: [0, -8]}[e.key]; if (k) { st.az += k[0]; st.el = Math.max(-90, Math.min(90, st.el + k[1])); }
+  else if (e.key === "+" || e.key === "=") st.zoom *= 1.15; else if (e.key === "-") st.zoom /= 1.15; else return; e.preventDefault(); redraw(); };
+
+function address() {                                 // PAGE.html#view=left&move=1&explode=0.5&cut=x:0.4&option=2&hide=desk
+  const q = new URLSearchParams(location.hash.slice(1)), set = (id, v) => { const e = $(id); e.value = v; e.dispatchEvent(new Event("input")); };
+  const click = (id, text) => { const b = [...$(id).children].find(e => e.textContent.toLowerCase() === text.toLowerCase()); if (b) b.click(); };
+  if (q.has("option")) { const n = +q.get("option"), b = n ? $("options").children[n - 1] : null; b ? b.click() : click("options", q.get("option")); }
+  for (const name of (q.get("hide") || "").split(",")) for (const p of parts) if (name && p.name.toLowerCase() === name.trim().toLowerCase()) { p.on = false; if (p.row) p.row.firstChild.checked = false; }
+  if (q.has("move") && S.motion) set("move", q.get("move"));
+  if (q.has("explode")) set("explode", q.get("explode"));
+  if (q.has("view")) { const v = q.get("view").split(","); if (v.length === 2) { [st.az, st.el] = v.map(Number); fit(); } else click("views", v[0]); } else fit();
+  if (q.has("cut")) { const [n, at] = q.get("cut").split(":"), k = "xyz".indexOf(n.toLowerCase()); if (k >= 0) { if (st.axis !== k) axes[k].click(); set("cut", at || 0.5); } }
+  redraw();
+}
+list();
+if (gl) {
+  program();
+  for (const p of parts) { p.vao = vao(p.g.pos, p.g.nor); p.lines = vao(p.g.edge, null); }
+  const g = [], b = bounds(parts), n = Math.min(40, Math.ceil(Math.max(b.hi[0]-b.lo[0], b.hi[1]-b.lo[1]) / 20) + 2);
+  for (let k = -n; k <= n; k++) g.push(k*10, -n*10, 0, k*10, n*10, 0, -n*10, k*10, 0, n*10, k*10, 0);
+  gridVao = vao(new Float32Array(g), null); gridCount = g.length / 3;
+  quad = gl.createVertexArray(); gl.bindVertexArray(quad); quadBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf); gl.bufferData(gl.ARRAY_BUFFER, 72, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
+  new ResizeObserver(() => { if (!fit.done) { fit(); fit.done = canvas.clientWidth > 0; } redraw(); }).observe($("stage"));
+  matchMedia("(prefers-color-scheme:dark)").addEventListener("change", redraw); fit(); draw();
+  if (location.hash) { fit.done = true; address(); } addEventListener("hashchange", address);
+}
+</script>
+</body>
+</html>

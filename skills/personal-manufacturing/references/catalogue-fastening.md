@@ -126,7 +126,7 @@ A machine screw driven into a plain printed hole, forming its own thread. It is 
 | M5 | 4.6 to 4.7 mm (by proportion; no published value) | 4.4 to 4.5 mm (by proportion) | 5.5 mm |
 
 - **Depth of engagement.** 4 to 5 mm for M2 to M4 in a light joint, and two to two and a half screw diameters where it carries load. Make the hole 1 to 2 mm deeper than the screw reaches.
-- **Wall.** Three or four wall lines round the hole, so the thread bites solid plastic and not infill, and a wall at least one screw diameter thick. A post gets a fillet at its base and ribs where it stands alone.
+- **Wall.** Three or four wall lines round the hole, so the thread bites solid plastic and not infill, and a wall at least one screw diameter thick. A post gets a fillet at its base and ribs where it stands alone. A post that only holds a light circuit board down can be slimmer, because the board's bare ring round its hole is often no wider than 6 mm: three or four wall lines and no infill, which for M2.5 is 5.0 to 5.8 mm across.
 - **Entry.** A 45° chamfer about 0.4 mm deep.
 - **Tightening.** Lightly: about 0.25 N·m for M3 and 0.4 N·m for M4, a quarter of what strips the thread.
 - **Screws made for plastic** (a coarse, thin thread) take a much smaller hole. Their makers give it by material, as a fraction of the screw's outer diameter: 0.75 for PET types, 0.8 for ABS and ASA, 0.7 for soft plastics and 0.85 for polycarbonate. The boss is at least twice the screw's diameter across, and the thread engages for about two screw diameters. Those are figures for moulded parts; for a print, count the boss in wall lines. Do not use one family's holes for the other.
@@ -178,6 +178,7 @@ A steel nut held in a printed pocket. It needs no soldering iron and takes about
 - **Pocket.** Across flats plus 0.2 mm, depth plus 0.2 mm. Add up to 0.4 mm for a nut that should drop in freely.
 - **Pocket from the back face.** A pocket on the far side of the wall from the screw head, so that tightening pulls the nut against solid plastic, was the strongest of all the methods in a published test of M3 fixings, stronger than an insert. Pull the nut into a snug pocket with the screw and it stays.
 - **Side slot.** A slot open to the side of the part lets the nut slide in after printing, and it was the weakest in the same test (about half), because the nut shears the thin wall beside it. Use it where the load is light. A square nut in a slot cannot turn; an M3 square nut is 5.5 mm across and 1.8 mm thick.
+- **A pocket in a wall that prints upright.** Turn one flat of the hexagon to the top, not a corner. The roof is then one short bridge, 3.3 mm for an M3 pocket, between sides that lean only 30° from upright. With a corner at the top both roof faces lean 60° and sag.
 - **Buried nut.** Pause the print at the layer that will roof the pocket, drop the nut in, and resume. Leave 0.15 mm round the nut and cover it with at least two or three layers. The pause is the person's to do, so say at which layer and what to insert.
 - **Roof over a pocket.** Where a screw hole continues above a pocket that opens downward, the first layer over the pocket has to bridge. Two thin bridging layers (one spanning the pocket and leaving a slot the width of the hole, the next crossing it to leave a square, then the round hole) print cleanly without support.
 
@@ -281,9 +282,19 @@ A clip is a cantilever or a ring snap, and section 1 or 2 sizes it.
 ## 16. Fixing to the world
 
 - **Wood screws.** A hole about 0.5 mm over the screw's shank, with 3 mm or more of solid plastic under the head, and a flat seat or a 90° countersink. A pilot hole for a wood screw driven into the plastic itself is 70 to 80 % of its outer thread diameter (common practice).
-- **Keyhole slot.** A round hole 1 mm larger than the screw head, running into a slot 0.5 mm wider than the shank, over a cavity deep enough for the head. The part hangs on a screw and lifts off.
+- **Keyhole slot.** A round hole 1 mm larger than the screw head, running into a slot 0.5 mm wider than the shank, over a cavity for the head. The part hangs on a screw and lifts off.
+  - **The slot runs upward on the wall,** so the part drops onto the screw. From the centre of the round hole to the centre of the slot's end is at least half the round hole plus half the head; with less, the head is still partly in the hole it came through.
+  - **Behind the slot** the head bears on 3 mm of plastic, in a cavity 0.5 mm deeper than the head (common practice). The screw stands out of the wall by that 3 mm and a little more.
+  - **A push from below lifts the part off.** Where plugs are pushed in or a drawer is worked, tighten the screws once it hangs, or lock it with one more screw.
+  - `hardware.py feature "wood screw 4 mm"` gives these numbers for a screw, and `model ... --cutter` writes the whole cut as one volume to subtract.
 - **Adhesive strips.** A flat pad at least the size of the strip, printed against the bed for a smooth face.
 - **A clamp.** A C frame with a printed or metal screw, for a desk or shelf whose thickness is unknown.
+  - **Opening.** The thickest edge it must take, plus a loose pad of about 5 mm between the screw's tip and the wood, plus 2 mm to slide it on. The pad has a shallow pocket for the tip, spreads the force and stops the screw from marking the wood.
+  - **The nut** goes in a pocket on the inner face of the lower jaw, so that tightening pushes it against solid plastic.
+  - **Screws close to the spine.** The bending in the spine grows with their distance from it. The other end of the bargain is that the jaw still has to reach far enough under the top to resist tipping.
+  - **The inner corners carry the peak.** Round them generously, and give the wood's square edge room with a relief cut into the spine or a stop pad. A frame 40 mm wide, with two M3 screws pressing 100 N each at 16 mm from the edge, came to 17 MPa at the inner corner with a 12 mm spine and top jaw and 11 MPa with 15 mm (calculated with `fea_run.py`, not printed).
+  - **It is a part that stays loaded,** so it relaxes: half a turn past contact is enough for a light arm, and it may want another touch after a day.
+  - **Print it on its side,** so each layer is the whole C.
 - **Systems the person already owns.** Camera gear uses a 1/4 inch, 20 threads per inch screw. Aluminium extrusion of the 20 mm series has a 6 mm slot for M5 hardware. Display mounts use M4 screws on a 75 or 100 mm square. Wall boards, bin systems and action-camera mounts each have a published pattern. Take the dimensions from the system's own drawing, never from a picture.
 
 ## 17. Seats for bought components

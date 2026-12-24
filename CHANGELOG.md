@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.5.0 · 2026-12-24
+
+A model the person can turn, on any platform. Claude 3D Builds arrived on 21 December 2026 and holds a live design; Codex and most other agents have nothing like it. This release makes the skill work with it where it exists, and do the job itself where it does not.
+
+- **`modelling-with-or-without-3d-builds.md`**: which route to take, who does what, which files pass between them and what each one drops on the way.
+- **`model_viewer.py`**: one web page with the design in 3D, to turn, cut open, pull apart, measure, play a movement and switch between options. A single file with no network, written with the standard library.
+- **`hardware.py model`** writes STEP with true circles, for any CAD program, and Partdown 3, the language of Claude 3D Builds, beside STL. In a 3D Builds part the designation, the mass, the source and a warning about sizes that vary come along.
+- **`step_parts.py`**: takes a STEP assembly apart into one STL per part, in place, with the scene file that the motion check and the page read.
+- **`motion_sweep.py`** accepts a scene without a motion and checks every pair of parts as it stands.
+- **`bambu_slice.py --project`** accepts a 3MF from a CAD program or 3D Builds, which holds no slicer project, and lists the walls, infill and layer height that the file sets.
+- **`stl_check.py`**: whether a model will print, before a slicer has seen it and for any brand of printer. It reports an open surface, size against the bed, contact on the first layer, what starts in mid-air, bridges, ledges, edges that creep outward layer after layer, thin walls and closing gaps, and `--six` compares the ways of standing the part. It was held against eight printed parts of one project: it passes the seven that came out and finds the window tops at which the eighth was knocked off the bed.
+- **Example**: `examples/servo-bracket/`, one bracket drawn by both routes and compared. The comparison found two corners rounded at the wrong end, which no check had seen.
+- **Tested with fresh readers, one on each kind of platform.** Their work is in `examples/pi-wall-case/` (with 3D Builds) and `examples/desk-fan-arm/` (without), and their notes led to the rest of this list.
+- **The page** takes scenery that is drawn quietly and labelled as such, dimensions that ride on a part, and an address that opens it on a given side, cut, option or moment. Its controls come before the list of parts.
+- **`motion_sweep.py`** names the pairs that rest on each other once, lists only the pairs that come close, and leaves the resting ones out with `--skip-resting` when the parts are grown. On an arm of 21 parts the report went from 895 lines to 175.
+- **`hardware.py`** knows wood screws and draws a keyhole for hanging a part on one, warns when two openings leave a thin wall or none between them, says which socket sizes come from a common part, and gives circuit boards their rounded corners and a frame at each mounting hole. The Raspberry Pi Zero 2 W is complete, 26 boards have their sockets' missing sizes, and mini and micro HDMI are in.
+- **`bambu_presets.py list --for "P1S 0.4"`** finds the presets made for a printer. Many are named after another printer that shares them.
+- **New entries**: table clamps, keyholes and a nut pocket in an upright wall ([fastening](skills/personal-manufacturing/references/catalogue-fastening.md)), joints that hold a pose ([motion](skills/personal-manufacturing/references/catalogue-motion.md)), and how close a small fan has to be to pull anything ([flow](skills/personal-manufacturing/references/analysis-flow.md)).
+
 ## 0.4.0 · 2026-12-24
 
 Bought parts. A printed object usually holds something with a size of its own, and an agent that draws it from memory gets some of those sizes wrong. This release gives the skill the parts, their sources, and the judgement that goes with them.

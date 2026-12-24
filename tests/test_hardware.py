@@ -1713,6 +1713,56 @@ class WhatFreshReadersFound(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("KV1400: 25 A/30 s", text)
 
+    def test_a_socket_without_a_size_takes_a_common_one_and_says_so(self):
+        code, text = self.lines("feature", "Raspberry Pi Zero 2 W")
+        self.assertEqual(code, 0)
+        self.assertIn("HDMI", text)
+        self.assertRegex(text, r"(?i)common")
+        self.assertIn("measure your cable", text)
+        for place in ("3.5", "61.5", "26.5"):
+            self.assertIn(place, text)                                  # the four mounting holes
+
+    def test_openings_that_run_into_each_other_are_named(self):
+        text = self.lines("feature", "Raspberry Pi Zero 2 W")[1]
+        self.assertIn("one opening", text)
+        self.assertNotIn("one opening", self.lines("feature", "Raspberry Pi Pico")[1])
+
+    def test_small_hdmi_sockets(self):
+        self.assertIn("10.42", self.lines("show", "mini HDMI")[1])
+        self.assertIn("6.5", self.lines("show", "micro HDMI")[1])
+
+    def test_a_wall_screw_and_its_keyhole(self):
+        code, text = self.lines("feature", "wood screw 4 mm")
+        self.assertEqual(code, 0)
+        for line in ("diameter: 4.5 mm", "round hole the head passes: 9 mm", "slot above it, for the shank: 4.5 mm", "at least: 8.5 mm",
+                     "for the head: 3.42 mm", "a push from below lifts the part off", "diameter: 2.8 to 3.2 mm"):
+            self.assertIn(line, text)
+
+    def test_a_wall_screw_in_millimetres_is_never_a_gauge_number(self):
+        for name in ("wood screw 4 mm", "wood screw 4mm", "4 mm wood screw", "wood screw 4.0", "chipboard screw 4x40", "wood screw 4 x 40 mm"):
+            self.assertTrue(self.lines("feature", name)[1].startswith("wood screw 4.0 "), name)
+        for name in ("wood screw #8", "wood screw no. 8", "#8 wood screw", "wood screw 8"):          # no 8 mm one is listed
+            self.assertTrue(self.lines("feature", name)[1].startswith("wood screw #8"), name)
+        code, text = self.lines("feature", "wood screw 4")
+        self.assertEqual(code, 2)
+        self.assertIn("wood screw #4", text)
+        self.assertIn("wood screw 4.0 mm", text)
+        self.assertIn("wood screw 4.0 x 40 mm", self.lines("bom", "2x wood screw 4x40")[1])
+        code, text = self.lines("feature", "drywall screw 3.9")
+        self.assertEqual(code, 2)
+        self.assertIn("wood screw 4.0 mm", text)
+
+    def test_the_keyhole_as_one_volume(self):
+        folder = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, folder)
+        path = os.path.join(folder, "key.stl")
+        code, text = self.lines("model", "wood screw 4 mm", "--cutter", "-o", path, "--json")
+        self.assertEqual(code, 0, text)
+        box = json.loads(text)["bbox_mm"]
+        for got, want in zip(box["min"] + box["max"], [-4.5, -4.5, 0, 4.5, 13, 6.42]):       # travel 8.5 + half the head's channel; lip 3 + 3.42
+            self.assertAlmostEqual(got, want, delta=0.02)                                     # round walls are cut a hair wide, never tight
+        self.assertEqual(self.lines("model", "wood screw 4 mm", "-o", os.path.join(folder, "s.stl"))[0], 0)
+
     def test_a_motor_is_found_by_its_speed_and_a_tie_by_its_name(self):
         self.assertIn("2212", self.lines("find", "2212", "1400kv")[1])
         self.assertIn("cable tie 2.5 x 100", self.lines("find", "zip", "tie")[1])

@@ -1,0 +1,15 @@
+{"title": "Build it", "about": "Print it, fit the board, hang it", "show": "build", "format": "4.0",
+ "buy": [
+  {"name": "{material} filament", "parts": ["base.part", "lid.part"], "note": "About {parts.mass as mass}, for: {parts}", "inputs": ["material = PLA or PETG or PA12"]},
+  {"name": "Pan-head wall screw, {base.wall_screw as length} thick, about 40 mm long", "count": 2, "note": "Head up to {base.wall_head as length} across."},
+  {"name": "Wall plug to suit the screws", "count": 2, "note": "For plaster or brick. Not needed in wood."}],
+ "tools": ["2 mm hex key", "Screwdriver", "Drill", "Pencil and level"],
+ "inputs": ["2 mm <= base.wall <= 4 mm", "3 mm <= base.floor_t <= 5 mm", "5 mm <= base.standoff <= 10 mm", "9 mm <= base.headroom <= 30 mm", "2.4 mm <= lid.lid_t <= 4 mm", "30 mm <= base.hang_pitch <= 46 mm"],
+ "steps": [
+  {"title": "Lay the board on its posts", "note": "Sockets go toward the big openings.\nThe four holes sit over the four posts.", "moves": [{"add": "board", "on": "base", "from": "+z"}]},
+  {"title": "Screw the board down", "note": "Four M2.5 × 8 screws. They cut their own thread, so turn slowly and straight.\nStop as soon as the head touches the board.", "inputs": ["base.board_hole <= 2.6 mm"], "moves": [{"add": "board_screws", "on": "board", "from": "+z", "by": "screw", "with": "hex_key"}]},
+  {"title": "Put the lid on", "note": "Match its notch to the one in the base.", "moves": [{"add": "lid", "on": "base", "from": "+z"}]},
+  {"title": "Screw the lid down", "note": "The other four M2.5 × 8 screws, finger tight and a touch more.", "inputs": ["base.lid_hole <= 2.6 mm"], "moves": [{"add": "lid_screws", "on": "lid", "from": "+z", "by": "screw", "with": "hex_key"}]},
+  {"title": "Slide in the memory card", "note": "Contacts face the board.", "moves": [{"add": "card", "on": "board", "from": "-x"}]},
+  {"title": "Put two screws in the wall", "note": "Level, {base.hang_pitch as length} apart, middle to middle.\nCheck for pipes and wires before you drill.\nLeave the heads standing out about {base.tab_t + 1 mm as length}.", "show": ["base"]},
+  {"title": "Hang the case and tighten", "note": "Pass the round holes over the heads and let the case drop.\nTighten both screws, or pushing a plug in from below can lift it off.", "show": ["base", "lid"]}]}

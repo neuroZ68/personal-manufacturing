@@ -1297,6 +1297,70 @@ class SweepSolidsTest(Folder):
 # with mujoco: scenes with a known answer
 # =====================================================================================
 
+@unittest.skipUnless(HAVE_SOLIDS, "needs numpy and manifold3d")
+class StillPartsTest(Folder):
+    """A file without "motion": every pair is checked as it stands."""
+
+    def scene(self, *boxes):
+        import manifold3d
+        parts = []
+        for name, size, at in boxes:
+            solid_to_stl(self.dir, name + ".stl", manifold3d.Manifold.cube(size).translate(at))
+            parts.append({"name": name, "file": name + ".stl"})
+        return self.write_json("scene.json", {"title": "as step_parts.py writes it", "parts": parts})
+
+    def test_overlap_touch_gap_and_far(self):
+        path = self.scene(("a", [10, 10, 10], [0, 0, 0]), ("b", [10, 10, 10], [9, 0, 0]),
+                          ("c", [10, 10, 10], [0, 0, 10]), ("d", [10, 10, 10], [0, 10.5, 0]), ("e", [1, 1, 1], [90, 0, 0]))
+        status, out, err = call(motion_sweep.main, [path])
+        self.assertEqual((status, err), (0, ""), err)
+        self.assertIn("5 parts and no motion: every pair is checked as it stands", out)
+        self.assertRegex(out, r"a and b: OVERLAP 100 mm3")
+        self.assertIn("a and c: touch", out)
+        self.assertIn("a and d: 0.5 mm apart", out)
+        self.assertIn("a and e: more than 2 mm apart", out)
+        self.assertIn("1 of 10 pairs overlap.", out)
+        self.assertLess(out.index("a and b:"), out.index("a and c:"))
+
+    def test_options_do_not_meet(self):
+        path = self.scene(("a", [10, 10, 10], [0, 0, 0]), ("b", [10, 10, 10], [5, 0, 0]), ("base", [30, 10, 5], [0, 0, -5]))
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        data["parts"][0]["option"], data["parts"][1]["option"] = "One", "Two"
+        status, out, err = call(motion_sweep.main, [self.write_json("options.json", data)])
+        self.assertEqual((status, err), (0, ""), err)
+        self.assertNotRegex(out, r"(?m)^  a and b:")                    # never on the bench together
+        self.assertIn("a and base: touch", out)
+        self.assertIn("b and base: touch", out)
+
+    def test_a_long_report_is_about_what_comes_close(self):
+        """Twelve blocks in a row on one plate: eleven neighbours 1 mm apart, the rest far, all resting."""
+        blocks = [("k%02d" % k, [10, 10, 10], [11 * k, 0, 0]) for k in range(12)] + [("plate", [140, 10, 5], [0, 0, -5])]
+        path = self.scene(*blocks)
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        data["motion"] = [{"move": ["k11"], "translate": [0, 5, 0], "steps": 4}]
+        path = self.write_json("moving.json", data)
+        status, out, err = call(motion_sweep.main, [path])
+        self.assertEqual((status, err), (0, ""), err)
+        self.assertIn("first step that collides: none", out)
+        self.assertRegex(out, r"\d+ more pairs stay over 2 mm apart at every step")
+        self.assertLess(len(out.splitlines()), 60)
+        self.assertRegex(out, r"(?i)rest")
+        status, out, _ = call(motion_sweep.main, [path, "--grow", "0.1"])
+        self.assertIn("first step that collides: step 0", out)          # faces meant to touch now overlap
+        status, out, _ = call(motion_sweep.main, [path, "--grow", "0.1", "--skip-resting"])
+        self.assertEqual(status, 0)
+        self.assertNotIn("first step that collides: step", out)
+        self.assertIn("plate", out)                                     # and it says what it left out
+
+    def test_a_clean_assembly_says_so(self):
+        status, out, _ = call(motion_sweep.main, [self.scene(("a", [5, 5, 5], [0, 0, 0]), ("b", [5, 5, 5], [6, 0, 0]))])
+        self.assertEqual(status, 0)
+        self.assertIn("Nothing overlaps by more than", out)
+        self.assertNotIn("segments", out)
+
+
 @unittest.skipUnless(HAVE_MUJOCO, "needs mujoco and numpy")
 class SceneRunTest(Folder):
     def run_scene(self, data, **options):

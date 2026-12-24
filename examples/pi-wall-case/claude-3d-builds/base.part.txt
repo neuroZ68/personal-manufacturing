@@ -1,0 +1,120 @@
+partdown 3
+part "Case base" {
+  // why: PETG and not PLA, because the board can reach 80 degC under load and PLA goes soft before that
+  material "PETG"
+  color "#e6dfcf"
+  // why: four walls make every screw post solid plastic
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "PLA", warning "PLA softens near 55 °C, so use it only for a lightly loaded board out of the sun"
+  or made by print(process: "SLS"), material "PA12"
+
+  param wall = 2.4 mm in 2..4 mm "Wall thickness"
+  param floor_t = 3 mm in 3..5 mm "Back thickness"
+  // why: 5 under the board leaves an M2.5 x 8 screw enough depth, and clears the solder of a pin header
+  param standoff = 5 mm in 5..10 mm "Room behind the board"
+  // why: 10 clears a soldered pin header (about 8.5). Raise it to 20 for jumper wires or a small HAT
+  param headroom = 10 mm in 9..30 mm "Room in front of the board"
+  param gap = 0.5 mm in 0.5..1.2 mm "Gap round the board"
+  // rough: the sockets stick out about 1 past the board's edge, so the board drops straight in past 1.5
+  param port_gap = 1.5 mm in 1.2..3 mm "Gap on the socket side"
+  // why: a micro USB plug body may be 10.6 x 8.5, and it gets 1 a side
+  param usb_w = 12.6 mm in 9..14 mm "USB plug opening, width"
+  // rough: mini HDMI plug bodies differ, so measure yours and leave 1 a side
+  param hdmi_w = 18 mm in 13..18 mm "HDMI plug opening, width"
+  param port_h = 11 mm in 7..11 mm "Plug openings, height"
+  param sd_w = 17 mm in 15..19 mm "Card notch, width"
+  // why: 2.45 lets an M2.5 screw cut its own thread. Use 4.1 for a heat-set insert, 4 long
+  param lid_hole = 2.45 mm in 2.2..4.2 mm "Lid screw holes"
+  param board_hole = 2.45 mm in 2.2..2.6 mm "Board screw holes"
+  param tab_t = 4 mm in 3..6 mm "Hanging tab, thickness"
+  param wall_screw = 4 mm in 3..5 mm "Wall screw, thread"
+  param wall_head = 8 mm in 6..9 mm "Wall screw, head"
+  param hang_pitch = 40 mm in 30..46 mm "Between the wall screws"
+
+  // why: the board's own sizes, from the maker's drawing: 65 x 30, holes 3.5 in from the edges
+  let board_l = 65 mm
+  let board_w = 30 mm
+  let board_t = 1.6 mm
+  let seat_z = floor_t + standoff
+  let rim_z = seat_z + board_t + headroom
+  let pillar_d = 8.4 mm
+  // why: just outside the board's rounded corners (radius 3)
+  let out = (3 mm + pillar_d / 2 + gap) / sqrt(2) - 3 mm
+  let pillars = [[-out, -out], [board_l + out, -out], [board_l + out, board_w + out], [-out, board_w + out]]
+  let pillars_below = [[-out, out], [board_l + out, out], [board_l + out, -board_w - out], [-out, -board_w - out]]
+  let studs = [[3.5 mm, 3.5 mm], [61.5 mm, 3.5 mm], [61.5 mm, 26.5 mm], [3.5 mm, 26.5 mm]]
+  let port_z = seat_z + board_t + 1.4 mm
+  let mid_x = board_l / 2
+  let mid_y = (board_w + gap - port_gap) / 2
+  let cavity_l = board_l + 2 * gap
+  let cavity_w = board_w + gap + port_gap
+  let hang_y = board_w + gap + wall + 7 mm
+  let hang_drop = 7 mm
+  let hangers = [[mid_x - hang_pitch / 2, hang_y], [mid_x + hang_pitch / 2, hang_y]]
+  let tab_end = hang_y + hang_drop + wall_head / 2 + 2.5 mm
+
+  // The outside: a box with a round post at each corner
+  sketch outline_plan on xy {
+    box = rect(cavity_l + 2 * wall, cavity_w + 2 * wall, center: [mid_x, mid_y])
+    posts = repeat(circle(d: pillar_d), at: pillars)
+    outline = round(box + posts, 2.5 mm)
+  }
+  body = extrude(outline_plan, rim_z)
+
+  // The room inside, leaving the four posts solid
+  sketch room_plan on body.top {
+    room = rect(cavity_l, cavity_w, center: [mid_x, mid_y])
+    keep_posts = repeat(circle(d: pillar_d), at: pillars)
+    outline = round(room - keep_posts, 1 mm)
+  }
+  room = cut(room_plan, depth: rim_z - floor_t)
+
+  // Four posts that hold the board by its own holes
+  sketch stud_plan on xy(floor_t) { posts = repeat(circle(d: 6 mm), at: studs) }
+  studs_up = extrude(stud_plan, standoff)
+  stud_feet = fillet(edges(room.floor, studs_up.sides, concave), 1 mm)
+
+  // The tab that hangs on two wall screws, above the case
+  sketch tab_plan on xy {
+    outline = rect(board_l + 2 * out + pillar_d, tab_end - board_w - out, center: [mid_x, (tab_end + board_w + out) / 2], corner: [0, 0, 9 mm, 9 mm])
+  }
+  tab = extrude(tab_plan, tab_t)
+  tab_root = fillet(edges(tab.top, body, concave), 1 mm)
+
+  // Openings for the plug bodies, HDMI on the left, both USB on the right
+  // why: the two USB sockets are 12.6 apart, so openings for two full-size plugs meet and are drawn as one
+  sketch port_plan on xz(port_gap + wall + 5 mm) {
+    hdmi = rect(hdmi_w, port_h, center: [12.4 mm, port_z], corner: 1.5 mm)
+    usb = rect(12.6 mm + usb_w, port_h, center: [47.7 mm, port_z], corner: 1.5 mm)
+  }
+  port_openings = cut(port_plan, depth: wall + port_gap + 4.5 mm)
+
+  // A notch in the left end, so two fingers reach the memory card
+  sketch card_plan on xy {
+    notch = rect(20.4 mm, sd_w, center: [-9.8 mm, 16.9 mm], corner: 3 mm)
+  }
+  card_notch = cut(card_plan)
+
+  // Air slots that sit at the top once the case hangs, where warm air leaves
+  sketch vent_plan on xz(-board_w - gap + 0.5 mm) {
+    slots = repeat(slot(from: [0, tab_t + 5 mm], to: [0, rim_z - 5 mm], width: 2.4 mm), at: row(from: [9.5 mm, 0], to: [55.5 mm, 0], count: 11))
+  }
+  air_slots = cut(vent_plan, depth: wall + 1 mm)
+
+  // Keyholes: the case goes on over the screw heads and drops 7 onto the shanks
+  sketch key_plan on xy {
+    way_in = repeat(circle(d: wall_head + 1 mm), at: hangers)
+    way_down = repeat(slot(from: [0, 0], to: [0, hang_drop], width: wall_screw + 0.5 mm), at: hangers)
+    outline = way_in + way_down
+  }
+  keyholes = cut(key_plan)
+
+  // Holes the M2.5 screws cut their own thread in
+  lid_screws = hole(body.top, at: pillars, d: lid_hole, depth: 7.5 mm, countersink_d: lid_hole + 0.8 mm)
+  board_screws = hole(studs_up.end, at: studs, d: board_hole, depth: 7.4 mm, countersink_d: board_hole + 0.8 mm)
+
+  frame board_seat = place(origin: [0, 0, seat_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame rim = place(origin: [0, 0, rim_z], z: [0, 0, 1], x: [1, 0, 0])
+  // why: the back lies on the bed, so the posts and the tab need no support
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

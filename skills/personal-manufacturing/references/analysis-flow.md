@@ -83,6 +83,8 @@ Read this when a part sits in moving air or moves air: a fairing, a housing on a
 
 **Fact.** A fan is given to the simulation as its data-sheet curve of pressure against flow rate, and the duct's own curve is found by running three flow rates and reading the pressure loss between two planes; where the curves cross is the working point. A 40 mm duct at 3 m/s is at a Reynolds number of about 8,000, which is barely turbulent, so a fully turbulent model overstates its friction. Propeller thrust and power come from blade-element tools and measured data sets and not from a 3D solver.
 
+**Fact: a fan pulls from close by only.** In front of a plain suction opening the air speed falls with the square of the distance: V = Q / (10 x² + A), with the flow Q in m³/s, the distance x and the opening's area A in metres. This is Dalla Valle's formula of 1932, still the basis of extraction hoods, and it is meant for distances up to about one and a half openings. A 40 mm fan that moves 0.0026 m³/s (5.5 cubic feet a minute) pulls at 0.5 m/s 20 mm away, 0.15 m/s at 40 mm and 0.03 m/s at 100 mm (calculated). A flat flange round the opening gives the same speed for about a quarter less air. The blowing side carries many times farther than the sucking side. So for anything that collects smoke, dust or heat, the distance decides the layout, and this sum comes before the housing is drawn.
+
 ## The tools in this skill
 
 **Practice.** Two scripts carry the two routes an agent can run on a laptop. Any other route to the same checks is as good.
@@ -149,4 +151,5 @@ Compiled in December 2026.
 - A [validation repository for the Ahmed body](https://github.com/nathanrooy/ahmed-bluff-body-cfd) (a second set of measured drag values).
 - SimScale validation cases for the Ahmed body with [finite volumes](https://www.simscale.com/docs/validation-cases/aerodynamics-flow-around-the-ahmed-body/) and [lattice Boltzmann](https://www.simscale.com/docs/validation-cases/aerodynamics-ahmed-body-lbm/).
 - FluidX3D [documentation](https://github.com/ProjectPhysX/FluidX3D/blob/master/DOCUMENTATION.md) and licence (the force accuracy statement and the terms of use).
+- Tian, Kubota and Murata, [centerline velocity of slot and rectangular capture hoods](https://doi.org/10.2486/indhealth.2022-0045), *Industrial Health* 61, 2023 (restates Dalla Valle's formula); [hood airflow equations](https://open-exam-prep.com/study-guides/cih/ventilation-lev-design/hood-airflow-entry-losses) (the flange factor).
 - [NeuralFoil](https://github.com/peterdsharpe/NeuralFoil) and [AeroSandbox](https://github.com/peterdsharpe/AeroSandbox) (the quick estimate route).

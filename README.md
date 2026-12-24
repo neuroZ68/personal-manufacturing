@@ -11,16 +11,17 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-E8590C)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](#tools)
 [![Core tools: 0 dependencies](https://img.shields.io/badge/core%20tools-0%20dependencies-2EA44F)](#design)
-[![References: 25](https://img.shields.io/badge/references-25-F5B83D)](#what-is-inside)
+[![References: 26](https://img.shields.io/badge/references-26-F5B83D)](#what-is-inside)
 [![Analysis: stress, flow, motion](https://img.shields.io/badge/analysis-stress%20%C2%B7%20flow%20%C2%B7%20motion-1971C2)](#analysis-stress-air-and-motion)
 <br>
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white)](#claude-code)
+[![Works with Claude 3D Builds](https://img.shields.io/badge/Claude%203D%20Builds-with%20or%20without-D97757)](#with-claude-3d-builds-or-without-it)
 [![Codex plugin](https://img.shields.io/badge/Codex-plugin-111111)](#codex)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-6E56CF)](#any-other-agent)
 [![Field-tested: A1 and X2D](https://img.shields.io/badge/field--tested-A1%20%C2%B7%20X2D-14181F)](#what-it-does-not-know)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-2EA44F)](CONTRIBUTING.md)
 
-[Install](#install) · [Quick start](#quick-start) · [What is inside](#what-is-inside) · [How it works](#how-it-works) · [Hardware and electronics](#hardware-electronics-and-circuit-boards) · [Analysis](#analysis-stress-air-and-motion) · [Tools](#tools) · [For the next model](#written-for-the-next-model) · [The Bell Curve](#one-whole-route-the-bell-curve) · [What it does not know](#what-it-does-not-know)
+[Install](#install) · [Quick start](#quick-start) · [What is inside](#what-is-inside) · [How it works](#how-it-works) · [3D Builds, or without](#with-claude-3d-builds-or-without-it) · [Hardware and electronics](#hardware-electronics-and-circuit-boards) · [Analysis](#analysis-stress-air-and-motion) · [Tools](#tools) · [For the next model](#written-for-the-next-model) · [The Bell Curve](#one-whole-route-the-bell-curve) · [What it does not know](#what-it-does-not-know)
 
 <img src="assets/banner.png" alt="Think twice, print once. Four stages in a row: the idea as a dashed outline, three design options with one picked, the print half built in layers, and the finished product with a tick" width="100%">
 
@@ -58,6 +59,7 @@ Printing advice is easy to find and ages badly. This is built differently.
 | **Options before geometry** | A request becomes a few real alternatives that differ in kind (one piece or two, a snap or a magnet or a thread), each drawn honestly with its trade-offs, and a recommendation. The person picks. |
 | **A catalogue of mechanisms with their numbers** | Snap hooks, press fits, threads, screws, inserts, magnets, rails, twist locks, hinges, print-in-place joints, detents, ratchets, springs, flexures, gears and bearings: when to choose each, how to draw it, how to lay it on the bed and how it goes wrong, with dimensions from published design guides and from this workshop's prints. |
 | **Bought parts, by name** | More than two thousand of them, from an M3 screw to a servo, an ESP32 board and a gas sensor. A part's name gives the hole, seat or opening to draw, where the size comes from, and whether sellers differ so much that the real part has to be measured first. |
+| **A model you can turn, on any platform** | With [Claude 3D Builds](https://claude.com/blog/claude-3d-builds) the design lives there, and the skill supplies the mechanism, the bought parts and the checks. On Codex and everywhere else it writes the person a page that turns, cuts open, comes apart, measures and moves. |
 | **Fits that forgive** | Joints are drawn so that a tenth of a millimetre either way does not decide the outcome: a lead-in, a rib that crushes, a finger that flexes. That is what lets a first print work, and it is why a test piece is the exception. |
 | **Analysis that shows its working** | Stress, airflow and motion, run on open solvers without a screen. A stress report puts the loads beside the stress map and gives a safety factor, and for a print it judges the same stress field for each way of printing the part. Every tool checks its own result (reactions against loads, a refined mesh, a force that has settled) and prints what its model leaves out. |
 | **Five kinds of statement** | Every piece of guidance is marked as a **fact** about the world, an **agreement** with the person, a **proof** that is required, a **practice** that worked, or a **scaffold** against an old mistake. A more capable agent can tell what the plastic requires from what was only one way of doing it. |
@@ -94,7 +96,7 @@ source = "/Users/you/personal-manufacturing"   # the folder you cloned into
 enabled = true
 ```
 
-To use it as a plain skill instead, run `./install.sh --codex` from the clone.
+To use it as a plain skill instead, run `./install.sh --codex` from the clone. Codex has no 3D view of its own, so the skill [brings one](#with-claude-3d-builds-or-without-it).
 
 ### Any other agent
 
@@ -152,7 +154,7 @@ It reads the tool paths and reports the time, the grams, the temperatures and wh
 
 ## What is inside
 
-One skill with twenty-five references. The agent reads the main file and then only the reference that matches the question in front of it.
+One skill with twenty-six references. The agent reads the main file and then only the reference that matches the question in front of it.
 
 | Reference | Read when | One thing it will tell you |
 |---|---|---|
@@ -165,6 +167,7 @@ One skill with twenty-five references. The agent reads the main file and then on
 | [PCB design](skills/personal-manufacturing/references/pcb-design.md) | Loose modules are not good enough any more | Rules that six board makers can all meet, and what an agent cannot be trusted with yet |
 | [Fits and tolerances](skills/personal-manufacturing/references/fits-and-tolerances.md) | Two things have to go together; a part came out tight or loose | Default clearances to draw at, and how to repair a fit with one number |
 | [Strength and orientation](skills/personal-manufacturing/references/strength-and-orientation.md) | A part must hold, stand tall or stay on the bed | A thin wall that begins over air is printed as an overhang, whatever it spans, and sags |
+| [With or without Claude 3D Builds](skills/personal-manufacturing/references/modelling-with-or-without-3d-builds.md) | A design is about to become a model somebody can turn and change | Which file carries names, colours and places from one tool to the other, and which one drops them |
 | [Stress analysis](skills/personal-manufacturing/references/analysis-structural.md) | A loaded part whose shape is beyond a formula | The single highest number in a stress field is the least trustworthy one |
 | [A digital wind tunnel](skills/personal-manufacturing/references/analysis-flow.md) | A part in moving air, or one that moves air | What laptop-scale flow simulation can honestly claim, and the reference cases that prove a set-up |
 | [Motion checks and animation](skills/personal-manufacturing/references/analysis-motion.md) | Parts that move against each other; things that fall or roll; showing how it works | A sweep can say "no interference as drawn"; it cannot say "works" |
@@ -212,6 +215,53 @@ flowchart LR
 The left side costs minutes and no plastic, and it is where a project is won. Options keep the first idea from being the only one. The catalogue supplies joints at values that work on a printer in ordinary condition, drawn so that a tenth of a millimetre does not matter. Where a part carries real load, sits in moving air or has a motion that could bind, an analysis answers in minutes what a print would answer in hours. The tool paths show whether the file can print before the machine is started.
 
 The right side costs machine hours. When a fit comes back tight or loose, the repair is one number changed in the slicer or the model, and the value goes into the notebook for that printer. A test piece is for the rarer cases: a number that the evidence cannot supply, or a behaviour that no catalogue covers.
+
+## With Claude 3D Builds, or without it
+
+[Claude 3D Builds](https://claude.com/blog/claude-3d-builds) gives Claude a place to keep a design as a live model that a person can turn and adjust. It answers a different question from this skill, so the two fit together: the skill settles what to draw and whether it will work on this person's printer, and 3D Builds holds the model.
+
+Codex and most other agents have nothing of the kind. There the skill does both halves itself. This is the page it hands over, one file that opens in any browser with no network:
+
+<table>
+<tr>
+<td width="50%"><a href="examples/servo-bracket/"><img src="examples/servo-bracket/viewer-apart.png" alt="A page with a servo bracket in 3D, its parts pulled apart: an orange bracket, a dark servo in front of its opening and two screws above the base, beside a panel with the parts, a movement slider and cut controls"></a></td>
+<td width="50%"><a href="examples/servo-bracket/"><img src="examples/servo-bracket/viewer-cut.png" alt="The same page with the model cut open down the middle, the cut faces hatched, showing the servo sitting in its opening"></a></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Pulled apart.</b> The person turns it, hides parts, measures between two clicks and plays the servo sliding in.</sub></td>
+<td align="center"><sub><b>Cut open.</b> The cut follows a slider and stays put while a movement plays.</sub></td>
+</tr>
+</table>
+
+| | With Claude 3D Builds | Without it |
+|---|---|---|
+| The model | A live design in 3D Builds' own language | A short program with named dimensions, or any CAD program |
+| Bought parts | `hardware.py model SG90 -o servo.part.txt`, with source and mass written in | `hardware.py model SG90 -o servo.step` |
+| Turning it, options, movement | The live design | `model_viewer.py`, one page |
+| Do parts run into each other? | Its own checks | `step_parts.py`, then `motion_sweep.py` |
+| Will it hold as a print? | Its stress test, and `fea_run.py` for each way of printing | `fea_run.py` |
+| Which side down, and what hangs? | Its overhang check | `stl_check.py --six` |
+| The print file | Its 3MF goes straight into `bambu_slice.py`, walls and infill included | `bambu_slice.py` |
+
+The bracket in the pictures was [drawn both ways from the same numbers](examples/servo-bracket/) to see whether the routes agree. They do now: 9,341 mm3 each, and 0.303 against 0.301 mm of movement under the same load. At first they did not, and the difference turned out to be two corners rounded at the wrong end of the base, which no other check had seen.
+
+<p align="center">
+  <img src="examples/servo-bracket/claude-3d-builds.png" alt="The same bracket as Claude 3D Builds draws it, in four views: orange bracket, dark servo through its opening, two grey screws through the base" width="56%">
+  <br><sub>The same bracket in Claude 3D Builds. The servo and screws came from <code>hardware.py</code>.</sub>
+</p>
+
+Then two agents that had never seen the skill were each given it and one message, one on each kind of platform, with nobody to ask:
+
+<table>
+<tr>
+<td width="50%" valign="middle"><a href="examples/pi-wall-case/"><img src="examples/pi-wall-case/case.png" alt="Four views of a pale Raspberry Pi case with a screwed lid, a radio-wave pattern of air slots, openings for HDMI, USB and the memory card, and a back plate with two keyhole slots"></a></td>
+<td width="50%" valign="middle"><a href="examples/desk-fan-arm/"><img src="examples/desk-fan-arm/fan-arm.png" alt="A web page with an orange clamp on a desk edge, a two-piece arm with black knobs and a small fan over a circuit board, with arrows for the air and a list of parts"></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><sub><b>With 3D Builds.</b> <a href="examples/pi-wall-case/">A Raspberry Pi case to hang on a wall</a>, live to turn and resize, with its print file. Sixteen minutes. Test-sliced, not printed.</sub></td>
+<td align="center" valign="top"><sub><b>Without it.</b> <a href="examples/desk-fan-arm/">A tilting fan for a soldering desk</a>, on a page that turns and plays. A sum showed that a fan on the edge would not reach the smoke, hence the arm. Not printed.</sub></td>
+</tr>
+</table>
 
 ## Hardware, electronics and circuit boards
 
@@ -384,17 +434,18 @@ The first is the one the skill most wants: use the smallest tool that answers th
 
 ## Tools
 
-Every script has `--help`, reports measurements and leaves the judgement to the reader. The nine core tools run on the Python standard library alone:
+Every script has `--help`, reports measurements and leaves the judgement to the reader. The ten core tools run on the Python standard library alone:
 
 | Script | What it tells you or does |
 |---|---|
 | `model_picture.py PART.stl -o OUT.png` | A shaded picture of a model before anything is sliced: one part, an assembly, or several options side by side at one scale, from any side, with the print's layer lines if asked. Draws a 7,500-triangle part in under a second with no other software |
-| `hardware.py show / find / feature / model / bom PART` | A bought part by its name: sizes with their source, the printed feature to draw for it, a stand-in model or the volume to cut, and a parts list |
+| `model_viewer.py PART.stl ... -o PAGE.html` | One web page with the design in 3D, to turn, cut open, pull apart, measure, play and switch between options. No network and no viewer needed on the other end |
+| `hardware.py show / find / feature / model / bom PART` | A bought part by its name: sizes with their source, the printed feature to draw for it, a stand-in model or the volume to cut (STL, STEP, or a part for Claude 3D Builds), and a parts list |
 | `board_to_housing.py BOARD.kicad_pcb` | What a housing needs from a circuit board, read from its KiCad file without KiCad: outline, mounting holes and what crowds them, connectors at the edge, the radio module |
 | `gcode_report.py FILE` | Time, grams per filament, speeds and flow by line type, temperatures, which tool prints at which height, filament changes, and printed extent against the bed, read from the tool paths of a `.gcode` or `.gcode.3mf` |
 | `gcode_picture.py FILE -o OUT.png` | A picture of the print rebuilt from its tool paths: top, bottom, front or side, any range of layers. `--layers 1-1` shows what touches the bed |
 | `print_check.py FILE` | Plastic that starts in mid-air, edges that creep outward over air, and each part's first-layer contact set against its height |
-| `bambu_presets.py` | Lists Bambu Studio presets, merges a preset's inheritance chain into one standalone profile, shows what a profile changes, and records those changes in a project so the application keeps them |
+| `bambu_presets.py` | Lists Bambu Studio presets, all or those made for one printer, merges a preset's inheritance chain into one standalone profile, shows what a profile changes, and records those changes in a project so the application keeps them |
 | `bambu_project.py` | Describes a Bambu project and edits it without touching a mesh: remove a cached slice, pin the nozzle map, set filaments at object level, change colour at a height |
 | `bambu_slice.py` | Slices from the command line and leaves a file the application will accept and reproduce, with the nozzle map verified from the result |
 
@@ -405,6 +456,8 @@ The analysis tools drive open solvers. `analysis_env.py` reports what is install
 | `analysis_env.py` | Which analysis programs are present, and how to get the rest | nothing |
 | `fea_mesh.py PART.step -o FOLDER` | Meshes a STEP or STL for stress analysis, and numbers and draws the part's faces so loads can be placed by looking | Gmsh, fTetWild |
 | `fea_run.py CASE.json` | Runs a stress case and reports checked numbers, a loads picture, a stress map, the deformed shape, and for a print the tension across layers per orientation. `--selftest` proves an installation against beam theory; `--converge` shows how much a finer mesh moves the answer; `--buckle` checks slender members in compression | CalculiX |
+| `step_parts.py ASSEMBLY.step -o FOLDER` | Takes a STEP assembly from a CAD program or Claude 3D Builds apart: one STL per part, in place, with the scene file the next two tools read | Gmsh |
+| `stl_check.py PART.stl` | Whether a model will print, before any slicer has seen it and for any brand of printer: closed, size against the bed, contact on the first layer, what starts in mid-air, bridges, ledges, edges that creep outward, thin walls. `--six` compares the six ways of standing it | manifold3d |
 | `motion_sweep.py MOTION.json` | Moves parts through their travel and measures overlap and clearance at every step, as drawn and with every face grown by a printer's error | manifold3d |
 | `mujoco_scene.py SCENE.json` | Rigid bodies under gravity, contact, joints, springs and applied forces, reported in numbers and on video, with an energy check on every run | MuJoCo |
 | `blender_animate.py` | Turntables, exploded views and replays of a checked motion as MP4, GIF and stills | Blender |
@@ -523,14 +576,14 @@ The catalogue's dimensions come from published design guides and from this works
 
 ## Design
 
-- **Core tools with zero dependencies.** The nine core tools run on the Python standard library, including a PNG writer, a mesh renderer and the G-code reader. CI runs the tests on Linux, macOS and Windows with Python 3.9 and 3.13.
+- **Core tools with zero dependencies.** The ten core tools run on the Python standard library, including a PNG writer, a mesh renderer and the G-code reader. CI runs the tests on Linux, macOS and Windows with Python 3.9 and 3.13.
 - **Analysis tools that drive open solvers.** CalculiX, Gmsh, MuJoCo, Blender and OpenFOAM do the computing; the tools write their inputs, run them, check them and report. One command creates the environment for the stress and motion tools. Their logic is tested without the solvers, and the full tests run where the solvers are installed.
 - **Progressive disclosure.** The main skill file is about a hundred lines. The agent reads one reference at a time.
 - **Checks that keep the knowledge well formed.** `scripts/check_plugin.py` verifies front matter, manifest versions, every link, that each scaffold says when to drop it, house style in prose, and that nothing personal has slipped in.
 - **Test cases you can run.** `evals/` holds realistic requests with the outcome each should produce, in the layout `claude plugin eval` reads.
 
 ```bash
-python -m unittest discover -s tests -v   # 541 tool tests
+python -m unittest discover -s tests -v   # 608 tool tests
 python scripts/check_plugin.py            # skill, manifests, links, hygiene
 ```
 

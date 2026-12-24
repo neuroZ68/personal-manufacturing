@@ -19,6 +19,10 @@ fit that is MEANT to interfere will show as overlap, and a part that could
 only be assembled by bending will show as a collision. The tool measures;
 whether an overlap is a fault or the design working is for the reader.
 
+Without "motion" nothing moves, and every pair of parts is checked as it
+stands: does anything in the assembly run into anything else, and what is the
+smallest gap. step_parts.py writes such a file from a STEP assembly.
+
 MOTION.json
   {
     "parts": [
@@ -54,6 +58,9 @@ MOTION.json
            (a latch that turns on a lid that has already swung).
   ignore   optional list of pairs, [["pin", "lid"]], that are not compared
            (a pin pressed into the lid it moves with).
+  A part may carry "option": "NAME", as in a page of model_viewer.py that
+  switches between designs. Parts of different options never exist together
+  and are not compared.
   Step 0 is the start; every segment adds its steps. "Down 6 mm in 6 steps,
   then 60 degrees in 12 steps" is 19 positions, numbered 0 to 18.
 
@@ -80,7 +87,10 @@ sweep once as drawn, then again with --grow 0.1 to see what a tenth of a
 millimetre of extra plastic on every surface would do. Each face plane is
 shifted along its normal, so flat and round faces move by exactly MM; a
 sharp outside corner stays sharp, so its tip moves farther (1.41 times at a
-square edge, and never more than twice).
+square edge, and never more than twice). Parts that rest on each other then
+overlap at every step, which says nothing: --skip-resting leaves out every
+pair that touches all the way as drawn (a knob on its washer, a lid on its
+rim), so that what is left is about the gaps. Pairs left out are named.
 
 Frames
   --frames DIR writes PNG pictures of chosen steps, drawn by model_picture.py
@@ -98,7 +108,7 @@ Result file
 
 Useful calls
   motion_sweep.py twist.json
-  motion_sweep.py twist.json --grow 0.1
+  motion_sweep.py twist.json --grow 0.1 --skip-resting
   motion_sweep.py twist.json -o sweep.json --frames frames --frame-steps all
   motion_sweep.py hinge.json --frames frames --view front --size 900x700
 
@@ -266,14 +276,16 @@ def parse_spec(data, base="."):
             except (model_picture.ModelError, AttributeError, TypeError):
                 raise SweepError("part %r: \"color\" wants six hex digits, for example \"E3A85B\"" % name)
         parts.append({"name": name, "file": p["file"], "path": os.path.normpath(os.path.join(base, p["file"])),
-                      "color": colour})
+                      "color": colour, "option": str(p["option"]) if p.get("option") is not None else None})
     drawn = data.get("drawn", "start")
     if drawn not in ("start", "end"):
         raise SweepError("\"drawn\" is \"start\" or \"end\": which end of the motion the files show; got %r"
                          % (drawn,))
     default_move = data.get("moving")
     motion = data.get("motion")
-    if not isinstance(motion, list) or not motion:
+    if "motion" not in data:
+        motion = []                                          # nothing moves: the parts are checked as they stand
+    elif not isinstance(motion, list) or not motion:
         raise SweepError("\"motion\" must list at least one segment with \"translate\" or \"rotate\"")
     segments = []
     for n, seg in enumerate(motion, 1):
@@ -640,12 +652,16 @@ def sweep(spec, grow=0.0, touch=DEFAULT_TOUCH, search=DEFAULT_SEARCH, solids=Non
                                       "max": [num(b[3]), num(b[4]), num(b[5])]}})
     names = [p["name"] for p in spec["parts"]]
     pairs = []
+    option = dict((p["name"], p.get("option")) for p in spec["parts"])
     for i, a in enumerate(names):
         for b in names[i + 1:]:
-            if (a in movers or b in movers) and frozenset((a, b)) not in spec["ignore"]:
-                pairs.append((a, b) if a in movers else (b, a))       # the moving part first
+            if option[a] is not None and option[b] is not None and option[a] != option[b]:
+                continue                                     # two designs that never exist together
+            if (a in movers or b in movers or not movers) and frozenset((a, b)) not in spec["ignore"]:
+                pairs.append((b, a) if b in movers and a not in movers else (a, b))       # the moving part first
     if not pairs:
-        raise SweepError("there is nothing to compare: every pair with a moving part is in \"ignore\"")
+        raise SweepError("there is nothing to compare: every pair with a moving part is in \"ignore\", belongs to "
+                         "different options, or was left out as resting")
 
     last = {}                                                # pair -> (key, pose of a, measurement)
     overlaps = {}
@@ -703,8 +719,21 @@ def sweep(spec, grow=0.0, touch=DEFAULT_TOUCH, search=DEFAULT_SEARCH, solids=Non
         "pairs": [[a, b] for a, b in pairs],
         "steps": steps_out,
     }
+    result["resting"] = resting_pairs(result)
     result["summary"] = summarize(result)
     return result, {"solids": shapes, "overlaps": overlaps}
+
+
+def resting_pairs(result):
+    """The pairs that touch, without overlapping, at every step of a motion: a knob on its washer, a lid on its rim."""
+    if len(result["steps"]) < 2:
+        return []
+    out = []
+    for k, (a, b) in enumerate(result["pairs"]):
+        rows = [st["pairs"][k] for st in result["steps"]]
+        if all(r["clearance_mm"] == 0 and r["overlap_mm3"] <= result["touch_mm3"] for r in rows):
+            out.append([a, b])
+    return out
 
 
 def _summary_of(rows, touch):
@@ -760,6 +789,10 @@ def _segment_text(seg):
     if seg["frame"] == "part":
         text += ", in the part's own frame"
     return text
+
+
+def pairs_of(result):
+    return [tuple(p) for p in result["pairs"]]
 
 
 def _step_row(st, rows, result):
@@ -832,11 +865,14 @@ def format_report(result, source="MOTION.json"):
     parts = result["parts"]
     moving = [p["name"] for p in parts if p["moves"]]
     lines = []
-    lines.append("%s: %d parts (%d move%s), %d segment%s, %d positions (steps 0 to %d). The files show the %s "
-                 "of the motion."
-                 % (source, len(parts), len(moving), "s" if len(moving) == 1 else "",
-                    len(result["segments"]), "" if len(result["segments"]) == 1 else "s", s["steps"],
-                    s["steps"] - 1, result["drawn"]))
+    if moving:
+        lines.append("%s: %d parts (%d move%s), %d segment%s, %d positions (steps 0 to %d). The files show the %s "
+                     "of the motion."
+                     % (source, len(parts), len(moving), "s" if len(moving) == 1 else "",
+                        len(result["segments"]), "" if len(result["segments"]) == 1 else "s", s["steps"],
+                        s["steps"] - 1, result["drawn"]))
+    else:
+        lines.append("%s: %d parts and no motion: every pair is checked as it stands." % (source, len(parts)))
     lines.append("Geometry only: rigid parts as drawn, no forces, no flex, no friction. A snap, a detent or a "
                  "press fit that is meant to interfere shows as overlap; judging that is left to you.")
     if result["grow_mm"]:
@@ -857,6 +893,26 @@ def format_report(result, source="MOTION.json"):
         lines.append("  %-*s  %-5s  %s, %d triangles, %s, x %g to %g, y %g to %g, z %g to %g"
                      % (width, p["name"], "moves" if p["moves"] else "fixed", p["file"], p["triangles"], volume,
                         lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]))
+    if not moving:
+        rows = result["steps"][0]["pairs"]
+        hit = [r for r in rows if r["overlap_mm3"] > result["touch_mm3"]]
+        lines.append("")
+        lines.append("pairs, overlapping ones first")
+        for r in hit + [r for r in rows if r not in hit]:
+            if r in hit:
+                said = "OVERLAP %g mm3%s near %s" % (r["overlap_mm3"], ", about %g mm deep" % r["depth_mm"]
+                                                     if r["depth_mm"] is not None else "", _point(r["overlap_at"]))
+            elif r["clearance_mm"] is None:
+                said = "more than %g mm apart" % r["clearance_over"]
+            elif r["clearance_mm"] == 0:
+                said = "touch near %s" % _point(r["clearance_at"])
+            else:
+                said = "%g mm apart near %s" % (r["clearance_mm"], _point(r["clearance_at"]))
+            lines.append("  %s and %s: %s" % (r["a"], r["b"], said))
+        lines.append("")
+        lines.append("%d of %d pairs overlap." % (len(hit), len(rows)) if hit else
+                     "Nothing overlaps by more than %g mm3." % result["touch_mm3"])
+        return lines
     lines.append("")
     lines.append("segments")
     first = 1
@@ -875,20 +931,40 @@ def format_report(result, source="MOTION.json"):
             for st in result["steps"]:
                 lines.append(_step_row(st, [r for r in st["pairs"] if r["a"] == a and r["b"] == b], result))
     else:
+        resting = set(tuple(p) for p in result.get("resting", []))
+        if len(resting) == len(pairs):
+            resting = set()
+        if resting:
+            lines.append("")
+            lines.append("rest on each other at every step, and left out of the table and the findings below:")
+            lines += ["  %s and %s" % p for p in pairs_of(result) if p in resting]
+        others = [p for p in pairs_of(result) if p not in resting]
+        s = summarize(dict(result, pairs=[list(p) for p in others],
+                           steps=[dict(st, pairs=[r for r in st["pairs"] if (r["a"], r["b"]) not in resting])
+                                  for st in result["steps"]]))
         lines.append("")
-        lines.append("per step, all %d pairs together (overlap summed; the smallest clearance and its pair; "
-                     "every pair is in the result file)" % len(pairs))
+        lines.append("per step, %s %d pairs together (overlap summed; the smallest clearance and its pair; "
+                     "every pair is in the result file)" % ("the other" if resting else "all", len(others)))
         lines.append(header)
         for st in result["steps"]:
-            lines.append(_step_row(st, st["pairs"], result))
+            lines.append(_step_row(st, [r for r in st["pairs"] if (r["a"], r["b"]) not in resting], result))
     lines.append("")
     lines.append("overall")
     lines.extend(_findings(s, result))
     if len(pairs) > 1:
-        for ps in s["pairs"]:
+        told = s["pairs"] if len(pairs) <= PAIR_TABLES else sorted(
+            (ps for ps in s["pairs"] if ps["first_collision"] or ps["smallest_clearance"]),
+            key=lambda ps: (0, -ps["largest_overlap"]["overlap_mm3"]) if ps["first_collision"]
+            else (1, ps["smallest_clearance"]["clearance_mm"]))
+        for ps in told:
             lines.append("")
             lines.append("%s against %s" % (ps["a"], ps["b"]))
             lines.extend(_findings(ps, result))
+        if len(told) < len(s["pairs"]):
+            far = len(s["pairs"]) - len(told)
+            lines.append("")
+            lines.append("%d more pair%s stay%s over %g mm apart at every step."
+                         % (far, "" if far == 1 else "s", "s" if far == 1 else "", result["search_mm"]))
     if s["smallest_clearance"] and s["smallest_clearance"]["clearance_mm"] == 0:
         lines.append("")
         lines.append("Parts that rest on each other (a lid on its rim) read as touching at every step and hide the "
@@ -1032,6 +1108,8 @@ def main(argv=None):
     ap.add_argument("--grow", type=float, default=0.0, metavar="MM",
                     help="move every face of every part outward by this much first (negative shrinks); "
                          "for example 0.1 for a printer that lays plastic wide")
+    ap.add_argument("--skip-resting", action="store_true",
+                    help="leave out pairs that touch at every step as drawn; use it with --grow")
     ap.add_argument("--touch", type=float, default=DEFAULT_TOUCH, metavar="MM3",
                     help="overlap up to this volume counts as contact, not collision (default %g)"
                          % DEFAULT_TOUCH)
@@ -1058,6 +1136,10 @@ def main(argv=None):
             raise SweepError("--grow wants a number of millimetres")
         size = model_picture.parse_size(args.size)
         spec = load_spec(args.motion)
+        left_out = []
+        if args.skip_resting:
+            left_out = sweep(spec, touch=args.touch, search=min(args.search, FIRST_SEARCH))[0]["resting"]
+            spec["ignore"] |= set(frozenset(p) for p in left_out)
         result, extras = sweep(spec, grow=args.grow, touch=args.touch, search=args.search)
         frames = []
         if args.frames:
@@ -1082,6 +1164,10 @@ def main(argv=None):
         return 0
     for line in format_report(result, os.path.basename(args.motion)):
         print(line)
+    if args.skip_resting:
+        print("")
+        print("Left out, because they touch at every step as drawn: %s."
+              % ("; ".join("%s and %s" % tuple(p) for p in left_out) or "no pair"))
     if args.output:
         print("")
         print("Wrote %s: %d steps with the transform of every moving part." % (args.output, len(result["steps"])))

@@ -1,0 +1,30 @@
+partdown 3
+part "SG90" {
+  // why: from hardware.py, SG90; standing typical, varies between sellers
+  // why: origin: Origin at the middle of the body, on the underside of the mounting tabs. The output shaft points along +z and the shaft end of the body is at +x.
+  // rough: sizes vary between sellers: measure the real part
+  // rough: the mounting holes are not cut into the body; their places are in `feature`
+  // rough: the shaft starts 1.65 mm above the body, on something the data gives no size for: it is drawn down to the body
+  bought
+  designation "SG90"
+  mass 9 g
+  color "#3f454d"
+  sketch body_plan on xy(-17 mm) {
+    outline = rect(22.7 mm, 12.2 mm)
+  }
+  body = extrude(body_plan, 17 mm)
+  sketch body_2_plan on xy {
+    outline = rect(32.3 mm, 12.2 mm)
+  }
+  body_2 = extrude(body_2_plan, 2.4 mm)
+  sketch body_3_plan on xy {
+    outline = rect(22.7 mm, 12.2 mm)
+  }
+  body_3 = extrude(body_3_plan, 10 mm)
+  sketch shaft_plan on xy(10 mm) {
+    outline = circle(d: 4.8 mm, center: [5.25 mm, 0])
+  }
+  shaft = extrude(shaft_plan, 4.95 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft_foot = place(origin: [5.25 mm, 0, 11.65 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

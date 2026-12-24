@@ -1,0 +1,13 @@
+{
+ "title": "Servo bracket: an SG90 stalled on a 20 mm horn",
+ "mesh": "work/mesh",
+ "material": {
+  "name": "PETG", "E": 1500, "poisson": 0.38, "strength": 47,
+  "strength_is": "yield, strands along the load", "strength_across_layers": 30,
+  "print_up": {"base down": [0, 0, 1], "front face down": [0, 1, 0], "on its side": [1, 0, 0]},
+  "source": "Prusament PETG technical data sheet: modulus 1.5 GPa; yield 47 MPa flat, 50 on edge, 30 standing. Poisson ratio assumed."
+ },
+ "holds": [{"name": "base screws", "faces": [11, 12], "fix": "xyz"}],
+ "loads": [{"name": "horn", "faces": [17, 22], "force": [0, 0, -8.83], "at": [25.25, -15, 14]}],
+ "report": {"away_mm": 5}
+}

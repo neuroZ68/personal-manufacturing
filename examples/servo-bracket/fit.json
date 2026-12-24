@@ -1,0 +1,20 @@
+{
+ "title": "Servo bracket",
+ "note": "SG90 class servo on a 4 mm PETG bracket. Designed and checked, not printed.",
+ "parts": [
+  {"name": "Bracket", "file": "parts/bracket.stl", "color": "E8590C", "says": "PETG"},
+  {"name": "SG90 servo", "file": "parts/sg90-servo.stl", "color": "3F454D", "bought": true, "says": "measure yours first", "explode": [0, -28, 0]},
+  {"name": "Base screw, left", "file": "parts/base-screw-left.stl", "bought": true, "says": "M3 x 10", "explode": [0, 0, 16]},
+  {"name": "Base screw, right", "file": "parts/base-screw-right.stl", "bought": true, "says": "M3 x 10", "explode": [0, 0, 16]}
+ ],
+ "drawn": "end",
+ "motion": [
+  {"move": ["SG90 servo"], "translate": [0, 30, 0], "steps": 15, "label": "The servo slides in from the front"},
+  {"move": ["Base screw, left", "Base screw, right"], "translate": [0, 0, -16], "steps": 8, "label": "The screws go down"}
+ ],
+ "dimensions": [
+  {"from": [-22, 0, 26], "to": [22, 0, 26], "label": "44 mm"},
+  {"from": [22, 30, 0], "to": [22, 0, 0], "label": "30 mm"},
+  {"from": [-22, 0, 0], "to": [-22, 0, 26], "label": "26 mm"}
+ ]
+}

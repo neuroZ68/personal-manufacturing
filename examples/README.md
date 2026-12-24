@@ -2,7 +2,7 @@
 
 Each folder is a worked case with its inputs, its pictures and a short page on what was asked, what was done and what is not shown. Nothing in any of them was printed, flown or loaded unless its page says so.
 
-Seven are the unedited replies of agents that were given the skill, one message and no chance to ask questions. They are the best evidence of what the skill changes. The others were made to prove a tool on a case with a checkable answer.
+Nine are the replies of agents that were given the skill, one message and no chance to ask questions. They are unedited, except for a private link taken out of one, and they are the best evidence of what the skill changes. The others were made to prove a tool on a case with a checkable answer.
 
 ## Replies from test runs
 
@@ -14,6 +14,8 @@ Seven are the unedited replies of agents that were given the skill, one message 
 | [motion-marble-jump](motion-marble-jump/) | Will the marble land in the cup? | The sum first, then a simulation that agrees with it and adds a clip and the margins |
 | [stress-shelf-bracket](stress-shelf-bracket/) | Will a printed bracket hold a microwave? | A load case, three stress runs, a buckling check, and an honest "not as drawn" |
 | [rain-barrel-sensor](rain-barrel-sensor/) | A box for a named board and sensor over a rain barrel | A housing drawn round the makers' dimensions, and what the person had not thought to mention |
+| [desk-fan-arm](desk-fan-arm/) | A tilting fan clamped to a desk, to look at in 3D, on a platform without 3D Builds | A page to turn and play, and the sum that turned a fan on the edge into a fan on an arm |
+| [pi-wall-case](pi-wall-case/) | A Raspberry Pi case to turn, resize and print, with Claude 3D Builds | The skill and 3D Builds each doing its half, and the one size the person is asked to measure |
 | [rc-boat-motor](rc-boat-motor/) | What is the box between battery and motor called, and how do I mount both? | The answer in the first sentence, then what to buy, what to avoid and two printed parts |
 
 ## Tools proved on cases
@@ -27,4 +29,5 @@ Seven are the unedited replies of agents that were given the skill, one message 
 | [aero-glider-wing](aero-glider-wing/) | `aero_estimate.py` | Four wing sections for a small glider, and how far the method can tell them apart |
 | [flow-ahmed-body](flow-ahmed-body/) | `wind_tunnel.py` | The standard car-like test body: the drag the tunnel gives against the published values |
 | [flow-fairing-options](flow-fairing-options/) | `wind_tunnel.py` | Shapes for the same job ranked by drag |
+| [servo-bracket](servo-bracket/) | `hardware.py`, `step_parts.py`, `model_viewer.py`, `fea_run.py` | One bracket drawn in Claude 3D Builds and again in code: the same shape and stiffness both ways, a page to turn and cut open, and the mistake that comparing them caught |
 | [own-board-housing](own-board-housing/) | `board_to_housing.py`, `hardware.py` | A circuit board read from its KiCad file, and a housing drawn and checked from what was read |

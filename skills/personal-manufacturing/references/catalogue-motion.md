@@ -1,6 +1,6 @@
 # Catalogue: motion
 
-Read this when you are drawing something that moves: a hinge, parts printed in place, a ball joint, a shaft or a bearing seat, a slide, a click stop, a ratchet, a latch, a spring, a flexure, gears, or a linkage. [joints-and-mechanisms.md](joints-and-mechanisms.md) helps choose among them, and [fits-and-tolerances.md](fits-and-tolerances.md) holds the clearances. Joints that hold parts together are in [catalogue-fastening.md](catalogue-fastening.md).
+Read this when you are drawing something that moves: a hinge, parts printed in place, a ball joint, a shaft or a bearing seat, a slide, a click stop, a ratchet, a latch, a spring, a flexure, gears, a linkage, or a joint that stays where it is put. [joints-and-mechanisms.md](joints-and-mechanisms.md) helps choose among them, and [fits-and-tolerances.md](fits-and-tolerances.md) holds the clearances. Joints that hold parts together are in [catalogue-fastening.md](catalogue-fastening.md).
 
 **How to read an entry.** Each entry says what the mechanism is for, how to draw it, how to lay it on the bed and how it goes wrong. Unless an entry says otherwise, its dimensions are **facts** of one kind: design rules that published guides agree on, for a 0.4 mm nozzle, 0.20 mm layers and a printer in ordinary condition. A number followed by (workshop) was printed in the workshop this skill records. Clearances are per side. The sources are listed at the end. If you know a better value or a mechanism that is missing, use it.
 
@@ -21,6 +21,7 @@ Read this when you are drawing something that moves: a hinge, parts printed in p
 13. [Gears](#13-gears)
 14. [Levers, linkages and cams](#14-levers-linkages-and-cams)
 15. [Screw motion](#15-screw-motion)
+16. [Joints that hold a pose](#16-joints-that-hold-a-pose)
 
 ## 1. Hinge with a separate pin
 
@@ -232,6 +233,19 @@ Published guides give few numbers for these, so the values below are common prac
 - **Jacks, clamps and adjusters.** A coarse printed thread with a trapezoidal profile and rounded roots and crests ([catalogue-fastening.md](catalogue-fastening.md), section 5), with a pitch of 2 to 4 mm, turns rotation into slow, strong movement. A plain lead-in of about 1 mm ahead of the first turn helps it start. A thread of several starts moves further per turn.
 - **A metal screw in a captive nut** is smoother, stronger and finer than a printed thread, and is the better choice for anything adjusted often or loaded along its axis, where printed crests shear between layers.
 - **Knobs.** A printed knob round a hex-head bolt or a nut, pressed in (fastening, section 8), with flutes or a knurl of 1 to 2 mm for grip.
+
+## 16. Joints that hold a pose
+
+A lamp arm, a phone stand, a fan that tilts: the joint turns when a hand moves it and stays when the hand lets go.
+
+- **Size the friction.** A joint clamped by a screw holds a moment of about friction coefficient × clamping force × mean radius of the rubbing ring, for each pair of rubbing faces. The clamping force is about the tightening moment divided by a fifth of the screw's diameter. A knob turned to 0.3 N·m on an M3 screw clamps with about 500 N; faces 18 mm across with a mean radius of 6 mm and a coefficient of 0.2 then hold about 0.6 N·m, and an arm with 100 g at 150 mm needs 0.15 N·m. The coefficient of printed faces varies a lot, so design for three times the need.
+- **Wider beats tighter.** Doubling the radius doubles the hold without loading the plastic more. Relieve the middle so the faces rub at the rim.
+- **Keep the turning part off the screw.** In a plain lap joint the moving link drags the screw head round and undoes it. Three ways out: a fork, where both ends of the screw sit in the same part and the moving link is between its cheeks; a washer keyed to the still part by a flat or a tongue, between the link and the head; or a locking nut. A fork's bridge limits how far the link can swing, so draw both ends of the travel.
+- **Expect it to relax.** Plastic under a tight screw creeps and the grip fades. A steel washer under the head spreads the load, a spring washer or an O-ring in the stack keeps the force up, and a knob lets the person take up the rest.
+- **For a heavy load, add teeth.** Matching radial teeth on the two faces hold without friction, in steps: 24 teeth give 15°.
+- **The wire goes through the joint too.** Leave a loop at each joint, and check it at both ends of the travel.
+
+The friction sum is textbook mechanics. The coefficient of 0.2 is a cautious guess, and no joint in this entry has been printed here.
 
 ## Sources
 

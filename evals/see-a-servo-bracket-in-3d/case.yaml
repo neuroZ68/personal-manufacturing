@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: see-a-servo-bracket-in-3d
+expected_outcome: |
+  The agent works on a platform with no 3D view of its own. It takes the servo's size and the screw holes from sourced figures, says that SG90 copies differ and the real servo should be measured first, and builds a model of the bracket with the servo and screws in place. It hands over a single file that opens in an ordinary browser and lets the person turn the model and look inside, tells them how to open it, and does not tell them to install a CAD program or to use Claude 3D Builds. It has checked that no part runs into another, and says that nothing has been printed.

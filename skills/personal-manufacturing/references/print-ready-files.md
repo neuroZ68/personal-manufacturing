@@ -24,6 +24,12 @@ Read this when slicing, when handing a file to the person, or when asked whether
 
 **Agreement.** Starting the machine belongs to the person unless they have said otherwise, in that conversation. The reasons go beyond trust: they can see the bed and the spools, and the agent cannot.
 
+## Before there is a sliced file
+
+**Practice.** `stl_check.py part.stl` looks at the model layer by layer without a slicer: closed or not, size against the bed, contact on the first layer, what starts in mid-air, bridges and ledges with their spans, edges that creep outward, walls thinner than a line and gaps that will close. It needs no printer profile, so it works for any brand and on a machine with no slicer. `--six` compares all six ways of standing the part. It reads shape only; what the slicer made of it still has to be read from the sliced file, below.
+
+**Fact.** On eight parts of one printed project (December 2026) it passed the seven that raised no trouble, among them one with a 34 mm bridge and one with 0.8 mm ledges, and flagged the one that was knocked off the bed twice, at the height where it happened. The limit of six creeping layers was set with that part in view, so it is a warning and not a pass mark.
+
 ## Checks that caught something
 
 Each row is a check that was run on a sliced file in this workshop and the fault it found. The scripts named in [SKILL.md](../SKILL.md) do several of these; any method that reads the same facts from the tool paths is as good.

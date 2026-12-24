@@ -1,0 +1,72 @@
+partdown 3
+part "Lid" {
+  // why: PETG and not PLA, because the board can reach 80 degC under load and PLA goes soft before that
+  material "PETG"
+  color "#e6dfcf"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "PLA", warning "PLA softens near 55 °C, so use it only for a lightly loaded board out of the sun"
+  or made by print(process: "SLS"), material "PA12"
+
+  // why: the outline and the notch follow the base, so change those sizes there
+  use base = part("base.part")
+
+  // why: an M2.5 x 8 screw still bites 4 to 5.6 in the post over this range
+  param lid_t = 3 mm in 2.4..4 mm "Lid thickness"
+  param vent_w = 2.2 mm in 1.2..3 mm "Air slots, width"
+  param lip_gap = 0.2 mm in 0.1..0.4 mm "Lid edge, gap a side"
+  param screw_d = 2.9 mm in 2.7..3.4 mm "Lid screw clearance"
+
+  // The same outline as the base
+  sketch plate_plan on xy {
+    box = rect(base.cavity_l + 2 * base.wall, base.cavity_w + 2 * base.wall, center: [base.mid_x, base.mid_y])
+    posts = repeat(circle(d: base.pillar_d), at: base.pillars)
+    outline = round(box + posts, 2.5 mm)
+  }
+  plate = extrude(plate_plan, lid_t)
+  face_edge = chamfer(edges(plate.top, plate.sides), 0.8 mm)
+
+  // A low edge that drops inside the walls and centres the lid
+  sketch lip_plan on plate.bottom {
+    room = rect(base.cavity_l, base.cavity_w, center: [base.mid_x, -base.mid_y])
+    keep_posts = repeat(circle(d: base.pillar_d), at: base.pillars_below)
+    inside = round(room - keep_posts, 1 mm)
+    clear_card = rect(14 mm, base.sd_w + 4 mm, center: [-4 mm, -16.9 mm])
+    outline = offset(inside, -lip_gap) - offset(inside, -lip_gap - 1.4 mm) - clear_card
+  }
+  lip = extrude(lip_plan, 1.6 mm)
+
+  // The same notch as the base, so two fingers reach the memory card
+  sketch card_plan on xy {
+    notch = rect(20.4 mm, base.sd_w, center: [-9.8 mm, 16.9 mm], corner: 3 mm)
+  }
+  card_notch = cut(card_plan)
+
+  // Air slots over the board, drawn as a radio wave
+  let wave = formula(r, is: round(stroke([r * sin(45 deg), r * cos(45 deg)], arc([-r * sin(45 deg), r * cos(45 deg)], center: [0, 0], way: ccw), width: vent_w), 0.4 * vent_w))
+  sketch vent_plan on plate.top {
+    dot = circle(d: 4.4 mm, center: [32.5 mm, 5 mm])
+    wave_1 = move(wave(6.5 mm), by: [32.5 mm, 5 mm])
+    wave_2 = move(wave(11.5 mm), by: [32.5 mm, 5 mm])
+    wave_3 = move(wave(16.5 mm), by: [32.5 mm, 5 mm])
+    wave_4 = move(wave(21.5 mm), by: [32.5 mm, 5 mm])
+  }
+  air_slots = cut(vent_plan)
+
+  // Clearance holes for the four lid screws
+  screw_holes = hole(plate.top, at: base.pillars, d: screw_d)
+
+  // Labels, because the two USB sockets look the same and only one takes power
+  // why: sunk 0.6 in the face that prints on the bed, which stays crisp
+  sketch label_plan on plate.top {
+    hdmi = text("HDMI", height: 3.6 mm, font: bold, at: [12.4 mm, -0.6 mm], align: center)
+    usb = text("USB", height: 3.6 mm, font: bold, at: [41.4 mm, -0.6 mm], align: center)
+    power = text("PWR", height: 3.6 mm, font: bold, at: [54 mm, -0.6 mm], align: center)
+    card = text("SD", height: 3.6 mm, font: bold, at: [6 mm, 15.1 mm], align: center)
+  }
+  labels = cut(label_plan, depth: 0.6 mm)
+
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screw_holes, at: plate.top)
+  // why: the outside face lies on the bed, which gives it the plate's finish and leaves the edge pointing up
+  frame print_bed = place(plate.top, at: [0, 0])
+}

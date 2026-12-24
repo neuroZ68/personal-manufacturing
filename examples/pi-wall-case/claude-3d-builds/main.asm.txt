@@ -1,0 +1,25 @@
+partdown 3
+assembly "Pi Zero 2 W wall case" {
+  use base = part("base.part")
+  use board = part("pi_zero_2w.part")
+  use card = part("microsd_card.part")
+  use lid = part("lid.part")
+  // why: one kind of screw for everything, M2.5 x 8: four hold the board, four hold the lid
+  use board_screws = part("screw_m25x8.part", copies: 4)
+  use lid_screws = part("screw_m25x8.part", copies: 4)
+
+  joint board_on_posts = fixed(base.board_seat, board.seat, same_way: true)
+  // The card slides out through the notch in the left end
+  joint card_slide = prismatic(board.card_slot, card.edge, same_way: true, limit: 0..30 mm, at: 0 mm)
+  joint lid_on_rim = fixed(base.rim, lid.seam, same_way: true)
+  joint board_screwed = fixed(board.screw_seats, board_screws.seat, same_way: true)
+  joint lid_screwed = fixed(lid.screw_seats, lid_screws.seat, same_way: true)
+
+  fit board_threads = threaded(board_screws, base)
+  fit lid_threads = threaded(lid_screws, base)
+
+  check no_collisions()
+  check clearance(card, base) >= 1 mm
+  check clearance(card, lid) >= 1 mm
+  check clearance(board, lid) >= 1 mm
+}

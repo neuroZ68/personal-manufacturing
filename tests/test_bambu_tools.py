@@ -450,6 +450,25 @@ class SearchOrderTests(TempDirCase):
                 "instantiation": "true", "vendor_mark": vendor})
         self.both = bambu_presets.PresetStore([("live", self.live), ("bundled", self.bundled)])
 
+    def test_presets_are_found_by_the_printer_they_serve(self):
+        """A preset named after one printer often lists others; its own list or its parent's decides."""
+        folder = os.path.join(self.live, "BBL", "process")
+        write_json(os.path.join(folder, "Fast @BigOne.json"), {
+            "type": "process", "name": "Fast @BigOne", "inherits": "fdm_process_common", "instantiation": "true",
+            "compatible_printers": ["Maker BigOne 0.4 nozzle", "Maker Small1 0.4 nozzle"]})
+        write_json(os.path.join(folder, "Faster @BigOne.json"), {
+            "type": "process", "name": "Faster @BigOne", "inherits": "Fast @BigOne", "instantiation": "true"})
+        store = bambu_presets.PresetStore([("live", self.live)])
+        names = lambda **more: [n for n, _, _ in store.listing("process", **more)]
+        self.assertEqual(names(printer="small1 0.4"), ["Fast @BigOne", "Faster @BigOne"])
+        self.assertEqual(names(printer="Small1 0.6"), [])
+        self.assertEqual(names(printer="Small"), [])                    # whole words: a Small10 is another printer
+        self.assertEqual(names(match="Small1"), [])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            bambu_presets.main(["list", "process", "--match", "Small1", "--presets", self.live])
+        self.assertIn('try --for "Small1"', out.getvalue())
+
     def test_live_folder_wins_over_bundled(self):
         merged, chain = self.both.resolve("process", PROCESS)
         self.assertEqual(merged["wall_loops"], "2")
@@ -953,6 +972,7 @@ members = {}
 if project:
     with zipfile.ZipFile(project) as z:
         members = dict((n, z.read(n)) for n in z.namelist())
+if "Metadata/project_settings.config" in members:
     cfg = json.loads(members["Metadata/project_settings.config"])
     settings = members["Metadata/model_settings.config"].decode()
     count = len(cfg["filament_settings_id"])
@@ -967,7 +987,9 @@ else:
     machine_path, process_path = opt("--load-settings").split(";")
     machine, process = json.load(open(machine_path)), json.load(open(process_path))
     filaments = [json.load(open(p)) for p in opt("--load-filaments").split(";")]
-    listed = json.load(open(opt("--load-assemble-list")))["plates"][0]
+    listed = {"plate_name": "", "objects": [{"filaments": [1]}]}         # a model file: one object, no project
+    if opt("--load-assemble-list"):
+        listed = json.load(open(opt("--load-assemble-list")))["plates"][0]
     count = len(filaments)
     used = " ".join(["2"] * count)
     cfg = {"printer_settings_id": machine["name"], "print_settings_id": process["name"],
@@ -1140,6 +1162,38 @@ class SliceInputTests(TempDirCase):
         self.assertEqual(bambu_slice.nozzle_count(flat), 2)
 
 
+def make_model_file(path, settings=True):
+    """A 3MF as Claude 3D Builds writes it (December 2026): shapes, and settings for single parts, but no project."""
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr("[Content_Types].xml", "<Types/>")
+        z.writestr("3D/3dmodel.model", MODEL)
+        if settings:
+            z.writestr("Metadata/model_settings.config",
+                       '<?xml version="1.0" encoding="UTF-8"?><config><object id="2"><metadata key="name" value="Servo bracket"/>'
+                       '<metadata key="wall_loops" value="4"/><metadata key="sparse_infill_density" value="30%"/>'
+                       '<part id="2" subtype="normal_part"><metadata key="name" value="Servo bracket"/></part></object></config>')
+            z.writestr("Metadata/layer_config_ranges.xml",
+                       '<?xml version="1.0" encoding="UTF-8"?><objects><object id="1"><range min_z="0" max_z="60">'
+                       '<option opt_key="extruder">0</option><option opt_key="wall_loops">4</option>'
+                       '<option opt_key="layer_height">0.2</option></range></object></objects>')
+    return path
+
+
+class ModelFileTests(TempDirCase):
+    """A 3MF from a CAD program holds no slicer project."""
+
+    def test_what_the_file_sets_is_listed(self):
+        self.assertEqual(bambu_slice.model_only_settings(make_model_file(self.path("m.3mf"))),
+                         ["Servo bracket: layer_height 0.2, sparse_infill_density 30%, wall_loops 4"])
+        self.assertEqual(bambu_slice.model_only_settings(make_model_file(self.path("bare.3mf"), settings=False)), [])
+
+    def test_a_project_and_a_file_that_is_no_3mf_are_left_to_the_project_reader(self):
+        make_project(self.path("p.3mf"))
+        self.assertIsNone(bambu_slice.model_only_settings(self.path("p.3mf")))
+        self.assertIsNone(bambu_slice.model_only_settings(ascii_cube(self.path("cube.stl"))))
+        self.assertIsNone(bambu_slice.model_only_settings(self.path("missing.3mf")))
+
+
 class SliceJobTests(TempDirCase):
     """The whole flow against the stand-in slicer."""
 
@@ -1185,6 +1239,22 @@ class SliceJobTests(TempDirCase):
     def runs(self):
         with open(self.record) as fh:
             return [json.loads(line) for line in fh]
+
+    def test_a_model_file_from_a_cad_program(self):
+        model = make_model_file(self.path("bracket.3mf"))
+        with open(model, "rb") as fh:
+            before = fh.read()
+        said = []
+        args = bambu_slice.build_parser().parse_args(self.argv("--filaments", self.white, "--project", model, "--nozzle-map", "1",
+                                                               "--app", self.fake_app()))
+        bambu_slice.slice_job(args, say=said.append)
+        text = "\n".join(said)
+        self.assertIn("bracket.3mf is a model file with no slicer project in it, so the profiles given apply", text)
+        self.assertIn("the file's own settings win over the process profile for Servo bracket: layer_height 0.2", text)
+        self.assertTrue(os.path.isfile(self.out))
+        self.assertIn("--load-settings", self.runs()[0]["args"])
+        with open(model, "rb") as fh:
+            self.assertEqual(fh.read(), before)
 
     def test_missing_application_is_reported_clearly(self):
         missing = self.path("no", "such", "BambuStudio")
