@@ -174,8 +174,8 @@ A printed spring is a beam that bends. It works well for short travel and light 
 - **Serpentine or zig-zag.** Several beams in series give several times the travel in the same footprint. Strands follow the zig-zag when it is drawn in the layer plane.
 - **Spiral.** A flat spiral of two or three turns, in a strip 0.8 to 1.2 mm thick, gives a torsion spring for a returning lever or dial.
 - **Strain for long life.** Under 1 % in PLA for a spring that cycles often, and about 60 % of the snap-fit value in other materials.
-- **Never stored bent.** Every printed spring that was left loaded lengthened over days in published tests, and a PLA flexure left bent for a day did not return to centre. PLA creeps most of the common filaments; PETG, ABS and ASA are in the middle; polycarbonate is best. Draw the mechanism so the spring is relaxed at rest, and add a stop so it is never pushed past its limit.
-- **Force that must last.** A spring that has to keep its force for months should be steel, or a rubber band, in a printed seat.
+- **Never stored bent.** Every printed spring that was left loaded lengthened over days in published tests, and a PLA flexure left bent for a day did not return to centre. In the one published comparison that was read (tests at 25, 40 and 60 °C), PLA had the worst creep resistance and polycarbonate the best, with ABS and a copolyester between them. That paper's copolyester is read here as a PETG type, and some hobby tests at room temperature report PLA holding up better than PETG, so treat the order of those two as unsettled and the effect of warmth on PLA as certain. Draw the mechanism so the spring is relaxed at rest, and add a stop so it is never pushed past its limit.
+- **Force that must last.** A spring that has to keep its force for months should be steel, or a rubber band, in a printed seat. No printed plastic is a safe choice for that.
 
 **On the bed.** In the plane of the layers, or standing so the leaf is made of wall lines. Never with the layers stacked along the leaf's length.
 

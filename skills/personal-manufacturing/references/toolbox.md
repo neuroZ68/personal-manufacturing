@@ -46,6 +46,8 @@ Read this when deciding how to model, check, picture or lay out a part, and you 
 
 ## Scaffolds
 
+**Practice: analyse with the bundled tools.** Stress, airflow and motion each have a tool that runs an open solver without a screen and reports checked numbers with pictures ([analysis-structural.md](analysis-structural.md), [analysis-flow.md](analysis-flow.md), [analysis-motion.md](analysis-motion.md)). They were built after two months in which every strength and force in this workshop was a hand calculation, and the first runs corrected two of those.
+
 **Scaffold: software point-cloud renderers were written because the agent had no way to view a model.** Drop when you can view or render the model directly, which the bundled `model_picture.py` now does for STL files.
 
 **Scaffold: a script rebuilt a Python environment from a download cache because a temporary folder was cleared on every restart.** Drop when the environment lives in the project folder.

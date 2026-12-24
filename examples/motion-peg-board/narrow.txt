@@ -1,0 +1,41 @@
+pegs_narrow.json: 211 bodies (210 can move), 295 shapes; 14 s simulated in steps of 0.5 ms; gravity (0, 0, -9.81) m/s2.
+Computed with mujoco 3.17.0, numpy 2.5.5 in 68.96 s (CG solver, 1260 degrees of freedom). Lengths in mm, masses in g, angles in degrees.
+No mesh shapes collide here: every contact is between exact boxes, spheres, capsules and cylinders. (A mesh would collide as its convex hull: holes and hooks filled in.)
+Contact is soft (time constant 2 ms, friction 0.4). Deepest penetration seen: 0.867 mm, ball_11/1 into board/3 at 0.650 s (a fast impact sinks in by about its speed times the timestep); deepest at the end of the run: 0.018 mm; set these against the clearances that matter here.
+Bodies are rigid, and friction, mass and springs are as given: trust the order of events more than any force or time.
+
+bodies that can move (the position is that of the body's own frame)
+  ball_1   free   0.1402 g, from (-63, 0, 351.6) to (-49.4, 0, 336.3), 20.469 mm away, peak speed 313.5 mm/s
+  ball_2   free   0.1402 g, from (-56.7, 0, 351.5) to (-44.8, 0, 332.5), 22.47 mm away, peak speed 474.4 mm/s
+  ball_3   free   0.1402 g, from (-50.4, 0, 351.6) to (-40.2, 0, 328.6), 25.156 mm away, peak speed 525.6 mm/s
+  ball_4   free   0.1402 g, from (-44.2, 0, 351.6) to (-35.6, 0, 324.8), 28.227 mm away, peak speed 929.8 mm/s
+  ball_5   free   0.1402 g, from (-37.9, 0, 351.6) to (-31, 0, 320.9), 31.485 mm away, peak speed 676.4 mm/s
+  ball_6   free   0.1402 g, from (-31.6, 0, 351.5) to (-22.2, 0, 313.5), 39.181 mm away, peak speed 757.2 mm/s
+  ball_7   free   0.1402 g, from (-25.2, 0, 351.7) to (-15.1, 0, 307.6), 45.248 mm away, peak speed 1057.6 mm/s
+  ball_8   free   0.1402 g, from (-19, 0, 351.6) to (-8, 0, 301.7), 51.101 mm away, peak speed 1032.5 mm/s
+  ball_9   free   0.1402 g, from (-12.6, 0, 351.7) to (-3.5, 0, 305.5), 47.117 mm away, peak speed 935.5 mm/s
+  ball_10  free   0.1402 g, from (-6.3, 0, 351.6) to (-3.4, 0, 297.8), 53.881 mm away, peak speed 1262.4 mm/s
+  ball_11  free   0.1402 g, from (0.1, 0, 351.5) to (60.1, 0, 3), 353.648 mm away, peak speed 1847.5 mm/s
+  ball_12  free   0.1402 g, from (6.4, 0, 351.6) to (2.5, 0, 297), 54.716 mm away, peak speed 1532 mm/s
+  and 198 more (all are in the result file); the fastest of all reached 1847.5 mm/s
+
+contacts: 485 at the end, 488 at most at one time
+
+measurements asked for
+  where the 210 bodies matching "ball*" are at the end
+    bin 1              0
+    bin 2              0
+    bin 3              0
+    bin 4              0
+    bin 5              0
+    bin 6              0
+    bin 7              0
+    bin 8              0
+    bin 9              1  #
+    among the pegs     0
+    neck and hopper  209  ########################################
+    elsewhere          0
+  all 210 bodies matching "ball*" are at rest (below 2 mm/s); the last one stopped at 11.932 s
+
+Wrote narrow.png: the last frame, 336 x 800 pixels.
+Wrote narrow.mp4 (559 kB): 337 frames at 24 per second, real time.

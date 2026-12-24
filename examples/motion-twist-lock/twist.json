@@ -1,0 +1,14 @@
+{
+  "parts": [
+    {"name": "body", "file": "body.stl", "color": "8FA9BF"},
+    {"name": "lid", "file": "lid.stl", "color": "E3A85B"},
+    {"name": "lugs", "file": "lugs.stl", "color": "D9443F"}
+  ],
+  "drawn": "end",
+  "moving": ["lid", "lugs"],
+  "ignore": [["lid", "lugs"]],
+  "motion": [
+    {"translate": [0, 0, -12], "steps": 12, "label": "the lid goes down, lugs in the entry slots"},
+    {"rotate": {"axis": [0, 0, 1], "through": [0, 0, 0], "degrees": -60}, "steps": 30, "label": "turn clockwise to lock"}
+  ]
+}

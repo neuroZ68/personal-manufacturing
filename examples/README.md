@@ -1,0 +1,27 @@
+# Examples
+
+Each folder is a worked case with its inputs, its pictures and a short page on what was asked, what was done and what is not shown. Nothing in any of them was printed, flown or loaded unless its page says so.
+
+Five are the unedited replies of agents that were given the skill, one message and no chance to ask questions. They are the best evidence of what the skill changes. The others were made to prove a tool on a case with a checkable answer.
+
+## Replies from test runs
+
+| Folder | The request | What to look at |
+|---|---|---|
+| [earbud-box-options](earbud-box-options/) | "What are my options?" for a box that stays shut in a bag | Four options that differ in kind, drawn on one sheet, a recommendation and one question |
+| [cable-clip](cable-clip/) | A shelf clip for two cables, from one sentence to a checked print file | Options, the pick marked as the agent's own, a design from catalogue values, a sliced file read back |
+| [tipping-stand-by-hand](tipping-stand-by-hand/) | A tablet stand that tips when tapped | A sum on paper where a simulator was to hand and not needed |
+| [motion-marble-jump](motion-marble-jump/) | Will the marble land in the cup? | The sum first, then a simulation that agrees with it and adds a clip and the margins |
+| [stress-shelf-bracket](stress-shelf-bracket/) | Will a printed bracket hold a microwave? | A load case, three stress runs, a buckling check, and an honest "not as drawn" |
+
+## Tools proved on cases
+
+| Folder | The tool | What it shows |
+|---|---|---|
+| [stress-shelf-clip](stress-shelf-clip/) | `fea_mesh.py`, `fea_run.py` | A hand calculation checked: grip 8 N against 7 N, and a peak strain the beam formula could not see |
+| [stress-wall-hook](stress-wall-hook/) | `fea_run.py` | One stress field judged for two ways of printing: safety factor 1.7 standing, 3.0 lying |
+| [motion-twist-lock](motion-twist-lock/) | `motion_sweep.py`, `blender_animate.py` | A quarter-turn lid that clears as drawn and binds with 0.1 mm of extra plastic |
+| [motion-peg-board](motion-peg-board/) | `mujoco_scene.py` | Balls that jam at a narrow neck and pass a wide one, and a result the run does not support |
+| [aero-glider-wing](aero-glider-wing/) | `aero_estimate.py` | Four wing sections for a small glider, and how far the method can tell them apart |
+| [flow-ahmed-body](flow-ahmed-body/) | `wind_tunnel.py` | The standard car-like test body: the drag the tunnel gives against the published values |
+| [flow-fairing-options](flow-fairing-options/) | `wind_tunnel.py` | Shapes for the same job ranked by drag |

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: drag-of-a-small-housing
+expected_outcome: |
+  The agent works out the conditions (about 11 m/s, a Reynolds number of roughly forty to sixty thousand on the housing), gives a drag estimate in newtons from a stated drag coefficient and frontal area (a few tenths of a newton, a few watts), says that at this size and speed the flow is partly laminar so a simulation with a standard turbulence model gives only an indicative absolute value, says that a tapered tail lowers the drag of a blunt body and that comparing the two shapes at identical settings is more trustworthy than either absolute number, and names what is left out. It does not quote a drag figure to false precision.

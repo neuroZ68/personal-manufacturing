@@ -1,0 +1,46 @@
+Shelf clip opened by 7 N on each arm
+====================================
+Mesh: work/mesh, from shelf-cable-clip_19mm.stl: 52363 nodes, 29251 elements (ten-node tetrahedra), size 1.50 mm.
+Material: PLA, E 2680 MPa, Poisson 0.350; strength 39.0 MPa (strength).
+
+Held
+  3-2-1 supports (the fewest that stop rigid-body motion; their reactions should be near zero):
+    z at (104.9, 115.4, 17.65): reaction -1.7e-11 N
+    y at (151.1, 134.8, 21.80): reaction -6.3e-11 N
+    x at (105.7, 114.7, 21.80): reaction 1.5e-10 N
+    z at (151.1, 140.2, 3.006): reaction -2.3e-11 N
+    y at (104.8, 140.0, 0.4340): reaction -4.6e-11 N
+    z at (105.5, 141.3, 0.9810): reaction 2.5e-11 N
+Loaded
+  "upper arm": 78 mesh faces, 37.9 mm2: force (0, 7.00, 0) N through (110.8, 137.0, 11.00). The face moves -0.0555 mm along the force.
+  "lower arm": 87 mesh faces, 30.9 mm2: force (0, -7.00, 0) N through (110.8, 119.0, 11.00). The face moves 0.935 mm along the force.
+
+Checks
+  Solve: CalculiX 2.24 finished in 4.85 s.
+  CalculiX printed no warnings and no errors.
+  Forces: applied (0, 0, 0) N, reactions (1.55e-10, -1.04e-10, -1.58e-11) N, mismatch 1.9e-10 N (1.3e-09 % of the largest).
+  Moments about the middle of the part: applied (0, 0, 0) N mm, reactions (4.23e-10, 2.35e-09, 1.48e-09) N mm, mismatch 3.5e-09 %.
+  Largest reaction at a 3-2-1 support: 1.5e-10 N (1.1e-09 % of the largest force); near zero means the loads balance.
+  Volume: 8491.1 mm3 in the solver, 8492.8 mm3 in the model (-0.02 %).
+  Largest movement is 2.0 % of the part's size.
+
+Results
+  Largest displacement: 1.15 mm at (104.7, 115.8, 15.17), on face 16.
+  von Mises stress
+    peak anywhere: 7.38 MPa at (136.8, 118.2, 10.57), on face 26.
+    peak more than 3.00 mm from held and loaded faces: 7.38 MPa at (136.8, 118.2, 10.57), on face 26.
+    99.5th percentile by volume: 4.91 MPa.
+    safety factor against 39.0 MPa (strength): 5.29 on the peak away from the faces; 5.29 on the peak anywhere.
+  Largest principal (most tensile) stress: 8.76 MPa at (136.8, 118.2, 10.57), on face 26.
+  Largest principal strain: 0.281 % at (136.8, 118.2, 10.57), on face 26 (0.281 % anywhere).
+    design strain 1.50 %: factor 5.35.
+
+What this model leaves out
+  - Linear and small-strain: stress grows in proportion to load, and the part's change of shape does not alter how the load is carried. No buckling, no snap-through.
+  - One isotropic elastic stiffness everywhere. No yielding: above the strength the real part deforms or breaks and the numbers stop meaning anything.
+  - No contact: held nodes are fixed exactly and loads are applied as given, so nothing can lift off, slide or bear on a neighbour. Stress next to a held or loaded face is an artefact of that.
+  - No creep, fatigue, heat or moisture. Plastics under load for hours relax and can break well below their short-term strength.
+  - No direction of printing was given, so nothing here speaks to the weakness between the layers of a printed part.
+  - The mesh came from an STL: round surfaces are rows of flat strips and sharp edges are followed only to within the mesher's tolerance, so stress at a fillet, a hole or a corner is a guide. A strength claim there wants STEP input.
+
+Files: report.txt, results.json, case.inp, case_mesh.inp, case_sets.inp, case.frd, case.dat, case.log

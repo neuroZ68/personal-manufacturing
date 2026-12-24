@@ -12,7 +12,7 @@ The catalogue is a floor. It holds the mechanisms that are common on filament pr
 
 **Fact.** A joint works on the first print when a tenth of a millimetre either way does not decide the outcome. Printers in ordinary condition place a wall within about that much, and the features that absorb it are well known: a lead-in chamfer so parts find each other, a few thin ribs that crush in place of a full-face squeeze, a finger that flexes so the fit is sprung, a slot in place of a hole, a taper that seats wherever the sizes meet. A joint with none of these depends on an exact dimension, and that is the kind that needs a second print.
 
-**Fact.** Plastic that is held bent relaxes. A snap or a spring that stays deflected when the joint is closed loses force over days, and PLA loses it faster than PETG, ABS or nylon. Draw a snap so that it flexes while it is being closed and rests when it is shut. Where a part has to grip for good, as a clip on a shelf does, keep its strain to a few tenths of a percent and let rigid faces carry the load.
+**Fact.** Plastic that is held bent relaxes. A snap or a spring that stays deflected when the joint is closed loses force over days. Every printed plastic does this; warmth makes it far worse, and PLA worst of all once it is warm. Draw a snap so that it flexes while it is being closed and rests when it is shut. Where a part has to grip for good, as a clip on a shelf does, keep its strain to a few tenths of a percent and let rigid faces carry the load.
 
 **Fact.** Assembly order is part of the design. A pin with a collar could not be pushed through the piece it was meant to join; pressed into the floor first, with the other piece pushed on afterwards, it worked.
 

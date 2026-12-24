@@ -1,0 +1,24 @@
+marble_jump_scene.json: 3 bodies (1 can move), 22 shapes; 1.6 s simulated in steps of 0.1 ms; gravity (0, 0, -9.81) m/s2.
+Computed with mujoco 3.17.0, numpy 2.5.5 in 2.49 s (Newton solver, 6 degrees of freedom). Lengths in mm, masses in g, angles in degrees.
+No mesh shapes collide here: every contact is between exact boxes, spheres, capsules and cylinders. (A mesh would collide as its convex hull: holes and hooks filled in.)
+Contact is soft (time constant 2 ms, friction 0.4). Deepest penetration seen: 0.258 mm, marble/1 into cup/17 at 0.557 s (a fast impact sinks in by about its speed times the timestep); deepest at the end of the run: 0.000 mm; set these against the clearances that matter here.
+Bodies are rigid, and friction, mass and springs are as given: trust the order of events more than any force or time.
+
+bodies that can move (the position is that of the body's own frame)
+  marble  free   5.3617 g, from (-116.8, 0, 100.7) to (33.3, 0, 10), 175.363 mm away, peak speed 1239.1 mm/s
+
+contacts: 1 at the end, 2 at most at one time
+
+measurements asked for
+  where the 1 bodies matching "marble" are at the end
+    in the cup        1  ########################################
+    short of the cup  0
+    beyond the cup    0
+    elsewhere         0
+  1 of the 1 bodies matching "marble" still move faster than 1 mm/s at the end
+
+Wrote marble_jump_sim_model.xml: the MuJoCo model (metres, kilograms).
+Wrote marble_jump_sim_result.json.
+Wrote marble_jump_sim_end.png: the last frame, 960 x 540 pixels.
+Wrote marble_jump_sim.mp4 (74 kB): 241 frames at 30 per second, 0.2 times real time.
+Wrote marble_jump_sim.gif (150 kB).

@@ -1,6 +1,6 @@
 {
   "name": "personal-manufacturing",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Take a physical object from a concept to a working printed product with your agent.",
   "author": {
     "name": "Zimu Li",
@@ -14,16 +14,16 @@
   "interface": {
     "displayName": "Personal Manufacturing",
     "shortDescription": "Think twice, print once",
-    "longDescription": "Personal Manufacturing helps an agent take a physical object from a concept to a working printed product. It covers the brief, design options for the person to choose from, a catalogue of joints and mechanisms with dimensions that work on the first print, fits and how to repair them, strength and print orientation, materials and multi-material joins, command-line slicing, checking a sliced file against the design, and the step from a working print to a product someone else can receive. Its knowledge is labelled by kind (fact, agreement, proof, practice, scaffold), so a more capable agent can tell what the world requires from what was only one way of doing it.",
+    "longDescription": "Personal Manufacturing helps an agent take a physical object from a concept to a working printed product. It covers the brief, design options for the person to choose from, a catalogue of joints and mechanisms with dimensions that work on the first print, analysis for designs that need it (stress with safety factors and print-direction strength, a digital wind tunnel, motion checks, physics runs and animation), fits and how to repair them, strength and print orientation, materials and multi-material joins, command-line slicing, checking a sliced file against the design, and the step from a working print to a product someone else can receive. Its knowledge is labelled by kind (fact, agreement, proof, practice, scaffold), so a more capable agent can tell what the world requires from what was only one way of doing it.",
     "developerName": "Zimu Li",
     "category": "Productivity",
-    "capabilities": ["Design options", "Mechanism design", "3D printing", "Print file checks"],
+    "capabilities": ["Design options", "Mechanism design", "Stress, flow and motion analysis", "3D printing", "Print file checks"],
     "websiteURL": "https://github.com/neuroZ68/personal-manufacturing",
     "supportURL": "https://github.com/neuroZ68/personal-manufacturing/issues",
     "termsOfServiceURL": "https://github.com/neuroZ68/personal-manufacturing/blob/main/LICENSE",
     "defaultPrompt": [
       "I want a small box for my earbuds that stays shut in my bag. What are my options?",
-      "The snap tab on my battery cover keeps breaking. Redesign it so it lasts.",
+      "Will this PETG wall bracket hold 12 kg, and how should I print it?",
       "Check this sliced file against the design before I print it."
     ],
     "brandColor": "#E8590C",

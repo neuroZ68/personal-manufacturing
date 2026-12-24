@@ -8,7 +8,7 @@ Read this when choosing a filament for a design, when a material prints badly, o
 
 | Material | Choose it for | Design with | Avoid it for |
 |---|---|---|---|
-| PLA | Stiff, accurate, easy parts; anything rigid; the default | Stiffness about 3,300 N/mm². Snap strain 1.5 to 2 %. A living hinge lasts about 160 folds | Heat (loaded parts sag from about 60 °C); springs and clips that stay loaded (it creeps most of the common filaments) |
+| PLA | Stiff, accurate, easy parts; anything rigid; the default | Stiffness about 3,300 N/mm². Snap strain 1.5 to 2 %. A living hinge lasts about 160 folds | Heat (loaded parts sag from about 60 °C); anything that carries a steady load for long, above all in warmth (it had the worst creep resistance in the published comparison that was read) |
 | PETG | Snaps, clips and springs; parts that get knocked; mild heat | Stiffness about 1,900 N/mm². Snap strain 3 to 3.5 %. A living hinge lasts about 860 folds. Holds to about 80 °C. Up to 0.05 mm more clearance per side than PLA | Crisp detail and tight print-in-place gaps (it strings and spreads more) |
 | ABS and ASA | Heat (ASA holds to about 110 °C); outdoor use, for which makers recommend ASA; joints welded with acetone | Stiffness about 2,300 N/mm². 0.05 to 0.10 mm more clearance per side. Strength across layers is only about a third unless the chamber is warm | An open printer, and large flat parts, which warp |
 | TPU | Hinges that never wear out (over two million folds in one test), seals, grips, bumpers, feet | Bonds to most rigid filaments, least dependably to PLA, so lock it in mechanically. Weak in a straight pull. Must be dry | Anything that has to hold a dimension or a thread; glue joints |

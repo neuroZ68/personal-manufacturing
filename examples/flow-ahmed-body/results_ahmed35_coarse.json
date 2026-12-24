@@ -1,0 +1,187 @@
+{
+ "tool": "wind_tunnel",
+ "case": "ahmed35_coarse",
+ "source": {
+  "stl": "ahmed_35.stl",
+  "stl_units": "mm",
+  "front": "-x",
+  "up": "+z",
+  "pitch_deg": 0.0,
+  "yaw_deg": 0.0
+ },
+ "flow": {
+  "speed": 60.0,
+  "rho": 1.204,
+  "nu": 1.46e-05,
+  "sound_speed": 343.0,
+  "reynolds": 4290410.958904109,
+  "mach": 0.1749271137026239,
+  "dynamic_pressure": 2167.2,
+  "turbulence_intensity_percent": 0.5,
+  "turbulence_length": 0.0007254798326999317,
+  "k": 0.135,
+  "omega": 924.6575342465754,
+  "viscosity_ratio": 10.0
+ },
+ "reference": {
+  "area": 0.11503199999999969,
+  "length": 1.044,
+  "area_source": "frontal area measured from the STL",
+  "length_source": "length of the body along the flow",
+  "centre": [
+   0.522,
+   0.0,
+   0.16850702953880745
+  ]
+ },
+ "ground": {
+  "mode": "fixed",
+  "clearance": 0.0
+ },
+ "body": {
+  "length": 1.044,
+  "width": 0.389,
+  "height": 0.338,
+  "frontal_area": 0.11503199999999969
+ },
+ "tunnel": {
+  "upstream": 3.205017875215962,
+  "downstream": 8.371025931314382,
+  "side": 2.645009856469327,
+  "above": 2.659753374512149,
+  "blockage_percent": 0.6758040935672514
+ },
+ "mesh": {
+  "level": "coarse",
+  "surface_cell": 0.00985940922385183,
+  "yplus_target": 10.0,
+  "first_cell_height": 6.580403061993403e-05,
+  "expected_cells": 345351,
+  "layers_asked": {
+   "count": 5,
+   "first": 0.00013160806123986807,
+   "growth": 1.5,
+   "total": 0.0017355813076007601,
+   "last": 0.000666265810026832
+  },
+  "layers_made": {
+   "faces": 23974,
+   "asked": 5,
+   "layers": 4.51,
+   "thickness": 0.00162,
+   "percent": 93.4
+  },
+  "check": {
+   "cells": 339015,
+   "max_non_orthogonality": 64.040288,
+   "max_skewness": 2.5495848,
+   "max_aspect_ratio": 75.721527,
+   "failed_checks": 0,
+   "ok": true,
+   "problems": [],
+   "hexahedra": 309301,
+   "prisms": 2514,
+   "polyhedra": 27164,
+   "tetrahedra": 0,
+   "pyramids": 0,
+   "average_non_orthogonality": 7.5187941,
+   "severely_non_orthogonal_faces": 0
+  },
+  "cells": 339015
+ },
+ "run": {
+  "iterations": 1200,
+  "asked_iterations": 1200,
+  "stopped_early": false,
+  "cores": 6,
+  "mesh_seconds": 20.401069164276123,
+  "solve_seconds": 269.7559537887573,
+  "openfoam": "v2612"
+ },
+ "convergence": {
+  "judged_on": "the drag coefficient history",
+  "verdict": "oscillating",
+  "window": 240,
+  "change_when_window_doubled": 0.0013848456249695952,
+  "band_peak_to_peak": 0.10304520146057704,
+  "trend_across_window": -0.017489643374094057,
+  "cd_low": 0.301798005,
+  "cd_high": 0.334020091,
+  "residuals": {
+   "p": {
+    "first": 1.0,
+    "last": 0.00064388389,
+    "lowest": 0.00044338452
+   },
+   "Ux": {
+    "first": 0.052726847,
+    "last": 0.00011695247,
+    "lowest": 8.120218e-05
+   },
+   "Uy": {
+    "first": 0.52061567,
+    "last": 0.0031869124,
+    "lowest": 0.002441725
+   },
+   "Uz": {
+    "first": 0.16628043,
+    "last": 0.0037937798,
+    "lowest": 0.0023223944
+   }
+  }
+ },
+ "coefficients": {
+  "Cd": 0.3126985589166667,
+  "Cl": 0.14633256386375001,
+  "Cs": -0.0012801955210416667,
+  "CmPitch": -0.02985993513875,
+  "Cl_low": 0.0768255197,
+  "Cl_high": 0.210825242,
+  "Cd_from_force_file": 0.31269855890768244
+ },
+ "forces_newton": {
+  "drag": 77.95492221182309,
+  "lift": 36.480320448471566,
+  "side": -0.3191493513896341,
+  "drag_low": 75.23744300250574,
+  "drag_high": 83.27032366666667,
+  "drag_from_force_file": 77.95492220958334,
+  "drag_pressure": 69.5365953075,
+  "drag_friction": 8.418326896041666
+ },
+ "yplus": {
+  "iteration": 1000.0,
+  "min": 1.0046125,
+  "max": 1352.41319,
+  "mean": 17.8636527
+ },
+ "yplus_distribution": {
+  "area_mean": 16.867597406764173,
+  "min": 1.0046124458312988,
+  "max": 1352.4132080078125,
+  "p05": 4.88759708404541,
+  "median": 8.937326431274414,
+  "p95": 38.90166091918945,
+  "share_below_5": 0.05140995770734495,
+  "share_5_to_30": 0.8809641789818342,
+  "share_30_to_300": 0.06111347958939734,
+  "share_above_300": 0.006512383721423409,
+  "faces": 23974,
+  "area": 1.532488017481861
+ },
+ "pictures": [
+  "pressure.png",
+  "velocity_slice.png",
+  "streamlines.png",
+  "convergence.png"
+ ],
+ "left_out": [
+  "Surface roughness. The model's wall is smooth. A printed surface has layer lines; roughness moves the point where the boundary layer turns turbulent and can raise or lower drag.",
+  "Laminar to turbulent transition. The model treats the boundary layer as turbulent from the nose. Below a Reynolds number of a few hundred thousand the real one is laminar over much of a small part, and on rounded shapes that changes where the flow lets go of the surface, and the drag with it.",
+  "Unsteadiness. This is a steady, time-averaged solution. Vortex shedding, buffeting and fluctuating loads are not in it, and where the real wake is strongly unsteady the average itself is less accurate.",
+  "Anything not in the STL: mounts, wires, gaps, a spinning wheel or propeller, flexing of the part.",
+  "Compressibility (fine below Mach 0.3), heat, and wind that is gusty or not straight."
+ ],
+ "expected_error": "The error to expect. Where the flow lets go of the body at sharp edges (a box, a blunt back), a run of this kind is typically within about 10 to 20 percent of a measured drag coefficient. Where it lets go of a smooth or sloped surface (a rounded tail, a sloped rear window, a body at an angle), the model can keep the flow attached when the real flow separates, or the reverse, and the drag can then be off by half with nothing in the run to show it. On the one measured body this tool was checked on, the Ahmed car body, it read 3 to 14 percent high with a 25 degree rear slope and 12 to 23 percent high with a 35 degree one, and did not show the drop in drag between the two; with the first cell further from the wall (y-plus 60) it read 50 percent high at 35 degrees (examples/flow-ahmed-body in the repository). A difference between two variants of one shape, run with the same settings, is more trustworthy than either absolute value, as long as the flow is of the same kind in both. A second mesh level shows how far the number moves.",
+ "warnings": []
+}

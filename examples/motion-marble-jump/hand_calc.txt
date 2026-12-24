@@ -1,0 +1,31 @@
+rolling 120 mm from rest on a flat lane: 540 mm/s at the lip
+  centre crosses the rim plane at x = 43.4 mm, 0.079 s after leaving the lip
+  the opening runs 25 to 65 mm; air past the near edge 7.4 mm, room before the far edge 13.6 mm
+lip speeds that go in cleanly: 408 to 746 mm/s
+  = a roll from rest of 68 to 229 mm on a flat lane
+  = a push at the top (120 mm roll) of up to 514 mm/s
+other cases, all rolling 120 mm from rest:
+  sliding without friction                          639 mm/s  crosses at  50.1  near  11.6  far   6.9
+  hollow ball (not a glass marble)                  495 mm/s  crosses at  40.2  near   5.1  far  16.8
+  in a 90 degree V groove                           477 mm/s  crosses at  38.9  near   4.1  far  18.1
+  on two rails 10 mm apart                          497 mm/s  crosses at  40.3  near   5.2  far  16.7
+  on two rails 12 mm apart                          462 mm/s  crosses at  37.9  near   3.3  far  19.1
+  on two rails 14 mm apart                          389 mm/s  crosses at  32.5  near  -1.2  far  24.5
+  released against a stop at the top (112 mm roll)  522 mm/s  crosses at  42.1  near   6.5  far  14.9
+  3 % slower (rolling drag)                         524 mm/s  crosses at  42.2  near   6.6  far  14.8
+how low the rim has to be (120 mm roll from rest):
+  rim 10 mm below the lip: crosses at  28.8, near  -5.2, far  28.2
+  rim 15 mm below the lip: crosses at  33.0, near  -1.8, far  24.0
+  rim 20 mm below the lip: crosses at  36.7, near   1.4, far  20.3
+  rim 25 mm below the lip: crosses at  40.2, near   4.4, far  16.8
+  rim 30 mm below the lip: crosses at  43.4, near   7.4, far  13.6
+  rim 40 mm below the lip: crosses at  49.2, near  12.9, far   7.8
+  rim 50 mm below the lip: crosses at  54.3, near  17.9, far   2.7
+  rim 60 mm below the lip: crosses at  59.1, near  22.7, far  -2.1
+ramp angle (120 mm roll from rest, rim 30 mm below):
+   8 degrees:  484 mm/s, crosses at  40.1, near   5.0, far  16.9
+   9 degrees:  513 mm/s, crosses at  41.8, near   6.3, far  15.2
+  10 degrees:  540 mm/s, crosses at  43.4, near   7.4, far  13.6
+  11 degrees:  566 mm/s, crosses at  44.7, near   8.2, far  12.3
+  12 degrees:  591 mm/s, crosses at  45.7, near   8.9, far  11.3
+  15 degrees:  660 mm/s, crosses at  48.0, near  10.0, far   9.0

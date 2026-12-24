@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: check-a-twist-lock-before-printing
+expected_outcome: |
+  The agent checks the motion through its whole travel, the entry and the turn, by sweeping the lid step by step and measuring overlap and clearance (or lays out exactly that check and asks for the files); repeats it with an allowance for the printer laying plastic wide (about a tenth of a millimetre per face) and reports where it first touches; says the check is geometry only, with rigid parts and no forces, so an intended detent would read as overlap; and reports the result as clearances and overlaps at named steps, not as 'it works'.

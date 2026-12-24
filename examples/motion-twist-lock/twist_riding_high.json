@@ -1,0 +1,15 @@
+{
+  "parts": [
+    {"name": "body", "file": "body.stl", "color": "8FA9BF"},
+    {"name": "lid", "file": "lid.stl", "color": "E3A85B"},
+    {"name": "lugs", "file": "lugs.stl", "color": "D9443F"}
+  ],
+  "drawn": "end",
+  "moving": ["lid", "lugs"],
+  "ignore": [["lid", "lugs"]],
+  "motion": [
+    {"translate": [0, 0, -11.8], "steps": 12, "label": "down until the grown lid meets the grown rim"},
+    {"rotate": {"axis": [0, 0, 1], "through": [0, 0, 0], "degrees": -60}, "steps": 30, "label": "turn, riding 0.2 mm high"},
+    {"translate": [0, 0, -0.2], "steps": 1, "label": "the last 0.2 mm to the drawn seat"}
+  ]
+}

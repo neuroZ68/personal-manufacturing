@@ -1,0 +1,41 @@
+# One environment for the analysis tools of the Personal Manufacturing skill:
+# fea_mesh.py and fea_run.py (stress analysis), and the programs the motion and
+# rendering steps use. Everything installs in the home folder; nothing needs
+# administrator rights.
+#
+#   mamba env create -f analysis-environment.yml      (or: conda env create -f ...)
+#   conda run -n pm-analysis python fea_run.py --selftest
+#
+# analysis_env.py, beside this file, says what is already installed.
+#
+# Proved on macOS arm64 (Apple M4) in December 2026 with: Python 3.12.16,
+# CalculiX 2.24, Gmsh 5.0.0, pytetwild 0.4.2, numpy 2.5, scipy 1.18,
+# PyVista 0.49 on VTK 9.7, meshio 5.3, manifold3d 4.0, MuJoCo 3.17.
+# Not tried on Linux. Two things to know there:
+#   - The gmsh wheel from pip links X11 and OpenGL libraries (libGLU, libXcursor,
+#     libXft, libXinerama). On a machine without a desktop either install those,
+#     or take the line "gmsh" out of the pip section and add "python-gmsh" to the
+#     conda list above it.
+#   - PyVista draws without a display through EGL; it needs libEGL and libOpenGL.
+#
+# Python stays at 3.12 because that is what was proved; the tools themselves
+# are written for 3.9 and later.
+name: pm-analysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - calculix          # the solver, installed as "ccx"
+  - numpy
+  - scipy
+  - pyvista           # pictures without a window; brings pillow and matplotlib
+  - vtk
+  - meshio
+  - trimesh
+  - mujoco
+  - ffmpeg
+  - pip
+  - pip:
+      - gmsh          # STEP meshing, second-order tetrahedra
+      - pytetwild     # STL meshing (fTetWild)
+      - manifold3d    # solid modelling in code

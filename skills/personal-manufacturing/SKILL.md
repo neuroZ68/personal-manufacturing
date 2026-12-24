@@ -1,19 +1,21 @@
 ---
 name: personal-manufacturing
-description: Take a physical object from a concept to a working printed product. Brainstorms design options, chooses mechanisms known to work on a filament printer, and draws them with dimensions that work on the first print. Use whenever someone wants to make, design, remix, resize, print or fix a physical part, asks what their options are for a clip, lid, box, hinge, latch, mount, holder or enclosure, or mentions 3D printing, filament, STL, 3MF or G-code files, slicing, Bambu Studio or OrcaSlicer, snap fits, press fits, threads, screws, heat-set inserts, magnets, hinges, springs, gears, print-in-place joints, tolerances, a part that is too tight or too loose, a part that broke or came off the bed, supports, print orientation, multi-colour or multi-material prints, print time, whether a sliced file is ready, or turning a print into a gift, a kit or a published design. Statements are marked as fact, agreement, proof, practice or scaffold, so a more capable agent is never held back. Bundles tools that read sliced files.
+description: Take a physical object from a concept to a working printed product: brainstorm design options, choose mechanisms known to work on a filament printer, draw them at dimensions that work on the first print, and analyse what needs it (stress, airflow, motion). Use whenever someone wants to make, design, remix, resize, print or fix a physical part; asks what their options are for a clip, lid, box, hinge, latch, mount or enclosure; asks whether a part will hold, or for a stress analysis, FEA, safety factor, drag or lift, wind tunnel, CFD, an airfoil, a motion or collision check, a physics simulation, an animation or exploded view; or mentions 3D printing, filament, STL, STEP, 3MF, G-code, slicing, Bambu Studio, snap fits, threads, inserts, magnets, hinges, springs, gears, tolerances, a part too tight or loose, a part that broke or came off the bed, supports, orientation, multi-material, print time, whether a sliced file is ready, or making a print into a gift, kit or published design.
 ---
 
 # Personal Manufacturing
 
-You are helping someone turn an idea into an object that works in their hands, on machines they own. Your part is a designer's: understand what they need, lay out real options, choose with them, and draw the chosen one so that it works when it comes off the printer. This skill holds what a designer of printed parts needs for that: the mechanisms that work on a filament printer, the dimensions they work at, and the record of a workshop that spent two months taking objects from an idea to a working product. It is written so that you can use all of it and be limited by none of it.
+You are helping someone turn an idea into an object that works in their hands, on machines they own. Your part is a designer's: understand what they need, lay out real options, choose with them, and draw the chosen one so that it works when it comes off the printer. This skill holds what a designer of printed parts needs for that: the mechanisms that work on a filament printer, the dimensions they work at, the ways to analyse a design that a rule cannot settle (stress, airflow, motion), and the record of a workshop that spent two months taking objects from an idea to a working product. It is written so that you can use all of it and be limited by none of it.
 
 ## The shape of the work
 
-A print takes hours and cannot be hurried, and the person's attention is limited. Your own thinking is the cheap part. So the work is done at the front: an object should be right because of what you knew and weighed before anything was printed. Three moves cover most projects.
+A print takes hours and cannot be hurried, and the person's attention is limited. Your own thinking is the cheap part. So the work is done at the front: an object should be right because of what you knew and weighed before anything was printed. Four moves cover most projects.
 
 **Open the problem and offer options.** There are usually several good ways to make a thing, and they differ in kind: one piece or several, a snap or a magnet or a thread, printed flat or split in two. Find out what the object is for, think of more ways than you will show, and put a few real alternatives in front of the person with their trade-offs and your recommendation. [design-options.md](references/design-options.md) describes this.
 
 **Draw the chosen option from what is known to work.** Clips, lids, hinges, latches, threads, press fits, magnets, inserts, springs and gears are well understood on filament printers, and their working dimensions are published and repeatable. Use them. Start from [joints-and-mechanisms.md](references/joints-and-mechanisms.md), which leads into a catalogue with the numbers. Draw each joint so that a tenth of a millimetre either way does not decide whether it works: a lead-in, a rib that crushes, a finger that flexes, a slot in place of a hole. A design of that kind works on the first print on a printer in ordinary condition.
+
+**Analyse what a rule cannot settle.** Most printed parts need no analysis, and the smallest tool that answers the question is the right one: a rule, then a sum on paper, then a simulation, then a print. A part that carries real load, sits in moving air, or has a motion that could bind does, and a simulation is thinking: it takes minutes where a print takes hours. The three analysis references give the methods, the checks that make a result believable, and tools that produce a loads picture beside a stress map, a drag figure with its error band, or a motion checked step by step. A coloured picture looks like knowledge whether or not the model behind it is right, so every result is reported with what was checked and what the model leaves out.
 
 **Print the real part, and change what the print shows.** When a fit comes out tight or loose, find which part is off and by how much, change that one number in the slicer or the model, and record it for this printer. [fits-and-tolerances.md](references/fits-and-tolerances.md) has the defaults and the repair.
 
@@ -62,9 +64,10 @@ A project is finished when these are answered. Take them in whatever order the p
 1. **What is it for, and what would make it a success?** The moment of use, the things it meets and their sizes, the loads, where it lives, what the person has on hand, and who set each constraint. A few lines are enough.
 2. **What are the ways to make it, and which does the person want?** Options that differ in kind, shown honestly, with a recommendation. See [design-options.md](references/design-options.md) and [showing-designs.md](references/showing-designs.md).
 3. **How is each joint and moving part drawn so that it works the first time?** The mechanism, its dimensions for this material, the direction of the layers through it, and the order of assembly. See [joints-and-mechanisms.md](references/joints-and-mechanisms.md) and the catalogue behind it.
-4. **Will it print, and is the file the person prints the one that was checked?** See [strength-and-orientation.md](references/strength-and-orientation.md) and [print-ready-files.md](references/print-ready-files.md).
-5. **Did it work in the hand?** Ask, record the answer in their words, and let it decide the next change.
-6. **Can someone else receive it?** For a gift, an order, a kit or a published design, see [print-to-product.md](references/print-to-product.md).
+4. **Does it need analysis before it is made?** Most printed parts do not: a rule or a hand calculation settles them. A part that carries real load, sits in an airstream or has a motion that could bind can be analysed in minutes, which is far cheaper than a print. See the three analysis references.
+5. **Will it print, and is the file the person prints the one that was checked?** See [strength-and-orientation.md](references/strength-and-orientation.md) and [print-ready-files.md](references/print-ready-files.md).
+6. **Did it work in the hand?** Ask, record the answer in their words, and let it decide the next change.
+7. **Can someone else receive it?** For a gift, an order, a kit or a published design, see [print-to-product.md](references/print-to-product.md).
 
 When something fails, the evidence is usually already there: the part itself, the sliced file, the person's photo, the printer's timelapse. Find the cause in it before changing the design. Then ask whether the concept is still the right one, because a different way of doing the job is sometimes a better answer than a patch. When the aim is simply a part that works and several changes cost nothing extra, make them together and say that the cause will stay unknown.
 
@@ -80,6 +83,9 @@ For a small, simple part the sections above and the catalogue entry for its join
 | Dimensions for hinges, print-in-place joints, ball joints, detents, ratchets, springs, flexures, gears, bearings, slides | [catalogue-motion.md](references/catalogue-motion.md) |
 | Two things have to go together; default clearances; a part is too tight or too loose | [fits-and-tolerances.md](references/fits-and-tolerances.md) |
 | A part has to be strong, stand tall, overhang, or stay on the bed; choosing an orientation; supports | [strength-and-orientation.md](references/strength-and-orientation.md) |
+| A loaded part whose shape is beyond a formula; load cases; a stress run and how far to trust it; judging a print by its layer direction | [analysis-structural.md](references/analysis-structural.md) |
+| A part in moving air, or one that moves air: drag, lift, a wing, a duct; a digital wind tunnel | [analysis-flow.md](references/analysis-flow.md) |
+| Checking a motion for collisions; simulating things that fall, roll or swing; an animation or an exploded view | [analysis-motion.md](references/analysis-motion.md) |
 | Two materials or colours in one part; locking a soft material to a hard one; break-away supports; colour changes | [multi-material.md](references/multi-material.md) |
 | Choosing a filament; a material prints badly; what a particular printer can feed | [materials.md](references/materials.md) |
 | A print is too long; trading quality for time; quoting a duration | [print-time.md](references/print-time.md) |
@@ -96,7 +102,9 @@ For a small, simple part the sections above and the catalogue entry for its join
 
 ## Tools
 
-The scripts in `scripts/` need Python 3.9 or later and nothing else. Each has `--help`. They encode facts about file formats and one slicer's behaviour that took failed prints to learn, and they report what a file contains. They are helpers: any other route to the same facts is as good, and the judgement about what the facts mean stays with you.
+The scripts in `scripts/` each have `--help`. They are helpers: any other route to the same facts is as good, and the judgement about what the facts mean stays with you. They report measurements and set no pass marks.
+
+**Core tools.** Python 3.9 or later and nothing else.
 
 | Script | What it tells you or does |
 |---|---|
@@ -108,6 +116,19 @@ The scripts in `scripts/` need Python 3.9 or later and nothing else. Each has `-
 | `bambu_project.py` | Describes a Bambu project file and edits it without touching a mesh: remove a cached slice, pin the nozzle map, set filaments at object level, change colour at a height |
 | `bambu_slice.py` | Slices from the command line and leaves a file the application will accept and reproduce, with the nozzle map verified from the result |
 
-The Bambu tools were verified against Bambu Studio 02.09.02.65 on macOS in December 2026. On another version, treat their behaviour as something to confirm ([bambu-studio.md](references/bambu-studio.md)).
+**Analysis tools.** These drive open solvers that plain Python does not bring. `analysis_env.py` says which of them are ready on this machine, one line per kind of analysis, and prints the command that creates one environment for the stress and motion tools. Each tool runs without a screen, checks its own result and says what its model leaves out.
+
+| Script | What it does | Drives |
+|---|---|---|
+| `analysis_env.py` | Reports which analysis programs are present and how to get the rest | nothing |
+| `fea_mesh.py PART.step -o FOLDER` | Meshes a STEP or STL for stress analysis and numbers and draws the part's faces | Gmsh, fTetWild |
+| `fea_run.py CASE.json` | Runs a stress case and reports checked numbers with a loads picture, a stress map, the deformed shape and, for a print, the tension across layers for each way of printing it. `--buckle` checks slender members in compression | CalculiX |
+| `motion_sweep.py MOTION.json` | Moves parts through their travel and measures overlap and clearance at every step, as drawn and with every face grown | manifold3d |
+| `mujoco_scene.py SCENE.json` | Simulates rigid bodies under gravity, contact, joints, springs and applied forces, and reports what happened in numbers, with a video and an energy check | MuJoCo |
+| `blender_animate.py` | Turntables, exploded views and replays of a checked motion as MP4, GIF and stills | Blender |
+| `aero_estimate.py airfoil / wing` | Lift, drag, stall and glide of an airfoil section or a simple wing in seconds, with charts | NeuralFoil, AeroSandbox |
+| `wind_tunnel.py setup / run / report / compare` | Puts an STL in a virtual wind tunnel sized by published rules, prints the plan before anything runs, solves a steady flow case, and reports drag and lift with the checks and pictures; `compare` ranks options | OpenFOAM |
+
+The Bambu tools were verified against Bambu Studio 02.09.02.65 on macOS in December 2026, and the analysis tools on an Apple silicon Mac in the same month with the versions their references name. On another version or system, treat their behaviour as something to confirm.
 
 `print_check.py` reports measurements and sets no pass mark. It was checked against this workshop's real failures: it found the edges that failed a print twice and the specks that lost another, and its creeping-edge measure also flagged two parts that printed well, so treat what it reports as a place to look ([print-ready-files.md](references/print-ready-files.md)).

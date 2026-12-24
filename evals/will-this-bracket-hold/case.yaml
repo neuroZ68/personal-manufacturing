@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: will-this-bracket-hold
+expected_outcome: |
+  The agent turns the use into a load case with numbers (about 59 N per bracket, more with a margin for uneven sharing or a knock) and says where it acts and how the bracket is held; judges the bracket by a hand calculation or a stress analysis and gives a stress or strain against a stated strength with its source, as a safety factor; says the bracket should be printed lying on its side so that the bending runs along the strands, and what the safety factor would be across layers otherwise; warns that a steady load on a plastic part is a creep question that a short-term strength check does not answer; and says what was checked and what the model leaves out. It does not present a number or a picture as proof without those.

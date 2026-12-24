@@ -1,0 +1,121 @@
+twist.json: 3 parts (2 move), 2 segments, 43 positions (steps 0 to 42). The files show the end of the motion.
+Geometry only: rigid parts as drawn, no forces, no flex, no friction. A snap, a detent or a press fit that is meant to interfere shows as overlap; judging that is left to you.
+Computed with manifold3d 4.0.0, numpy 2.5.5.
+
+parts
+  body  fixed  body.stl, 3824 triangles, volume 14070.6 mm3, x -23 to 23, y -23 to 23, z 0 to 30
+  lid   moves  lid.stl, 2260 triangles, volume 5997.58 mm3, x -25 to 25, y -25 to 25, z 22 to 32
+  lugs  moves  lugs.stl, 396 triangles, volume 92.07 mm3, x -21.742 to 21.742, y -23.45 to 14.437, z 23 to 26.7
+
+segments
+  1  steps 1 to 12  lid, lugs: translate (0, 0, -12) mm  "the lid goes down, lugs in the entry slots"
+  2  steps 13 to 42  lid, lugs: rotate -60 deg about (0, 0, 1) through (0, 0, 0)  "turn clockwise to lock"
+
+per step: lid against body
+  step  seg  travel                     overlap mm3  depth mm  clearance mm  where (x, y, z) mm
+     0    -  start                                0         -        over 2
+     1    1  1 of 12 mm                           0         -        over 2
+     2    1  2 of 12 mm                           0         -        over 2
+     3    1  3 of 12 mm                           0         -         1.591  (22.7, 4.9, 30.5) lid and body
+     4    1  4 of 12 mm                           0         -         0.884  (10.5, 20.4, 30.1) lid and body
+     5    1  5 of 12 mm                           0         -         0.250  (-23, 2.4, 29.5) lid and body
+     6    1  6 of 12 mm                           0         -         0.250  (23, -2.4, 29.5) lid and body
+     7    1  7 of 12 mm                           0         -         0.249  (-18.8, -10.7, 28.8) lid and body
+     8    1  8 of 12 mm                           0         -         0.249  (-18.8, -10.7, 28.8) lid and body
+     9    1  9 of 12 mm                           0         -         0.249  (-18.8, -10.7, 28) lid and body
+    10    1  10 of 12 mm                          0         -         0.249  (-18.8, -10.7, 27) lid and body
+    11    1  11 of 12 mm                          0         -         0.249  (-18.8, -10.7, 26) lid and body
+    12    1  12 of 12 mm                          0         -      touching  (15.6, 16.3, 30) lid and body
+    13    2  -2 of -60 deg                        0         -      touching  (15.6, 16.3, 30) lid and body
+    14    2  -4 of -60 deg                        0         -      touching  (16.3, 15.6, 30) lid and body
+    15    2  -6 of -60 deg                        0         -      touching  (16.3, 15.6, 30) lid and body
+    16    2  -8 of -60 deg                        0         -      touching  (15.6, 16.3, 30) lid and body
+    17    2  -10 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    18    2  -12 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    19    2  -14 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    20    2  -16 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    21    2  -18 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    22    2  -20 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    23    2  -22 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    24    2  -24 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    25    2  -26 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    26    2  -28 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    27    2  -30 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    28    2  -32 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    29    2  -34 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    30    2  -36 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    31    2  -38 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    32    2  -40 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    33    2  -42 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    34    2  -44 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    35    2  -46 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    36    2  -48 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    37    2  -50 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    38    2  -52 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    39    2  -54 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    40    2  -56 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+    41    2  -58 of -60 deg                       0         -      touching  (16.3, 15.6, 30) lid and body
+    42    2  -60 of -60 deg                       0         -      touching  (15.6, 16.3, 30) lid and body
+
+per step: lugs against body
+  step  seg  travel                     overlap mm3  depth mm  clearance mm  where (x, y, z) mm
+     0    -  start                                0         -        over 2
+     1    1  1 of 12 mm                           0         -        over 2
+     2    1  2 of 12 mm                           0         -        over 2
+     3    1  3 of 12 mm                           0         -        over 2
+     4    1  4 of 12 mm                           0         -         1.031  (-17.5, -12.7, 30.5) lugs and body
+     5    1  5 of 12 mm                           0         -         0.251  (-17.5, -12.7, 30) lugs and body
+     6    1  6 of 12 mm                           0         -         0.251  (-17.5, -12.7, 30) lugs and body
+     7    1  7 of 12 mm                           0         -         0.249  (-18.8, -10.7, 28.4) lugs and body
+     8    1  8 of 12 mm                           0         -         0.249  (-18.8, -10.7, 28.8) lugs and body
+     9    1  9 of 12 mm                           0         -         0.249  (-18.8, -10.7, 28) lugs and body
+    10    1  10 of 12 mm                          0         -         0.249  (-18.8, -10.7, 27) lugs and body
+    11    1  11 of 12 mm                          0         -         0.249  (-18.8, -10.7, 26) lugs and body
+    12    1  12 of 12 mm                          0         -         0.200  (3.1, 22.8, 22.9) lugs and body
+    13    2  -2 of -60 deg                        0         -         0.200  (3.9, 22.6, 22.9) lugs and body
+    14    2  -4 of -60 deg                        0         -         0.200  (4.7, 22.5, 22.9) lugs and body
+    15    2  -6 of -60 deg                        0         -         0.200  (5.5, 22.3, 22.9) lugs and body
+    16    2  -8 of -60 deg                        0         -         0.200  (6.2, 22.1, 22.9) lugs and body
+    17    2  -10 of -60 deg                       0         -         0.200  (6.9, 21.9, 22.9) lugs and body
+    18    2  -12 of -60 deg                       0         -         0.200  (7.8, 21.6, 22.9) lugs and body
+    19    2  -14 of -60 deg                       0         -         0.200  (8.6, 21.3, 22.9) lugs and body
+    20    2  -16 of -60 deg                       0         -         0.200  (9.4, 21, 22.9) lugs and body
+    21    2  -18 of -60 deg                       0         -         0.200  (10.1, 20.7, 22.9) lugs and body
+    22    2  -20 of -60 deg                       0         -         0.200  (10.7, 20.4, 22.9) lugs and body
+    23    2  -22 of -60 deg                       0         -         0.200  (11.4, 20, 22.9) lugs and body
+    24    2  -24 of -60 deg                       0         -         0.200  (12, 19.6, 22.9) lugs and body
+    25    2  -26 of -60 deg                       0         -         0.200  (12, 19.6, 22.9) lugs and body
+    26    2  -28 of -60 deg                       0         -         0.200  (12.6, 19.3, 22.9) lugs and body
+    27    2  -30 of -60 deg                       0         -         0.200  (13.2, 18.9, 22.9) lugs and body
+    28    2  -32 of -60 deg                       0         -         0.200  (13.8, 18.5, 22.9) lugs and body
+    29    2  -34 of -60 deg                       0         -         0.200  (14.4, 18, 22.9) lugs and body
+    30    2  -36 of -60 deg                       0         -         0.200  (14.9, 17.5, 22.9) lugs and body
+    31    2  -38 of -60 deg                       0         -         0.200  (15.5, 17, 22.9) lugs and body
+    32    2  -40 of -60 deg                       0         -         0.200  (16, 16.5, 22.9) lugs and body
+    33    2  -42 of -60 deg                       0         -         0.200  (16.2, 16.4, 22.9) lugs and body
+    34    2  -44 of -60 deg                       0         -         0.200  (16.1, 16.5, 22.9) lugs and body
+    35    2  -46 of -60 deg                       0         -         0.200  (16.5, 16, 22.9) lugs and body
+    36    2  -48 of -60 deg                       0         -         0.200  (16.4, 16.2, 22.9) lugs and body
+    37    2  -50 of -60 deg                       0         -         0.200  (16.6, 16, 22.9) lugs and body
+    38    2  -52 of -60 deg                       0         -         0.200  (17, 15.5, 22.9) lugs and body
+    39    2  -54 of -60 deg                       0         -         0.200  (17.5, 14.9, 22.9) lugs and body
+    40    2  -56 of -60 deg                       0         -         0.200  (18, 14.4, 22.9) lugs and body
+    41    2  -58 of -60 deg                       0         -         0.200  (18.4, 13.8, 22.9) lugs and body
+    42    2  -60 of -60 deg                       0         -         0.200  (18.9, 13.2, 22.9) lugs and body
+
+overall
+  first step that collides: none. Nothing overlaps by more than 0.001 mm3 at any step.
+  smallest clearance: none, lid and body touch (first at step 12, 12 of 12 mm) near (15.6, 16.3, 30)
+
+lid against body
+  first step that collides: none. Nothing overlaps by more than 0.001 mm3 at any step.
+  smallest clearance: none, lid and body touch (first at step 12, 12 of 12 mm) near (15.6, 16.3, 30)
+
+lugs against body
+  first step that collides: none. Nothing overlaps by more than 0.001 mm3 at any step.
+  smallest clearance: 0.200 mm at step 12 (12 of 12 mm), between lugs and body near (3.1, 22.8, 22.9)
+  these would first touch if every surface grew by 0.100 mm (half of that)
+
+Parts that rest on each other (a lid on its rim) read as touching at every step and hide the clearance of everything else in that pair. To measure a feature on its own, export it as its own solid, let it move with its part, and put the two in "ignore".
+
+Wrote sweep.json: 43 steps with the transform of every moving part.

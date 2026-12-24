@@ -1,0 +1,24 @@
+{
+ "title": "Shelf clip pushed onto a 19 mm shelf",
+ "mesh": "work/mesh",
+ "material": {
+  "name": "PLA",
+  "E": 2680,
+  "poisson": 0.35,
+  "strength": 39,
+  "strength_is": "tensile strength along the strands, maker's sheet",
+  "strength_across_layers": 35,
+  "print_up": [0, 0, 1],
+  "design_strain_percent": 1.5,
+  "source": "Bambu PLA Basic technical data sheet: modulus 2680 MPa and tensile strength 39 MPa in the layer plane, 35 MPa across layers. Poisson ratio assumed. Design strain from the skill's catalogue."
+ },
+ "hold": "3-2-1",
+ "loads": [
+  {"name": "upper arm",
+   "where": {"box": [[109.2, 136.9, -1], [112.3, 137.6, 23]], "facing": [0, -1, 0], "within_deg": 40},
+   "move": [null, 0.5, null], "at": [110.75, 137.0, 11.0]},
+  {"name": "lower arm",
+   "where": {"box": [[109.2, 118.4, -1], [112.3, 119.1, 23]], "facing": [0, 1, 0], "within_deg": 40},
+   "move": [null, -0.5, null], "at": [110.75, 119.0, 11.0]}
+ ]
+}

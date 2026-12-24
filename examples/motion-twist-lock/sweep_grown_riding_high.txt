@@ -1,0 +1,128 @@
+twist_riding_high.json: 3 parts (2 move), 3 segments, 44 positions (steps 0 to 43). The files show the end of the motion.
+Geometry only: rigid parts as drawn, no forces, no flex, no friction. A snap, a detent or a press fit that is meant to interfere shows as overlap; judging that is left to you.
+Every face of every part was moved outward by 0.1 mm before the sweep (sharp outside corners stay sharp, so their tips move farther).
+Computed with manifold3d 4.0.0, numpy 2.5.5.
+
+parts
+  body  fixed  body.stl, 3824 triangles, volume 14070.6 mm3 (15200.7 as swept), x -23.1 to 23.1, y -23.1 to 23.1, z -0.1 to 30.1
+  lid   moves  lid.stl, 2260 triangles, volume 5997.58 mm3 (6666.2 as swept), x -25.1 to 25.1, y -25.1 to 25.1, z 21.9 to 32.1
+  lugs  moves  lugs.stl, 396 triangles, volume 92.07 mm3 (113.378 as swept), x -21.873 to 21.873, y -23.55 to 14.578, z 22.9 to 26.885
+
+segments
+  1  steps 1 to 12  lid, lugs: translate (0, 0, -11.8) mm  "down until the grown lid meets the grown rim"
+  2  steps 13 to 42  lid, lugs: rotate -60 deg about (0, 0, 1) through (0, 0, 0)  "turn, riding 0.2 mm high"
+  3  steps 43 to 43  lid, lugs: translate (0, 0, -0.2) mm  "the last 0.2 mm to the drawn seat"
+
+per step: lid against body
+  step  seg  travel                     overlap mm3  depth mm  clearance mm  where (x, y, z) mm
+     0    -  start                                0         -        over 2
+     1    1  0.98 of 11.8 mm                      0         -        over 2
+     2    1  1.97 of 11.8 mm                      0         -        over 2
+     3    1  2.95 of 11.8 mm                      0         -         1.426  (22.7, 4.8, 30.5) lid and body
+     4    1  3.93 of 11.8 mm                      0         -         0.731  (22, -7.5, 29.9) lid and body
+     5    1  4.92 of 11.8 mm                      0         -         0.050  (23, -2.4, 29.6) lid and body
+     6    1  5.9 of 11.8 mm                       0         -         0.050  (6, 22.3, 28.5) lid and body
+     7    1  6.88 of 11.8 mm                      0         -         0.049  (-18.8, -10.7, 28.9) lid and body
+     8    1  7.87 of 11.8 mm                      0         -         0.049  (-18.8, -10.7, 28.8) lid and body
+     9    1  8.85 of 11.8 mm                      0         -         0.049  (-18.8, -10.7, 28.2) lid and body
+    10    1  9.83 of 11.8 mm                      0         -         0.049  (-18.8, -10.7, 27.2) lid and body
+    11    1  10.82 of 11.8 mm                     0         -         0.049  (-18.8, -10.7, 26.2) lid and body
+    12    1  11.8 of 11.8 mm                      0         -      touching  (15.6, 16.4, 30.1) lid and body
+    13    2  -2 of -60 deg                    0.167     0.045             -  (3.8, 22.1, 25.9) lid into body, 4 regions
+    14    2  -4 of -60 deg                    0.448     0.053             -  (4.2, 22, 25.9) lid into body, 4 regions
+    15    2  -6 of -60 deg                    0.728     0.053             -  (4.5, 21.9, 25.9) lid into body, 4 regions
+    16    2  -8 of -60 deg                    1.009     0.054             -  (4.9, 21.8, 25.9) lid into body, 4 regions
+    17    2  -10 of -60 deg                   1.289     0.055             -  (5.3, 21.7, 25.9) lid into body, 3 regions
+    18    2  -12 of -60 deg                   1.569     0.055             -  (5.7, 21.6, 25.9) lid into body, 4 regions
+    19    2  -14 of -60 deg                   1.850     0.055             -  (6.1, 21.4, 25.9) lid into body, 4 regions
+    20    2  -16 of -60 deg                   2.131     0.056             -  (6.5, 21.3, 25.9) lid into body, 3 regions
+    21    2  -18 of -60 deg                   2.315     0.055             -  (6.9, 21.1, 25.9) lid into body, 4 regions
+    22    2  -20 of -60 deg                   2.315     0.056             -  (7.7, 20.8, 25.9) lid into body, 3 regions
+    23    2  -22 of -60 deg                   2.315     0.055             -  (8.4, 20.6, 25.9) lid into body, 4 regions
+    24    2  -24 of -60 deg                   2.315     0.055             -  (9.1, 20.3, 25.9) lid into body, 4 regions
+    25    2  -26 of -60 deg                   2.315     0.055             -  (9.8, 19.9, 25.9) lid into body, 4 regions
+    26    2  -28 of -60 deg                   2.315     0.055             -  (10.5, 19.6, 25.9) lid into body, 4 regions
+    27    2  -30 of -60 deg                   2.315     0.056             -  (11.2, 19.2, 25.9) lid into body, 3 regions
+    28    2  -32 of -60 deg                   2.315     0.056             -  (11.8, 18.8, 25.9) lid into body, 3 regions
+    29    2  -34 of -60 deg                   2.315     0.056             -  (12.5, 18.4, 25.9) lid into body, 3 regions
+    30    2  -36 of -60 deg                   2.315     0.055             -  (-22, 2.4, 25.9) lid into body, 4 regions
+    31    2  -38 of -60 deg                   2.315     0.055             -  (13.7, 17.5, 25.9) lid into body, 4 regions
+    32    2  -40 of -60 deg                   2.315     0.055             -  (14.3, 17, 25.9) lid into body, 4 regions
+    33    2  -42 of -60 deg                   2.315     0.056             -  (6.9, -21.1, 25.9) lid into body, 3 regions
+    34    2  -44 of -60 deg                   2.315     0.056             -  (6.2, -21.3, 25.9) lid into body, 3 regions
+    35    2  -46 of -60 deg                   2.315     0.056             -  (5.5, -21.5, 25.9) lid into body, 4 regions
+    36    2  -48 of -60 deg                   2.315     0.055             -  (4.7, -21.7, 25.9) lid into body, 4 regions
+    37    2  -50 of -60 deg                   2.315     0.056             -  (3.9, -21.8, 25.9) lid into body, 4 regions
+    38    2  -52 of -60 deg                   2.315     0.055             -  (3.2, -21.9, 25.9) lid into body, 4 regions
+    39    2  -54 of -60 deg                   2.315     0.056             -  (2.4, -22, 25.9) lid into body, 4 regions
+    40    2  -56 of -60 deg                   2.315     0.056             -  (1.6, -22.1, 25.9) lid into body, 3 regions
+    41    2  -58 of -60 deg                   2.315     0.056             -  (0.8, -22.2, 25.9) lid into body, 4 regions
+    42    2  -60 of -60 deg                   2.315     0.056             -  (0, -22.3, 25.9) lid into body, 3 regions
+    43    3  0.2 of 0.2 mm                   67.406     0.182             -  (0, -0.2, 30) lid into body
+
+per step: lugs against body
+  step  seg  travel                     overlap mm3  depth mm  clearance mm  where (x, y, z) mm
+     0    -  start                                0         -        over 2
+     1    1  0.98 of 11.8 mm                      0         -        over 2
+     2    1  1.97 of 11.8 mm                      0         -        over 2
+     3    1  2.95 of 11.8 mm                      0         -         1.851  (-17.5, -12.7, 31) lugs and body
+     4    1  3.93 of 11.8 mm                      0         -         0.868  (-17.5, -12.7, 30.5) lugs and body
+     5    1  4.92 of 11.8 mm                      0         -         0.050  (-17.5, -12.7, 30) lugs and body
+     6    1  5.9 of 11.8 mm                       0         -         0.050  (-17.5, -12.7, 29) lugs and body
+     7    1  6.88 of 11.8 mm                      0         -         0.049  (-18.8, -10.7, 28.9) lugs and body
+     8    1  7.87 of 11.8 mm                      0         -         0.049  (-18.8, -10.7, 28.9) lugs and body
+     9    1  8.85 of 11.8 mm                      0         -         0.049  (-18.8, -10.7, 28.2) lugs and body
+    10    1  9.83 of 11.8 mm                      0         -         0.049  (-18.8, -10.7, 27.2) lugs and body
+    11    1  10.82 of 11.8 mm                     0         -         0.049  (-18.8, -10.7, 26.3) lugs and body
+    12    1  11.8 of 11.8 mm                      0         -         0.049  (-18.8, -10.7, 25.2) lugs and body
+    13    2  -2 of -60 deg                    0.134     0.042             -  (3.8, 22.1, 25.9) lugs into body, 3 regions
+    14    2  -4 of -60 deg                    0.370     0.046             -  (4.1, 22, 25.9) lugs into body, 3 regions
+    15    2  -6 of -60 deg                    0.607     0.047             -  (4.5, 21.9, 25.9) lugs into body, 3 regions
+    16    2  -8 of -60 deg                    0.844     0.047             -  (4.9, 21.8, 25.9) lugs into body, 3 regions
+    17    2  -10 of -60 deg                   1.081     0.047             -  (5.3, 21.7, 25.9) lugs into body, 3 regions
+    18    2  -12 of -60 deg                   1.317     0.047             -  (5.7, 21.6, 25.9) lugs into body, 3 regions
+    19    2  -14 of -60 deg                   1.554     0.047             -  (6.1, 21.4, 25.9) lugs into body, 3 regions
+    20    2  -16 of -60 deg                   1.791     0.048             -  (6.4, 21.3, 25.9) lugs into body, 3 regions
+    21    2  -18 of -60 deg                   1.942     0.048             -  (14.9, -16.5, 25.9) lugs into body, 3 regions
+    22    2  -20 of -60 deg                   1.942     0.048             -  (14.3, -17, 25.9) lugs into body, 3 regions
+    23    2  -22 of -60 deg                   1.942     0.048             -  (13.7, -17.5, 25.9) lugs into body, 3 regions
+    24    2  -24 of -60 deg                   1.942     0.048             -  (13.1, -18, 25.9) lugs into body, 3 regions
+    25    2  -26 of -60 deg                   1.942     0.048             -  (12.5, -18.4, 25.9) lugs into body, 3 regions
+    26    2  -28 of -60 deg                   1.942     0.048             -  (10.5, 19.6, 25.9) lugs into body, 3 regions
+    27    2  -30 of -60 deg                   1.942     0.048             -  (11.2, 19.2, 25.9) lugs into body, 3 regions
+    28    2  -32 of -60 deg                   1.942     0.048             -  (10.5, -19.6, 25.9) lugs into body, 3 regions
+    29    2  -34 of -60 deg                   1.942     0.048             -  (9.8, -19.9, 25.9) lugs into body, 3 regions
+    30    2  -36 of -60 deg                   1.942     0.048             -  (9.1, -20.3, 25.9) lugs into body, 3 regions
+    31    2  -38 of -60 deg                   1.942     0.048             -  (8.4, -20.6, 25.9) lugs into body, 3 regions
+    32    2  -40 of -60 deg                   1.942     0.048             -  (7.7, -20.8, 25.9) lugs into body, 3 regions
+    33    2  -42 of -60 deg                   1.942     0.048             -  (6.9, -21.1, 25.9) lugs into body, 3 regions
+    34    2  -44 of -60 deg                   1.942     0.048             -  (6.2, -21.3, 25.9) lugs into body, 3 regions
+    35    2  -46 of -60 deg                   1.942     0.048             -  (5.4, -21.5, 25.9) lugs into body, 3 regions
+    36    2  -48 of -60 deg                   1.942     0.048             -  (4.7, -21.7, 25.9) lugs into body, 3 regions
+    37    2  -50 of -60 deg                   1.942     0.048             -  (3.9, -21.8, 25.9) lugs into body, 3 regions
+    38    2  -52 of -60 deg                   1.942     0.048             -  (3.2, -21.9, 25.9) lugs into body, 3 regions
+    39    2  -54 of -60 deg                   1.942     0.048             -  (2.4, -22, 25.9) lugs into body, 3 regions
+    40    2  -56 of -60 deg                   1.942     0.048             -  (1.6, -22.1, 25.9) lugs into body, 3 regions
+    41    2  -58 of -60 deg                   1.942     0.048             -  (0.8, -22.2, 25.9) lugs into body, 3 regions
+    42    2  -60 of -60 deg                   1.942     0.048             -  (0, -22.3, 25.9) lugs into body, 3 regions
+    43    3  0.2 of 0.2 mm                        0         -      touching  (-3, -22.5, 22.9) lugs and body
+
+overall
+  first step that collides: step 13 (segment 2, -2 of -60 deg): lid into body, 0.167 mm3
+  steps that collide: 31 of 44
+  largest overlap: 67.406 mm3 at step 43 (0.2 of 0.2 mm), lid into body, about 0.182 mm deep, in one region; the largest region is 45.48 x 44.99 x 0.2 mm, centred at (0, -0.2, 30)
+  smallest clearance: none, lid and body touch (first at step 12, 11.8 of 11.8 mm) near (15.6, 16.4, 30.1)
+
+lid against body
+  first step that collides: step 13 (segment 2, -2 of -60 deg): lid into body, 0.167 mm3
+  steps that collide: 31 of 44
+  largest overlap: 67.406 mm3 at step 43 (0.2 of 0.2 mm), lid into body, about 0.182 mm deep, in one region; the largest region is 45.48 x 44.99 x 0.2 mm, centred at (0, -0.2, 30)
+  smallest clearance: none, lid and body touch (first at step 12, 11.8 of 11.8 mm) near (15.6, 16.4, 30.1)
+
+lugs against body
+  first step that collides: step 13 (segment 2, -2 of -60 deg): lugs into body, 0.134 mm3
+  steps that collide: 30 of 44
+  largest overlap: 1.942 mm3 at step 22 (-20 of -60 deg), lugs into body, about 0.048 mm deep, in 3 regions; the largest region is 5.83 x 5.21 x 1.51 mm, centred at (14.3, -17, 25.9)
+  smallest clearance: none, lugs and body touch (first at step 43, 0.2 of 0.2 mm) near (-3, -22.5, 22.9)
+
+Parts that rest on each other (a lid on its rim) read as touching at every step and hide the clearance of everything else in that pair. To measure a feature on its own, export it as its own solid, let it move with its part, and put the two in "ignore".

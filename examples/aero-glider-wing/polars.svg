@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1057" height="532" viewBox="0 0 1057 532" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">
+<rect width="1057" height="532" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#191919">Section polars: naca4412, naca4409, naca5505, flat9</text>
+<text x="20" y="45" fill="#666666">Reynolds number 54,800 (chord 100 mm at 8 m/s, air at 15 degrees C); NeuralFoil 0.3.3, natural transition, n_crit 9</text>
+<line x1="20.0" y1="60.0" x2="42.0" y2="60.0" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<text x="48.0" y="64.0" fill="#191919">naca4412</text>
+<line x1="210.0" y1="60.0" x2="232.0" y2="60.0" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<text x="238.0" y="64.0" fill="#191919">naca4409</text>
+<line x1="400.0" y1="60.0" x2="422.0" y2="60.0" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<text x="428.0" y="64.0" fill="#191919">naca5505</text>
+<line x1="590.0" y1="60.0" x2="612.0" y2="60.0" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<text x="618.0" y="64.0" fill="#191919">flat9</text>
+<g>
+<text x="62.0" y="100.0" font-size="13" font-weight="600" fill="#191919">Lift curve</text>
+<line x1="62.0" y1="112.0" x2="62.0" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="62.0" y="429.0" text-anchor="middle" fill="#666666">-5</text>
+<line x1="157.0" y1="112.0" x2="157.0" y2="412.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="157.0" y="429.0" text-anchor="middle" fill="#666666">0</text>
+<line x1="252.0" y1="112.0" x2="252.0" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="252.0" y="429.0" text-anchor="middle" fill="#666666">5</text>
+<line x1="347.0" y1="112.0" x2="347.0" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="347.0" y="429.0" text-anchor="middle" fill="#666666">10</text>
+<line x1="442.0" y1="112.0" x2="442.0" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="442.0" y="429.0" text-anchor="middle" fill="#666666">15</text>
+<line x1="62.0" y1="412.0" x2="442.0" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="54.0" y="416.0" text-anchor="end" fill="#666666">-0.5</text>
+<line x1="62.0" y1="337.0" x2="442.0" y2="337.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="54.0" y="341.0" text-anchor="end" fill="#666666">0</text>
+<line x1="62.0" y1="262.0" x2="442.0" y2="262.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="54.0" y="266.0" text-anchor="end" fill="#666666">0.5</text>
+<line x1="62.0" y1="187.0" x2="442.0" y2="187.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="54.0" y="191.0" text-anchor="end" fill="#666666">1.0</text>
+<line x1="62.0" y1="112.0" x2="442.0" y2="112.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="54.0" y="116.0" text-anchor="end" fill="#666666">1.5</text>
+<line x1="62.0" y1="412.0" x2="442.0" y2="412.0" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="62.0" y1="112.0" x2="62.0" y2="412.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="252.0" y="450.0" text-anchor="middle" fill="#666666">angle of attack, degrees</text>
+<text transform="translate(18.0 262.0) rotate(-90)" text-anchor="middle" fill="#666666">lift coefficient CL</text>
+<clipPath id="clip0"><rect x="61.0" y="111.0" width="382.0" height="302.0"/></clipPath>
+<g clip-path="url(#clip0)" fill="none" stroke="#257de0" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="81.0,383.9 100.0,371.5 119.0,352.9 138.0,328.0 157.0,303.8 176.0,283.9 195.0,266.9 214.0,251.3 233.0,237.3 252.0,223.9 271.0,209.9 290.0,191.8 309.0,165.3 328.0,144.2 347.0,136.0 366.0,132.2 385.0,127.3 404.0,123.9" stroke-width="2"/>
+<polyline points="404.0,123.9 423.0,134.5" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.75"/>
+<circle cx="404.0" cy="123.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g clip-path="url(#clip0)" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="81.0,382.5 100.0,359.3 119.0,344.8 138.0,328.5 157.0,307.9 176.0,281.1 195.0,259.3 214.0,242.0 233.0,224.4 252.0,207.1 271.0,185.5 290.0,163.8 309.0,157.0 328.0,153.0 347.0,140.9 366.0,135.0" stroke-width="2"/>
+<polyline points="366.0,135.0 385.0,143.7 404.0,184.8 423.0,196.1" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.75"/>
+<circle cx="366.0" cy="135.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g clip-path="url(#clip0)" fill="none" stroke="#00b894" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="81.0,384.1 100.0,374.4 119.0,325.8 138.0,305.5 157.0,288.0 176.0,273.8 195.0,260.8 214.0,247.2 233.0,226.9 252.0,199.1 271.0,174.1 290.0,151.1 309.0,146.1" stroke-width="2"/>
+<polyline points="309.0,146.1 328.0,155.9 347.0,178.4 366.0,184.2 385.0,181.0 404.0,177.4 423.0,174.4" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.75"/>
+<circle cx="100.0" cy="374.4" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="309.0" cy="146.1" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="328.0" cy="155.9" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="347.0" cy="178.4" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="366.0" cy="184.2" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="385.0" cy="181.0" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="404.0" cy="177.4" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="423.0" cy="174.4" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="309.0" cy="146.1" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g clip-path="url(#clip0)" fill="none" stroke="#f2a600" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="81.0,359.6 100.0,345.0 119.0,333.5 138.0,317.1 157.0,290.4 176.0,263.0 195.0,239.8 214.0,219.4 233.0,204.2 252.0,192.5 271.0,181.2 290.0,167.8 309.0,157.5 328.0,154.9" stroke-width="2"/>
+<polyline points="328.0,154.9 347.0,192.4 366.0,211.0 385.0,208.8 404.0,205.1 423.0,201.0" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.75"/>
+<circle cx="328.0" cy="154.9" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<line x1="429.0" y1="134.5" x2="448.0" y2="134.5" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="453.0" cy="134.5" r="3" fill="#257de0"/>
+<text x="460.0" y="138.5" fill="#191919">naca4412</text>
+<line x1="429.0" y1="196.1" x2="448.0" y2="196.1" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="453.0" cy="196.1" r="3" fill="#f47230"/>
+<text x="460.0" y="200.1" fill="#191919">naca4409</text>
+<line x1="429.0" y1="174.4" x2="448.0" y2="174.4" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="453.0" cy="174.4" r="3" fill="#00b894"/>
+<text x="460.0" y="178.4" fill="#191919">naca5505</text>
+<line x1="429.0" y1="201.0" x2="448.0" y2="211.1" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="453.0" cy="211.1" r="3" fill="#f2a600"/>
+<text x="460.0" y="215.1" fill="#191919">flat9</text>
+</g>
+<g>
+<text x="590.8" y="100.0" font-size="13" font-weight="600" fill="#191919">Polar</text>
+<line x1="590.8" y1="112.0" x2="590.8" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="590.8" y="429.0" text-anchor="middle" fill="#666666">0</text>
+<line x1="654.1" y1="112.0" x2="654.1" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="654.1" y="429.0" text-anchor="middle" fill="#666666">0.02</text>
+<line x1="717.5" y1="112.0" x2="717.5" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="717.5" y="429.0" text-anchor="middle" fill="#666666">0.04</text>
+<line x1="780.8" y1="112.0" x2="780.8" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="780.8" y="429.0" text-anchor="middle" fill="#666666">0.06</text>
+<line x1="844.1" y1="112.0" x2="844.1" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="844.1" y="429.0" text-anchor="middle" fill="#666666">0.08</text>
+<line x1="907.5" y1="112.0" x2="907.5" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="907.5" y="429.0" text-anchor="middle" fill="#666666">0.10</text>
+<line x1="970.8" y1="112.0" x2="970.8" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="970.8" y="429.0" text-anchor="middle" fill="#666666">0.12</text>
+<line x1="590.8" y1="412.0" x2="970.8" y2="412.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="582.8" y="416.0" text-anchor="end" fill="#666666">-0.5</text>
+<line x1="590.8" y1="337.0" x2="970.8" y2="337.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="582.8" y="341.0" text-anchor="end" fill="#666666">0</text>
+<line x1="590.8" y1="262.0" x2="970.8" y2="262.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="582.8" y="266.0" text-anchor="end" fill="#666666">0.5</text>
+<line x1="590.8" y1="187.0" x2="970.8" y2="187.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="582.8" y="191.0" text-anchor="end" fill="#666666">1.0</text>
+<line x1="590.8" y1="112.0" x2="970.8" y2="112.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="582.8" y="116.0" text-anchor="end" fill="#666666">1.5</text>
+<line x1="590.8" y1="412.0" x2="970.8" y2="412.0" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="590.8" y1="112.0" x2="590.8" y2="412.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="780.8" y="450.0" text-anchor="middle" fill="#666666">drag coefficient CD</text>
+<text transform="translate(546.8 262.0) rotate(-90)" text-anchor="middle" fill="#666666">lift coefficient CL</text>
+<clipPath id="clip1"><rect x="589.8" y="111.0" width="382.0" height="302.0"/></clipPath>
+<g clip-path="url(#clip1)" fill="none" stroke="#257de0" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="719.3,383.9 700.2,371.5 693.8,352.9 688.7,328.0 691.9,303.8 701.3,283.9 709.5,266.9 719.3,251.3 731.2,237.3 744.1,223.9 755.3,209.9 755.6,191.8 733.1,165.3 713.4,144.2 713.6,136.0 732.6,132.2 761.8,127.3 800.7,123.9" stroke-width="2"/>
+<polyline points="800.7,123.9 867.0,134.5" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.75"/>
+<circle cx="800.7" cy="123.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g clip-path="url(#clip1)" fill="none" stroke="#f47230" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="757.8,382.5 700.4,359.3 682.1,344.8 672.7,328.5 673.0,307.9 683.3,281.1 692.0,259.3 698.7,242.0 706.5,224.4 714.1,207.1 708.2,185.5 689.4,163.8 684.0,157.0 713.8,153.0 750.2,140.9 795.9,135.0" stroke-width="2"/>
+<polyline points="795.9,135.0 855.3,143.7 1013.5,184.8 1154.2,196.1" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.75"/>
+<circle cx="795.9" cy="135.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g clip-path="url(#clip1)" fill="none" stroke="#00b894" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="816.3,384.1 768.1,374.4 700.4,325.8 674.7,305.5 663.0,288.0 670.4,273.8 680.1,260.8 693.5,247.2 711.2,226.9 699.7,199.1 700.4,174.1 749.6,151.1 815.4,146.1" stroke-width="2"/>
+<polyline points="815.4,146.1 886.0,155.9 990.8,178.4 1075.0,184.2 1121.5,181.0 1164.6,177.4 1207.3,174.4" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.75"/>
+<circle cx="768.1" cy="374.4" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="815.4" cy="146.1" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="886.0" cy="155.9" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="990.8" cy="178.4" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="1075.0" cy="184.2" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="1121.5" cy="181.0" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="1164.6" cy="177.4" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="1207.3" cy="174.4" r="3.5" fill="#ffffff" stroke-width="1.5"/>
+<circle cx="815.4" cy="146.1" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<g clip-path="url(#clip1)" fill="none" stroke="#f2a600" stroke-linejoin="round" stroke-linecap="round">
+<polyline points="664.8,359.6 648.6,345.0 654.1,333.5 661.0,317.1 669.4,290.4 676.0,263.0 676.2,239.8 672.3,219.4 668.5,204.2 670.0,192.5 685.2,181.2 709.1,167.8 742.3,157.5 794.2,154.9" stroke-width="2"/>
+<polyline points="794.2,154.9 936.0,192.4 1078.3,211.0 1133.6,208.8 1176.9,205.1 1216.6,201.0" stroke-width="1.5" stroke-dasharray="2 5" opacity="0.75"/>
+<circle cx="794.2" cy="154.9" r="4.5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<line x1="873.0" y1="134.5" x2="976.8" y2="134.5" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="981.8" cy="134.5" r="3" fill="#257de0"/>
+<text x="988.8" y="138.5" fill="#191919">naca4412</text>
+<circle cx="981.8" cy="173.7" r="3" fill="#f47230"/>
+<text x="988.8" y="177.7" fill="#191919">naca4409</text>
+<line x1="976.8" y1="174.1" x2="976.8" y2="188.7" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="981.8" cy="188.7" r="3" fill="#00b894"/>
+<text x="988.8" y="192.7" fill="#191919">naca5505</text>
+<line x1="976.8" y1="196.9" x2="976.8" y2="203.7" stroke="#c2c2c2" stroke-width="1"/>
+<circle cx="981.8" cy="203.7" r="3" fill="#f2a600"/>
+<text x="988.8" y="207.7" fill="#191919">flat9</text>
+</g>
+<text x="20" y="474.0" fill="#666666">Solid line: up to maximum lift (dot). Dotted: past maximum lift, not to be trusted. Ring: confidence below 0.5.</text>
+<text x="20" y="492.0" fill="#666666">Below a Reynolds number of about 100,000 laminar separation bubbles make every such method uncertain.</text>
+<text x="20" y="510.0" fill="#666666">An estimate from a surrogate of a 2D code for a smooth surface; nothing here was measured.</text>
+</svg>

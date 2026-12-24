@@ -1,0 +1,437 @@
+{
+ "title": "Shelf clip pushed onto a 19 mm shelf",
+ "units": "mm, N, MPa",
+ "notes": [],
+ "mesh": {
+  "folder": "work/mesh",
+  "source": "../../../cable-clip/shelf-cable-clip_19mm.stl",
+  "nodes": 52363,
+  "elements": 29251,
+  "size_mm": 1.5,
+  "made_with": "fTetWild (pytetwild 0.4.2), straight-sided elements"
+ },
+ "material": {
+  "name": "PLA",
+  "E": 2680.0,
+  "poisson": 0.35,
+  "strength": 39.0,
+  "strength_is": "tensile strength along the strands, maker's sheet",
+  "strength_across_layers": 35.0,
+  "design_strain_percent": 1.5,
+  "source": "Bambu PLA Basic technical data sheet: modulus 2680 MPa and tensile strength 39 MPa in the layer plane, 35 MPa across layers. Poisson ratio assumed. Design strain from the skill's catalogue."
+ },
+ "holds": [],
+ "loads": [
+  {
+   "name": "upper arm",
+   "kind": "move",
+   "mesh_faces": 78,
+   "nodes": 277,
+   "area_mm2": 37.94800814538136,
+   "acts_through": [
+    110.74999999989532,
+    136.99999999987062,
+    10.999999999990397
+   ],
+   "move_mm": [
+    null,
+    0.5,
+    null
+   ],
+   "force_needed_N": [
+    1.6936870100000008e-12,
+    7.948669982983695,
+    7.931938949999985e-13
+   ],
+   "force_from_dat_N": [
+    1.693733e-12,
+    7.948671,
+    7.931989e-13
+   ],
+   "rigid": false
+  },
+  {
+   "name": "lower arm",
+   "kind": "move",
+   "mesh_faces": 87,
+   "nodes": 301,
+   "area_mm2": 30.85725638813364,
+   "acts_through": [
+    110.75000000000482,
+    119.00000000000523,
+    11.000000000000377
+   ],
+   "move_mm": [
+    null,
+    -0.5,
+    null
+   ],
+   "force_needed_N": [
+    -3.5418654253000003e-12,
+    -7.94867291199319,
+    3.146865735000003e-12
+   ],
+   "force_from_dat_N": [
+    -3.541866e-12,
+    -7.948671,
+    3.146873e-12
+   ],
+   "rigid": false
+  }
+ ],
+ "supports_321": [
+  {
+   "at": [
+    104.896,
+    115.358,
+    17.652
+   ],
+   "fixed": "z",
+   "reaction_N": 1.22288e-08
+  },
+  {
+   "at": [
+    106.472,
+    141.36,
+    21.8
+   ],
+   "fixed": "x",
+   "reaction_N": -4.05317e-11
+  },
+  {
+   "at": [
+    151.077,
+    140.246,
+    3.006
+   ],
+   "fixed": "z",
+   "reaction_N": 1.35589e-10
+  },
+  {
+   "at": [
+    151.227,
+    133.308,
+    0.445
+   ],
+   "fixed": "y",
+   "reaction_N": 2.62248e-08
+  },
+  {
+   "at": [
+    105.498,
+    141.297,
+    0.981
+   ],
+   "fixed": "z",
+   "reaction_N": -1.23801e-08
+  }
+ ],
+ "checks": {
+  "solver": "CalculiX 2.24",
+  "finished": true,
+  "seconds": 5.85,
+  "errors": [],
+  "warnings": [],
+  "applied_force_N": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "reaction_force_N": [
+   -4.25448855453e-11,
+   -2.9027844118865647e-06,
+   -1.1645357769999085e-11
+  ],
+  "force_mismatch_N": 2.902784412221705e-06,
+  "force_mismatch_percent": 1.4036401131982857e-05,
+  "applied_moment_Nmm": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "reaction_moment_Nmm": [
+   2.9862551972756025e-05,
+   4.799044589646144e-10,
+   5.025801945056773e-05
+  ],
+  "moment_mismatch_Nmm": 5.846058954243882e-05,
+  "moment_mismatch_percent": 4.863081924318574e-05,
+  "moments_taken_about": [
+   127.99301029630058,
+   127.99864811288234,
+   10.988086848423473
+  ],
+  "solver_volume_mm3": 8491.148,
+  "model_volume_mm3": 8492.771288020675,
+  "strain_energy_Nmm": 3.974335,
+  "largest_movement_over_part_size_percent": 1.1339261202973459,
+  "largest_321_reaction_N": 2.62248e-08,
+  "largest_321_reaction_percent": 1.2680990391714618e-07,
+  "solver_kind": "direct",
+  "threads": 8
+ },
+ "checks_agree": true,
+ "displacement": {
+  "largest_mm": 0.6591395224827546,
+  "where": {
+   "node": 20408,
+   "at": [
+    104.744,
+    115.885,
+    14.348
+   ],
+   "face": 16,
+   "on_surface": true
+  },
+  "vector_mm": [
+   -0.0276086,
+   -0.658561,
+   -0.000290833
+  ]
+ },
+ "away_mm": 3.0,
+ "percentile": 99.5,
+ "von_mises_MPa": {
+  "anywhere": 8.384562590440263,
+  "anywhere_where": {
+   "node": 44413,
+   "at": [
+    136.826,
+    118.185,
+    10.573
+   ],
+   "face": 26,
+   "on_surface": true
+  },
+  "anywhere_is_near_a_held_or_loaded_face": false,
+  "away": 8.384562590440263,
+  "away_where": {
+   "node": 44413,
+   "at": [
+    136.826,
+    118.185,
+    10.573
+   ],
+   "face": 26,
+   "on_surface": true
+  },
+  "percentile_value": 5.5733701321081295,
+  "judged_value": 8.384562590440263,
+  "judged_on": "away",
+  "safety_factor": 4.651405434609816,
+  "safety_factor_on_peak_anywhere": 4.651405434609816
+ },
+ "largest_principal_stress_MPa": {
+  "anywhere": 9.95790875751446,
+  "anywhere_where": {
+   "node": 44413,
+   "at": [
+    136.826,
+    118.185,
+    10.573
+   ],
+   "face": 26,
+   "on_surface": true
+  },
+  "anywhere_is_near_a_held_or_loaded_face": false,
+  "away": 9.95790875751446,
+  "away_where": {
+   "node": 44413,
+   "at": [
+    136.826,
+    118.185,
+    10.573
+   ],
+   "face": 26,
+   "on_surface": true
+  }
+ },
+ "largest_principal_strain_percent": {
+  "anywhere": 0.3189232722927552,
+  "anywhere_where": {
+   "node": 44413,
+   "at": [
+    136.826,
+    118.185,
+    10.573
+   ],
+   "face": 26,
+   "on_surface": true
+  },
+  "anywhere_is_near_a_held_or_loaded_face": false,
+  "away": 0.3189232722927552,
+  "away_where": {
+   "node": 44413,
+   "at": [
+    136.826,
+    118.185,
+    10.573
+   ],
+   "face": 26,
+   "on_surface": true
+  },
+  "design_strain_percent": 1.5,
+  "factor_against_design_strain": 4.703325628187701
+ },
+ "printed": [
+  {
+   "name": "as printed",
+   "print_up": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tension_across_layers_MPa": {
+    "anywhere": 3.88377,
+    "anywhere_where": {
+     "node": 49105,
+     "at": [
+      137.027,
+      118.295,
+      8.51
+     ],
+     "face": 26,
+     "on_surface": true
+    },
+    "anywhere_is_near_a_held_or_loaded_face": false,
+    "away": 3.88377,
+    "away_where": {
+     "node": 49105,
+     "at": [
+      137.027,
+      118.295,
+      8.51
+     ],
+     "face": 26,
+     "on_surface": true
+    }
+   },
+   "shear_on_layers_MPa": {
+    "anywhere": 0.9485508251058559,
+    "anywhere_where": {
+     "node": 365,
+     "at": [
+      136.979,
+      137.889,
+      0.4
+     ],
+     "face": 17,
+     "on_surface": true
+    },
+    "anywhere_is_near_a_held_or_loaded_face": false,
+    "away": 0.9485508251058559,
+    "away_where": {
+     "node": 365,
+     "at": [
+      136.979,
+      137.889,
+      0.4
+     ],
+     "face": 17,
+     "on_surface": true
+    }
+   },
+   "strength_across_layers": 35.0,
+   "safety_factor_across_layers": 9.011862185453824,
+   "safety_factor_von_mises": 4.651405434609816,
+   "lower_safety_factor": 4.651405434609816
+  }
+ ],
+ "leaves_out": [
+  "Linear and small-strain: stress grows in proportion to load, and the part's change of shape does not alter how the load is carried. No buckling, no snap-through.",
+  "One isotropic elastic stiffness everywhere. No yielding: above the strength the real part deforms or breaks and the numbers stop meaning anything.",
+  "No contact: held nodes are fixed exactly and loads are applied as given, so nothing can lift off, slide or bear on a neighbour. Stress next to a held or loaded face is an artefact of that.",
+  "No creep, fatigue, heat or moisture. Plastics under load for hours relax and can break well below their short-term strength.",
+  "Printed part: infill, wall count, seams and the quality of the layer bond are not modelled. The part is treated as solid, and the across-layer check is only as good as the strength entered.",
+  "The mesh came from an STL: round surfaces are rows of flat strips and sharp edges are followed only to within the mesher's tolerance, so stress at a fillet, a hole or a corner is a guide. A strength claim there wants STEP input."
+ ],
+ "pictures": {
+  "azimuth": -135.0,
+  "elevation": 35.264389682754654,
+  "deformation_drawn_times": 5.0,
+  "stress_colours_stop_at_MPa": 6.0,
+  "peak_is_on_the_far_side": false
+ },
+ "files": [
+  "report.txt",
+  "results.json",
+  "results.vtu",
+  "loads.png",
+  "stress.png",
+  "deformed.png",
+  "layers.png",
+  "case.inp",
+  "case_mesh.inp",
+  "case_sets.inp",
+  "case.frd",
+  "case.dat",
+  "case.log"
+ ],
+ "convergence": {
+  "factor": 0.7,
+  "size_mm": 1.5,
+  "finer_size_mm": 1.0499999999999998,
+  "nodes": 52363,
+  "finer_nodes": 94426,
+  "finer_checks_agree": true,
+  "rows": [
+   {
+    "what": "largest displacement, mm",
+    "this": 0.6591395224827546,
+    "finer": 0.6592920276290353,
+    "change_percent": 0.023137005304459463,
+    "note": null
+   },
+   {
+    "what": "von Mises more than 3.00 mm from the faces, MPa",
+    "this": 8.384562590440263,
+    "finer": 8.318020857048856,
+    "change_percent": -0.7936220008337144,
+    "note": null
+   },
+   {
+    "what": "von Mises, 99.5th percentile, MPa",
+    "this": 5.5733701321081295,
+    "finer": 5.457990396530408,
+    "change_percent": -2.0701968977983323,
+    "note": null
+   },
+   {
+    "what": "von Mises, peak anywhere, MPa",
+    "this": 8.384562590440263,
+    "finer": 8.318020857048856,
+    "change_percent": -0.7936220008337144,
+    "note": null
+   },
+   {
+    "what": "largest principal strain away from the faces, %",
+    "this": 0.3189232722927552,
+    "finer": 0.3169235962247624,
+    "change_percent": -0.6270085132442714,
+    "note": null
+   },
+   {
+    "what": "tension across layers, as printed, MPa",
+    "this": 3.88377,
+    "finer": 3.56487,
+    "change_percent": -8.211093859832074,
+    "note": null
+   },
+   {
+    "what": "force needed for \"upper arm\", N",
+    "this": 7.948669982983695,
+    "finer": 7.91931621299383,
+    "change_percent": -0.36929159284138036,
+    "note": null
+   },
+   {
+    "what": "force needed for \"lower arm\", N",
+    "this": 7.94867291199319,
+    "finer": 7.919315755390878,
+    "change_percent": -0.3693340627718711,
+    "note": null
+   }
+  ],
+  "finer_folder": "finer"
+ }
+}

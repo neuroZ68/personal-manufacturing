@@ -1,0 +1,3623 @@
+{
+ "tool": "motion_sweep",
+ "format": 1,
+ "units": "mm",
+ "versions": {
+  "numpy": "2.5.5",
+  "manifold3d": "4.0.0"
+ },
+ "drawn": "end",
+ "grow_mm": 0.0,
+ "touch_mm3": 0.001,
+ "search_mm": 2.0,
+ "parts": [
+  {
+   "name": "body",
+   "file": "body.stl",
+   "color": "#8FA9BF",
+   "moves": false,
+   "triangles": 3824,
+   "volume_mm3": 14070.619,
+   "volume_swept_mm3": 14070.619,
+   "bbox_mm": {
+    "min": [
+     -23.0,
+     -23.0,
+     0.0
+    ],
+    "max": [
+     23.0,
+     23.0,
+     30.0
+    ]
+   }
+  },
+  {
+   "name": "lid",
+   "file": "lid.stl",
+   "color": "#E3A85B",
+   "moves": true,
+   "triangles": 2260,
+   "volume_mm3": 5997.578,
+   "volume_swept_mm3": 5997.578,
+   "bbox_mm": {
+    "min": [
+     -25.0,
+     -25.0,
+     22.0
+    ],
+    "max": [
+     25.0,
+     25.0,
+     32.0
+    ]
+   }
+  },
+  {
+   "name": "lugs",
+   "file": "lugs.stl",
+   "color": "#D9443F",
+   "moves": true,
+   "triangles": 396,
+   "volume_mm3": 92.07,
+   "volume_swept_mm3": 92.07,
+   "bbox_mm": {
+    "min": [
+     -21.742,
+     -23.45,
+     23.0
+    ],
+    "max": [
+     21.742,
+     14.437,
+     26.7
+    ]
+   }
+  }
+ ],
+ "segments": [
+  {
+   "index": 1,
+   "move": [
+    "lid",
+    "lugs"
+   ],
+   "translate": [
+    0.0,
+    0.0,
+    -12.0
+   ],
+   "rotate": null,
+   "steps": 12,
+   "label": "the lid goes down, lugs in the entry slots",
+   "frame": "world"
+  },
+  {
+   "index": 2,
+   "move": [
+    "lid",
+    "lugs"
+   ],
+   "translate": null,
+   "rotate": {
+    "axis": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "through": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "degrees": -60.0
+   },
+   "steps": 30,
+   "label": "turn clockwise to lock",
+   "frame": "world"
+  }
+ ],
+ "pairs": [
+  [
+   "lid",
+   "body"
+  ],
+  [
+   "lugs",
+   "body"
+  ]
+ ],
+ "steps": [
+  {
+   "step": 0,
+   "segment": null,
+   "fraction": 0.0,
+   "travel": "start",
+   "overlap_mm3": 0.0,
+   "clearance_mm": null,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     12.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     12.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": null,
+     "depth_mm": null,
+     "clearance_mm": null,
+     "clearance_over": 2.0
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": null,
+     "depth_mm": null,
+     "clearance_mm": null,
+     "clearance_over": 2.0
+    }
+   ]
+  },
+  {
+   "step": 1,
+   "segment": 1,
+   "fraction": 0.083333,
+   "travel": "1 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": null,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     11.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     11.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": null,
+     "depth_mm": null,
+     "clearance_mm": null,
+     "clearance_over": 2.0
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": null,
+     "depth_mm": null,
+     "clearance_mm": null,
+     "clearance_over": 2.0
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "segment": 1,
+   "fraction": 0.166667,
+   "travel": "2 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": null,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     10.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     10.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": null,
+     "depth_mm": null,
+     "clearance_mm": null,
+     "clearance_over": 2.0
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": null,
+     "depth_mm": null,
+     "clearance_mm": null,
+     "clearance_over": 2.0
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "segment": 1,
+   "fraction": 0.25,
+   "travel": "3 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 1.5907,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     9.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     9.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      22.66,
+      4.87,
+      30.47
+     ],
+     "depth_mm": null,
+     "clearance_mm": 1.5907,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": null,
+     "depth_mm": null,
+     "clearance_mm": null,
+     "clearance_over": 2.0
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "segment": 1,
+   "fraction": 0.333333,
+   "travel": "4 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.8837,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     8.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     8.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      10.49,
+      20.44,
+      30.15
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.8837,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -17.51,
+      -12.69,
+      30.5
+     ],
+     "depth_mm": null,
+     "clearance_mm": 1.0309,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "segment": 1,
+   "fraction": 0.416667,
+   "travel": "5 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.2499,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     7.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     7.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -23.0,
+      2.43,
+      29.51
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2499,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -17.51,
+      -12.69,
+      30.0
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2505,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "segment": 1,
+   "fraction": 0.5,
+   "travel": "6 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.2499,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     6.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     6.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      23.0,
+      -2.43,
+      29.48
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2499,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -17.51,
+      -12.69,
+      29.96
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2505,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "segment": 1,
+   "fraction": 0.583333,
+   "travel": "7 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.2492,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     5.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     5.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -18.79,
+      -10.68,
+      28.78
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2492,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -18.78,
+      -10.66,
+      28.41
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2492,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "segment": 1,
+   "fraction": 0.666667,
+   "travel": "8 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.2492,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     4.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     4.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -18.79,
+      -10.68,
+      28.75
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2492,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -18.78,
+      -10.66,
+      28.78
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2492,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "segment": 1,
+   "fraction": 0.75,
+   "travel": "9 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.2492,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     3.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -18.79,
+      -10.68,
+      28.0
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2492,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -18.78,
+      -10.66,
+      27.99
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2492,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "segment": 1,
+   "fraction": 0.833333,
+   "travel": "10 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.2492,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     2.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     2.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -18.79,
+      -10.68,
+      27.03
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2492,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -18.78,
+      -10.66,
+      27.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2492,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "segment": 1,
+   "fraction": 0.916667,
+   "travel": "11 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.2492,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -18.78,
+      -10.7,
+      26.0
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2492,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      -18.78,
+      -10.68,
+      25.99
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2492,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "segment": 1,
+   "fraction": 1.0,
+   "travel": "12 of 12 mm",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.5,
+     -0.866025404,
+     0.0,
+     0.0,
+     0.866025404,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.32,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      3.13,
+      22.79,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "segment": 2,
+   "fraction": 0.033333,
+   "travel": "-2 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.529919264,
+     -0.848048096,
+     0.0,
+     0.0,
+     0.848048096,
+     0.529919264,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.529919264,
+     -0.848048096,
+     0.0,
+     0.0,
+     0.848048096,
+     0.529919264,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.31,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      3.91,
+      22.65,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "segment": 2,
+   "fraction": 0.066667,
+   "travel": "-4 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.559192903,
+     -0.829037573,
+     0.0,
+     0.0,
+     0.829037573,
+     0.559192903,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.559192903,
+     -0.829037573,
+     0.0,
+     0.0,
+     0.829037573,
+     0.559192903,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      4.74,
+      22.46,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "segment": 2,
+   "fraction": 0.1,
+   "travel": "-6 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.587785252,
+     -0.809016994,
+     0.0,
+     0.0,
+     0.809016994,
+     0.587785252,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.587785252,
+     -0.809016994,
+     0.0,
+     0.0,
+     0.809016994,
+     0.587785252,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      5.49,
+      22.32,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "segment": 2,
+   "fraction": 0.133333,
+   "travel": "-8 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.615661475,
+     -0.788010754,
+     0.0,
+     0.0,
+     0.788010754,
+     0.615661475,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.615661475,
+     -0.788010754,
+     0.0,
+     0.0,
+     0.788010754,
+     0.615661475,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.31,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      6.25,
+      22.14,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "segment": 2,
+   "fraction": 0.166667,
+   "travel": "-10 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.64278761,
+     -0.766044443,
+     0.0,
+     0.0,
+     0.766044443,
+     0.64278761,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.64278761,
+     -0.766044443,
+     0.0,
+     0.0,
+     0.766044443,
+     0.64278761,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      6.91,
+      21.94,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "segment": 2,
+   "fraction": 0.2,
+   "travel": "-12 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.669130606,
+     -0.743144825,
+     0.0,
+     0.0,
+     0.743144825,
+     0.669130606,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.669130606,
+     -0.743144825,
+     0.0,
+     0.0,
+     0.743144825,
+     0.669130606,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.32,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      7.82,
+      21.62,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "segment": 2,
+   "fraction": 0.233333,
+   "travel": "-14 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.69465837,
+     -0.7193398,
+     0.0,
+     0.0,
+     0.7193398,
+     0.69465837,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.69465837,
+     -0.7193398,
+     0.0,
+     0.0,
+     0.7193398,
+     0.69465837,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.31,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      8.57,
+      21.31,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 20,
+   "segment": 2,
+   "fraction": 0.266667,
+   "travel": "-16 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.7193398,
+     -0.69465837,
+     0.0,
+     0.0,
+     0.69465837,
+     0.7193398,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.7193398,
+     -0.69465837,
+     0.0,
+     0.0,
+     0.69465837,
+     0.7193398,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      9.39,
+      20.99,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 21,
+   "segment": 2,
+   "fraction": 0.3,
+   "travel": "-18 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.743144825,
+     -0.669130606,
+     0.0,
+     0.0,
+     0.669130606,
+     0.743144825,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.743144825,
+     -0.669130606,
+     0.0,
+     0.0,
+     0.669130606,
+     0.743144825,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      10.13,
+      20.67,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 22,
+   "segment": 2,
+   "fraction": 0.333333,
+   "travel": "-20 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.766044443,
+     -0.64278761,
+     0.0,
+     0.0,
+     0.64278761,
+     0.766044443,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.766044443,
+     -0.64278761,
+     0.0,
+     0.0,
+     0.64278761,
+     0.766044443,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.31,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      10.69,
+      20.37,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 23,
+   "segment": 2,
+   "fraction": 0.366667,
+   "travel": "-22 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.788010754,
+     -0.615661475,
+     0.0,
+     0.0,
+     0.615661475,
+     0.788010754,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.788010754,
+     -0.615661475,
+     0.0,
+     0.0,
+     0.615661475,
+     0.788010754,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      11.41,
+      20.01,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 24,
+   "segment": 2,
+   "fraction": 0.4,
+   "travel": "-24 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.809016994,
+     -0.587785252,
+     0.0,
+     0.0,
+     0.587785252,
+     0.809016994,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.809016994,
+     -0.587785252,
+     0.0,
+     0.0,
+     0.587785252,
+     0.809016994,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.32,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      11.96,
+      19.65,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 25,
+   "segment": 2,
+   "fraction": 0.433333,
+   "travel": "-26 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.829037573,
+     -0.559192903,
+     0.0,
+     0.0,
+     0.559192903,
+     0.829037573,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.829037573,
+     -0.559192903,
+     0.0,
+     0.0,
+     0.559192903,
+     0.829037573,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.31,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      11.98,
+      19.64,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 26,
+   "segment": 2,
+   "fraction": 0.466667,
+   "travel": "-28 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.848048096,
+     -0.529919264,
+     0.0,
+     0.0,
+     0.529919264,
+     0.848048096,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.848048096,
+     -0.529919264,
+     0.0,
+     0.0,
+     0.529919264,
+     0.848048096,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      12.61,
+      19.27,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 27,
+   "segment": 2,
+   "fraction": 0.5,
+   "travel": "-30 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.866025404,
+     -0.5,
+     0.0,
+     0.0,
+     0.5,
+     0.866025404,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.866025404,
+     -0.5,
+     0.0,
+     0.0,
+     0.5,
+     0.866025404,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      13.2,
+      18.86,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 28,
+   "segment": 2,
+   "fraction": 0.533333,
+   "travel": "-32 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.882947593,
+     -0.469471563,
+     0.0,
+     0.0,
+     0.469471563,
+     0.882947593,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.882947593,
+     -0.469471563,
+     0.0,
+     0.0,
+     0.469471563,
+     0.882947593,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.31,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      13.76,
+      18.46,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 29,
+   "segment": 2,
+   "fraction": 0.566667,
+   "travel": "-34 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.898794046,
+     -0.438371147,
+     0.0,
+     0.0,
+     0.438371147,
+     0.898794046,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.898794046,
+     -0.438371147,
+     0.0,
+     0.0,
+     0.438371147,
+     0.898794046,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      14.39,
+      17.97,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 30,
+   "segment": 2,
+   "fraction": 0.6,
+   "travel": "-36 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.913545458,
+     -0.406736643,
+     0.0,
+     0.0,
+     0.406736643,
+     0.913545458,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.913545458,
+     -0.406736643,
+     0.0,
+     0.0,
+     0.406736643,
+     0.913545458,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.32,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      14.94,
+      17.52,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 31,
+   "segment": 2,
+   "fraction": 0.633333,
+   "travel": "-38 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.927183855,
+     -0.374606593,
+     0.0,
+     0.0,
+     0.374606593,
+     0.927183855,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.927183855,
+     -0.374606593,
+     0.0,
+     0.0,
+     0.374606593,
+     0.927183855,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.31,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.51,
+      17.02,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 32,
+   "segment": 2,
+   "fraction": 0.666667,
+   "travel": "-40 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.939692621,
+     -0.342020143,
+     0.0,
+     0.0,
+     0.342020143,
+     0.939692621,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.939692621,
+     -0.342020143,
+     0.0,
+     0.0,
+     0.342020143,
+     0.939692621,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.04,
+      16.5,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 33,
+   "segment": 2,
+   "fraction": 0.7,
+   "travel": "-42 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.951056516,
+     -0.309016994,
+     0.0,
+     0.0,
+     0.309016994,
+     0.951056516,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.951056516,
+     -0.309016994,
+     0.0,
+     0.0,
+     0.309016994,
+     0.951056516,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.32,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.16,
+      16.41,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 34,
+   "segment": 2,
+   "fraction": 0.733333,
+   "travel": "-44 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.961261696,
+     -0.275637356,
+     0.0,
+     0.0,
+     0.275637356,
+     0.961261696,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.961261696,
+     -0.275637356,
+     0.0,
+     0.0,
+     0.275637356,
+     0.961261696,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.31,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.07,
+      16.48,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 35,
+   "segment": 2,
+   "fraction": 0.766667,
+   "travel": "-46 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.970295726,
+     -0.241921896,
+     0.0,
+     0.0,
+     0.241921896,
+     0.970295726,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.970295726,
+     -0.241921896,
+     0.0,
+     0.0,
+     0.241921896,
+     0.970295726,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.52,
+      16.04,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 36,
+   "segment": 2,
+   "fraction": 0.8,
+   "travel": "-48 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.978147601,
+     -0.207911691,
+     0.0,
+     0.0,
+     0.207911691,
+     0.978147601,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.978147601,
+     -0.207911691,
+     0.0,
+     0.0,
+     0.207911691,
+     0.978147601,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.32,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.39,
+      16.18,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 37,
+   "segment": 2,
+   "fraction": 0.833333,
+   "travel": "-50 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.984807753,
+     -0.173648178,
+     0.0,
+     0.0,
+     0.173648178,
+     0.984807753,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.984807753,
+     -0.173648178,
+     0.0,
+     0.0,
+     0.173648178,
+     0.984807753,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.31,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.55,
+      16.02,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 38,
+   "segment": 2,
+   "fraction": 0.866667,
+   "travel": "-52 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.990268069,
+     -0.139173101,
+     0.0,
+     0.0,
+     0.139173101,
+     0.990268069,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.990268069,
+     -0.139173101,
+     0.0,
+     0.0,
+     0.139173101,
+     0.990268069,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      17.03,
+      15.5,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 39,
+   "segment": 2,
+   "fraction": 0.9,
+   "travel": "-54 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.994521895,
+     -0.104528463,
+     0.0,
+     0.0,
+     0.104528463,
+     0.994521895,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.994521895,
+     -0.104528463,
+     0.0,
+     0.0,
+     0.104528463,
+     0.994521895,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      17.51,
+      14.9,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 40,
+   "segment": 2,
+   "fraction": 0.933333,
+   "travel": "-56 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.99756405,
+     -0.069756474,
+     0.0,
+     0.0,
+     0.069756474,
+     0.99756405,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.99756405,
+     -0.069756474,
+     0.0,
+     0.0,
+     0.069756474,
+     0.99756405,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.31,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      18.0,
+      14.36,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 41,
+   "segment": 2,
+   "fraction": 0.966667,
+   "travel": "-58 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     0.999390827,
+     -0.034899497,
+     0.0,
+     0.0,
+     0.034899497,
+     0.999390827,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     0.999390827,
+     -0.034899497,
+     0.0,
+     0.0,
+     0.034899497,
+     0.999390827,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      16.29,
+      15.62,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      18.43,
+      13.78,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  },
+  {
+   "step": 42,
+   "segment": 2,
+   "fraction": 1.0,
+   "travel": "-60 of -60 deg",
+   "overlap_mm3": 0.0,
+   "clearance_mm": 0.0,
+   "transforms": {
+    "lid": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "lugs": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "pairs": [
+    {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.32,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null
+    },
+    {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      18.86,
+      13.17,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "steps": 43,
+  "colliding_steps": 0,
+  "first_collision": null,
+  "largest_overlap": null,
+  "smallest_clearance": {
+   "a": "lid",
+   "b": "body",
+   "overlap_mm3": 0.0,
+   "regions": 0,
+   "overlap_at": null,
+   "overlap_size_mm": null,
+   "clearance_at": [
+    15.56,
+    16.32,
+    30.02
+   ],
+   "depth_mm": null,
+   "clearance_mm": 0.0,
+   "clearance_over": null,
+   "step": 12,
+   "segment": 1,
+   "travel": "12 of 12 mm"
+  },
+  "pairs": [
+   {
+    "colliding_steps": 0,
+    "first_collision": null,
+    "largest_overlap": null,
+    "smallest_clearance": {
+     "a": "lid",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      15.56,
+      16.32,
+      30.02
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.0,
+     "clearance_over": null,
+     "step": 12,
+     "segment": 1,
+     "travel": "12 of 12 mm"
+    },
+    "a": "lid",
+    "b": "body"
+   },
+   {
+    "colliding_steps": 0,
+    "first_collision": null,
+    "largest_overlap": null,
+    "smallest_clearance": {
+     "a": "lugs",
+     "b": "body",
+     "overlap_mm3": 0.0,
+     "regions": 0,
+     "overlap_at": null,
+     "overlap_size_mm": null,
+     "clearance_at": [
+      3.13,
+      22.79,
+      22.89
+     ],
+     "depth_mm": null,
+     "clearance_mm": 0.2,
+     "clearance_over": null,
+     "step": 12,
+     "segment": 1,
+     "travel": "12 of 12 mm"
+    },
+    "a": "lugs",
+    "b": "body"
+   }
+  ]
+ }
+}

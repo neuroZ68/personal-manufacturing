@@ -1,0 +1,21 @@
+{
+  "name": "600 mm hand-launch glider",
+  "span_mm": 600,
+  "root_chord_mm": 115,
+  "tip_chord_mm": 85,
+  "sweep_deg": 0,
+  "dihedral_deg": 5,
+  "twist_deg": -1,
+  "airfoil": "flat9",
+  "mass_g": 160,
+  "extra_drag_cm2": 3,
+  "tail": {
+    "span_mm": 220,
+    "root_chord_mm": 65,
+    "tip_chord_mm": 50,
+    "arm_mm": 400,
+    "height_mm": 0,
+    "incidence_deg": -2,
+    "airfoil": "naca0008"
+  }
+}

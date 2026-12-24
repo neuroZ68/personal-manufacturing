@@ -1,0 +1,21 @@
+{
+ "title": "Wall hook, 5 kg hung on the tip of the arm",
+ "mesh": "work/mesh",
+ "material": {
+  "name": "PETG",
+  "E": 1500,
+  "poisson": 0.38,
+  "strength": 47,
+  "strength_is": "yield, strands along the load",
+  "strength_across_layers": 30,
+  "print_up": {"standing, as it hangs": [0, 0, 1], "lying on its side": [0, 1, 0]},
+  "source": "Prusament PETG technical data sheet: modulus 1.5 GPa; yield 47 MPa flat, 50 on edge, 30 standing. Poisson ratio assumed."
+ },
+ "holds": [
+  {"name": "screws", "faces": [6, 7, 16, 17], "fix": "xyz"}
+ ],
+ "loads": [
+  {"name": "5 kg", "faces": [11, 12], "force": [0, 0, -49.05]}
+ ],
+ "report": {"away_mm": 10}
+}

@@ -28,7 +28,7 @@ If a practice or scaffold stopped you, or an agent working for you, from doing s
 
 ## Tools
 
-Bundled scripts use the Python standard library only and run on Python 3.9 and later. A tool belongs here when it encodes a fact about a file format or a slicer that took real failures to learn, or saves work that every user would otherwise repeat. It reports what a file contains and leaves the judgement to the reader. Facts about a specific program carry the version and date they were verified on. Every tool has tests that build their own small inputs.
+The core scripts use the Python standard library only and run on Python 3.9 and later. The analysis scripts drive open solvers (CalculiX, Gmsh, MuJoCo, Blender, OpenFOAM and the libraries named in their help); their pure logic is still tested with the standard library alone, and tests that need a solver skip cleanly without it, so the plain CI stays green. A tool belongs here when it encodes a fact about a file format or a slicer that took real failures to learn, or saves work that every user would otherwise repeat. It reports what a file contains and leaves the judgement to the reader. Facts about a specific program carry the version and date they were verified on. Every tool has tests that build their own small inputs.
 
 ## Privacy
 

@@ -1,0 +1,563 @@
+{
+ "ahmed25_yplus50_coarse": {
+  "tool": "wind_tunnel",
+  "case": "ahmed25_yplus50_coarse",
+  "source": {
+   "stl": "ahmed_25.stl",
+   "stl_units": "mm",
+   "front": "-x",
+   "up": "+z",
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  "flow": {
+   "speed": 60.0,
+   "rho": 1.204,
+   "nu": 1.46e-05,
+   "sound_speed": 343.0,
+   "reynolds": 4290410.958904109,
+   "mach": 0.1749271137026239,
+   "dynamic_pressure": 2167.2,
+   "turbulence_intensity_percent": 0.5,
+   "turbulence_length": 0.0007254798326999317,
+   "k": 0.135,
+   "omega": 924.6575342465754,
+   "viscosity_ratio": 10.0
+  },
+  "reference": {
+   "area": 0.11503199999999969,
+   "length": 1.044,
+   "area_source": "frontal area measured from the STL",
+   "length_source": "length of the body along the flow",
+   "centre": [
+    0.522,
+    0.0,
+    0.16850702953880745
+   ]
+  },
+  "ground": {
+   "mode": "fixed",
+   "clearance": 0.0
+  },
+  "body": {
+   "length": 1.044,
+   "width": 0.389,
+   "height": 0.338,
+   "frontal_area": 0.11503199999999969
+  },
+  "tunnel": {
+   "upstream": 3.205017875215962,
+   "downstream": 8.371025931314382,
+   "side": 2.645009856469327,
+   "above": 2.659753374512149,
+   "blockage_percent": 0.6758040935672514
+  },
+  "mesh": {
+   "level": "coarse",
+   "surface_cell": 0.00985940922385183,
+   "yplus_target": 50.0,
+   "first_cell_height": 0.0003290201530996702,
+   "expected_cells": 341401,
+   "layers_asked": {
+    "count": 5,
+    "first": 0.0006580403061993404,
+    "growth": 1.5,
+    "total": 0.008677906538003802,
+    "last": 0.0033313290501341608
+   },
+   "layers_made": {
+    "faces": 23858,
+    "asked": 5,
+    "layers": 4.7,
+    "thickness": 0.00824,
+    "percent": 95.0
+   },
+   "check": {
+    "cells": 342793,
+    "max_non_orthogonality": 64.103932,
+    "max_skewness": 2.7858405,
+    "max_aspect_ratio": 24.013778,
+    "failed_checks": 0,
+    "ok": true,
+    "problems": [],
+    "hexahedra": 313877,
+    "prisms": 2308,
+    "polyhedra": 26576,
+    "tetrahedra": 0,
+    "pyramids": 0,
+    "average_non_orthogonality": 8.1952193,
+    "severely_non_orthogonal_faces": 0
+   },
+   "cells": 342793
+  },
+  "run": {
+   "iterations": 309,
+   "asked_iterations": 1200,
+   "stopped_early": true,
+   "cores": 6,
+   "mesh_seconds": 23.041818141937256,
+   "solve_seconds": 64.65295100212097,
+   "openfoam": "v2612"
+  },
+  "convergence": {
+   "judged_on": "the drag coefficient history",
+   "verdict": "settled",
+   "window": 100,
+   "change_when_window_doubled": 0.00016787164530756684,
+   "band_peak_to_peak": 3.165451288396074e-05,
+   "trend_across_window": 2.3207875164121595e-05,
+   "cd_low": 0.31802102,
+   "cd_high": 0.318031087,
+   "residuals": {
+    "p": {
+     "first": 1.0,
+     "last": 6.2462647e-07,
+     "lowest": 4.9358738e-07
+    },
+    "Ux": {
+     "first": 0.057323438,
+     "last": 1.4222152e-07,
+     "lowest": 1.3369449e-07
+    },
+    "Uy": {
+     "first": 0.52375342,
+     "last": 2.4862306e-06,
+     "lowest": 2.2475804e-06
+    },
+    "Uz": {
+     "first": 0.29222291,
+     "last": 1.2357042e-06,
+     "lowest": 1.1694699e-06
+    }
+   }
+  },
+  "coefficients": {
+   "Cd": 0.31802732321,
+   "Cl": 0.39401828451,
+   "Cs": -0.00027810355578,
+   "CmPitch": -0.083004347001,
+   "Cl_low": 0.393981914,
+   "Cl_high": 0.394038954,
+   "Cd_from_force_file": 0.3180273231937254
+  },
+  "forces_newton": {
+   "drag": 79.2833690310572,
+   "lift": 98.2277143374961,
+   "side": -0.06933047959277241,
+   "drag_low": 79.2817976575052,
+   "drag_high": 79.28430733393166,
+   "drag_from_force_file": 79.28336902699999,
+   "drag_pressure": 68.917889468,
+   "drag_friction": 10.365479557
+  },
+  "yplus": {
+   "iteration": 309.0,
+   "min": 3.35589385,
+   "max": 1098.56802,
+   "mean": 63.6348997
+  },
+  "yplus_distribution": {
+   "area_mean": 58.0711907853145,
+   "min": 3.355893850326538,
+   "max": 1098.5679931640625,
+   "p05": 24.765287399291992,
+   "median": 52.407222747802734,
+   "p95": 94.86476135253906,
+   "share_below_5": 8.854461675841516e-05,
+   "share_5_to_30": 0.09218502980603371,
+   "share_30_to_300": 0.9031633605372309,
+   "share_above_300": 0.004563065039976863,
+   "faces": 23858,
+   "area": 1.5422035734594097
+  },
+  "pictures": [
+   "pressure.png",
+   "velocity_slice.png",
+   "streamlines.png",
+   "convergence.png"
+  ],
+  "left_out": [
+   "Surface roughness. The model's wall is smooth. A printed surface has layer lines; roughness moves the point where the boundary layer turns turbulent and can raise or lower drag.",
+   "Laminar to turbulent transition. The model treats the boundary layer as turbulent from the nose. Below a Reynolds number of a few hundred thousand the real one is laminar over much of a small part, and on rounded shapes that changes where the flow lets go of the surface, and the drag with it.",
+   "Unsteadiness. This is a steady, time-averaged solution. Vortex shedding, buffeting and fluctuating loads are not in it, and where the real wake is strongly unsteady the average itself is less accurate.",
+   "Anything not in the STL: mounts, wires, gaps, a spinning wheel or propeller, flexing of the part.",
+   "Compressibility (fine below Mach 0.3), heat, and wind that is gusty or not straight."
+  ],
+  "expected_error": "The error to expect. Where the flow lets go of the body at sharp edges (a box, a blunt back), a run of this kind is typically within about 10 to 20 percent of a measured drag coefficient. Where it lets go of a smooth or sloped surface (a rounded tail, a sloped rear window, a body at an angle), the model can keep the flow attached when the real flow separates, or the reverse, and the drag can then be off by half with nothing in the run to show it. On the one measured body this tool was checked on, the Ahmed car body, it read 3 to 14 percent high with a 25 degree rear slope and 12 to 23 percent high with a 35 degree one, and did not show the drop in drag between the two; with the first cell further from the wall (y-plus 60) it read 50 percent high at 35 degrees (examples/flow-ahmed-body in the repository). A difference between two variants of one shape, run with the same settings, is more trustworthy than either absolute value, as long as the flow is of the same kind in both. A second mesh level shows how far the number moves.",
+  "warnings": []
+ },
+ "ahmed25_yplus50_medium": {
+  "tool": "wind_tunnel",
+  "case": "ahmed25_yplus50_medium",
+  "source": {
+   "stl": "ahmed_25.stl",
+   "stl_units": "mm",
+   "front": "-x",
+   "up": "+z",
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  "flow": {
+   "speed": 60.0,
+   "rho": 1.204,
+   "nu": 1.46e-05,
+   "sound_speed": 343.0,
+   "reynolds": 4290410.958904109,
+   "mach": 0.1749271137026239,
+   "dynamic_pressure": 2167.2,
+   "turbulence_intensity_percent": 0.5,
+   "turbulence_length": 0.0007254798326999317,
+   "k": 0.135,
+   "omega": 924.6575342465754,
+   "viscosity_ratio": 10.0
+  },
+  "reference": {
+   "area": 0.11503199999999969,
+   "length": 1.044,
+   "area_source": "frontal area measured from the STL",
+   "length_source": "length of the body along the flow",
+   "centre": [
+    0.522,
+    0.0,
+    0.1686510661756168
+   ]
+  },
+  "ground": {
+   "mode": "fixed",
+   "clearance": 0.0
+  },
+  "body": {
+   "length": 1.044,
+   "width": 0.389,
+   "height": 0.338,
+   "frontal_area": 0.11503199999999969
+  },
+  "tunnel": {
+   "upstream": 3.420556408369912,
+   "downstream": 8.487867152735715,
+   "side": 2.7086294188685023,
+   "above": 2.7887960002981553,
+   "blockage_percent": 0.6336817479395604
+  },
+  "mesh": {
+   "level": "medium",
+   "surface_cell": 0.0069786764876646696,
+   "yplus_target": 50.0,
+   "first_cell_height": 0.0003290201530996702,
+   "expected_cells": 600813,
+   "layers_asked": {
+    "count": 5,
+    "first": 0.0006580403061993404,
+    "growth": 1.5,
+    "total": 0.008677906538003802,
+    "last": 0.0033313290501341608
+   },
+   "layers_made": {
+    "faces": 43980,
+    "asked": 5,
+    "layers": 4.87,
+    "thickness": 0.00841,
+    "percent": 96.9
+   },
+   "check": {
+    "cells": 616327,
+    "max_non_orthogonality": 64.841352,
+    "max_skewness": 2.386359,
+    "max_aspect_ratio": 17.551777,
+    "failed_checks": 0,
+    "ok": true,
+    "problems": [],
+    "hexahedra": 568505,
+    "prisms": 3044,
+    "polyhedra": 44750,
+    "tetrahedra": 0,
+    "pyramids": 0,
+    "average_non_orthogonality": 8.2814635,
+    "severely_non_orthogonal_faces": 0
+   },
+   "cells": 616327
+  },
+  "run": {
+   "iterations": 1500,
+   "asked_iterations": 1500,
+   "stopped_early": false,
+   "cores": 6,
+   "mesh_seconds": 37.493090867996216,
+   "solve_seconds": 669.5668487548828,
+   "openfoam": "v2612"
+  },
+  "convergence": {
+   "judged_on": "the drag coefficient history",
+   "verdict": "oscillating",
+   "window": 300,
+   "change_when_window_doubled": 0.0029969294440823856,
+   "band_peak_to_peak": 0.07825550094412419,
+   "trend_across_window": -0.0033900099847661313,
+   "cd_low": 0.315130888,
+   "cd_high": 0.340993026,
+   "residuals": {
+    "p": {
+     "first": 1.0,
+     "last": 0.0024432585,
+     "lowest": 0.002013861
+    },
+    "Ux": {
+     "first": 0.088819916,
+     "last": 0.00162531,
+     "lowest": 0.001246966
+    },
+    "Uy": {
+     "first": 0.47716369,
+     "last": 0.022045291,
+     "lowest": 0.016022979
+    },
+    "Uz": {
+     "first": 0.23808907,
+     "last": 0.011992134,
+     "lowest": 0.0082784389
+    }
+   }
+  },
+  "coefficients": {
+   "Cd": 0.33048332306333333,
+   "Cl": 0.36931155011,
+   "Cs": -0.00036731481092489997,
+   "CmPitch": -0.08892439839766667,
+   "Cl_low": 0.251559892,
+   "Cl_high": 0.491956223,
+   "Cd_from_force_file": 0.3304833230509947
+  },
+  "forces_newton": {
+   "drag": 82.38861679107599,
+   "lift": 92.06839091453958,
+   "side": -0.09157060912625428,
+   "drag_low": 78.56129540759893,
+   "drag_high": 85.00865788667807,
+   "drag_from_force_file": 82.388616788,
+   "drag_pressure": 71.941195476,
+   "drag_friction": 10.447421312
+  },
+  "yplus": {
+   "iteration": 1500.0,
+   "min": 3.49099626,
+   "max": 641.251556,
+   "mean": 56.2542395
+  },
+  "yplus_distribution": {
+   "area_mean": 54.33059081536841,
+   "min": 3.4909963607788086,
+   "max": 641.2515258789062,
+   "p05": 21.840028762817383,
+   "median": 52.51689529418945,
+   "p95": 89.13842010498047,
+   "share_below_5": 0.00033951742127386893,
+   "share_5_to_30": 0.09042881454572772,
+   "share_30_to_300": 0.9084061697959798,
+   "share_above_300": 0.0008254982370187844,
+   "faces": 43980,
+   "area": 1.5423531859298518
+  },
+  "pictures": [
+   "pressure.png",
+   "velocity_slice.png",
+   "streamlines.png",
+   "convergence.png"
+  ],
+  "left_out": [
+   "Surface roughness. The model's wall is smooth. A printed surface has layer lines; roughness moves the point where the boundary layer turns turbulent and can raise or lower drag.",
+   "Laminar to turbulent transition. The model treats the boundary layer as turbulent from the nose. Below a Reynolds number of a few hundred thousand the real one is laminar over much of a small part, and on rounded shapes that changes where the flow lets go of the surface, and the drag with it.",
+   "Unsteadiness. This is a steady, time-averaged solution. Vortex shedding, buffeting and fluctuating loads are not in it, and where the real wake is strongly unsteady the average itself is less accurate.",
+   "Anything not in the STL: mounts, wires, gaps, a spinning wheel or propeller, flexing of the part.",
+   "Compressibility (fine below Mach 0.3), heat, and wind that is gusty or not straight."
+  ],
+  "expected_error": "The error to expect. Where the flow lets go of the body at sharp edges (a box, a blunt back), a run of this kind is typically within about 10 to 20 percent of a measured drag coefficient. Where it lets go of a smooth or sloped surface (a rounded tail, a sloped rear window, a body at an angle), the model can keep the flow attached when the real flow separates, or the reverse, and the drag can then be off by half with nothing in the run to show it. On the one measured body this tool was checked on, the Ahmed car body, it read 3 to 14 percent high with a 25 degree rear slope and 12 to 23 percent high with a 35 degree one, and did not show the drop in drag between the two; with the first cell further from the wall (y-plus 60) it read 50 percent high at 35 degrees (examples/flow-ahmed-body in the repository). A difference between two variants of one shape, run with the same settings, is more trustworthy than either absolute value, as long as the flow is of the same kind in both. A second mesh level shows how far the number moves.",
+  "warnings": []
+ },
+ "ahmed35_yplus50_coarse": {
+  "tool": "wind_tunnel",
+  "case": "ahmed35_yplus50_coarse",
+  "source": {
+   "stl": "ahmed_35.stl",
+   "stl_units": "mm",
+   "front": "-x",
+   "up": "+z",
+   "pitch_deg": 0.0,
+   "yaw_deg": 0.0
+  },
+  "flow": {
+   "speed": 60.0,
+   "rho": 1.204,
+   "nu": 1.46e-05,
+   "sound_speed": 343.0,
+   "reynolds": 4290410.958904109,
+   "mach": 0.1749271137026239,
+   "dynamic_pressure": 2167.2,
+   "turbulence_intensity_percent": 0.5,
+   "turbulence_length": 0.0007254798326999317,
+   "k": 0.135,
+   "omega": 924.6575342465754,
+   "viscosity_ratio": 10.0
+  },
+  "reference": {
+   "area": 0.11503199999999969,
+   "length": 1.044,
+   "area_source": "frontal area measured from the STL",
+   "length_source": "length of the body along the flow",
+   "centre": [
+    0.522,
+    0.0,
+    0.16850702953880745
+   ]
+  },
+  "ground": {
+   "mode": "fixed",
+   "clearance": 0.0
+  },
+  "body": {
+   "length": 1.044,
+   "width": 0.389,
+   "height": 0.338,
+   "frontal_area": 0.11503199999999969
+  },
+  "tunnel": {
+   "upstream": 3.205017875215962,
+   "downstream": 8.371025931314382,
+   "side": 2.645009856469327,
+   "above": 2.659753374512149,
+   "blockage_percent": 0.6758040935672514
+  },
+  "mesh": {
+   "level": "coarse",
+   "surface_cell": 0.00985940922385183,
+   "yplus_target": 50.0,
+   "first_cell_height": 0.0003290201530996702,
+   "expected_cells": 345351,
+   "layers_asked": {
+    "count": 5,
+    "first": 0.0006580403061993404,
+    "growth": 1.5,
+    "total": 0.008677906538003802,
+    "last": 0.0033313290501341608
+   },
+   "layers_made": {
+    "faces": 23974,
+    "asked": 5,
+    "layers": 4.71,
+    "thickness": 0.00825,
+    "percent": 95.1
+   },
+   "check": {
+    "cells": 343787,
+    "max_non_orthogonality": 63.118732,
+    "max_skewness": 2.4538481,
+    "max_aspect_ratio": 24.013778,
+    "failed_checks": 0,
+    "ok": true,
+    "problems": [],
+    "hexahedra": 314171,
+    "prisms": 2514,
+    "polyhedra": 27066,
+    "tetrahedra": 0,
+    "pyramids": 0,
+    "average_non_orthogonality": 8.2151936,
+    "severely_non_orthogonal_faces": 0
+   },
+   "cells": 343787
+  },
+  "run": {
+   "iterations": 1200,
+   "asked_iterations": 1200,
+   "stopped_early": false,
+   "cores": 6,
+   "mesh_seconds": 21.32343292236328,
+   "solve_seconds": 247.46552300453186,
+   "openfoam": "v2612"
+  },
+  "convergence": {
+   "judged_on": "the drag coefficient history",
+   "verdict": "oscillating",
+   "window": 240,
+   "change_when_window_doubled": 0.0010469429859963873,
+   "band_peak_to_peak": 0.0947856482548068,
+   "trend_across_window": 4.2196731782259443e-05,
+   "cd_low": 0.386369807,
+   "cd_high": 0.425426168,
+   "residuals": {
+    "p": {
+     "first": 1.0,
+     "last": 0.0023049827,
+     "lowest": 0.0020657838
+    },
+    "Ux": {
+     "first": 0.057406148,
+     "last": 0.00082073947,
+     "lowest": 0.00066220975
+    },
+    "Uy": {
+     "first": 0.52484289,
+     "last": 0.013884855,
+     "lowest": 0.0097347929
+    },
+    "Uz": {
+     "first": 0.23861884,
+     "last": 0.013304964,
+     "lowest": 0.0082862513
+    }
+   }
+  },
+  "coefficients": {
+   "Cd": 0.4120493104083333,
+   "Cl": 0.5033631316166667,
+   "Cs": -0.00013225584407808335,
+   "CmPitch": -0.11807700562083333,
+   "Cl_low": 0.461419514,
+   "Cl_high": 0.574924527,
+   "Cd_from_force_file": 0.4120493103239855
+  },
+  "forces_newton": {
+   "drag": 102.72280131894435,
+   "lift": 125.48709500108113,
+   "side": -0.03297103150358162,
+   "drag_low": 96.32096915965911,
+   "drag_high": 106.05761647322497,
+   "drag_from_force_file": 102.72280129791667,
+   "drag_pressure": 92.60006653458332,
+   "drag_friction": 10.122734786166665
+  },
+  "yplus": {
+   "iteration": 1000.0,
+   "min": 4.66031644,
+   "max": 784.278217,
+   "mean": 62.4570573
+  },
+  "yplus_distribution": {
+   "area_mean": 57.53399933920411,
+   "min": 4.660316467285156,
+   "max": 784.2781982421875,
+   "p05": 26.909164428710938,
+   "median": 52.30779266357422,
+   "p95": 94.25626373291016,
+   "share_below_5": 3.154402398795535e-05,
+   "share_5_to_30": 0.0668429217724988,
+   "share_30_to_300": 0.9289981931332312,
+   "share_above_300": 0.004127341070282155,
+   "faces": 23974,
+   "area": 1.5324880174818607
+  },
+  "pictures": [
+   "pressure.png",
+   "velocity_slice.png",
+   "streamlines.png",
+   "convergence.png"
+  ],
+  "left_out": [
+   "Surface roughness. The model's wall is smooth. A printed surface has layer lines; roughness moves the point where the boundary layer turns turbulent and can raise or lower drag.",
+   "Laminar to turbulent transition. The model treats the boundary layer as turbulent from the nose. Below a Reynolds number of a few hundred thousand the real one is laminar over much of a small part, and on rounded shapes that changes where the flow lets go of the surface, and the drag with it.",
+   "Unsteadiness. This is a steady, time-averaged solution. Vortex shedding, buffeting and fluctuating loads are not in it, and where the real wake is strongly unsteady the average itself is less accurate.",
+   "Anything not in the STL: mounts, wires, gaps, a spinning wheel or propeller, flexing of the part.",
+   "Compressibility (fine below Mach 0.3), heat, and wind that is gusty or not straight."
+  ],
+  "expected_error": "The error to expect. Where the flow lets go of the body at sharp edges (a box, a blunt back), a run of this kind is typically within about 10 to 20 percent of a measured drag coefficient. Where it lets go of a smooth or sloped surface (a rounded tail, a sloped rear window, a body at an angle), the model can keep the flow attached when the real flow separates, or the reverse, and the drag can then be off by half with nothing in the run to show it. On the one measured body this tool was checked on, the Ahmed car body, it read 3 to 14 percent high with a 25 degree rear slope and 12 to 23 percent high with a 35 degree one, and did not show the drop in drag between the two; with the first cell further from the wall (y-plus 60) it read 50 percent high at 35 degrees (examples/flow-ahmed-body in the repository). A difference between two variants of one shape, run with the same settings, is more trustworthy than either absolute value, as long as the flow is of the same kind in both. A second mesh level shows how far the number moves.",
+  "warnings": []
+ }
+}

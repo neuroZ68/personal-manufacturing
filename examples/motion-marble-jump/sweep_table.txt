@@ -1,0 +1,36 @@
+PART 1. The flight. No bounce (damping ratio 1), time step 0.5 ms unless said. Lengths mm.
+run                 lip mm/s  cross x  near air  far room  result
+as described             541     43.3       7.3      13.7  clean entry, ends in the cup
+friction 0.03            583     46.6       9.6      10.4  clean entry, ends in the cup
+friction 0.10            541     43.3       7.3      13.7  clean entry, ends in the cup
+friction 0.20            541     43.3       7.3      13.7  clean entry, ends in the cup
+friction 0.60            541     43.4       7.4      13.6  clean entry, ends in the cup
+friction 0.90            541     43.4       7.4      13.6  clean entry, ends in the cup
+time step 0.25 ms        541     43.4       7.4      13.6  clean entry, ends in the cup
+time step 0.1 ms         541     43.4       7.4      13.6  clean entry, ends in the cup
+roll 112 mm              522     42.0       6.4      15.0  clean entry, ends in the cup
+roll 100 mm              493     40.1       5.0      16.9  clean entry, ends in the cup
+roll 90 mm               468     38.2       3.5      18.8  clean entry, ends in the cup
+roll 80 mm               441     36.3       2.0      20.7  clean entry, ends in the cup
+roll 75 mm               428     35.3       1.2      21.7  clean entry, ends in the cup
+roll 70 mm               413     34.4       0.4      22.6  clean entry, ends in the cup
+roll 65 mm               398     35.4      -0.1      21.6  CLIPS THE NEAR RIM (then: in the cup)
+roll 60 mm               383     37.9      -0.3      19.1  CLIPS THE NEAR RIM (then: in the cup)
+roll 50 mm               348     41.6      -0.3      15.4  CLIPS THE NEAR RIM (then: in the cup)
+push 200 mm/s            576     45.9       9.1      11.1  clean entry, ends in the cup
+push 300 mm/s            618     48.6      10.8       8.4  clean entry, ends in the cup
+push 400 mm/s            673     52.3      12.8       4.7  clean entry, ends in the cup
+push 450 mm/s            703     54.4      13.9       2.6  clean entry, ends in the cup
+push 500 mm/s            736     56.5      14.9       0.5  clean entry, ends in the cup
+push 550 mm/s            772     57.3      15.8      -0.3  HITS THE FAR RIM (then: in the cup)
+push 600 mm/s            807     55.3      16.6       1.7  HITS THE FAR RIM (then: in the cup)
+
+PART 2. Staying in. Bounce switched on, time step 0.1 ms (see bounce_check.txt for why).
+Each cell: how many of four releases (roll 120, 112, 100, 90 mm) ended in the cup, and the highest the
+marble's centre came back up after landing, in mm above the rim (negative: stayed below the rim).
+cup depth inside        bounce 0.28     bounce 0.44     bounce 0.56     bounce 0.73     bounce 0.85   
+20 mm                   4 of 4,   -5.8   4 of 4,   +0.1   4 of 4,   +5.3   1 of 4,  +21.3   0 of 4,  +26.4 
+30 mm                   4 of 4,  -15.0   4 of 4,   -8.8   4 of 4,   -3.0   1 of 4,  +10.7   0 of 4,  +21.0 
+40 mm                   4 of 4,  -25.0   4 of 4,  -17.0   4 of 4,   -9.4   4 of 4,   +9.4   0 of 4,  +18.1 
+50 mm                   4 of 4,  -28.4   4 of 4,  -18.8   4 of 4,  -19.0   4 of 4,   -5.4   3 of 4,  +14.3 
+60 mm                   4 of 4,  -46.9   4 of 4,  -40.1   4 of 4,  -32.6   4 of 4,  -17.2   3 of 4,  +13.0 

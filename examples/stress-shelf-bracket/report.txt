@@ -1,0 +1,68 @@
+Microwave at rest: one bracket's share, 100 N centred 200 mm from the wall
+==========================================================================
+Mesh: mesh, from bracket.step: 132428 nodes, 79918 elements (ten-node tetrahedra), size 1.80 mm.
+Material: PETG, E 1500 MPa, Poisson 0.380; strength 47.0 MPa (yield along the strands, maker's data sheet for a solid test bar); across layers 16.0 MPa.
+
+Held
+  "top screw head on its washer (pulls toward the wall)": 252 nodes on 95 mesh faces (73.7 mm2), fixed in x. Reaction (-183, 0, 0) N.
+  "top screw shank (carries weight)": 292 nodes on 123 mesh faces (76.5 mm2), fixed in y z. Reaction (0, -0.00483, -33.2) N.
+  "bottom screw shank (carries weight)": 292 nodes on 123 mesh faces (76.6 mm2), fixed in y z. Reaction (0, 0.00483, 133) N.
+  "wall behind the lower part (pushes back)": 2411 nodes on 1147 mesh faces (1305 mm2), fixed in x. Reaction (183, 0, 0) N.
+Loaded
+  "shelf pressing on the tip": 653 mesh faces, 869 mm2: force (0, 0, -157) N through (135.0, 15.00, 0). The face moves 1.22 mm along the force.
+  "shelf screw pulling up near the wall": 401 mesh faces, 537 mm2: force (0, 0, 57.0) N through (20.00, 15.00, 0). The face moves -0.0589 mm along the force.
+
+Checks
+  Solve: CalculiX 2.24 finished in 18.44 s.
+  CalculiX printed no warnings and no errors.
+  Forces: applied (0, 0, -100) N, reactions (9e-05, -2.11e-06, 100.0) N, mismatch 9e-05 N (1.2e-05 % of the largest).
+  Moments about the middle of the part: applied (0, 12555, 0) N mm, reactions (0.000219, -12555, 0.000429) N mm, mismatch 2.9e-05 %.
+  Volume: 82441 mm3 in the solver, 82441 mm3 in the model (+0.00 %).
+  Largest movement is 1.0 % of the part's size.
+
+Results
+  Largest displacement: 2.15 mm at (150.0, 15.00, 0), on face 4.
+  von Mises stress
+    peak anywhere: 18.4 MPa at (6.000, 14.87, -18.70), on face 11 (next to a held or loaded face: an artefact of how it is held).
+    peak more than 3.60 mm from held and loaded faces: 12.2 MPa at (124.3, 19.50, -6.228), on face 3.
+    99.5th percentile by volume: 6.92 MPa.
+    safety factor against 47.0 MPa (yield along the strands, maker's data sheet for a solid test bar): 3.84 on the peak away from the faces; 2.56 on the peak anywhere.
+  Largest principal (most tensile) stress: 13.4 MPa at (0, 14.51, -18.83), on face 8.
+  Largest principal strain: 0.715 % at (7.732, 13.50, -6.281), on face 12 (1.19 % anywhere).
+  Printed on its side (layers stacked along (0, 1.0, 0))
+    largest tension across the layers: 7.31 MPa at (0, 15.04, -18.69), on face 8 (7.95 MPa anywhere).
+    safety factor across layers, against 16.0 MPa: 2.19.
+    largest shear on the layer planes: 2.23 MPa (no strength was given to judge it against).
+    the lower of the two safety factors for this way of printing: 2.19.
+  Printed arm on the bed (layers stacked along (0, 0, 1.0))
+    largest tension across the layers: 13.4 MPa at (0, 14.51, -18.83), on face 8 (21.0 MPa anywhere).
+    safety factor across layers, against 16.0 MPa: 1.19.
+    largest shear on the layer planes: 5.66 MPa (no strength was given to judge it against).
+    the lower of the two safety factors for this way of printing: 1.19.
+  Printed back on the bed (layers stacked along (1.0, 0, 0))
+    largest tension across the layers: 11.9 MPa at (8.351, 13.87, -6.071), on face 12 (12.8 MPa anywhere).
+    safety factor across layers, against 16.0 MPa: 1.34.
+    largest shear on the layer planes: 5.66 MPa (no strength was given to judge it against).
+    the lower of the two safety factors for this way of printing: 1.34.
+
+Convergence: the same case on a finer mesh (size 1.26 mm against 1.80 mm; 301563 nodes against 132428)
+                                                        this mesh      finer    change
+  largest displacement, mm                                   2.15       2.15    +0.3 %
+  von Mises more than 3.60 mm from the faces, MPa            12.2       12.1    -1.3 %
+  von Mises, 99.5th percentile, MPa                          6.92       6.68    -3.5 %
+  von Mises, peak anywhere, MPa                              18.4       20.9   +13.6 %  (at a held or loaded face: not expected to settle)
+  largest principal strain away from the faces, %           0.715      0.719    +0.5 %
+  tension across layers, on its side, MPa                    7.31       7.34    +0.4 %
+  tension across layers, arm on the bed, MPa                 13.4       13.6    +1.6 %
+  tension across layers, back on the bed, MPa                11.9       12.0    +1.1 %
+  movement of "shelf pressing on the tip" along its force, mm       1.22       1.22    +0.3 %
+  movement of "shelf screw pulling up near the wall" along its force, mm    -0.0589    -0.0592    -0.5 %
+
+What this model leaves out
+  - Linear and small-strain: stress grows in proportion to load, and the part's change of shape does not alter how the load is carried. No buckling, no snap-through.
+  - One isotropic elastic stiffness everywhere. No yielding: above the strength the real part deforms or breaks and the numbers stop meaning anything.
+  - No contact: held nodes are fixed exactly and loads are applied as given, so nothing can lift off, slide or bear on a neighbour. Stress next to a held or loaded face is an artefact of that.
+  - No creep, fatigue, heat or moisture. Plastics under load for hours relax and can break well below their short-term strength.
+  - Printed part: infill, wall count, seams and the quality of the layer bond are not modelled. The part is treated as solid, and the across-layer check is only as good as the strength entered.
+
+Files: report.txt, results.json, results.vtu, loads.png, stress.png, deformed.png, layers.png, case.inp, case_mesh.inp, case_sets.inp, case.frd, case.dat, case.log

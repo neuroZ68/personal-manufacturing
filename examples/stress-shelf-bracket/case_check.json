@@ -1,0 +1,148 @@
+{
+  "title": "Check case: 100 N on the last 30 mm of the arm",
+  "mesh": "mesh",
+  "material": {
+    "name": "PETG",
+    "E": 1500,
+    "poisson": 0.38,
+    "strength": 47,
+    "strength_is": "yield along the strands, maker's data sheet for a solid test bar",
+    "strength_across_layers": 16,
+    "print_up": {
+      "on its side": [
+        0,
+        1,
+        0
+      ],
+      "arm on the bed": [
+        0,
+        0,
+        1
+      ],
+      "back on the bed": [
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "holds": [
+    {
+      "name": "top screw head on its washer (pulls toward the wall)",
+      "faces": [
+        11
+      ],
+      "where": {
+        "cylinder": {
+          "point": [
+            6,
+            15,
+            -25
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "radius": 6.0
+        }
+      },
+      "fix": "x"
+    },
+    {
+      "name": "top screw shank (carries weight)",
+      "faces": [
+        19
+      ],
+      "fix": "yz",
+      "where": {
+        "box": [
+          [
+            -1,
+            0,
+            -40
+          ],
+          [
+            5.5,
+            30,
+            -10
+          ]
+        ]
+      }
+    },
+    {
+      "name": "bottom screw shank (carries weight)",
+      "faces": [
+        18
+      ],
+      "fix": "yz",
+      "where": {
+        "box": [
+          [
+            0.5,
+            0,
+            -150
+          ],
+          [
+            7,
+            30,
+            -120
+          ]
+        ]
+      }
+    },
+    {
+      "name": "wall behind the lower part (pushes back)",
+      "faces": [
+        8
+      ],
+      "where": {
+        "box": [
+          [
+            -1,
+            -1,
+            -151
+          ],
+          [
+            1,
+            31,
+            -105
+          ]
+        ]
+      },
+      "fix": "x"
+    }
+  ],
+  "loads": [
+    {
+      "name": "shelf on the tip",
+      "faces": [
+        6
+      ],
+      "where": {
+        "box": [
+          [
+            120,
+            -1,
+            -1
+          ],
+          [
+            151,
+            31,
+            1
+          ]
+        ]
+      },
+      "force": [
+        0,
+        0,
+        -100
+      ],
+      "at": [
+        135,
+        15,
+        0
+      ]
+    }
+  ]
+}

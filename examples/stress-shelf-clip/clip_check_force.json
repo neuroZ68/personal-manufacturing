@@ -1,0 +1,14 @@
+{
+ "title": "Shelf clip opened by 7 N on each arm",
+ "mesh": "work/mesh",
+ "material": {"name": "PLA", "E": 2680, "poisson": 0.35, "strength": 39, "design_strain_percent": 1.5},
+ "hold": "3-2-1",
+ "loads": [
+  {"name": "upper arm",
+   "where": {"box": [[109.2, 136.9, -1], [112.3, 137.6, 23]], "facing": [0, -1, 0], "within_deg": 40},
+   "force": [0, 7, 0], "at": [110.75, 137.0, 11.0]},
+  {"name": "lower arm",
+   "where": {"box": [[109.2, 118.4, -1], [112.3, 119.1, 23]], "facing": [0, 1, 0], "within_deg": 40},
+   "force": [0, -7, 0], "at": [110.75, 119.0, 11.0]}
+ ]
+}

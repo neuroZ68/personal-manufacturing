@@ -10,8 +10,9 @@
 [![check](https://github.com/neuroZ68/personal-manufacturing/actions/workflows/check.yml/badge.svg)](https://github.com/neuroZ68/personal-manufacturing/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-E8590C)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](#tools)
-[![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2EA44F)](#design)
-[![References: 19](https://img.shields.io/badge/references-19-F5B83D)](#what-is-inside)
+[![Core tools: 0 dependencies](https://img.shields.io/badge/core%20tools-0%20dependencies-2EA44F)](#design)
+[![References: 22](https://img.shields.io/badge/references-22-F5B83D)](#what-is-inside)
+[![Analysis: stress, flow, motion](https://img.shields.io/badge/analysis-stress%20%C2%B7%20flow%20%C2%B7%20motion-1971C2)](#analysis-stress-air-and-motion)
 <br>
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white)](#claude-code)
 [![Codex plugin](https://img.shields.io/badge/Codex-plugin-111111)](#codex)
@@ -19,7 +20,7 @@
 [![Field-tested: A1 and X2D](https://img.shields.io/badge/field--tested-A1%20%C2%B7%20X2D-14181F)](#what-it-does-not-know)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-2EA44F)](CONTRIBUTING.md)
 
-[Install](#install) · [Quick start](#quick-start) · [What is inside](#what-is-inside) · [How it works](#how-it-works) · [Tools](#tools) · [For the next model](#written-for-the-next-model) · [The Bell Curve](#one-whole-route-the-bell-curve) · [What it does not know](#what-it-does-not-know)
+[Install](#install) · [Quick start](#quick-start) · [What is inside](#what-is-inside) · [How it works](#how-it-works) · [Analysis](#analysis-stress-air-and-motion) · [Tools](#tools) · [For the next model](#written-for-the-next-model) · [The Bell Curve](#one-whole-route-the-bell-curve) · [What it does not know](#what-it-does-not-know)
 
 <img src="assets/banner.png" alt="Think twice, print once. Four stages in a row: the idea as a dashed outline, three design options with one picked, the print half built in layers, and the finished product with a tick" width="100%">
 
@@ -28,6 +29,8 @@
 A desktop 3D printer will make almost anything you can describe, a few hours at a time. The hours are the problem. An agent can draw a part in a minute, and the part then takes four hours to show that the lid will not screw on, the clip snaps at its foot, or the whole thing let go of the bed at 45 mm.
 
 Most of those failures are avoidable by knowing the craft. A snap hook that lies along its layers does not break at the foot. A thread with the right pitch and room starts on the first try. A press fit on three small ribs goes together where a plain one would not. Personal Manufacturing gives an agent that knowledge and a way of working with it: lay out real design options, choose one with the person, and draw it from mechanisms and dimensions that are known to work, so that the first print is the part. A test piece is kept for the two cases that need one: a fit that came out wrong, and a behaviour that no catalogue covers.
+
+For the designs that a rule cannot settle, it analyses: a stress run with a loads picture, a stress map and a safety factor; a digital wind tunnel; a motion checked step by step and animated. Each result comes with what was checked and what the model leaves out, because a coloured picture looks like knowledge whether or not the model behind it is right.
 
 Behind it is the working record of two months spent taking real objects from an idea to something that works in a person's hands, with an agent doing the design, the slicing and the checking, and the person pressing Print.
 
@@ -40,6 +43,7 @@ Printing advice is easy to find and ages badly. This is built differently.
 | **Options before geometry** | A request becomes a few real alternatives that differ in kind (one piece or two, a snap or a magnet or a thread), each drawn honestly with its trade-offs, and a recommendation. The person picks. |
 | **A catalogue of mechanisms with their numbers** | Snap hooks, press fits, threads, screws, inserts, magnets, rails, twist locks, hinges, print-in-place joints, detents, ratchets, springs, flexures, gears and bearings: when to choose each, how to draw it, how to lay it on the bed and how it goes wrong, with dimensions from published design guides and from this workshop's prints. |
 | **Fits that forgive** | Joints are drawn so that a tenth of a millimetre either way does not decide the outcome: a lead-in, a rib that crushes, a finger that flexes. That is what lets a first print work, and it is why a test piece is the exception. |
+| **Analysis that shows its working** | Stress, airflow and motion, run on open solvers without a screen. A stress report puts the loads beside the stress map and gives a safety factor, and for a print it judges the same stress field for each way of printing the part. Every tool checks its own result (reactions against loads, a refined mesh, a force that has settled) and prints what its model leaves out. |
 | **Five kinds of statement** | Every piece of guidance is marked as a **fact** about the world, an **agreement** with the person, a **proof** that is required, a **practice** that worked, or a **scaffold** against an old mistake. A more capable agent can tell what the plastic requires from what was only one way of doing it. |
 | **A notebook that makes it personal** | Which gap comes apart on this printer and how this person likes to be asked are in no manual. The skill keeps a workshop notebook, and a value recorded there outranks the catalogue's default. |
 | **Proof from the tool paths** | A slicer will not refuse a file that cannot print. Standard-library tools read what the printer will really do: plastic that starts in mid-air, edges that creep out over nothing, a first layer made of specks, the wrong nozzle, a bed at the wrong temperature. |
@@ -132,7 +136,7 @@ It reads the tool paths and reports the time, the grams, the temperatures and wh
 
 ## What is inside
 
-One skill with nineteen references. The agent reads the main file and then only the reference that matches the question in front of it.
+One skill with twenty-two references. The agent reads the main file and then only the reference that matches the question in front of it.
 
 | Reference | Read when | One thing it will tell you |
 |---|---|---|
@@ -142,6 +146,9 @@ One skill with nineteen references. The agent reads the main file and then only 
 | [Catalogue: motion](skills/personal-manufacturing/references/catalogue-motion.md) | Drawing a hinge, a print-in-place joint, a detent, a spring, a flexure, gears or a bearing seat | The clearances that keep a print-in-place hinge from fusing |
 | [Fits and tolerances](skills/personal-manufacturing/references/fits-and-tolerances.md) | Two things have to go together; a part came out tight or loose | Default clearances to draw at, and how to repair a fit with one number |
 | [Strength and orientation](skills/personal-manufacturing/references/strength-and-orientation.md) | A part must hold, stand tall or stay on the bed | A thin wall that begins over air is printed as an overhang, whatever it spans, and sags |
+| [Stress analysis](skills/personal-manufacturing/references/analysis-structural.md) | A loaded part whose shape is beyond a formula | The single highest number in a stress field is the least trustworthy one |
+| [A digital wind tunnel](skills/personal-manufacturing/references/analysis-flow.md) | A part in moving air, or one that moves air | What laptop-scale flow simulation can honestly claim, and the reference cases that prove a set-up |
+| [Motion checks and animation](skills/personal-manufacturing/references/analysis-motion.md) | Parts that move against each other; things that fall or roll; showing how it works | A sweep can say "no interference as drawn"; it cannot say "works" |
 | [Multi-material](skills/personal-manufacturing/references/multi-material.md) | Two materials or colours in one part | Which pairs bond, and how to lock together the pairs that do not |
 | [Materials](skills/personal-manufacturing/references/materials.md) | Choosing or troubleshooting a filament | Trace which nozzle can print it, which feeder may load it and which path reaches that nozzle, from the maker's pages |
 | [Print time](skills/personal-manufacturing/references/print-time.md) | A print is too long | A faster nozzle saved 6 %; turning off one travel setting saved a quarter |
@@ -167,7 +174,8 @@ flowchart LR
     A["The need<br/>what it is for,<br/>what it meets"] --> B["Options<br/>a few ways that<br/>differ in kind"]
     B --> C["The person<br/>picks one"]
     C --> D["Design<br/>known mechanisms,<br/>known dimensions"]
-    D --> E["Slice and read<br/>the tool paths"]
+    D --> X["Analyse<br/>what a rule<br/>cannot settle"]
+    X --> E["Slice and read<br/>the tool paths"]
     E --> F["Print<br/>the part"]
     F --> G["Use it"]
     F -. "a fit is off:<br/>change one number" .-> D
@@ -177,18 +185,104 @@ flowchart LR
     classDef think fill:#1C222C,stroke:#8D97A8,color:#F6EEDF
     classDef make fill:#F76707,stroke:#F76707,color:#14181F
     classDef book fill:#14181F,stroke:#FFA94D,color:#FFA94D
-    class A,B,C,D,E think
+    class A,B,C,D,X,E think
     class F,G make
     class N book
 ```
 
-The left side costs minutes and no plastic, and it is where a project is won. Options keep the first idea from being the only one. The catalogue supplies joints at values that work on a printer in ordinary condition, drawn so that a tenth of a millimetre does not matter. The tool paths show whether the file can print before the machine is started.
+The left side costs minutes and no plastic, and it is where a project is won. Options keep the first idea from being the only one. The catalogue supplies joints at values that work on a printer in ordinary condition, drawn so that a tenth of a millimetre does not matter. Where a part carries real load, sits in moving air or has a motion that could bind, an analysis answers in minutes what a print would answer in hours. The tool paths show whether the file can print before the machine is started.
 
 The right side costs machine hours. When a fit comes back tight or loose, the repair is one number changed in the slicer or the model, and the value goes into the notebook for that printer. A test piece is for the rarer cases: a number that the evidence cannot supply, or a behaviour that no catalogue covers.
 
+## Analysis: stress, air and motion
+
+Most printed parts need no analysis: a rule from the catalogue or a hand calculation settles them. For the ones that carry real load, sit in moving air or have a motion that could bind, a simulation is thinking, and it takes minutes where a print takes hours. The skill carries three kinds. Each runs an open solver without a screen, checks its own result, and reports what its model leaves out.
+
+### Will it hold?
+
+A case file of a few lines (the material, which faces are held, what pushes where) becomes a checked stress analysis. The report puts the loads beside the stress map, gives the peak away from the artificial hot spots at held faces, and states a safety factor with its basis.
+
+<table>
+<tr>
+<td width="50%"><img src="examples/stress-wall-hook/loads.png" alt="A wall hook in grey with its two screw holes marked in blue as held and a red arrow marked 5 kg, 49 N on the tip of its arm"></td>
+<td width="50%"><img src="examples/stress-wall-hook/stress.png" alt="Stress map of the same hook: the bend is dark red at 15.9 MPa, and a purple spot at the lower screw hole is labelled 30.5 MPa at a held or loaded face"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>The loads.</b> A PETG hook, 5 kg on the tip, held at its screws.</sub></td>
+<td align="center"><sub><b>The stress.</b> 15.9 MPa in the bend. The 30.5 MPa at the fixed screw hole is an artefact of the hold, and the report says so.</sub></td>
+</tr>
+</table>
+
+A printed part is one shape with two strengths, and which applies depends on how it lay on the bed. So the tool judges one stress field for each way of printing it:
+
+<p align="center">
+  <img src="examples/stress-wall-hook/layers.png" alt="The same hook twice, coloured by tension across the layers. Printed standing, the bend carries 17.3 MPa across its layers and the safety factor is 1.73, or 0.90 against a cautious layer strength. Printed lying on its side it carries 4.3 MPa and the safety factor is 2.96" width="88%">
+  <br><sub>One analysis, two verdicts: safety factor 1.7 printed standing as it hangs, 3.0 printed lying on its side. Against a cautious layer strength the standing print falls below 1. A rule the catalogue states in words, with a number.</sub>
+</p>
+
+The tools were checked against beam and torsion theory (within 1 %) and then against a hand calculation from this repository's own example: the [cable clip](examples/cable-clip/)'s designer estimated a grip of 7 N and a strain of 0.20 %; the analysis found 8 N and 0.32 %, the difference sitting at a fillet that a beam formula cannot see ([`examples/stress-shelf-clip/`](examples/stress-shelf-clip/), [`examples/stress-wall-hook/`](examples/stress-wall-hook/)).
+
+### Does it move as intended?
+
+Three different things are easy to confuse, and the skill keeps them apart: a sweep (the real shapes moved step by step, with overlap and clearance measured), a simulation (rigid bodies under gravity and contact), and an animation (which proves nothing and says so).
+
+<table>
+<tr>
+<td width="50%"><img src="examples/motion-twist-lock/lock.gif" alt="Animation of a twist-lock lid: the translucent lid drops onto a round box and turns, its three red lugs running down the entry slots and under the ledge"></td>
+<td width="50%"><img src="examples/motion-peg-board/pegs.gif" alt="Two physics runs side by side of red balls in a hopper above a peg board: with a narrow neck the balls jam above it, with a wide neck they pour through the pegs into bins"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>A motion that was checked, replayed.</b> The lid clears by 0.2 mm as drawn. With 0.1 mm of extra plastic on every face it binds under the ledge, so the room over the lugs went from 0.4 to 0.6 mm before anything was printed.</sub></td>
+<td align="center"><sub><b>Behaviour no catalogue covers.</b> 210 balls and a neck: at two ball widths they jam in every run, at three they all pass. Real scraps are stringy, so this is a trend to confirm, and the README says so.</sub></td>
+</tr>
+</table>
+
+Both are in [`examples/motion-twist-lock/`](examples/motion-twist-lock/) and [`examples/motion-peg-board/`](examples/motion-peg-board/).
+
+### How does air move past it?
+
+Two routes, for two kinds of question. A quick estimate answers airfoil and wing questions in seconds ([`examples/aero-glider-wing/`](examples/aero-glider-wing/)). A digital wind tunnel takes any shape as an STL, builds a tunnel round it by published sizing rules, prints the plan before anything runs, and reports the drag in newtons with the checks that say how far to believe it.
+
+<p align="center">
+  <img src="examples/flow-fairing-options/wakes.png" alt="Air speed on the centre plane past three shapes at one scale. The plain box drags a wide slow wake and has slow bands along its sides, 1.66 newtons. With a rounded nose the side bands are gone, 0.596 newtons. With a tapered tail as well the wake is a thin streak, 0.214 newtons" width="86%">
+  <br><sub>Three shapes for one 300 mm housing at 20 m/s, run at identical settings: 1.66 N as a box, 0.60 N with a rounded nose, 0.21 N with a tapered tail as well. The ranking held across two meshes and two wall settings.</sub>
+</p>
+
+This is laptop-scale practice, and the skill says so. "State of the art" for cars and aircraft means over a hundred million cells on a cluster. What an agent can honestly deliver is a steady simulation that has been checked on a body with a measured answer, on the same machine, with the error stated. So the tunnel was first run on the standard car-like test body:
+
+| Rear slope | The tunnel's drag coefficient | Measured | |
+|---|---|---|---|
+| 25° | 0.308 to 0.326 | 0.285 to 0.299 | 3 to 14 % high, in the right kind of flow |
+| 35° | 0.313 to 0.321 | 0.26 to 0.28 | 12 to 23 % high, and it misses the drop in drag between the two |
+
+<table>
+<tr>
+<td width="50%"><img src="examples/flow-ahmed-body/ahmed25_streamlines.png" alt="Streamlines past the Ahmed body, a rounded box on four stilts above a floor, with tangled thin lines in the wake behind its sloped back"></td>
+<td width="50%"><img src="examples/flow-ahmed-body/ahmed35_yplus50_velocity_slice.png" alt="Air speed on the centre plane past the body with a 35 degree rear slope. The computed air still follows the slope. A red line on the picture says the force was oscillating and the picture is the last iteration, not an average"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>The check.</b> A body measured since 1984, run with the tool's defaults in 2 to 29 minutes.</sub></td>
+<td align="center"><sub><b>The trap the check found.</b> With the first cell further from the wall, where classical advice puts it, the model kept the air on a slope it really leaves and read 50 % high, with a clean mesh report. The tool's default and its help were changed because of it.</sub></td>
+</tr>
+</table>
+
+So the skill uses the tunnel to rank options that differ a lot, quotes a force with its band, and runs a second mesh and a second wall setting when the answer matters. The cases are in [`examples/flow-ahmed-body/`](examples/flow-ahmed-body/) and [`examples/flow-fairing-options/`](examples/flow-fairing-options/). Neither was compared with a printed part in real air.
+
+### What an agent does with them
+
+Three agents were each given the skill, these tools and one message, with nobody to ask.
+
+| The question | What the agent did | The reply |
+|---|---|---|
+| How much deeper must this tablet stand's foot be so that a tap does not tip it? | Balanced two turning forces on paper, answered, and said why a simulation would add nothing | [`examples/tipping-stand-by-hand/`](examples/tipping-stand-by-hand/) |
+| Will the marble clear the gap and land in the cup? | Did the sum, then simulated it. The two agreed to a fifth of a millimetre, and the run added a clip and the margins | [`examples/motion-marble-jump/`](examples/motion-marble-jump/) |
+| Will a printed bracket hold a 12 kg microwave? | Built the bracket, ran three stress cases and a buckling check in thirteen minutes, and advised against it as drawn | [`examples/stress-shelf-bracket/`](examples/stress-shelf-bracket/) |
+
+The first is the one the skill most wants: use the smallest tool that answers the question. The same runs found faults in the tools, among them a contact setting that silently created energy, and those are fixed in this release. [`examples/`](examples/) lists every worked case.
+
 ## Tools
 
-Seven scripts on the Python standard library, each with `--help`. They show and report what a file contains, and leave the judgement to the reader.
+Every script has `--help`, reports measurements and leaves the judgement to the reader. The seven core tools run on the Python standard library alone:
 
 | Script | What it tells you or does |
 |---|---|
@@ -199,6 +293,19 @@ Seven scripts on the Python standard library, each with `--help`. They show and 
 | `bambu_presets.py` | Lists Bambu Studio presets, merges a preset's inheritance chain into one standalone profile, shows what a profile changes, and records those changes in a project so the application keeps them |
 | `bambu_project.py` | Describes a Bambu project and edits it without touching a mesh: remove a cached slice, pin the nozzle map, set filaments at object level, change colour at a height |
 | `bambu_slice.py` | Slices from the command line and leaves a file the application will accept and reproduce, with the nozzle map verified from the result |
+
+The analysis tools drive open solvers. `analysis_env.py` reports what is installed and prints the one command that creates an environment for the stress and motion tools.
+
+| Script | What it does | Drives |
+|---|---|---|
+| `analysis_env.py` | Which analysis programs are present, and how to get the rest | nothing |
+| `fea_mesh.py PART.step -o FOLDER` | Meshes a STEP or STL for stress analysis, and numbers and draws the part's faces so loads can be placed by looking | Gmsh, fTetWild |
+| `fea_run.py CASE.json` | Runs a stress case and reports checked numbers, a loads picture, a stress map, the deformed shape, and for a print the tension across layers per orientation. `--selftest` proves an installation against beam theory; `--converge` shows how much a finer mesh moves the answer; `--buckle` checks slender members in compression | CalculiX |
+| `motion_sweep.py MOTION.json` | Moves parts through their travel and measures overlap and clearance at every step, as drawn and with every face grown by a printer's error | manifold3d |
+| `mujoco_scene.py SCENE.json` | Rigid bodies under gravity, contact, joints, springs and applied forces, reported in numbers and on video, with an energy check on every run | MuJoCo |
+| `blender_animate.py` | Turntables, exploded views and replays of a checked motion as MP4, GIF and stills | Blender |
+| `aero_estimate.py airfoil / wing` | Lift, drag, stall and glide of an airfoil or a simple wing in seconds, with charts | NeuralFoil, AeroSandbox |
+| `wind_tunnel.py setup / run / report / compare` | An STL in a virtual wind tunnel sized by published rules: the plan before anything runs, then drag and lift with mesh, wall and convergence checks, pictures, and a ranking of options | OpenFOAM |
 
 `model_picture.py` on the cable clip from the [example](examples/cable-clip/), with `--layers 0.2 --bed`:
 
@@ -312,13 +419,14 @@ The catalogue's dimensions come from published design guides and from this works
 
 ## Design
 
-- **Zero dependencies.** Every tool runs on the Python standard library, including a PNG writer and the G-code reader. CI runs the tests on Linux, macOS and Windows with Python 3.9 and 3.13.
+- **Core tools with zero dependencies.** The seven core tools run on the Python standard library, including a PNG writer, a mesh renderer and the G-code reader. CI runs the tests on Linux, macOS and Windows with Python 3.9 and 3.13.
+- **Analysis tools that drive open solvers.** CalculiX, Gmsh, MuJoCo, Blender and OpenFOAM do the computing; the tools write their inputs, run them, check them and report. One command creates the environment for the stress and motion tools. Their logic is tested without the solvers, and the full tests run where the solvers are installed.
 - **Progressive disclosure.** The main skill file is about a hundred lines. The agent reads one reference at a time.
 - **Checks that keep the knowledge well formed.** `scripts/check_plugin.py` verifies front matter, manifest versions, every link, that each scaffold says when to drop it, house style in prose, and that nothing personal has slipped in.
 - **Test cases you can run.** `evals/` holds realistic requests with the outcome each should produce, in the layout `claude plugin eval` reads.
 
 ```bash
-python -m unittest discover -s tests -v   # 134 tool tests
+python -m unittest discover -s tests -v   # 437 tool tests
 python scripts/check_plugin.py            # skill, manifests, links, hygiene
 ```
 

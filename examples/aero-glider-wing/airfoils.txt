@@ -1,0 +1,120 @@
+Air at 15 degrees C, sea level: density 1.225 kg/m3, kinematic viscosity 1.461e-05 m2/s.
+Chord 100 mm at 8 m/s: Reynolds number 54,800 (Mach 0.024).
+Method: NeuralFoil 0.3.3 (model xlarge), a learned surrogate of the XFOIL airfoil code; natural transition, n_crit 9.
+It assumes attached or mildly separated flow and a smooth surface. A printed surface with layer lines is rougher than that. Values past maximum lift are not to be trusted.
+Note: Reynolds number 54,800 is below about 100,000: laminar separation bubbles decide lift and drag here and every method of this kind is uncertain. Run again with --ncrit 5 and with --trip 0.1 to see how far the answer moves.
+
+naca4412: NACA 4-digit, camber 4 percent at 40 percent chord, 12 percent thick
+  thickness 12.0 percent (12.02 mm) at 30 percent chord, camber 4.0 percent at 40 percent chord, trailing edge 0.25 percent (0.25 mm) thick.
+  alpha      CL       CD   CL/CD       CM  xtr top  xtr bot  confidence
+   -4.0  -0.313   0.0406    -7.7   -0.051     1.00     0.18        0.97
+   -3.0  -0.230   0.0346    -6.7   -0.053     1.00     0.22        0.98
+   -2.0  -0.106   0.0325    -3.3   -0.060     0.99     0.28        0.98
+   -1.0   0.060   0.0309     1.9   -0.073     0.94     0.60        0.97
+    0.0   0.221   0.0319     6.9   -0.084     0.88     1.00        0.97
+    1.0   0.354   0.0349    10.1   -0.090     0.84     1.00        0.98
+    2.0   0.468   0.0375    12.5   -0.091     0.81     1.00        0.98
+    3.0   0.571   0.0406    14.1   -0.092     0.78     1.00        0.98
+    4.0   0.664   0.0443    15.0   -0.091     0.74     1.00        0.98
+    5.0   0.754   0.0484    15.6   -0.090     0.71     1.00        0.97
+    6.0   0.847   0.0519    16.3   -0.088     0.65     1.00        0.96
+    7.0   0.968   0.0521    18.6   -0.086     0.59     1.00        0.95
+    8.0   1.144   0.0449    25.5   -0.081     0.52     1.00        0.96
+    9.0   1.285   0.0387    33.2   -0.073     0.46     1.00        0.98
+   10.0   1.340   0.0388    34.6   -0.061     0.33     1.00        0.98
+   11.0   1.366   0.0448    30.5   -0.049     0.20     1.00        0.99
+   12.0   1.398   0.0540    25.9   -0.040     0.14     1.00        0.98
+   13.0   1.421   0.0663    21.4   -0.032     0.12     1.00        0.97
+   14.0   1.350   0.0872    15.5   -0.031     0.13     1.00        0.91   past maximum lift
+  maximum CL        1.421 at 13 degrees
+  best CL/CD        34.6 at 10 degrees (CL 1.340, CD 0.0388)
+  zero-lift angle   -1.36 degrees
+  CD at zero lift   0.0315
+  lift-curve slope  0.1335 per degree (7.65 per radian) over the 4 degrees above zero lift
+
+naca4409: NACA 4-digit, camber 4 percent at 40 percent chord, 9 percent thick
+  thickness 9.0 percent (9.01 mm) at 30 percent chord, camber 4.0 percent at 40 percent chord, trailing edge 0.19 percent (0.19 mm) thick.
+  alpha      CL       CD   CL/CD       CM  xtr top  xtr bot  confidence
+   -4.0  -0.303   0.0528    -5.7   -0.039     1.00     0.26        0.56
+   -3.0  -0.149   0.0346    -4.3   -0.062     1.00     0.16        0.96
+   -2.0  -0.052   0.0288    -1.8   -0.064     1.00     0.21        0.98
+   -1.0   0.057   0.0259     2.2   -0.067     1.00     0.46        0.97
+    0.0   0.194   0.0260     7.5   -0.074     0.97     1.00        0.97
+    1.0   0.373   0.0292    12.8   -0.091     0.91     1.00        0.98
+    2.0   0.518   0.0320    16.2   -0.100     0.86     1.00        0.98
+    3.0   0.634   0.0341    18.6   -0.102     0.82     1.00        0.99
+    4.0   0.751   0.0366    20.5   -0.104     0.79     1.00        0.98
+    5.0   0.866   0.0389    22.2   -0.105     0.74     1.00        0.98
+    6.0   1.010   0.0371    27.3   -0.103     0.68     1.00        0.97
+    7.0   1.155   0.0311    37.1   -0.094     0.59     1.00        0.97
+    8.0   1.200   0.0294    40.7   -0.074     0.34     1.00        0.98
+    9.0   1.227   0.0388    31.6   -0.060     0.13     1.00        0.98
+   10.0   1.307   0.0503    26.0   -0.055     0.09     1.00        0.96
+   11.0   1.347   0.0648    20.8   -0.047     0.07     1.00        0.94
+   12.0   1.289   0.0835    15.4   -0.035     0.08     1.00        0.85   past maximum lift
+   13.0   1.015   0.1335     7.6   -0.055     0.14     1.00        0.61   past maximum lift
+   14.0   0.939   0.1779     5.3   -0.090     0.21     1.00        0.58   past maximum lift
+  maximum CL        1.347 at 11 degrees
+  best CL/CD        40.7 at 8 degrees (CL 1.200, CD 0.0294)
+  zero-lift angle   -1.52 degrees
+  CD at zero lift   0.0274
+  lift-curve slope  0.1433 per degree (8.21 per radian) over the 4 degrees above zero lift
+
+naca5505: NACA 4-digit, camber 5 percent at 50 percent chord, 5 percent thick
+  thickness 5.0 percent (5.02 mm) at 30 percent chord, camber 5.0 percent at 50 percent chord, trailing edge 0.10 percent (0.10 mm) thick.
+  alpha      CL       CD   CL/CD       CM  xtr top  xtr bot  confidence
+   -4.0  -0.314   0.0712    -4.4   -0.034     1.00     0.19        0.61
+   -3.0  -0.249   0.0560    -4.4   -0.036     1.00     0.31        0.32   low confidence
+   -2.0   0.075   0.0346     2.2   -0.104     1.00     0.16        0.77
+   -1.0   0.210   0.0265     7.9   -0.109     1.00     0.18        0.97
+    0.0   0.327   0.0228    14.3   -0.110     1.00     1.00        0.96
+    1.0   0.421   0.0251    16.8   -0.109     1.00     1.00        0.97
+    2.0   0.508   0.0282    18.0   -0.109     1.00     1.00        0.97
+    3.0   0.599   0.0324    18.5   -0.112     0.99     1.00        0.98
+    4.0   0.734   0.0380    19.3   -0.123     0.96     1.00        0.97
+    5.0   0.919   0.0344    26.7   -0.125     0.81     1.00        0.96
+    6.0   1.086   0.0346    31.4   -0.107     0.11     1.00        0.94
+    7.0   1.240   0.0502    24.7   -0.111     0.09     1.00        0.80
+    8.0   1.273   0.0709    17.9   -0.098     0.10     1.00        0.26   low confidence
+    9.0   1.207   0.0932    13.0   -0.087     0.14     1.00        0.09   low confidence, past maximum lift
+   10.0   1.058   0.1263     8.4   -0.105     0.30     1.00        0.11   low confidence, past maximum lift
+   11.0   1.019   0.1529     6.7   -0.123     0.32     1.00        0.20   low confidence, past maximum lift
+   12.0   1.040   0.1676     6.2   -0.128     0.26     1.00        0.28   low confidence, past maximum lift
+   13.0   1.064   0.1812     5.9   -0.131     0.20     1.00        0.32   low confidence, past maximum lift
+   14.0   1.084   0.1947     5.6   -0.136     0.17     1.00        0.34   low confidence, past maximum lift
+  maximum CL        1.273 at 8 degrees
+  best CL/CD        31.4 at 6 degrees (CL 1.086, CD 0.0346)
+  zero-lift angle   -2.23 degrees
+  CD at zero lift   0.0396
+  lift-curve slope  0.1220 per degree (6.99 per radian) over the 4 degrees above zero lift
+
+flat9: flat-bottomed, 9 percent thick, straight underside from 30 percent chord to the tail (this tool's own construction)
+  thickness 9.0 percent (9.00 mm) at 30 percent chord, camber 2.7 percent at 39 percent chord, trailing edge 0.19 percent (0.19 mm) thick.
+  flat9: angles are measured from the flat underside; the line from nose to tail is 1.49 degrees nose-up from it, so add 1.49 degrees to compare with data given from the chord line.
+  alpha      CL       CD   CL/CD       CM  xtr top  xtr bot  confidence
+   -4.0  -0.150   0.0234    -6.4   -0.037     1.00     0.17        0.97
+   -3.0  -0.053   0.0183    -2.9   -0.033     1.00     1.00        0.96
+   -2.0   0.023   0.0200     1.2   -0.030     1.00     1.00        0.98
+   -1.0   0.133   0.0222     6.0   -0.035     0.99     1.00        0.98
+    0.0   0.311   0.0248    12.5   -0.053     0.93     1.00        0.99
+    1.0   0.493   0.0269    18.3   -0.068     0.86     1.00        0.99
+    2.0   0.648   0.0270    24.0   -0.072     0.81     1.00        0.99
+    3.0   0.784   0.0257    30.5   -0.068     0.72     1.00        0.99
+    4.0   0.885   0.0245    36.1   -0.058     0.60     1.00        0.99
+    5.0   0.963   0.0250    38.5   -0.047     0.46     1.00        0.99
+    6.0   1.039   0.0298    34.8   -0.038     0.24     1.00        0.99
+    7.0   1.128   0.0374    30.2   -0.033     0.16     1.00        0.99
+    8.0   1.197   0.0478    25.0   -0.028     0.12     1.00        0.98
+    9.0   1.214   0.0642    18.9   -0.019     0.11     1.00        0.95
+   10.0   0.964   0.1090     8.8   -0.033     0.18     1.00        0.73   past maximum lift
+   11.0   0.840   0.1539     5.5   -0.062     0.25     1.00        0.72   past maximum lift
+   12.0   0.855   0.1714     5.0   -0.070     0.24     1.00        0.76   past maximum lift
+   13.0   0.879   0.1851     4.8   -0.075     0.21     1.00        0.78   past maximum lift
+   14.0   0.906   0.1976     4.6   -0.081     0.19     1.00        0.80   past maximum lift
+  maximum CL        1.214 at 9 degrees
+  best CL/CD        38.5 at 5 degrees (CL 0.963, CD 0.0250)
+  zero-lift angle   -2.30 degrees
+  CD at zero lift   0.0195
+  lift-curve slope  0.1503 per degree (8.61 per radian) over the 4 degrees above zero lift
+
+Wrote polars.svg: lift curve and polar for 4 sections.
