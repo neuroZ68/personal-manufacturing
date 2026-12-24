@@ -32,6 +32,21 @@ Most of those failures are avoidable by knowing the craft. A snap hook that lies
 
 For the designs that a rule cannot settle, it analyses: a stress run with a loads picture, a stress map and a safety factor; a digital wind tunnel; a motion checked step by step and animated. Each result comes with what was checked and what the model leaves out, because a coloured picture looks like knowledge whether or not the model behind it is right.
 
+<table>
+<tr>
+<td width="33%"><a href="#will-it-hold"><img src="assets/tile-stress.png" alt="A wall hook twice. On the left in grey, its two screw holes marked in blue as held and a red arrow marked 5 kg, 49 N on the tip of its arm. On the right as a stress map, the bend dark red with a callout of 15.9 MPa, and a purple spot at the lower screw hole labelled 30.5 MPa at a held or loaded face"></a></td>
+<td width="33%"><a href="#how-does-air-move-past-it"><img src="assets/tile-flow.png" alt="Air speed past three shapes of one housing, stacked: a plain box with a wide slow wake and 1.66 newtons of drag, a rounded nose with 0.596 newtons, and a rounded nose with a tapered tail whose wake is a thin streak, 0.214 newtons"></a></td>
+<td width="33%"><a href="#does-it-move-as-intended"><img src="examples/motion-twist-lock/lock.gif" alt="Animation of a twist-lock lid: the translucent lid drops onto a round box and turns, its three red lugs running down the entry slots and under the ledge"></a></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Will it hold?</b> A PETG wall hook with 5 kg on its tip. The loads beside the stress map: 15.9 MPa in the bend, then a safety factor for each way of printing it.</sub></td>
+<td align="center"><sub><b>How does air move past it?</b> Three shapes for one housing in the digital wind tunnel: 1.66 N of drag, then 0.60 N, then 0.21 N.</sub></td>
+<td align="center"><sub><b>Does it move as intended?</b> A twist-lock lid moved through its travel on the real shapes with the clearance measured, then replayed.</sub></td>
+</tr>
+</table>
+
+<p align="center"><sub>Each tile is a result that the skill's own tools wrote, from a case kept in <a href="examples/"><code>examples/</code></a>, and it opens its section below.</sub></p>
+
 Behind it is the working record of two months spent taking real objects from an idea to something that works in a person's hands, with an agent doing the design, the slicing and the checking, and the person pressing Print.
 
 ## More than a list of tips
@@ -244,6 +259,13 @@ Both are in [`examples/motion-twist-lock/`](examples/motion-twist-lock/) and [`e
 Two routes, for two kinds of question. A quick estimate answers airfoil and wing questions in seconds ([`examples/aero-glider-wing/`](examples/aero-glider-wing/)). A digital wind tunnel takes any shape as an STL, builds a tunnel round it by published sizing rules, prints the plan before anything runs, and reports the drag in newtons with the checks that say how far to believe it.
 
 <p align="center">
+  <img src="examples/aero-glider-wing/glider.svg" alt="Four charts for a 600 mm hand-launch glider: lift against angle of attack and lift against drag at 8 m/s from two methods, then glide ratio and sink rate against speed, with the glide ratio peaking a little above 10 near 9 m/s" width="78%">
+  <br><sub>The quick route. A 600 mm hand-launch glider, estimated in seconds: it stalls near 6 m/s and glides best at about 10 to 1 near 9 m/s. The mass is an assumption, and the chart's last line says that nothing was measured.</sub>
+</p>
+
+The tunnel is for the shapes that no airfoil table covers:
+
+<p align="center">
   <img src="examples/flow-fairing-options/wakes.png" alt="Air speed on the centre plane past three shapes at one scale. The plain box drags a wide slow wake and has slow bands along its sides, 1.66 newtons. With a rounded nose the side bands are gone, 0.596 newtons. With a tapered tail as well the wake is a thin streak, 0.214 newtons" width="86%">
   <br><sub>Three shapes for one 300 mm housing at 20 m/s, run at identical settings: 1.66 N as a box, 0.60 N with a rounded nose, 0.21 N with a tapered tail as well. The ranking held across two meshes and two wall settings.</sub>
 </p>
@@ -277,6 +299,21 @@ Three agents were each given the skill, these tools and one message, with nobody
 | How much deeper must this tablet stand's foot be so that a tap does not tip it? | Balanced two turning forces on paper, answered, and said why a simulation would add nothing | [`examples/tipping-stand-by-hand/`](examples/tipping-stand-by-hand/) |
 | Will the marble clear the gap and land in the cup? | Did the sum, then simulated it. The two agreed to a fifth of a millimetre, and the run added a clip and the margins | [`examples/motion-marble-jump/`](examples/motion-marble-jump/) |
 | Will a printed bracket hold a 12 kg microwave? | Built the bracket, ran three stress cases and a buckling check in thirteen minutes, and advised against it as drawn | [`examples/stress-shelf-bracket/`](examples/stress-shelf-bracket/) |
+
+Each agent drew its own picture for the person, and these are unedited:
+
+<table>
+<tr>
+<td width="33%" valign="middle"><a href="examples/tipping-stand-by-hand/"><img src="examples/tipping-stand-by-hand/tipping_hand_calculation.png" alt="Side view of a tablet on an L-shaped stand, twice: the tap force near the top of the screen, the tablet's weight, and their lever arms about the rear tip of the foot, for the present foot and for one 65 mm longer"></a></td>
+<td width="33%" valign="middle"><a href="examples/motion-marble-jump/"><img src="examples/motion-marble-jump/marble_jump_side_view.png" alt="Side view of a ramp, a gap and a cup, with a marble's simulated path drawn over the hand-calculated one. The two coincide, and the marble passes the near rim with 7 mm of air"></a></td>
+<td width="33%" valign="middle"><a href="examples/stress-shelf-bracket/"><img src="examples/stress-shelf-bracket/stress.png" alt="Stress map of an L-shaped bracket with a diagonal brace: 12.2 MPa where the brace meets the arm, and 18.4 MPa at a screw marked as a held or loaded face"></a></td>
+</tr>
+<tr>
+<td align="center"><sub><b>A sum on paper.</b> The stand tips at a tap of 1.1 N. A foot 65 mm deeper holds until 3.0 N.</sub></td>
+<td align="center"><sub><b>A sum, then a simulation.</b> The simulated path lies on the calculated one, and the marble clears the near rim by 7 mm.</sub></td>
+<td align="center"><sub><b>A stress analysis.</b> One bracket's share of the microwave: 12.2 MPa where the brace meets the arm.</sub></td>
+</tr>
+</table>
 
 The first is the one the skill most wants: use the smallest tool that answers the question. The same runs found faults in the tools, among them a contact setting that silently created energy, and those are fixed in this release. [`examples/`](examples/) lists every worked case.
 

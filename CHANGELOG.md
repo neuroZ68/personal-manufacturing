@@ -12,6 +12,7 @@ Analysis for designs that need it. A simulation is thinking, and thinking is the
 - **An environment for the solvers.** `analysis_env.py` reports what is installed, and `analysis-environment.yml` creates the rest in one command. The core tools still need nothing but Python.
 - **What analysis taught the catalogue.** A clip's peak strain sits at its root fillets, about 1.3 times the beam figure. A quarter-turn lid needs 0.6 mm of room over its lugs, not 0.4.
 - The skill's route gains a question, "does it need analysis before it is made?", and the answer for most printed parts is still no.
+- The README shows the results. It opens with one result from each kind of analysis, and the analysis section carries twelve pictures and animations taken from the cases in `examples/`. `assets/src/make_readme_tiles.py` cuts the opening tiles from the examples' own pictures.
 
 ## 0.2.0 · 2026-12-23
 
