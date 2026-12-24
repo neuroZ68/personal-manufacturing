@@ -6,22 +6,21 @@
 <text x="70" y="226" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="74" font-weight="800" fill="#F6EEDF" letter-spacing="-1.5">Think twice,</text>
 <text x="70" y="310" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="74" font-weight="800" fill="#F76707" letter-spacing="-1.5">print once.</text>
 <text x="72" y="372" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#8D97A8">From a concept to a working product,</text>
-<text x="72" y="402" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#8D97A8">one piece of evidence at a time.</text>
+<text x="72" y="402" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#8D97A8">designed to work the first time.</text>
 <rect x="612" y="324" width="632" height="5" rx="2.5" fill="#1C222C"/>
 <clipPath id="clipA"><path d="M 669.76 289.39 A 46.00 46.00 0 1 1 710.24 289.39 L 710.24 310.64 Q 710.24 318.00 702.88 318.00 L 677.12 318.00 Q 669.76 318.00 669.76 310.64 Z"/></clipPath>
 <g clip-path="url(#clipA)">
 </g>
 <path d="M 669.76 289.39 A 46.00 46.00 0 1 1 710.24 289.39 L 710.24 310.64 Q 710.24 318.00 702.88 318.00 L 677.12 318.00 Q 669.76 318.00 669.76 310.64 Z" fill="none" stroke="#F6EEDF" stroke-width="2.07" stroke-linecap="round" stroke-dasharray="5.06 4.60" opacity="0.95"/>
-<rect x="791.00" y="267.94" width="118.00" height="40.12" rx="8.83" fill="#F76707"/>
-<circle cx="809.88" cy="288.00" r="6.22" fill="#14181F"/>
-<rect x="808.46" y="313.96" width="2.83" height="5.90" rx="1.42" fill="#8D97A8"/>
-<circle cx="836.43" cy="288.00" r="7.68" fill="#14181F"/>
-<rect x="835.01" y="313.96" width="2.83" height="9.44" rx="1.42" fill="#8D97A8"/>
-<circle cx="862.98" cy="288.00" r="9.14" fill="#14181F"/>
-<circle cx="862.98" cy="288.00" r="13.28" fill="none" stroke="#F6EEDF" stroke-width="2.60"/>
-<rect x="861.56" y="313.96" width="2.83" height="12.98" rx="1.42" fill="#8D97A8"/>
-<circle cx="889.53" cy="288.00" r="10.61" fill="#14181F"/>
-<rect x="888.11" y="313.96" width="2.83" height="16.52" rx="1.42" fill="#8D97A8"/>
+<rect x="794.00" y="246.94" width="32.48" height="46.12" rx="5.85" fill="#1C222C" stroke="#8D97A8" stroke-width="1.57" opacity="0.9"/>
+<circle cx="810.24" cy="267.23" r="8.77" fill="none" stroke="#8D97A8" stroke-width="2.24"/>
+<rect x="801.15" y="283.84" width="18.19" height="2.31" rx="1.15" fill="#8D97A8" opacity="0.6"/>
+<rect x="833.76" y="246.94" width="32.48" height="46.12" rx="5.85" fill="#1C222C" stroke="#F6EEDF" stroke-width="2.69" opacity="1"/>
+<polygon points="859.47,267.23 854.74,275.43 845.26,275.43 840.53,267.23 845.26,259.03 854.74,259.03" fill="#F76707" stroke="#F76707" stroke-width="2.24" stroke-linejoin="round"/>
+<rect x="840.91" y="283.84" width="18.19" height="2.31" rx="1.15" fill="#F6EEDF" opacity="0.9"/>
+<rect x="873.52" y="246.94" width="32.48" height="46.12" rx="5.85" fill="#1C222C" stroke="#8D97A8" stroke-width="1.57" opacity="0.9"/>
+<rect x="880.99" y="258.46" width="17.54" height="17.54" rx="2.46" fill="none" stroke="#8D97A8" stroke-width="2.24"/>
+<rect x="880.67" y="283.84" width="18.19" height="2.31" rx="1.15" fill="#8D97A8" opacity="0.6"/>
 <clipPath id="clipC"><path d="M 989.76 289.39 A 46.00 46.00 0 1 1 1030.24 289.39 L 1030.24 310.64 Q 1030.24 318.00 1022.88 318.00 L 997.12 318.00 Q 989.76 318.00 989.76 310.64 Z"/></clipPath>
 <g clip-path="url(#clipC)">
 <rect x="960.00" y="311.28" width="100.00" height="5.72" rx="2.86" fill="#F76707"/>
@@ -60,9 +59,9 @@
 <path d="M 923.0 256 L 935.0 268 L 923.0 280" fill="none" stroke="#8D97A8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
 <path d="M 1083.0 256 L 1095.0 268 L 1083.0 280" fill="none" stroke="#8D97A8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
 <text x="690" y="366" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F6EEDF">the idea</text>
-<text x="690" y="392" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8D97A8">calculated</text>
-<text x="850" y="366" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F6EEDF">a test piece</text>
-<text x="850" y="392" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8D97A8">20 minutes</text>
+<text x="690" y="392" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8D97A8">a need</text>
+<text x="850" y="366" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F6EEDF">the options</text>
+<text x="850" y="392" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8D97A8">pick one</text>
 <text x="1010" y="366" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F6EEDF">the print</text>
 <text x="1010" y="392" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#8D97A8">hours</text>
 <text x="1170" y="366" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#F6EEDF">the product</text>

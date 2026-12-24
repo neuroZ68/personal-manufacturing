@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-E8590C)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](#tools)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2EA44F)](#design)
-[![References: 16](https://img.shields.io/badge/references-16-F5B83D)](#what-is-inside)
+[![References: 19](https://img.shields.io/badge/references-19-F5B83D)](#what-is-inside)
 <br>
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white)](#claude-code)
 [![Codex plugin](https://img.shields.io/badge/Codex-plugin-111111)](#codex)
@@ -21,13 +21,15 @@
 
 [Install](#install) · [Quick start](#quick-start) · [What is inside](#what-is-inside) · [How it works](#how-it-works) · [Tools](#tools) · [For the next model](#written-for-the-next-model) · [The Bell Curve](#one-whole-route-the-bell-curve) · [What it does not know](#what-it-does-not-know)
 
-<img src="assets/banner.png" alt="Think twice, print once. Four stages in a row: the idea as a dashed outline, a test piece with a ladder of holes, the print half built in layers, and the finished product with a tick" width="100%">
+<img src="assets/banner.png" alt="Think twice, print once. Four stages in a row: the idea as a dashed outline, three design options with one picked, the print half built in layers, and the finished product with a tick" width="100%">
 
 </div>
 
-A desktop 3D printer will make almost anything you can describe, a few hours at a time. The hours are the problem. An agent can design a part in a minute, and the part then takes four hours to find out that the lid will not screw on, the clip snaps at its foot, or the whole thing let go of the bed at 45 mm.
+A desktop 3D printer will make almost anything you can describe, a few hours at a time. The hours are the problem. An agent can draw a part in a minute, and the part then takes four hours to show that the lid will not screw on, the clip snaps at its foot, or the whole thing let go of the bed at 45 mm.
 
-Personal Manufacturing is the working record of two months spent taking real objects from an idea to something that works in a person's hands, with an agent doing the design, the slicing and the checking, and the person pressing Print. It holds what turned out to be true (a gap that came apart on one printer fused solid on the next), what the person kept for themselves, what had to be shown before a claim could be believed, and the tools that showing it required. Install it and your agent starts from that record. It knows that a fit belongs to one printer and one spool. It reads the tool paths before it calls a file ready. And when all it knows is "sliced, not printed", that is what it says.
+Most of those failures are avoidable by knowing the craft. A snap hook that lies along its layers does not break at the foot. A thread with the right pitch and room starts on the first try. A press fit on three small ribs goes together where a plain one would not. Personal Manufacturing gives an agent that knowledge and a way of working with it: lay out real design options, choose one with the person, and draw it from mechanisms and dimensions that are known to work, so that the first print is the part. A test piece is kept for the two cases that need one: a fit that came out wrong, and a behaviour that no catalogue covers.
+
+Behind it is the working record of two months spent taking real objects from an idea to something that works in a person's hands, with an agent doing the design, the slicing and the checking, and the person pressing Print.
 
 ## More than a list of tips
 
@@ -35,13 +37,14 @@ Printing advice is easy to find and ages badly. This is built differently.
 
 | | |
 |---|---|
-| **Five kinds of statement** | Every piece of guidance is marked as a **fact** about the world, an **agreement** with the person, a **proof** that is required, a **practice** that worked, or a **scaffold** against an old mistake. Each kind ages for a different reason, so each gives the reader a different licence. A more capable agent can tell what the plastic requires from what was only one way of doing it. |
-| **An evidence ladder** | Calculated, referenced, sliced, test-printed, printed, used. Every claim about the state of the work names its rung and is never rounded up. Most of what went wrong in two months was a claim reported one rung too high. |
-| **A notebook that makes it personal** | Which gap comes apart on this printer and how this person likes to be asked are in no manual. The skill keeps a workshop notebook of measured fits, materials and agreements, and a measured fit in the notebook is the reason a test print can be skipped next time. |
-| **Proof from the tool paths** | A slicer will not refuse a file that cannot print. Six standard-library tools read what the printer will really do: plastic that starts in mid-air, edges that creep out over nothing, a first layer made of specks, the wrong nozzle, a bed at the wrong temperature. |
+| **Options before geometry** | A request becomes a few real alternatives that differ in kind (one piece or two, a snap or a magnet or a thread), each drawn honestly with its trade-offs, and a recommendation. The person picks. |
+| **A catalogue of mechanisms with their numbers** | Snap hooks, press fits, threads, screws, inserts, magnets, rails, twist locks, hinges, print-in-place joints, detents, ratchets, springs, flexures, gears and bearings: when to choose each, how to draw it, how to lay it on the bed and how it goes wrong, with dimensions from published design guides and from this workshop's prints. |
+| **Fits that forgive** | Joints are drawn so that a tenth of a millimetre either way does not decide the outcome: a lead-in, a rib that crushes, a finger that flexes. That is what lets a first print work, and it is why a test piece is the exception. |
+| **Five kinds of statement** | Every piece of guidance is marked as a **fact** about the world, an **agreement** with the person, a **proof** that is required, a **practice** that worked, or a **scaffold** against an old mistake. A more capable agent can tell what the plastic requires from what was only one way of doing it. |
+| **A notebook that makes it personal** | Which gap comes apart on this printer and how this person likes to be asked are in no manual. The skill keeps a workshop notebook, and a value recorded there outranks the catalogue's default. |
+| **Proof from the tool paths** | A slicer will not refuse a file that cannot print. Standard-library tools read what the printer will really do: plastic that starts in mid-air, edges that creep out over nothing, a first layer made of specks, the wrong nozzle, a bed at the wrong temperature. |
 | **The person keeps the button** | Starting a machine, spending money and publishing stay with the person. That is an agreement and has nothing to do with capability: they can see the bed and the spools, and the agent cannot. |
 | **Dated field notes** | Nineteen ways a command-line slice goes wrong when a person opens it in the application, each with its symptom, cause, fix, software version and date. |
-| **An honest edge** | A list of what nobody in the workshop has measured, each with the smallest test that would settle it. |
 
 ## Install
 
@@ -88,18 +91,30 @@ Or copy `skills/personal-manufacturing/` into your agent's skills folder by hand
 
 ## Quick start
 
-Say what you want in your own words. Three requests that show what changes:
+Say what you want in your own words. Four requests that show what changes:
+
+```text
+I want a little box for my earbuds that stays shut when it is rattling around in my bag.
+I have a Bambu A1, PLA and PETG, and some 6 x 2 mm magnets somewhere. What are my options?
+```
+
+The agent comes back with ways to do it that differ in kind, drawn on one sheet, with how each behaves in a bag, a recommendation and one question. In a test run it showed four (a twist-lock tin, a slide lid, a magnetic flip-top and a one-piece clasp case), said the magnets make "a catch, not a lock", recommended the twist lock because "rigid plastic does all the holding", and said that none of the four needs a test piece first. That run's output is in [`examples/earbud-box-options/`](examples/earbud-box-options/), exactly as the agent wrote it.
+
+<p align="center">
+  <img src="examples/earbud-box-options/options.png" alt="The sheet the agent showed for the earbud box: four concept models at one scale, a twist-lock tin, a slide-lid box, a magnetic flip-top and a one-piece clasp case, each with its parts, hardware and how it behaves in a bag" width="92%">
+  <br><sub>From a test run: four options to choose from. Concept models, labelled as such; nothing sliced or printed.</sub>
+</p>
 
 ```text
 I want a clip that holds two USB-C cables on the edge of my desk shelf, which is 19 mm thick.
 I have a Bambu A1 with black PLA. Take it from the idea to something I can print.
 ```
 
-The agent designs the clip, slices it and reads the tool paths back. Its reply opens with where things stand ("designed and sliced, not printed"), lists what is checked in the file, what is only calculated and what nobody has tried, and tells you what your own slicer should show. In a test run it decided against a cut-down test piece, because the whole clip prints in 35 minutes, and it left pressing Print to the person. That run's output is in [`examples/cable-clip/`](examples/cable-clip/), exactly as the agent wrote it.
+Asked for a finished file, the agent still weighs the ways to do it, says which it chose and why, and then draws that one from the catalogue. In a test run with nobody to ask, it showed three options in a small table (a spring clip, a screw clamp, a stick-on block), picked the spring clip "as my call", drew it lying on its side so the arms bend along their strands, sliced it with a stock profile and read the tool paths back. The reply is about 500 words: what it assumed, what your own slicer should read, what was checked in the file, and the two things nobody has tried. It proposes no test piece, since the clip prints in 30 minutes. That run's output is in [`examples/cable-clip/`](examples/cable-clip/).
 
 <p align="center">
-  <img src="examples/cable-clip/design.png" alt="The drawing the agent showed for the cable clip: side view on a 19 mm shelf, a cut through the two cable hooks, the clip in use and as it lies on the bed" width="88%">
-  <br><sub>From a test run: the drawing shown to the person. Drawn from the model, not printed, and labelled so.</sub>
+  <img src="examples/cable-clip/design.png" alt="The drawing the agent showed for the cable clip: three ways to do it at the top, then the chosen spring clip on a 19 mm shelf, seen along the shelf edge with its wall lines, from above with the two cable channels, and lying on the printer" width="88%">
+  <br><sub>From a test run: the options, and the chosen one drawn from the model that was sliced. Not printed, and labelled so.</sub>
 </p>
 
 ```text
@@ -107,7 +122,7 @@ The screw lid that fit perfectly on my old printer is way too tight on my new en
 Same file, same PLA. Just tell me how much bigger to make the thread.
 ```
 
-It will not hand you one confident number, because the workshop this came from watched the same file behave differently on two printers. It gives a starting value marked as an estimate, offers a strip of thread rings cut from your real lid in a ladder of sizes, suggests trying the old lid on the new body first because that costs nothing, and records the value that works for that printer.
+It answers with the number: about 0.15 mm per side, applied with the slicer's hole compensation on the lid, without scaling the part, and a reprint of the lid alone. It adds the one check that would change the answer (a lid that only refuses to start has a first-layer problem, and a chamfer fixes that), says the number is a starting value, and notes the one that works for that printer.
 
 ```text
 Check this sliced file before I print it: bracket.gcode.3mf
@@ -117,14 +132,17 @@ It reads the tool paths and reports the time, the grams, the temperatures and wh
 
 ## What is inside
 
-One skill with sixteen references. The agent reads the main file and then only the reference that matches the question in front of it. Each reference has the same parts: what stays true, what has to be shown, what one workshop measured (with dates and machines), ways that have worked, scaffolds, and what is not yet known.
+One skill with nineteen references. The agent reads the main file and then only the reference that matches the question in front of it.
 
 | Reference | Read when | One thing it will tell you |
 |---|---|---|
-| [Fits and tolerances](skills/personal-manufacturing/references/fits-and-tolerances.md) | Two things have to go together | Room of 0.12 to 0.15 mm per side was never dependable here; 0.18 mm and above worked first time |
-| [Joints and mechanisms](skills/personal-manufacturing/references/joints-and-mechanisms.md) | Something clicks, slides, locks or springs | A captive button that lasted had a foot wider than its slot; the one that failed relied on a 0.4 mm lip |
+| [Design options](skills/personal-manufacturing/references/design-options.md) | Someone describes a thing they want | Seven known ways to keep a lid shut, and how to bring three of them to the person |
+| [Joints and mechanisms](skills/personal-manufacturing/references/joints-and-mechanisms.md) | Choosing how parts hold, open, turn, slide or spring | A chooser by the job to be done, and the pattern in every first attempt that failed |
+| [Catalogue: fastening](skills/personal-manufacturing/references/catalogue-fastening.md) | Drawing a snap, press fit, thread, screw joint, insert, magnet pocket, rail or twist lock | How long a snap hook has to be for its thickness and material |
+| [Catalogue: motion](skills/personal-manufacturing/references/catalogue-motion.md) | Drawing a hinge, a print-in-place joint, a detent, a spring, a flexure, gears or a bearing seat | The clearances that keep a print-in-place hinge from fusing |
+| [Fits and tolerances](skills/personal-manufacturing/references/fits-and-tolerances.md) | Two things have to go together; a part came out tight or loose | Default clearances to draw at, and how to repair a fit with one number |
 | [Strength and orientation](skills/personal-manufacturing/references/strength-and-orientation.md) | A part must hold, stand tall or stay on the bed | A thin wall that begins over air is printed as an overhang, whatever it spans, and sags |
-| [Multi-material](skills/personal-manufacturing/references/multi-material.md) | Two materials or colours in one part | The number of filament changes on a plate does not grow with the number of copies |
+| [Multi-material](skills/personal-manufacturing/references/multi-material.md) | Two materials or colours in one part | Which pairs bond, and how to lock together the pairs that do not |
 | [Materials](skills/personal-manufacturing/references/materials.md) | Choosing or troubleshooting a filament | Trace which nozzle can print it, which feeder may load it and which path reaches that nozzle, from the maker's pages |
 | [Print time](skills/personal-manufacturing/references/print-time.md) | A print is too long | A faster nozzle saved 6 %; turning off one travel setting saved a quarter |
 | [Showing designs](skills/personal-manufacturing/references/showing-designs.md) | The object is judged by eye | A code that decoded in simulation did not scan once printed |
@@ -134,45 +152,47 @@ One skill with sixteen references. The agent reads the main file and then only t
 | [Working with a person](skills/personal-manufacturing/references/working-with-a-person.md) | Whose decision is it? | Record who set each constraint, in what words |
 | [Project records](skills/personal-manufacturing/references/project-records.md) | The notebook; resuming a project | Say what would make an entry stale: a new spool, nozzle, firmware or printer |
 | [Toolbox](skills/personal-manufacturing/references/toolbox.md) | How to model, check or picture a part | What one workshop used for each job, offered as practices that anything better may replace |
-| [Open questions](skills/personal-manufacturing/references/open-questions.md) | Nobody has measured it | Three experiments small enough to ride along on another plate |
-| [The Bell Curve](skills/personal-manufacturing/references/case-the-bell-curve.md) | One whole route | Five test plates of 10 to 70 minutes stood in front of 7 hour prints |
+| [Open questions](skills/personal-manufacturing/references/open-questions.md) | Nobody has measured it | Three experiments for a workshop that wants its own numbers |
+| [The Bell Curve](skills/personal-manufacturing/references/case-the-bell-curve.md) | One whole route | The one thing worth testing was the one nobody could look up: how real scraps fall through pegs |
 | [Written for the next model](skills/personal-manufacturing/references/written-for-the-next-model.md) | Adding knowledge | How to write a rule that can be retired |
 
 There are also two blanks, a [workshop notebook](skills/personal-manufacturing/assets/workshop-notebook.md) and a [project brief](skills/personal-manufacturing/assets/project-brief.md), and [one workshop's notebook](skills/personal-manufacturing/references/example-notebook.md) filled in for a Bambu Lab A1 and X2D.
 
 ## How it works
 
-A print takes hours and the person's attention is limited. Thinking is the cheap part. So the skill has the agent find out as much as it can by the cheapest means first, and every step of the ladder tells it something the earlier ones could not.
+A print takes hours and the person's attention is limited. Thinking is the cheap part. So the work is done at the front, and an object is right because of what was known and weighed before anything was printed.
 
 ```mermaid
 flowchart LR
-    A["Read<br/>the notebook, the file,<br/>the maker's pages"] --> B["Measure<br/>the model"]
-    B --> C["Slice and read<br/>the tool paths"]
-    C --> D["Print a small piece<br/>of the uncertain feature"]
-    D --> E["Print<br/>the part"]
-    E --> F["Use it"]
-    F -. "what the print taught" .-> N[("Workshop<br/>notebook")]
-    D -. "the fit that worked" .-> N
-    N -. "skip what is already known" .-> A
+    A["The need<br/>what it is for,<br/>what it meets"] --> B["Options<br/>a few ways that<br/>differ in kind"]
+    B --> C["The person<br/>picks one"]
+    C --> D["Design<br/>known mechanisms,<br/>known dimensions"]
+    D --> E["Slice and read<br/>the tool paths"]
+    E --> F["Print<br/>the part"]
+    F --> G["Use it"]
+    F -. "a fit is off:<br/>change one number" .-> D
+    G -. "what worked on<br/>this printer" .-> N[("Workshop<br/>notebook")]
+    N -. "outranks the<br/>catalogue's default" .-> D
 
-    classDef cheap fill:#1C222C,stroke:#8D97A8,color:#F6EEDF
-    classDef dear fill:#F76707,stroke:#F76707,color:#14181F
+    classDef think fill:#1C222C,stroke:#8D97A8,color:#F6EEDF
+    classDef make fill:#F76707,stroke:#F76707,color:#14181F
     classDef book fill:#14181F,stroke:#FFA94D,color:#FFA94D
-    class A,B,C cheap
-    class D,E,F dear
+    class A,B,C,D,E think
+    class F,G make
     class N book
 ```
 
-The left half costs seconds and no plastic. The right half costs machine hours and the person's time, and it is the only part that can prove anything about the object. The notebook is what makes the next project start further to the right.
+The left side costs minutes and no plastic, and it is where a project is won. Options keep the first idea from being the only one. The catalogue supplies joints at values that work on a printer in ordinary condition, drawn so that a tenth of a millimetre does not matter. The tool paths show whether the file can print before the machine is started.
 
-The route through a project is a set of questions to settle, in whatever order the project needs: what it is for, what it will look like, what is uncertain on this printer, whether the file is the one that was checked, whether it worked in the hand, and whether someone else can receive it.
+The right side costs machine hours. When a fit comes back tight or loose, the repair is one number changed in the slicer or the model, and the value goes into the notebook for that printer. A test piece is for the rarer cases: a number that the evidence cannot supply, or a behaviour that no catalogue covers.
 
 ## Tools
 
-Six scripts on the Python standard library, each with `--help`. They report what a file contains and leave the judgement to the reader.
+Seven scripts on the Python standard library, each with `--help`. They show and report what a file contains, and leave the judgement to the reader.
 
 | Script | What it tells you or does |
 |---|---|
+| `model_picture.py PART.stl -o OUT.png` | A shaded picture of a model before anything is sliced: one part, an assembly, or several options side by side at one scale, from any side, with the print's layer lines if asked. Draws a 7,500-triangle part in under a second with no other software |
 | `gcode_report.py FILE` | Time, grams per filament, speeds and flow by line type, temperatures, which tool prints at which height, filament changes, and printed extent against the bed, read from the tool paths of a `.gcode` or `.gcode.3mf` |
 | `gcode_picture.py FILE -o OUT.png` | A picture of the print rebuilt from its tool paths: top, bottom, front or side, any range of layers. `--layers 1-1` shows what touches the bed |
 | `print_check.py FILE` | Plastic that starts in mid-air, edges that creep outward over air, and each part's first-layer contact set against its height |
@@ -180,7 +200,13 @@ Six scripts on the Python standard library, each with `--help`. They report what
 | `bambu_project.py` | Describes a Bambu project and edits it without touching a mesh: remove a cached slice, pin the nozzle map, set filaments at object level, change colour at a height |
 | `bambu_slice.py` | Slices from the command line and leaves a file the application will accept and reproduce, with the nozzle map verified from the result |
 
-Run on the cable clip from the [example](examples/cable-clip/), `gcode_report.py` prints this (shortened):
+`model_picture.py` on the cable clip from the [example](examples/cable-clip/), with `--layers 0.2 --bed`:
+
+<p align="center">
+  <img src="assets/tool-model-picture.png" alt="The cable clip drawn from its STL file as a clean shaded illustration, lying on its side on a plain bed, with fine layer lines on its walls" width="62%">
+</p>
+
+On the sliced file of the same clip, `gcode_report.py` prints this (shortened):
 
 ```text
 Printer: Bambu Lab A1
@@ -188,24 +214,24 @@ Printer: Bambu Lab A1
   filament presets: Bambu PLA Basic @BBL A1
   nozzle diameter: 0.4 mm; plate: Textured PEI Plate; print sequence: by layer
 
-Time (slicer): 34m 51s; model alone 28m 21s
-Layers: slicer says 140; 140 counted, 140 with lines; first at z 0.2, top at z 28.0 mm
+Time (slicer): 30m 12s; model alone 23m 42s
+Layers: slicer says 110; 110 counted, 110 with lines; first at z 0.2, top at z 22.0 mm
 
 Filament (grams from the E moves and the density in the file):
   slot type      colour   density  lines     start   not moving  flush(c)  total     slicer
-  1    PLA       #000000  1.26     12.88 g   0.07 g  0.37 g      0.00 g    13.32 g   12.95 g
+  1    PLA       #000000  1.26     10.04 g   0.07 g  0.37 g      0.00 g    10.48 g   10.11 g
 
 Line types (speed is the commanded feed rate, weighted by length):
   type                      length m  share   median mm/s  max mm/s  flow mm3/s  layers
-  Inner wall                   88.39   67.7%        257.9     257.9       20.60  139 (1 to 139)
-  Outer wall                   28.62   21.9%         60.0      60.0        4.44  140 (1 to 140)
-  Bridge                        0.82    0.6%         50.0      50.0        6.24  3 (5 to 136)
+  Inner wall                   63.66   64.5%        257.9     257.9       20.60  109 (1 to 109)
+  Outer wall                   23.09   23.4%         60.0      60.0        4.44  110 (1 to 110)
+  Bridge                        0.14    0.1%         50.0      50.0        5.29  2 (34 to 74)
 
 Temperatures in force while lines are printed (share of path length):
   nozzle, tool 0 (slot 1): 220 C 100.0%
   bed: 65 C 100.0%
 
-Printed extent (line centres): x 106.71 to 149.3, y 115.21 to 140.8 mm
+Printed extent (line centres): x 104.96 to 151.05, y 114.71 to 141.28 mm
   nothing outside the bed
 ```
 
@@ -215,19 +241,22 @@ and `print_check.py` on the same file:
 1. Plastic that starts in mid-air: 0 places
 2. Edges creeping over air: 0 runs of 4 or more layers with at least 3 mm of hanging wall each
    Labelled by the slicer itself:
-     Bridge: 815.2 mm in 3 layers, z 1.00 to 27.20 mm
+     Bridge: 144.9 mm in 2 layers, z 6.80 to 14.80 mm
 3. First-layer contact (lines at z 0.2 mm; smallest contact for the height first):
-   part at x 106 to 150, y 115 to 141: contact 475 mm2, height 28.0 mm, 17.0 mm2 per mm of height
+   part at x 104 to 152, y 114 to 142: contact 296 mm2, height 22.0 mm, 13.4 mm2 per mm of height
+      2 separate patches; smallest: 28.1 mm2 at x 149.1 y 136.5, 267.4 mm2 at x 129.7 y 128.6
 ```
+
+The check sets no pass mark. It reported that this part's first layer is two patches, and the agent looked, judged the small one sound, and told the person to glance at it during the first layers.
 
 <table>
 <tr>
-<td width="50%"><img src="assets/tool-first-layer.png" alt="The first layer of the cable clip drawn from its tool paths, coloured by line type: walls in orange, solid fill in yellow, sparse fill in blue"></td>
-<td width="50%"><img src="assets/tool-front-view.png" alt="Front view of the cable clip rebuilt from its tool paths, one image row per layer, showing the two cable hooks"></td>
+<td width="50%"><img src="assets/tool-first-layer.png" alt="The first layer of the cable clip drawn from its tool paths, coloured by line type: the C-shaped clip in orange and yellow walls, and the small separate patch of the cable channel's front wall beside it"></td>
+<td width="50%"><img src="assets/tool-front-view.png" alt="Front view of the cable clip rebuilt from its tool paths, showing the two teardrop cable channels, one opening at the bed and one at the top"></td>
 </tr>
 <tr>
-<td align="center"><sub><b>What touches the bed.</b> <code>gcode_picture.py FILE -o first.png --layers 1-1 --by type --crop</code></sub></td>
-<td align="center"><sub><b>The print, rebuilt from its tool paths.</b> <code>--view front</code>, one image row per layer.</sub></td>
+<td align="center"><sub><b>What touches the bed.</b> <code>gcode_picture.py FILE -o first.png --layers 1-1 --by type --crop</code>. The second patch is on the right.</sub></td>
+<td align="center"><sub><b>The print, rebuilt from its tool paths.</b> <code>--view front</code>: the two cable channels, each a teardrop.</sub></td>
 </tr>
 </table>
 
@@ -262,17 +291,17 @@ So every statement in the skill declares its kind, and the kind decides what a r
 | **Practice** | A better way exists | Use the better way, and record it |
 | **Scaffold** | The reader no longer makes that mistake | Drop it once the proof it protected is met without it |
 
-The skill has no step-by-step procedure that must be followed, no instruction to use a particular library, no quota of test prints and no hooks. It states the goal, the fewest machine hours and the fewest minutes of the person's time to an object that works, and leaves the route open. A check in CI refuses any scaffold that does not say when to drop it. The reasoning is in [written-for-the-next-model.md](skills/personal-manufacturing/references/written-for-the-next-model.md).
+The skill has no step-by-step procedure that must be followed, no instruction to use a particular library, no quota of options or test prints and no hooks. Its catalogue is a floor: a reader who knows a better mechanism is told to use it. It states the goal, the fewest machine hours and the fewest minutes of the person's time to an object that works, and leaves the route open. A check in CI refuses any scaffold that does not say when to drop it. The reasoning is in [written-for-the-next-model.md](skills/personal-manufacturing/references/written-for-the-next-model.md).
 
 ## One whole route: The Bell Curve
 
 <img src="assets/bell-curve.jpg" alt="The Bell Curve: a black lattice flask on a print bed with a gold bell-shaped curve along its base" width="100%">
 
-A waste flask for a two-nozzle printer, in which purged scraps fall through a board of pegs and pile up as a bell-shaped histogram. It went from an idea to a design submitted for publication in seven days. The first peg-board test jammed in an hour and ten minutes ("all gets stuck at the neck") and saved a five hour print. The one long print that went ahead with its risky features untested came off the bed at 45 mm. A mount copied from another design never fitted, and was fixed in ten minutes from the printer maker's own screw list. The [case study](skills/personal-manufacturing/references/case-the-bell-curve.md) follows it day by day.
+A waste flask for a two-nozzle printer, in which purged scraps fall through a board of pegs and pile up as a bell-shaped histogram. It went from an idea to a design submitted for publication in seven days. How real scraps fall through pegs could not be looked up, so that was tested: the first peg board jammed in an hour and ten minutes ("all gets stuck at the neck"), the second worked, and a five hour print was saved. Everything else that went wrong was already known to the craft, and each case is now in the catalogue: a tall part on thin walls came off the bed at 45 mm, a rigid lock sheared where a flexure was needed, and a mount copied from another design never fitted until it was redrawn from the printer maker's own screw list. The [case study](skills/personal-manufacturing/references/case-the-bell-curve.md) follows it day by day.
 
 ## What it does not know
 
-This is one workshop's record: two printers, mostly PLA, two months. Three things it most wants answered are a full tolerance map of a printer from one plate, a pull test of interlocks between two different materials, and a measurement of how much print orientation changes strength. Every strength figure in the skill is a calculation, since nothing was broken on purpose. Several redesigns were sliced and never reported on, and the references say which. The Bambu tools were verified against Bambu Studio 02.09.02.65 on macOS in December 2026, including one file opened in the application; the Windows and Linux paths in the tools are unverified. [open-questions.md](skills/personal-manufacturing/references/open-questions.md) lists the experiments, and results from other workshops are welcome.
+The catalogue's dimensions come from published design guides and from this workshop's prints, and each entry says which. They are values for a 0.4 mm nozzle on a printer in ordinary condition; a notebook entry for your own printer outranks them. The workshop's record is two printers, mostly PLA, two months. Every strength figure in it is a calculation, since nothing was broken on purpose, and several redesigns were sliced and never reported on; the references say which. The Bambu tools were verified against Bambu Studio 02.09.02.65 on macOS in December 2026, including one file opened in the application; the Windows and Linux paths in the tools are unverified. [open-questions.md](skills/personal-manufacturing/references/open-questions.md) lists experiments for anyone who wants sharper numbers, and results from other workshops are welcome.
 
 ## Safety and privacy
 
@@ -289,13 +318,13 @@ This is one workshop's record: two printers, mostly PLA, two months. Three thing
 - **Test cases you can run.** `evals/` holds realistic requests with the outcome each should produce, in the layout `claude plugin eval` reads.
 
 ```bash
-python -m unittest discover -s tests -v   # 107 tool tests
+python -m unittest discover -s tests -v   # 134 tool tests
 python scripts/check_plugin.py            # skill, manifests, links, hygiene
 ```
 
 ## Credits
 
-The lessons came from printing: original designs, and remixes of public models by designers who share their work on MakerWorld. Their designs taught most of what is recorded here about threads, print-in-place gaps and click joints, usually by failing in an instructive way after being scaled or moved to another printer.
+The lessons came from printing: original designs, and remixes of public models by designers who share their work on MakerWorld. The catalogue's design rules come from published guides by plastics makers, printer makers and people who test printed parts and publish the results; each catalogue file lists its sources.
 
 The practice of explaining why, in place of issuing rules, follows the guidance in Anthropic's skill-authoring material. The repository layout follows [AADR](https://github.com/neuroZ68/aadr).
 

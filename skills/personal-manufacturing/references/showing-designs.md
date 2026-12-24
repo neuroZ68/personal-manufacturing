@@ -1,6 +1,6 @@
 # Showing a design, and prints that are judged by eye
 
-Read this when how the object looks is the point: a figure, a sign, lettering, a decorative box, a customer's custom design, or anything the person will accept or reject on sight. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
+Read this when how the object looks is the point: a figure, a sign, lettering, a decorative box, a customer's custom design, or anything the person will accept or reject on sight. It also covers how to picture design options honestly. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
 
 ## What stays true
 
@@ -24,7 +24,11 @@ Read this when how the object looks is the point: a figure, a sign, lettering, a
 
 **Practice: show the cheapest honest picture first.** When producing a shape took hours of computing, a flat picture in the available filament colours came first and saved those hours whenever the answer was no. The ordering is a matter of cost. Where a faithful model can be produced in seconds, show the model.
 
-**Practice: show several finished options that differ.** One busy design got "Not good. A few options please, at highest quality". Five clearly different finished options produced an immediate choice. The number is this person's taste on one occasion; the lasting point is that a choice among real alternatives is easier to make than a critique of one.
+**Practice: show several finished options that differ.** One busy design got "Not good. A few options please, at highest quality". Five clearly different finished options produced an immediate choice. The number is this person's taste on one occasion; the lasting point is that a choice among real alternatives is easier to make than a critique of one. How to arrive at options that differ in kind, for objects that work as well as objects that are looked at, is in [design-options.md](design-options.md).
+
+**Practice: picture a mechanism by its section.** For an option or a joint that has to work, the useful picture is plain: a cut through the joint shown closed and part way open, the part as it lies on the bed, and the three or four dimensions that make it work, labelled. Say on the picture that it is drawn from the model and not printed.
+
+**Practice: draw the model before it is sliced.** `model_picture.py` turns STL files into a clean shaded picture with no other software: one part, an assembly as placed, or options in a row, from any side, with the layer lines of the print drawn at their real height if asked. It draws no text and prints the scale and pixel positions, so captions and arrows can be laid over it.
 
 **Practice: draw what a printed part looks like.** Pictures that showed wall thickness and layer lines were accepted where smooth renders had been called "like a Blender render instead of 3D printed stuff".
 

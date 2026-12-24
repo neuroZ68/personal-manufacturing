@@ -18,6 +18,10 @@ A sentence that fits none of the five is usually an opinion, and the skill is be
 
 A few habits keep the record honest. Put a result where a reader will look for it, in the reference for its topic, and say what is still unknown at the bottom of the same file. Record failures with their cause, and write "cause not established" when it is not. When a new result replaces an old one, change the old entry and keep the date of both.
 
+## Adding to the catalogue
+
+The two catalogue files hold mechanisms and the dimensions they work at. A new entry, or a better number for an old one, is the most useful thing to send. Keep the form of the existing entries: what the mechanism is for, how to draw it (with numbers, per side, for a 0.4 mm nozzle unless stated), how to lay it on the bed, and how it goes wrong. Say where each number comes from: a published guide, added to the sources at the end of the file, or your own print, with the printer, the material and the date. A mechanism you have only drawn belongs in an issue until someone has printed it.
+
 ## Reporting a rule that held you back
 
 If a practice or scaffold stopped you, or an agent working for you, from doing something better, open an issue with three things: the sentence, what it prevented, and the evidence that the better way works. That is a defect in the document and it will be treated as one. The same goes for a fact that is no longer true on a newer printer, firmware or slicer.

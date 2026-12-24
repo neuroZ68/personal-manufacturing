@@ -81,22 +81,34 @@ def logo(size=512):
             f'<rect width="{size}" height="{size}" rx="{size * 0.2:.1f}" fill="{INK}"/>\n{body}\n</svg>\n')
 
 
-def coupon(cx, cy, w, uid):
-    """A fit-test strip: one bar, a ladder of holes, the one that fits picked out."""
-    h = w * 0.34
-    x0 = cx - w / 2
-    out = [f'<rect x="{x0:.2f}" y="{cy - h / 2:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{h * 0.22:.2f}" '
-           f'fill="{ORANGE}"/>']
-    radii = [0.085, 0.105, 0.125, 0.145]
-    for i, k in enumerate(radii):
-        x = x0 + w * (0.16 + 0.225 * i)
-        picked = i == 2
-        out.append(f'<circle cx="{x:.2f}" cy="{cy:.2f}" r="{w * k * 0.62:.2f}" fill="{INK}"/>')
-        if picked:
-            out.append(f'<circle cx="{x:.2f}" cy="{cy:.2f}" r="{w * k * 0.62 + w * 0.035:.2f}" fill="none" '
-                       f'stroke="{CREAM}" stroke-width="{w * 0.022:.2f}"/>')
-        out.append(f'<rect x="{x - w * 0.012:.2f}" y="{cy + h / 2 + w * 0.05:.2f}" width="{w * 0.024:.2f}" '
-                   f'height="{w * (0.05 + 0.03 * i):.2f}" rx="{w * 0.012:.2f}" fill="{MUTED}"/>')
+def options(cx, cy, w, uid):
+    """Three ways to make the same thing, as three small cards; the chosen one is picked out."""
+    cw = w * 0.29
+    ch = cw * 1.42
+    gap = (w - 3 * cw) / 2
+    out = []
+    for i in range(3):
+        x = cx - w / 2 + i * (cw + gap)
+        y = cy - ch / 2
+        picked = i == 1
+        out.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{cw:.2f}" height="{ch:.2f}" rx="{cw * 0.18:.2f}" '
+                   f'fill="{PANEL}" stroke="{CREAM if picked else MUTED}" stroke-width="{w * (0.024 if picked else 0.014):.2f}" '
+                   f'opacity="{1 if picked else 0.9}"/>')
+        gx, gy, g = x + cw / 2, y + ch * 0.44, cw * 0.27
+        fill = ORANGE if picked else "none"
+        stroke = ORANGE if picked else MUTED
+        sw = w * 0.02
+        if i == 0:      # a round one
+            out.append(f'<circle cx="{gx:.2f}" cy="{gy:.2f}" r="{g:.2f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw:.2f}"/>')
+        elif i == 1:    # a hexagonal one
+            pts = " ".join(f"{gx + g * 1.08 * math.cos(math.radians(60 * k)):.2f},{gy + g * 1.08 * math.sin(math.radians(60 * k)):.2f}"
+                           for k in range(6))
+            out.append(f'<polygon points="{pts}" fill="{fill}" stroke="{stroke}" stroke-width="{sw:.2f}" stroke-linejoin="round"/>')
+        else:           # a square one
+            out.append(f'<rect x="{gx - g:.2f}" y="{gy - g:.2f}" width="{2 * g:.2f}" height="{2 * g:.2f}" rx="{g * 0.28:.2f}" '
+                       f'fill="{fill}" stroke="{stroke}" stroke-width="{sw:.2f}"/>')
+        out.append(f'<rect x="{x + cw * 0.22:.2f}" y="{y + ch * 0.80:.2f}" width="{cw * 0.56:.2f}" height="{ch * 0.05:.2f}" '
+                   f'rx="{ch * 0.025:.2f}" fill="{CREAM if picked else MUTED}" opacity="{0.9 if picked else 0.6}"/>')
     return "\n".join(out)
 
 
@@ -116,7 +128,7 @@ def banner(w=1280, h=520):
     out.append(f'<text x="72" y="372" font-family="{FONT}" font-size="22" fill="{MUTED}">'
                'From a concept to a working product,</text>')
     out.append(f'<text x="72" y="402" font-family="{FONT}" font-size="22" fill="{MUTED}">'
-               'one piece of evidence at a time.</text>')
+               'designed to work the first time.</text>')
     # the four stages
     xs = [690, 850, 1010, 1170]
     plate = 318
@@ -124,14 +136,14 @@ def banner(w=1280, h=520):
     cy = plate - 1.52 * r                    # the bulbs stand on the plate
     out.append(f'<rect x="612" y="{plate + 6}" width="632" height="5" rx="2.5" fill="{PANEL}"/>')
     out.append(bulb(xs[0], cy, r, "A", printed=0, nozzle=False))
-    out.append(coupon(xs[1], plate - 30, 118, "B"))
+    out.append(options(xs[1], plate - 48, 112, "B"))
     out.append(bulb(xs[2], cy, r, "C", printed=0.6))
     out.append(bulb(xs[3], cy, r, "D", printed=1.0, nozzle=False, outline=False, check=True))
     for a, b in zip(xs, xs[1:]):
         m = (a + b) / 2
         out.append(f'<path d="M {m - 7} {plate - 62} L {m + 5} {plate - 50} L {m - 7} {plate - 38}" fill="none" '
                    f'stroke="{MUTED}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>')
-    labels = [("the idea", "calculated"), ("a test piece", "20 minutes"), ("the print", "hours"),
+    labels = [("the idea", "a need"), ("the options", "pick one"), ("the print", "hours"),
               ("the product", "in a hand")]
     for x, (top, sub) in zip(xs, labels):
         out.append(f'<text x="{x}" y="{plate + 48}" text-anchor="middle" font-family="{FONT}" font-size="19" '

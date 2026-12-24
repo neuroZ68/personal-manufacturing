@@ -49,7 +49,8 @@ Not transferred: no value above has been confirmed by a strip on the other print
 - **Quality against time.** Asked per project. They were unhappy when a thicker layer was chosen for speed without asking.
 - **Being asked.** Choices they can tap, the recommended one first, with hours and grams in the options. The agent sets a goal and proceeds.
 - **Reporting back.** A few words or a numbered list with a photo. They expect sizes to be read from the photo, and a picture of anything they are asked to try.
-- **Test pieces.** Welcome when one number is unknown and the piece is quick. For a part of a few hours they often prefer to print the real thing.
+- **Design options.** They want a few real options to choose from before a design is drawn, as in a brainstorm.
+- **Test pieces.** "Only test when there are fitting problems." They expect the agent to know which mechanisms work and to draw them right the first time. A strip of sizes is welcome for finding one number after a real part has come out wrong.
 - **Looks.** Several finished, clearly different options. Pictures should look printed, with layer lines and wall thickness.
 - **Money, publishing, customers.** Each needs their yes in that conversation. Customer details stay out of files and notes.
 - **Outside services.** Ask before anything new is sent to one.

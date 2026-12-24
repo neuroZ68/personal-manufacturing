@@ -1,6 +1,39 @@
 # Strength, orientation and staying on the bed
 
-Read this when a part has to carry load, flex, survive a drop, stand tall, hang over air, or simply finish printing. Orientation decides most of it, because a printed part is strong along its strands and weaker between its layers, and because the first layer is all that holds the print to the machine. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
+Read this when a part has to carry load, flex, survive a drop, stand tall, hang over air, or simply finish printing. Orientation decides most of it, because a printed part is strong along its strands and weaker between its layers, and because the first layer is all that holds the print to the machine. The rules to design by come first, and one workshop's record of what happened when they were missed follows. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
+
+## Rules to design by
+
+**Fact.** These are the rules that published tests and design guides for filament printing agree on. They are enough to choose an orientation and a section before anything is printed. The sources are listed at the end.
+
+- **Strands along the load.** A printed part is strong along its strands and weak between its layers. Published tests put the strength across the layers at a third to two thirds of the strength along them: PLA 33 to 67 %, PETG 33 to 64 %, ASA about a third, ABS 54 to 75 % (the higher figure in a heated chamber), nylon higher. The spread comes from temperature, cooling and speed, so design to a third. The stretch a part survives across its layers is about half of what it survives along them, so it also breaks with less warning. Lay the part so that the highest stress runs along strands that are unbroken from end to end.
+- **A hook or a bracket prints on its side.** Each layer is then the whole outline, and the walls run from the fixing round the bend to the tip. Printed standing as it hangs, the bend is a stack of layers being peeled apart. In one published comparison the same hook held 73 kg lying and 40 kg standing in PLA, 55 and 25 kg in PETG, and 57 and 17 kg in ASA.
+- **If it cannot lie down, tilt it by 45° or more.** A part tilted 45° was about 30 % stronger than one standing upright in a published test; a small tilt did little.
+- **Anything thin that bends lies down.** Fingers, clips, tabs and springs bend in the plane of their layers ([joints-and-mechanisms.md](joints-and-mechanisms.md)).
+- **Split the part when one orientation cannot serve.** Two pieces, each printed the way that suits it, joined by a dovetail, screws or glue, are stronger than one piece in a compromise orientation.
+- **Walls before infill.** In bending and in tension the outer walls carry the load, so add walls before raising infill. A test hook with two walls held about 20 kg and with four about 33 kg, at the same 20 % infill; wider lines helped as much (three walls at a third wider held 37 kg). Three or four walls suit most working parts; five or six, or solid, where a screw bears or a thin section carries load. Thick, simple sections beat clever ones.
+- **Round the inside corners.** A fillet with a radius of half the thickness or more at the root of a finger, a hook or a bracket removes the notch where cracks start. Most of the benefit is reached by six tenths of the thickness.
+- **Put layers in compression where they must take load.** A bolt running up through the layers, tightened against a washer, clamps them together and carries the tension itself.
+- **Do not wedge the layers apart.** A countersunk screw, a tapered press fit or a self-tapping screw near an edge acts as a wedge between layers. Use a flat seat, more wall and distance from the edge.
+- **Hotter and wider bonds better.** Layer bonding is best at the top of the filament's temperature range and falls again well above it, and it peaks with a line about one and a half times the nozzle's width. ABS and ASA bond better in a warm chamber with little fan; PLA wants cooling. A part that must be strong across its layers is printed that way, at some cost in looks and time.
+- **Annealing is for heat, not strength.** Baking PLA raised its strength by under a tenth, left its layer bonding unchanged, and changed its dimensions by up to a tenth.
+- **Warmth softens.** Loaded test parts began to sag at about 60 °C in PLA, which a parked car reaches, 80 °C in PETG and 110 °C in ASA ([materials.md](materials.md)).
+
+**Fact: what prints without help.**
+
+- **Overhangs** up to 45° from the vertical print cleanly on any printer. Machines with strong cooling manage 60 to 70° with a rougher underside. Beyond that, add support, a chamfer, or a different orientation.
+- **Bridges** between two supports show no sag up to 5 to 10 mm. Longer ones print with some sag that depends on cooling, so keep fits off the underside of a long bridge. A bridge needs something at both ends; a ledge fixed at one end is an overhang, however short.
+- **Bottom edges** take a 45° chamfer. A rounded bottom edge starts as a near-horizontal overhang and prints rough.
+- **Holes on their side** are drawn as teardrops or with a flat top.
+- **A slot that opens to one side** of a part lying on the bed has a roof fixed at one end only, which is an overhang and not a bridge. Turn the opening toward the bed or toward the top face, or close its far end.
+- **Smallest features for a 0.4 mm nozzle.** Walls are built from lines 0.4 to 0.45 mm wide. Two lines (0.8 to 0.9 mm) is the least, and three or four (1.2 to 1.35 mm, 1.6 to 1.8 mm) where they are handled. A wall between one and two lines wide does not print properly. A standing pin under 5 mm across is wall lines only and weak, so fillet its base or fit a metal pin. Lettering is better sunk than raised, with strokes of 0.6 mm or more and 0.5 mm deep.
+
+**Fact: what keeps a part on the bed.**
+
+- A tall part needs bed contact in proportion to its height. A brim of 5 to 10 mm is the ordinary answer for anything tall on a small or thin-walled footprint, and for small separate parts.
+- The first layer of each part should be one connected area, or patches that are each large enough to stand by themselves until they join. Lettering, patterns and specks facing the bed give many small islands that come loose.
+- Sharp corners of large flat parts lift as the plastic shrinks, more in ABS, ASA and nylon than in PLA. Round the corners in plan to 4 mm or more, add a brim, or use an enclosure for those materials.
+- A brim joins parts printed in place, so those print without one.
 
 ## What stays true
 
@@ -63,10 +96,18 @@ Bambu Lab A1 and X2D, PLA unless noted, November to December 2026.
 
 **Practice: slow the walls of a tall part in a material with weak layer bonds.** The settings in the table above are the ones chosen for matte PLA; they await a print.
 
-## What is widely reported and was not measured here
+## Reading a break
 
-The following are common engineering knowledge for extruded plastic parts. They are included as leads to check for the material in hand, and none has been tested in this workshop. Strength across layers is commonly a fraction of strength along the strands, and the fraction varies a great deal with material, temperature and cooling. Adding perimeter walls usually raises bending strength more than adding infill, because the walls sit furthest from the neutral axis. Sharp inside corners concentrate stress, so a fillet at the root of a finger helps. Holes printed with their axis vertical come out rounder than holes printed on their side. A break that is flat and follows a layer line means the layers separated; a rough break that cuts across the strands means the section was too small for the load. A screw with a conical head acts as a wedge and can split a plate along its layers.
+**Fact.** A break that is flat and follows a layer line means the layers separated: change the orientation, or print hotter and slower. A rough break that cuts across the strands means the section was too small for the load: add walls, thicken the section or fillet the corner. A break at an inside corner points at the corner.
 
 ## Not yet known
 
-This workshop has not broken a single part on purpose, and it has no rule for sizing a loaded part beyond a calculation with its assumptions stated. How much stronger a blade is lying down than standing, for the materials on hand, is unmeasured; so is the effect of wall count, temperature and fan on layer bonding, and the creep of a part left bent. [open-questions.md](open-questions.md) describes simple tests that would turn these into numbers.
+This workshop has not broken a single part on purpose, so the rules at the top rest on published tests and not on its own. How much stronger a blade is lying down than standing, for the particular spools on hand, is unmeasured here. [open-questions.md](open-questions.md) describes a simple experiment for anyone who wants that number.
+
+## Sources
+
+The rules at the top of this file were compiled in December 2026 from published guides and tests.
+
+- CNC Kitchen: [extrusion temperature and layer adhesion](https://www.cnckitchen.com/blog/the-influence-of-extrusion-temperature-on-layer-adhesion), [extrusion width](https://www.cnckitchen.com/blog/the-effect-of-extrusion-width-on-strength-and-quality-of-3d-prints), [PLA, PETG and ASA compared](https://www.cnckitchen.com/blog/comparing-pla-petg-amp-asa-feat-prusament), [printing at 45°](https://www.cnckitchen.com/blog/stop-printing-flat-the-45-secret-for-stronger-parts), [heated chambers](https://www.cnckitchen.com/blog/does-a-heated-chamber-make-your-3d-prints-stronger), [annealing PLA](https://www.cnckitchen.com/blog/better-performing-3d-prints-with-annealing-but-part-1-pla).
+- Prusament technical data sheets (strength lying, on edge and standing) and the Prusa Research blog on layer-strength ratios; Prusa, [Modeling with 3D printing in mind](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135).
+- Protolabs Network (Hubs), [How to design parts for FDM](https://www.hubs.com/knowledge-base/how-design-parts-fdm-3d-printing/); Hydra Research, [Design rules](https://www.hydraresearch3d.com/design-rules); Rahix, [Design for 3D printing](https://blog.rahix.de/design-for-3d-printing/); Stratasys Direct, *FDM Design Guide*.

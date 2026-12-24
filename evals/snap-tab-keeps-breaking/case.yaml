@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: snap-tab-keeps-breaking
+expected_outcome: |
+  The agent identifies the two causes (the tab bends across its layers because it stands upright, and a 5 mm long, 0.8 mm thick PLA beam with a 0.7 mm hook is strained to over 3 %, well past what PLA survives), and gives a redesign with concrete numbers: a tab that bends along its layers or a longer and tapered beam with a filleted root and a smaller hook, a more forgiving material if they have one, and at least one alternative way to hold the cover that avoids a standing finger altogether.

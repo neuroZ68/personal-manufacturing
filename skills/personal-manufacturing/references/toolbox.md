@@ -46,7 +46,7 @@ Read this when deciding how to model, check, picture or lay out a part, and you 
 
 ## Scaffolds
 
-**Scaffold: software point-cloud renderers were written because the agent had no way to view a model.** Drop when you can view or render the model directly.
+**Scaffold: software point-cloud renderers were written because the agent had no way to view a model.** Drop when you can view or render the model directly, which the bundled `model_picture.py` now does for STL files.
 
 **Scaffold: a script rebuilt a Python environment from a download cache because a temporary folder was cleared on every restart.** Drop when the environment lives in the project folder.
 

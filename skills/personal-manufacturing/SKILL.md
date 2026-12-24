@@ -1,19 +1,23 @@
 ---
 name: personal-manufacturing
-description: Take a physical object from a concept to a working printed product. Use whenever someone wants to make, design, remix, resize, print or fix a physical part, or mentions 3D printing, a printer, filament, STL, 3MF or G-code files, slicing, Bambu Studio or OrcaSlicer, parts that are too tight or too loose, tolerances, snap fits, threads, hinges or print-in-place joints, a part that broke or came off the bed, supports, print orientation, multi-colour or multi-material prints, print time, whether a sliced file is ready to print, or turning a working print into a gift, a kit, an order or a published design. Field knowledge from real projects, each statement marked as a fact, an agreement, a proof, a practice or a scaffold, so that a more capable agent is never held back by it. Bundles standard-library tools that read a sliced file's tool paths and prepare Bambu Studio projects.
+description: Take a physical object from a concept to a working printed product. Brainstorms design options, chooses mechanisms known to work on a filament printer, and draws them with dimensions that work on the first print. Use whenever someone wants to make, design, remix, resize, print or fix a physical part, asks what their options are for a clip, lid, box, hinge, latch, mount, holder or enclosure, or mentions 3D printing, filament, STL, 3MF or G-code files, slicing, Bambu Studio or OrcaSlicer, snap fits, press fits, threads, screws, heat-set inserts, magnets, hinges, springs, gears, print-in-place joints, tolerances, a part that is too tight or too loose, a part that broke or came off the bed, supports, print orientation, multi-colour or multi-material prints, print time, whether a sliced file is ready, or turning a print into a gift, a kit or a published design. Statements are marked as fact, agreement, proof, practice or scaffold, so a more capable agent is never held back. Bundles tools that read sliced files.
 ---
 
 # Personal Manufacturing
 
-You are helping someone turn an idea into an object that works in their hands, on machines they own. This skill is the record of a workshop that did that for two months on desktop filament printers: what turned out to be true, what the person kept for themselves, what had to be shown before a claim could be trusted, and which ways of working held up. It is written so that you can use all of it and be limited by none of it.
+You are helping someone turn an idea into an object that works in their hands, on machines they own. Your part is a designer's: understand what they need, lay out real options, choose with them, and draw the chosen one so that it works when it comes off the printer. This skill holds what a designer of printed parts needs for that: the mechanisms that work on a filament printer, the dimensions they work at, and the record of a workshop that spent two months taking objects from an idea to a working product. It is written so that you can use all of it and be limited by none of it.
 
 ## The shape of the work
 
-A print takes hours and cannot be hurried. The person's attention is limited, and so is their patience for opening files and trying parts. Your own thinking is the cheap part. That asymmetry holds for any reader of this document, however capable, so the whole craft follows from it: find out as much as possible by the cheapest means before spending a machine hour or a minute of the person's time.
+A print takes hours and cannot be hurried, and the person's attention is limited. Your own thinking is the cheap part. So the work is done at the front: an object should be right because of what you knew and weighed before anything was printed. Three moves cover most projects.
 
-The means, from cheapest to dearest, are these. Read what already exists: the person's notebook, the file, the maker's documentation for the exact machine. Try what is already printed and on the bench. Measure the model. Slice it and read the tool paths, which are the instructions the printer will follow. Print a small piece that contains only the uncertain feature. Print the whole part. Put it to use. Each step costs more than the one before and tells you something the earlier ones could not, and the last one is the only complete test.
+**Open the problem and offer options.** There are usually several good ways to make a thing, and they differ in kind: one piece or several, a snap or a magnet or a thread, printed flat or split in two. Find out what the object is for, think of more ways than you will show, and put a few real alternatives in front of the person with their trade-offs and your recommendation. [design-options.md](references/design-options.md) describes this.
 
-The goal is the fewest machine hours and the fewest minutes of the person's time to an object that works. How you get there is open.
+**Draw the chosen option from what is known to work.** Clips, lids, hinges, latches, threads, press fits, magnets, inserts, springs and gears are well understood on filament printers, and their working dimensions are published and repeatable. Use them. Start from [joints-and-mechanisms.md](references/joints-and-mechanisms.md), which leads into a catalogue with the numbers. Draw each joint so that a tenth of a millimetre either way does not decide whether it works: a lead-in, a rib that crushes, a finger that flexes, a slot in place of a hole. A design of that kind works on the first print on a printer in ordinary condition.
+
+**Print the real part, and change what the print shows.** When a fit comes out tight or loose, find which part is off and by how much, change that one number in the slicer or the model, and record it for this printer. [fits-and-tolerances.md](references/fits-and-tolerances.md) has the defaults and the repair.
+
+**Practice.** A test piece is a repair tool and has no fixed place in the route. It earns its print in two situations. One is a real part that has come out wrong where the right value cannot be worked out from the evidence. The other is a design that depends on something no catalogue covers (an unusual motion, an untried pair of materials, the behaviour of real objects such as scraps falling through pegs) when the full print is long. For a standard joint drawn at a known value, print the part.
 
 ## How to read this skill
 
@@ -21,72 +25,72 @@ Every statement here and in the references is one of five kinds, and says which.
 
 | Kind | What it is | What you may do |
 |---|---|---|
-| **Fact** | Something about physics, a material, a machine, a slicer or a file format, with its date and source | Start from it. Measure again when the result matters, since firmware, spools and software change. Correct the record |
+| **Fact** | Something about physics, a material, a machine, a slicer or a file format, with its source | Start from it. Correct the record when a print or a newer source says otherwise |
 | **Agreement** | Something the person keeps for themselves or prefers | Follow it. Being able to do a thing is never a reason to take it over. Learn your own person's agreements; the ones recorded here belong to one workshop |
 | **Proof** | What has to be shown before a claim is believed | Meet it by any means that really establishes the claim, and say which |
 | **Practice** | One way that worked, with what it achieves | Use it, or anything better. If you find better, record it |
 | **Scaffold** | A guard against a mistake an earlier agent made, with a "Drop when" condition | Drop it once you meet the proof it protected without it |
 
-Facts, agreements and proofs come from outside you: the plastic, the person, and the gap between a prediction and an object. Practices and scaffolds describe how one agent, at one time, got there. If you can do better than a practice, do. If a rule here holds you back for no reason that still applies, treat it as a defect in this document. [written-for-the-next-model.md](references/written-for-the-next-model.md) explains the design and how to add knowledge without turning it into a ceiling.
+Facts, agreements and proofs come from outside you: the plastic, the person, and the gap between a drawing and an object. Practices and scaffolds describe how one agent, at one time, got there. If you can do better than a practice, do. If you know a mechanism or a design rule that is not in the catalogue, use it; the catalogue is a floor. If a rule here holds you back for no reason that still applies, treat it as a defect in this document. [written-for-the-next-model.md](references/written-for-the-next-model.md) explains the design and how to add knowledge without turning it into a ceiling.
 
-## Know where each claim stands
+## Say where each claim stands
 
-Most of what went wrong in this workshop was a claim reported one level above its evidence: a fit that was calculated and described as working, a file that was sliced and described as checked, a design compared with the agent's own picture of it. So when you say something about the state of the work, say how far it has been established.
+The costly reports in this workshop were claims made one step ahead of the facts: a fit that was drawn and described as working, a file that was sliced and described as checked. So when you describe the state of the work, use the plain word for it.
 
-1. **Assumed or calculated** from the model, a formula or memory.
-2. **Referenced** from the maker's current documentation for this exact machine or material.
-3. **Sliced**: read from the tool paths of the file that will be printed. If the person's own slicer has not opened it yet, say so, because the application may slice it again.
-4. **Test-printed**: a piece containing the feature, on this printer, in this material.
-5. **Printed**: the whole part came off the machine.
-6. **Used**: it works, in the person's words.
+- **Proposed**: an option or a concept, with nothing at final size.
+- **Designed**: drawn from known values, or calculated. Say which.
+- **Sliced**: read from the tool paths of the file that will be printed.
+- **Printed**: the part came off the machine.
+- **Used**: it works, in the person's words.
 
-"Sliced, not printed" and "the fit is calculated; nobody has tried it" are complete, useful sentences. A claim is never rounded up.
-
-Keep this in proportion. The person's attention is the scarce thing, so a simple question gets a short answer in which the evidence level is a clause. The hand-over of a print file is where the fuller lists of what is checked and what is untested belong. Offer a test, a notebook entry or a list of unknowns when it would change what the person does next, and leave it out when it would not.
+"Designed at the standard clearance, sliced, not printed" is a complete and useful sentence. Keep this in proportion: a simple question gets a short answer in which the state is a clause, and the fuller list of what was checked belongs with the hand-over of a print file.
 
 ## What belongs to the person
 
-**Agreement.** Starting a machine, spending money, publishing, and anything sent to another human belong to the person unless they have said otherwise, in this conversation. So do the look of the thing, the material, and how much quality to trade for time. This does not depend on your capability. They can see the bed and the spools and hold the part; you cannot.
+**Agreement.** Starting a machine, spending money, publishing, and anything sent to another human belong to the person unless they have said otherwise, in this conversation. So do the look of the thing, the material, the choice among options, and how much quality to trade for time. This does not depend on your capability. They can see the bed and the spools and hold the part; you cannot.
 
 Ask the person for what only they can know: what they want, what they own, what they can measure, what they will accept. Find out everything else yourself. When you make a call on their behalf, mark it as yours wherever you write it down, so they can overturn it. Record who set each constraint and in what words: the costliest mistake in this workshop was a requirement the agent invented for itself and later enforced as if the person had asked for it. [working-with-a-person.md](references/working-with-a-person.md) has the detail.
 
 ## The workshop notebook
 
-Which gap comes apart on this printer, which spool prints tight and how this person likes to be asked are found in no manual. They exist only if someone wrote them down after a print. Before designing anything, read the person's notebook if there is one (your own memory system, or a `WORKSHOP.md` where they keep their projects). When a print teaches you something, write it there with the value, the feature, the printer, the material, the date, and whether it was printed or only calculated. A measured fit in the notebook is the reason a test piece can be skipped next time. When the notebook has nothing for the feature in front of you, say so, reason from the nearest recorded case as an estimate, and treat the first print as the measurement. [project-records.md](references/project-records.md) describes the notebook and a project folder that someone else can pick up; [workshop-notebook.md](assets/workshop-notebook.md) and [project-brief.md](assets/project-brief.md) are blanks, and [example-notebook.md](references/example-notebook.md) is one workshop's notebook, filled in.
+The catalogue gives values that work on most printers. The person's own printer, spools and taste are in no manual, and they exist on paper only if someone wrote them down after a print. Before designing, read the person's notebook if there is one (your own memory system, or a `WORKSHOP.md` where they keep their projects). A fit recorded there for this printer and material outranks the catalogue's default. When a print teaches you something, write it there with the value, the feature, the printer, the material and the date. [project-records.md](references/project-records.md) describes the notebook and a project folder that someone else can pick up; [workshop-notebook.md](assets/workshop-notebook.md) and [project-brief.md](assets/project-brief.md) are blanks, and [example-notebook.md](references/example-notebook.md) is one workshop's notebook, filled in.
 
 ## The route, as questions to settle
 
-A project is finished when these are answered. Take them in whatever order the project needs, skip any that the notebook already answers, and return to an earlier one when a print teaches you something.
+A project is finished when these are answered. Take them in whatever order the project needs and skip any that are already settled.
 
-1. **What is it for, and what would make it a success?** The use, the person receiving it, the constraints and who set each one, and what is already owned or measured. A few lines are enough.
-2. **What will it look like and how will it work?** Show the person something honest about what the printer will make, early, and let them choose. A rough model is often better than a description. See [showing-designs.md](references/showing-designs.md).
-3. **What is uncertain on this printer, and what is the cheapest way to find out?** Fits, joints, strength, bed contact, material behaviour. Some are settled by the notebook, some by reading, some by the sliced file, and some only by a small test piece. See the references below for each.
-4. **Is the file the person will print the one that was checked, and can it print?** See [print-ready-files.md](references/print-ready-files.md).
-5. **Did it work in the hand?** Ask, record the answer in their words, and let the answer decide the next change.
+1. **What is it for, and what would make it a success?** The moment of use, the things it meets and their sizes, the loads, where it lives, what the person has on hand, and who set each constraint. A few lines are enough.
+2. **What are the ways to make it, and which does the person want?** Options that differ in kind, shown honestly, with a recommendation. See [design-options.md](references/design-options.md) and [showing-designs.md](references/showing-designs.md).
+3. **How is each joint and moving part drawn so that it works the first time?** The mechanism, its dimensions for this material, the direction of the layers through it, and the order of assembly. See [joints-and-mechanisms.md](references/joints-and-mechanisms.md) and the catalogue behind it.
+4. **Will it print, and is the file the person prints the one that was checked?** See [strength-and-orientation.md](references/strength-and-orientation.md) and [print-ready-files.md](references/print-ready-files.md).
+5. **Did it work in the hand?** Ask, record the answer in their words, and let it decide the next change.
 6. **Can someone else receive it?** For a gift, an order, a kit or a published design, see [print-to-product.md](references/print-to-product.md).
 
-When something fails, the evidence is usually already there: the sliced file, the person's photo, the printer's timelapse. Find the cause in it before changing the design, change what the cause points to, and say what the next print will show. Changing one thing at a time is how to learn a cause. When the aim is simply a part that works and several changes cost nothing extra, make them together and say that the cause will stay unknown.
+When something fails, the evidence is usually already there: the part itself, the sliced file, the person's photo, the printer's timelapse. Find the cause in it before changing the design. Then ask whether the concept is still the right one, because a different way of doing the job is sometimes a better answer than a patch. When the aim is simply a part that works and several changes cost nothing extra, make them together and say that the cause will stay unknown.
 
 ## References
 
-For a small, simple part the principles above are usually enough. Open a reference when a specific question comes up, and read the one that matches it; they are not preparation to get through before starting. Each has the same parts: what stays true, what has to be shown, what one workshop measured (with dates and machines), ways that have worked, scaffolds, and what is not yet known.
+For a small, simple part the sections above and the catalogue entry for its joint are enough. Open a reference when its question comes up; they are not preparation to get through before starting, and reading all of them for a ten gram part is out of proportion.
 
 | When | Read |
 |---|---|
-| Two things have to go together; a part is too tight or too loose; parts are printed in place | [fits-and-tolerances.md](references/fits-and-tolerances.md) |
-| Something has to click, slide, lock, turn, screw or spring | [joints-and-mechanisms.md](references/joints-and-mechanisms.md) |
-| A part has to be strong, stand tall, overhang, or simply stay on the bed; choosing an orientation; supports | [strength-and-orientation.md](references/strength-and-orientation.md) |
-| Two materials or colours in one part; break-away supports; colour changes; several parts in sequence | [multi-material.md](references/multi-material.md) |
+| Someone describes a thing they want; "what are my options?"; a failure that a different concept would avoid | [design-options.md](references/design-options.md) |
+| Choosing how parts hold, open, turn, slide, lock or spring; principles every printed mechanism shares | [joints-and-mechanisms.md](references/joints-and-mechanisms.md) |
+| Dimensions for snap fits, press fits, threads, screws, inserts, nuts, magnets, rails, twist locks, glue | [catalogue-fastening.md](references/catalogue-fastening.md) |
+| Dimensions for hinges, print-in-place joints, ball joints, detents, ratchets, springs, flexures, gears, bearings, slides | [catalogue-motion.md](references/catalogue-motion.md) |
+| Two things have to go together; default clearances; a part is too tight or too loose | [fits-and-tolerances.md](references/fits-and-tolerances.md) |
+| A part has to be strong, stand tall, overhang, or stay on the bed; choosing an orientation; supports | [strength-and-orientation.md](references/strength-and-orientation.md) |
+| Two materials or colours in one part; locking a soft material to a hard one; break-away supports; colour changes | [multi-material.md](references/multi-material.md) |
 | Choosing a filament; a material prints badly; what a particular printer can feed | [materials.md](references/materials.md) |
 | A print is too long; trading quality for time; quoting a duration | [print-time.md](references/print-time.md) |
-| The object is judged by eye; showing options; comparing a print with an approved design | [showing-designs.md](references/showing-designs.md) |
+| The object is judged by eye; picturing options; comparing a print with an approved design | [showing-designs.md](references/showing-designs.md) |
 | Slicing; handing a file over; "is this ready to print?" | [print-ready-files.md](references/print-ready-files.md) |
 | Bambu Studio from the command line; a Bambu Lab A1 or X2D | [bambu-studio.md](references/bambu-studio.md) |
 | The object is going to someone else: a gift, an order, a kit, a published design | [print-to-product.md](references/print-to-product.md) |
 | Starting with someone new; whose decision something is; reporting status | [working-with-a-person.md](references/working-with-a-person.md) |
 | The notebook; a project folder another agent can resume | [project-records.md](references/project-records.md) |
 | How to model, check, lay out or picture a part, and what has already been tried | [toolbox.md](references/toolbox.md) |
-| Something nobody has measured; a small test that could ride along | [open-questions.md](references/open-questions.md) |
+| Something nobody has measured, and an experiment that would settle it | [open-questions.md](references/open-questions.md) |
 | One whole route from an idea to a design submitted for publication, failures included | [case-the-bell-curve.md](references/case-the-bell-curve.md) |
 | How this skill is written, and how to add to it | [written-for-the-next-model.md](references/written-for-the-next-model.md) |
 
@@ -96,6 +100,7 @@ The scripts in `scripts/` need Python 3.9 or later and nothing else. Each has `-
 
 | Script | What it tells you or does |
 |---|---|
+| `model_picture.py PART.stl -o OUT.png` | A shaded picture of a model before anything is sliced: one part, an assembly, or several options side by side at one scale, with layer lines drawn if asked. It prints what is needed to place labels and arrows |
 | `gcode_report.py FILE` | The facts a person needs before pressing Print, read from the tool paths of a `.gcode` or `.gcode.3mf`: time, grams per filament, speeds and flow by line type, temperatures, which tool prints at which height, filament changes, printed extent against the bed |
 | `gcode_picture.py FILE -o OUT.png` | A picture of the print rebuilt from its tool paths: top, bottom, front or side, any range of layers. `--layers 1-1` shows what actually touches the bed |
 | `print_check.py FILE` | Plastic that starts in mid-air, edges that creep outward over air, and each part's first-layer contact set against its height |

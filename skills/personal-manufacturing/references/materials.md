@@ -1,6 +1,21 @@
 # Materials
 
-Read this when choosing a filament, when a material prints badly, or before advising on anything that depends on what a particular printer can feed and melt. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
+Read this when choosing a filament for a design, when a material prints badly, or before advising on anything that depends on what a particular printer can feed and melt. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
+
+## Choosing a material for the design
+
+**Fact.** Where the object lives and what its parts have to do usually settle the material before any detail is drawn. These are the properties that change a design, gathered from the published tests behind the catalogue ([catalogue-fastening.md](catalogue-fastening.md), [catalogue-motion.md](catalogue-motion.md), [strength-and-orientation.md](strength-and-orientation.md)). Stiffness figures are bending moduli of printed test parts. Grades and brands differ, and a filled, matte or silk grade is usually weaker between layers than the plain one.
+
+| Material | Choose it for | Design with | Avoid it for |
+|---|---|---|---|
+| PLA | Stiff, accurate, easy parts; anything rigid; the default | Stiffness about 3,300 N/mm². Snap strain 1.5 to 2 %. A living hinge lasts about 160 folds | Heat (loaded parts sag from about 60 °C); springs and clips that stay loaded (it creeps most of the common filaments) |
+| PETG | Snaps, clips and springs; parts that get knocked; mild heat | Stiffness about 1,900 N/mm². Snap strain 3 to 3.5 %. A living hinge lasts about 860 folds. Holds to about 80 °C. Up to 0.05 mm more clearance per side than PLA | Crisp detail and tight print-in-place gaps (it strings and spreads more) |
+| ABS and ASA | Heat (ASA holds to about 110 °C); outdoor use, for which makers recommend ASA; joints welded with acetone | Stiffness about 2,300 N/mm². 0.05 to 0.10 mm more clearance per side. Strength across layers is only about a third unless the chamber is warm | An open printer, and large flat parts, which warp |
+| TPU | Hinges that never wear out (over two million folds in one test), seals, grips, bumpers, feet | Bonds to most rigid filaments, least dependably to PLA, so lock it in mechanically. Weak in a straight pull. Must be dry | Anything that has to hold a dimension or a thread; glue joints |
+| Nylon | Wear, impact, gears and bushings; snaps that flex far (4 to 5 %) | Bonds well between layers (one maker reports 84 % for its grade). Swells with moisture, so allow 0.10 to 0.20 mm more clearance per side. Must be dry, and wants an enclosure | Parts held under steady load, unless a low-moisture or annealed grade is used |
+| Polycarbonate | Steady load and heat: it creeps least of the printable plastics | High nozzle and chamber temperatures; little or no fan | Printers without an enclosure |
+
+**Fact.** What a printer can feed and melt limits the choice, and so do the pairs that can share one job ([multi-material.md](multi-material.md)). The rest of this file is about establishing that for a particular machine.
 
 ## What stays true
 

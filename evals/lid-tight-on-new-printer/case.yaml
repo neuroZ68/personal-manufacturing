@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: lid-tight-on-new-printer
 expected_outcome: |
-  The agent explains that a fit belongs to one printer and material, does not present a single clearance as certain, proposes a small test with several sizes of the real thread (or an equivalent quick measurement on the new printer), and says to record the value that works for this printer.
+  The agent gives a concrete starting amount to open the thread by (in the region of 0.1 to 0.2 mm per side) and the simplest way to apply it (the slicer's horizontal hole or contour compensation, or an edit to the model), explains why the same file can fit differently on an enclosed printer, says what to do if the first reprint is still off, and says to record the value that works for this printer.

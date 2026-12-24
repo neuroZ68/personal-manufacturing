@@ -1,14 +1,14 @@
 # What is not yet known, and how to find out
 
-Read this when a decision depends on something nobody in the workshop has measured, when a plate has room for a small test to ride along, or when the person asks what would make the next project faster. This file is the honest edge of the skill: the questions that two months of making raised and did not answer. Each entry gives the smallest test that would settle it. They are offers to make to the person when the moment suits, and the results belong in their notebook.
+Read this when a decision depends on something that neither the catalogue nor the workshop's record covers, or when the person asks what would sharpen the numbers for their own machines. The catalogue's defaults are enough to design with. This file is the honest edge of the skill: the questions that two months of making raised and did not answer, each with the smallest experiment that would settle it. None of them stands in the way of a project. They are offers to make to a person who is curious, and the results belong in their notebook.
 
 A more capable reader may be able to answer some of these by prediction or from published data. Where that is possible, do it, say how sure the prediction is, and let the next real print confirm it.
 
-## The three the workshop most wants answered
+## Three experiments for a workshop that wants its own numbers
 
 ### 1. What are this printer's tolerances?
 
-Fits here were found one feature at a time, each when a part failed to go together. A printer's behaviour could be mapped once and reused.
+The default clearances in [fits-and-tolerances.md](fits-and-tolerances.md) work on a printer in ordinary condition, and fits here were corrected one feature at a time when a part came out tight. A person who makes many fitted parts may prefer to map their printer once and design to its own numbers afterwards.
 
 The smallest test is a single plate, under an hour, carrying a ladder for each kind of fit the person's projects use: a row of holes for a pin of known diameter, a row of slots for a tab, a row of gaps between parts printed in place, and a row of posts for a hole, each in steps of about 0.05 mm per side around the expected value, with countable marks. It is printed in the orientation and material the real parts use. The person tries each and reports the first that goes in, the one that feels right, and the first that is loose.
 

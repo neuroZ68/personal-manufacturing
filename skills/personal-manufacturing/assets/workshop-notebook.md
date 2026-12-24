@@ -20,7 +20,7 @@ One notebook per person and workshop. Copy this file to where the person keeps t
 
 ## Measured fits
 
-*One line per feature, printer and material. A line here is the reason a test piece can be skipped next time.*
+*One line per feature, printer and material. A line here outranks the catalogue's default for this printer.*
 
 | Feature | Value kept | Printer | Material, layer height | Tried (range) | The person's words | Date | Measure again when |
 |---|---|---|---|---|---|---|---|
@@ -48,9 +48,9 @@ One notebook per person and workshop. Copy this file to where the person keeps t
 
 ## Open experiments
 
-*Questions a small test would answer, and what is waiting on a report from the person.*
+*What is waiting on a report from the person, and any question a print would answer.*
 
-| Question | Test piece | Waiting on | Date asked |
+| Question | How it would be answered | Waiting on | Date asked |
 |---|---|---|---|
 | | | | |
 

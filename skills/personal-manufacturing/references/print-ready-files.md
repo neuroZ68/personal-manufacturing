@@ -18,7 +18,7 @@ Read this when slicing, when handing a file to the person, or when asked whether
 
 **Proof.** "This file is ready" means that the following are known from the sliced file itself and have been told to the person: what it will take (time, grams of each filament, number of filament changes), what it assumes (printer, nozzle, plate type, which filament in which position), and that it can print (every part starts on the bed or on something, first layers have area in proportion to height, nothing leaves the printable area, nothing overlaps).
 
-**Proof.** "This is the design you approved" means the tool paths were compared with the approved design, at one scale, for any print judged by eye ([showing-designs.md](showing-designs.md)), and that critical dimensions were read from the tool paths for any print judged by fit ([fits-and-tolerances.md](fits-and-tolerances.md)).
+**Proof.** "This is the design you approved" means the tool paths were compared with the approved design, at one scale, for any print judged by eye ([showing-designs.md](showing-designs.md)), and, for a print judged by fit, that the critical dimensions were read from the tool paths wherever something could have moved them: a scaled model, a compensation setting, thin walls, or someone else's file ([fits-and-tolerances.md](fits-and-tolerances.md)). An unscaled model of your own with no compensation set slices to its drawn dimensions.
 
 **Proof.** "Your print will match this" means the person has been told what their own slicer should show when it slices the file (time, weight, colours, changes, which nozzle), so that a mismatch is visible to them before they start. Where possible, their real slice is read back afterwards.
 
@@ -46,6 +46,8 @@ Each row is a check that was run on a sliced file in this workshop and the fault
 **Fact.** The bundled `print_check.py` was run on 180 sliced files from this workshop in December 2026. On the dome that failed twice it reports a five-layer run of creeping wall at the height of the failure, in eight places, and none on the supported version. On the flask that came off the bed it reports 6.0 square millimetres of first-layer contact per millimetre of height, and 33.2 on the one that printed. On the caps that came loose it shows 16 separate patches, the smallest 0.2 square millimetres. Its count of mid-air starts agreed with an independent check of the models on 55 of 63 plates. The creeping-edge measure rests on one real failure and also reported runs on two parts that printed well, and contact per height did not separate failures from successes across all files, so neither is a pass mark.
 
 ## Ways that have worked
+
+**Practice: keep the hand-over the size of the part.** For a small part a hand-over of about 150 words is enough: one line on where it stands, the file to open, what their slice should read, the one or two things to look at while it prints, and what to tell you afterwards. The fuller lists of what was checked and what was assumed belong in the brief, and in the reply for a long or costly print.
 
 **Practice: tell the person what their slice should read.** A hand-over that says "about 1 h 35 min and 33 g; 1 h 17 min and 30 g would mean the supports are missing" lets the person catch a dropped setting at a glance. It works with any slicer and needs no access to their machine.
 

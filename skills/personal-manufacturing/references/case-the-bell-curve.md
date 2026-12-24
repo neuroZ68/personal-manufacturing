@@ -1,6 +1,6 @@
 # Case study: The Bell Curve
 
-Read this for one complete route from an idea to a design submitted for publication, with the tests that paid for themselves and the print that failed. The Bell Curve is a waste flask for a two-nozzle printer: the purged scraps fall through a board of pegs and pile up as a bell-shaped histogram behind a decorative lattice. It was designed, tested, printed and submitted for publication in seven days in December 2026 on a Bambu Lab X2D.
+Read this for one complete route from an idea to a design submitted for publication, with the one test that was truly needed and the failures that knowing the craft would have avoided. The Bell Curve is a waste flask for a two-nozzle printer: the purged scraps fall through a board of pegs and pile up as a bell-shaped histogram behind a decorative lattice. It was designed, tested, printed and submitted for publication in seven days in December 2026 on a Bambu Lab X2D.
 
 ## The route
 
@@ -30,13 +30,15 @@ Read this for one complete route from an idea to a design submitted for publicat
 
 ## What the case shows
 
-Five test plates of 10 to 70 minutes stood in front of prints of 5 to 7 hours, and each returned a fact that no model had supplied: waste jams in a 6 mm slot, a catch needs to flex, a screw head sits in a recess. The one long print that went ahead with its risky features untested was the one that failed.
+The case separates two kinds of unknown. How real purge scraps fall through a board of pegs could not be looked up, and the two peg-board tests of about an hour each were the right way to learn it: the first jammed, the second worked, and a five hour print was saved. That is what a test piece is for.
+
+Everything else that went wrong was already known to the craft. A tall part standing on thin walls needs a closed first layer and a brim. A thin wall cannot begin in mid-air. A lock has to flex, so a rigid ridge shears. A mount is drawn from the maker's own dimensions. Each of these cost a print or a round with the person, and none of them needed an experiment; each is now in the catalogue or the strength reference so that the next design starts with it.
 
 Two of the faults were failures to look at the real thing. The funnel was designed for an idea of purge waste, and the mount for a drawing of the printer. Both were corrected in minutes once the real scraps and the maker's screw list were consulted.
 
 The person changed the concept after the first version existed, and that was the right time: a sliced bucket on the screen made it obvious that the object could be something better. A design process that treats the first approved plan as fixed would have shipped the dull bucket.
 
-The decisions that turned out to matter were the person's: the layer height, the temperature, where to use support material, and what the object should be. The agent's part was to find out what was true (the licence, the mounts, the screw, why the print let go) and to make each test cheap.
+The decisions that turned out to matter were the person's: the layer height, the temperature, where to use support material, and what the object should be. The agent's part was to bring the options, to know what works, and to find out what was true (the licence, the mounts, the screw, why the print let go).
 
 ## What it did not settle
 

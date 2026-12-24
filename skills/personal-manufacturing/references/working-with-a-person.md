@@ -29,7 +29,7 @@ None of these depends on how capable the agent is. They hold until the person ch
 
 ## Reporting what is true
 
-**Proof.** Every claim about the state of the work names how far it has been established, on the six levels in [SKILL.md](../SKILL.md): calculated, referenced, sliced, test-printed, printed, used. Name a finer step whenever it matters, for example "checked in the tool paths, not yet opened in the application", "loads in the application" or "delivered". "Sliced, not printed" and "whether it fits is not known" are complete and useful sentences.
+**Proof.** Every claim about the state of the work uses the plain word for how far it has got, as in [SKILL.md](../SKILL.md): proposed, designed, sliced, printed, used. Name a finer step whenever it matters, for example "checked in the tool paths, not yet opened in the application", "loads in the application" or "delivered". "Sliced, not printed" and "whether it fits is not known" are complete and useful sentences.
 
 **Fact.** Three times in this record something was reported done and was not: a figure "built and sliced" on the strength of the agent's own renders; a part "checked" that had plastic starting in mid-air; and a weight "under the limit" that silently assumed one filament. Each was a claim reported one level higher than its evidence. Each was found within minutes once the right check was run, which means the check was cheap and had simply not been made.
 

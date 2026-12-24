@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: options-for-a-folding-stand
+expected_outcome: |
+  The agent presents at least three ways to make the stand that differ in mechanism (for example a hinged prop with notched stops, two plates that slot together, a pin hinge with a ratchet or detent, a folding frame held by a clamping screw), says what each is like to use and to make, recommends one with a reason tied to the request (several angles, folds flat), gives concrete dimensions for at least one proposed mechanism, and leaves the choice to the person. It does not make a test print a condition of going ahead.

@@ -4,7 +4,7 @@ Read this when a print is too long, when choosing between quality and hours, or 
 
 ## What stays true
 
-**Fact.** The slicer's estimate for the exact file is the only number worth quoting, and it moves in ways that are hard to guess. In this record a faster nozzle saved 6 % on parts where it was expected to save half, and turning off one travel setting saved a quarter of a print.
+**Fact.** Once a file exists, the slicer's estimate for that exact file is the only number worth quoting, and it moves in ways that are hard to guess. Before there is a file, at the stage of comparing options, a size class ("about two hours", "overnight") labelled as an estimate is all that can honestly be given. In this record a faster nozzle saved 6 % on parts where it was expected to save half, and turning off one travel setting saved a quarter of a print.
 
 **Fact.** The shape of the part sets a floor. A base with about 10,000 hops between separate islands in 160 layers took 3 h 09 min as sliced and 2 h 15 min with every setting pushed, because on short moves the head never reaches the commanded speed.
 

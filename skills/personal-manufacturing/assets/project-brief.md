@@ -18,6 +18,14 @@ A page that lets someone who was not in the conversation pick the project up. Ke
 
 *A constraint set by the agent for convenience is marked as such, so nobody later mistakes it for the person's wish.*
 
+## Options considered
+
+| Option | How it works | Chosen or turned down, and why | Whose call |
+|---|---|---|---|
+| | | | |
+
+*Keep the ones that were turned down. When a print disappoints, this is the list to go back to.*
+
 ## What is already known
 
 *Measured parts, the printer and material, models or designs it starts from and their licences.*
@@ -30,17 +38,19 @@ A page that lets someone who was not in the conversation pick the project up. Ke
 
 ## Where it stands
 
-| Part or file | Level reached (calculated, referenced, sliced, test-printed, printed, used) | Result in the person's words | Date |
+| Part or file | State (proposed, designed, sliced, printed, used) | Result in the person's words | Date |
 |---|---|---|---|
 | | | | |
 
-## Not tested
+*Checked from the files: what was read from the sliced file (time, grams, temperatures, nothing starting in mid-air), kept apart from what is only designed.*
 
-*Everything that is designed or sliced and has not been confirmed on a print.*
+## Not yet confirmed
+
+*Everything that is designed or sliced and has not been confirmed on a print, with the value it was drawn at and where that value came from.*
 
 ## Open questions
 
-*For the person, and for the next test piece.*
+*For the person.*
 
 ## Rebuilding
 
