@@ -48,6 +48,10 @@ Status: not run.
 | Does a ribbed pilot hole make a self-tapping screw easier to drive? | Designed for small hands; the torque reduction is calculated | Print both holes in one block and drive a screw into each | Printed, feel never reported |
 | Which of brim, a closed first layer and travel lift keeps a tall thin part on the bed? | All three were changed at once after a failure | Hard to test cheaply; note which are present each time a tall part succeeds or fails | Unknown |
 | Can the slicer's command line replace the project edits the bundled tools make? | Its help lists options nobody here has used, including ones for exporting settings, cloning objects, loading custom changes and importing positions | Try each on a small project and compare the result with the edited one | Not tried |
+| What hole does an M5, M6 or M8 screw thread itself into? | The table for M2 to M4 is published; nothing was found above that | Five holes for each in one block, screwed by hand to a scale | Not run |
+| Do the seats the hardware tool draws fit on the first print? | They follow the catalogue, and only some of those values were printed here | One plate: a 608 seat, an M3 insert, a nut pocket and a servo pocket, with the real parts | Not run |
+| How warm does a closed printed box get round a working board? | No source gives a derating for a printed housing | A board under load in a closed box and in a vented one, with a thermometer inside | Not run |
+| Does a housing drawn from a board file fit the board that is delivered? | The fit was only checked in the computer | Order the smallest board, measure it, and print its housing | Not run |
 | How do the published profiles print on machines the maker does not own? | They were prepared from measured mounts and marked untested | Reports from people who print them | Awaiting reports |
 
 ## How to add to this file

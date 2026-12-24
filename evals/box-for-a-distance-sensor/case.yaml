@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: box-for-a-distance-sensor
+expected_outcome: |
+  The agent works out what the sensor needs from the housing (an open flared hole or a close, clear window with a light barrier, and no flat lid held off by the connectors), gives standoffs or another way to hold both boards, sizes the USB opening for the plug's body, says which sizes come from a maker's drawing and which have to be measured, keeps metal away from the antenna, and says plainly that nothing was printed.

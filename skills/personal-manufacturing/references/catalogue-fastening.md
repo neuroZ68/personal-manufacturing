@@ -1,6 +1,6 @@
 # Catalogue: fastening
 
-Read this when you are drawing something that holds parts together: a snap, a press fit, a lid, a thread, a screw joint, an insert, a nut pocket, a magnet, a rail, a twist lock, a glued joint, or a fixing to a wall or a tube. [joints-and-mechanisms.md](joints-and-mechanisms.md) helps choose among them, and [fits-and-tolerances.md](fits-and-tolerances.md) holds the clearances. Moving parts are in [catalogue-motion.md](catalogue-motion.md).
+Read this when you are drawing something that holds parts together: a snap, a press fit, a lid, a thread, a screw joint, an insert, a nut pocket, a magnet, a rail, a twist lock, a glued joint, or a fixing to a wall or a tube. [joints-and-mechanisms.md](joints-and-mechanisms.md) helps choose among them, and [fits-and-tolerances.md](fits-and-tolerances.md) holds the clearances. Moving parts are in [catalogue-motion.md](catalogue-motion.md), and the sizes of bought screws, nuts, inserts and the rest in [catalogue-hardware.md](catalogue-hardware.md) and its tool, `hardware.py`.
 
 **How to read an entry.** Each entry says what the joint is for, how to draw it, how to lay it on the bed and how it goes wrong. Unless an entry says otherwise, its dimensions are **facts** of one kind: design rules from published guides and tests, for a 0.4 mm nozzle, 0.20 mm layers and a printer in ordinary condition. A number followed by (workshop) was printed in the workshop this skill records, and one marked as common practice is widely used but was not found in a source that states it. Clearances are per side, and hole sizes are the sizes to draw, which already allow for holes printing small. Material names mean the common filament grades; a filled or matte grade is usually more brittle than the plain one. The sources are listed at the end. If you know a better value or a joint that is missing, use it.
 
@@ -115,21 +115,21 @@ A thread printed into both parts. It suits lids, caps, jars, knobs and adjustabl
 
 A machine screw driven into a plain printed hole, forming its own thread. It is stronger than it sounds: an M3 screw in a correct hole pulled out at over 100 kg in published tests in PLA and PETG. Its weakness is torque and wear: the thread strips at about 1 N·m and tires after a few openings.
 
-**Draw it.** Hole sizes to draw, from a table published for PLA and PETG and in line with other guides:
+**Draw it.** Hole sizes to draw. M2 to M4 follow the one table a printer maker publishes for PLA and PETG, and other guides agree with it; no tested value was found for M5 and larger:
 
 | Screw | Hole it bites, axis upright | Hole it bites, axis level | Clearance hole in the part it passes through |
 |---|---|---|---|
 | M2 | 2.0 to 2.1 mm | 1.8 mm | 2.4 mm |
 | M2.5 | 2.4 to 2.5 mm | 2.2 to 2.3 mm | 2.9 mm |
 | M3 | 2.8 to 2.9 mm | 2.7 mm | 3.4 mm |
-| M4 | 3.7 mm | 3.5 mm | 4.5 mm |
+| M4 | 3.7 to 3.75 mm | 3.5 to 3.55 mm | 4.5 mm |
 | M5 | 4.6 to 4.7 mm (by proportion; no published value) | 4.4 to 4.5 mm (by proportion) | 5.5 mm |
 
 - **Depth of engagement.** 4 to 5 mm for M2 to M4 in a light joint, and two to two and a half screw diameters where it carries load. Make the hole 1 to 2 mm deeper than the screw reaches.
 - **Wall.** Three or four wall lines round the hole, so the thread bites solid plastic and not infill, and a wall at least one screw diameter thick. A post gets a fillet at its base and ribs where it stands alone.
 - **Entry.** A 45° chamfer about 0.4 mm deep.
 - **Tightening.** Lightly: about 0.25 N·m for M3 and 0.4 N·m for M4, a quarter of what strips the thread.
-- **Screws made for plastic** (a coarse, thin thread) take a much smaller hole, 0.7 to 0.8 times the screw's outer diameter, and a boss two and a half to three times the hole's diameter. Do not use one family's holes for the other.
+- **Screws made for plastic** (a coarse, thin thread) take a much smaller hole. Their makers give it by material, as a fraction of the screw's outer diameter: 0.75 for PET types, 0.8 for ABS and ASA, 0.7 for soft plastics and 0.85 for polycarbonate. The boss is at least twice the screw's diameter across, and the thread engages for about two screw diameters. Those are figures for moulded parts; for a print, count the boss in wall lines. Do not use one family's holes for the other.
 - **Easier driving.** A short pilot at the screw's full diameter lets the screw stand upright before it bites. Three ribs in a slightly oversize bore reduce the torque; this workshop drew that for small hands and did not get a report on it.
 
 **On the bed.** Hole axis upright where possible, so the walls wrap the hole. A screw pulls on the layers round the hole, so do not rely on a small post printed standing to hold a load that tries to pull it off its base.
@@ -140,15 +140,16 @@ A machine screw driven into a plain printed hole, forming its own thread. It is 
 
 A knurled brass insert pressed into the plastic with a soldering iron. It gives a metal thread that takes three or four times the torque of a thread formed in the plastic and survives repeated opening. In straight pull-out it is about as strong as a screw in a good plain hole, so its case is torque and reuse.
 
-**Draw it.** Sizes for the common inserts sold for printed parts; take them from the maker's sheet when it differs.
+**Draw it.** Sizes for the common inserts sold for printed parts, from one maker's sheet of December 2026. Across the six makers read, the hole for one thread differs by about 0.1 mm at most, while lengths differ freely, so take the length from the insert in hand. The least wall is the thinnest any maker prints.
 
 | Thread | Insert length | Insert outer diameter | Hole the maker states | Least wall round it |
 |---|---|---|---|---|
 | M2 | 3.0 mm | 3.6 mm | 3.2 mm | 1.3 mm |
 | M2.5 | 4.0 mm | 4.6 mm | 4.0 mm | 1.6 mm |
 | M3 | 5.7 mm (3.0 mm short) | 4.6 mm | 4.0 mm | 1.6 mm |
-| M4 | 8.1 mm | 6.3 mm | 5.6 mm | 2.1 mm |
-| M5 | 9.5 mm | 7.1 mm | 6.4 mm | 2.6 mm |
+| M4 | 8.1 mm | 6.3 mm | 5.7 mm | 2.1 mm |
+| M5 | 9.5 mm | 7.1 mm | 6.5 mm | 2.6 mm |
+| M6 | 12.7 mm | 8.7 mm | 8.1 mm | 3.3 mm |
 
 - **Draw the hole a little larger than stated.** The maker's figure is for a hole of that true size, and printed holes come out 0.1 to 0.25 mm small. Draw 4.1 to 4.2 mm for M3, and add the same 0.1 to 0.2 mm for the other sizes. A hole that prints at 4.0 mm leaves a burr of displaced plastic; one at 4.2 mm still held about 90 % of the best pull-out in a published test.
 - **Depth.** A blind hole 1 mm deeper than the insert. A straight hole, with no chamfer at the mouth.
@@ -287,6 +288,7 @@ A clip is a cantilever or a ring snap, and section 1 or 2 sizes it.
 
 ## 17. Seats for bought components
 
+- **Look it up first.** `hardware.py feature PART` gives the holes, openings and room for more than two thousand parts, and says which of them have no common size. [electronics.md](electronics.md) covers boards, sensors and motors.
 - **Draw from the real part.** Use the maker's drawing, or the person's photo with a ruler in the frame, and include everything that sticks out: solder tabs, wires, a label, a moulding seam.
 - **Leave room.** Published enclosure practice is 0.5 mm all round a component and 1 mm per side round a port or connector opening.
 - **Hold with a spring.** A seat that is exact is either loose or will not accept the part. A seat 0.2 to 0.3 mm oversize with one or two sprung fingers, or a blade that presses the part against a fixed face, holds a part whose size varies. A motor seat with a spring blade behind the motor and four sprung prongs "worked" where a rigid seat was "sitting too loose" (workshop).

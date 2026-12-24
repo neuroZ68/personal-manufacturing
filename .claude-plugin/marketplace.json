@@ -11,8 +11,8 @@
     {
       "name": "personal-manufacturing",
       "source": "./",
-      "description": "Take a physical object from a concept to a working printed product with your agent: design options, mechanisms that work on the first print, stress, airflow and motion analysis, print-ready files, and a product someone else can receive.",
-      "version": "0.3.0",
+      "description": "Take a physical object from a concept to a working printed product with your agent: design options, mechanisms that work on the first print, two thousand bought parts from screws to motors, boards and sensors, circuit boards with their housing, stress, airflow and motion analysis, print-ready files, and a product someone else can receive.",
+      "version": "0.4.0",
       "category": "productivity",
       "keywords": ["3d-printing", "manufacturing", "prototyping", "cad"]
     }

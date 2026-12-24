@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-E8590C)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](#tools)
 [![Core tools: 0 dependencies](https://img.shields.io/badge/core%20tools-0%20dependencies-2EA44F)](#design)
-[![References: 22](https://img.shields.io/badge/references-22-F5B83D)](#what-is-inside)
+[![References: 25](https://img.shields.io/badge/references-25-F5B83D)](#what-is-inside)
 [![Analysis: stress, flow, motion](https://img.shields.io/badge/analysis-stress%20%C2%B7%20flow%20%C2%B7%20motion-1971C2)](#analysis-stress-air-and-motion)
 <br>
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white)](#claude-code)
@@ -20,7 +20,7 @@
 [![Field-tested: A1 and X2D](https://img.shields.io/badge/field--tested-A1%20%C2%B7%20X2D-14181F)](#what-it-does-not-know)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-2EA44F)](CONTRIBUTING.md)
 
-[Install](#install) · [Quick start](#quick-start) · [What is inside](#what-is-inside) · [How it works](#how-it-works) · [Analysis](#analysis-stress-air-and-motion) · [Tools](#tools) · [For the next model](#written-for-the-next-model) · [The Bell Curve](#one-whole-route-the-bell-curve) · [What it does not know](#what-it-does-not-know)
+[Install](#install) · [Quick start](#quick-start) · [What is inside](#what-is-inside) · [How it works](#how-it-works) · [Hardware and electronics](#hardware-electronics-and-circuit-boards) · [Analysis](#analysis-stress-air-and-motion) · [Tools](#tools) · [For the next model](#written-for-the-next-model) · [The Bell Curve](#one-whole-route-the-bell-curve) · [What it does not know](#what-it-does-not-know)
 
 <img src="assets/banner.png" alt="Think twice, print once. Four stages in a row: the idea as a dashed outline, three design options with one picked, the print half built in layers, and the finished product with a tick" width="100%">
 
@@ -57,6 +57,7 @@ Printing advice is easy to find and ages badly. This is built differently.
 |---|---|
 | **Options before geometry** | A request becomes a few real alternatives that differ in kind (one piece or two, a snap or a magnet or a thread), each drawn honestly with its trade-offs, and a recommendation. The person picks. |
 | **A catalogue of mechanisms with their numbers** | Snap hooks, press fits, threads, screws, inserts, magnets, rails, twist locks, hinges, print-in-place joints, detents, ratchets, springs, flexures, gears and bearings: when to choose each, how to draw it, how to lay it on the bed and how it goes wrong, with dimensions from published design guides and from this workshop's prints. |
+| **Bought parts, by name** | More than two thousand of them, from an M3 screw to a servo, an ESP32 board and a gas sensor. A part's name gives the hole, seat or opening to draw, where the size comes from, and whether sellers differ so much that the real part has to be measured first. |
 | **Fits that forgive** | Joints are drawn so that a tenth of a millimetre either way does not decide the outcome: a lead-in, a rib that crushes, a finger that flexes. That is what lets a first print work, and it is why a test piece is the exception. |
 | **Analysis that shows its working** | Stress, airflow and motion, run on open solvers without a screen. A stress report puts the loads beside the stress map and gives a safety factor, and for a print it judges the same stress field for each way of printing the part. Every tool checks its own result (reactions against loads, a refined mesh, a force that has settled) and prints what its model leaves out. |
 | **Five kinds of statement** | Every piece of guidance is marked as a **fact** about the world, an **agreement** with the person, a **proof** that is required, a **practice** that worked, or a **scaffold** against an old mistake. A more capable agent can tell what the plastic requires from what was only one way of doing it. |
@@ -151,7 +152,7 @@ It reads the tool paths and reports the time, the grams, the temperatures and wh
 
 ## What is inside
 
-One skill with twenty-two references. The agent reads the main file and then only the reference that matches the question in front of it.
+One skill with twenty-five references. The agent reads the main file and then only the reference that matches the question in front of it.
 
 | Reference | Read when | One thing it will tell you |
 |---|---|---|
@@ -159,6 +160,9 @@ One skill with twenty-two references. The agent reads the main file and then onl
 | [Joints and mechanisms](skills/personal-manufacturing/references/joints-and-mechanisms.md) | Choosing how parts hold, open, turn, slide or spring | A chooser by the job to be done, and the pattern in every first attempt that failed |
 | [Catalogue: fastening](skills/personal-manufacturing/references/catalogue-fastening.md) | Drawing a snap, press fit, thread, screw joint, insert, magnet pocket, rail or twist lock | How long a snap hook has to be for its thickness and material |
 | [Catalogue: motion](skills/personal-manufacturing/references/catalogue-motion.md) | Drawing a hinge, a print-in-place joint, a detent, a spring, a flexure, gears or a bearing seat | The clearances that keep a print-in-place hinge from fusing |
+| [Catalogue: hardware](skills/personal-manufacturing/references/catalogue-hardware.md) | Anything bought goes into it: screws, bearings, rods, belts, magnets, springs, seals, profiles, standard mounts | Two standards share one name for M10 nuts, and both are sold |
+| [Electronics](skills/personal-manufacturing/references/electronics.md) | A board, a sensor, a motor, a servo, a speed controller, lights or a battery is inside | What each sensor needs from the wall in front of it |
+| [PCB design](skills/personal-manufacturing/references/pcb-design.md) | Loose modules are not good enough any more | Rules that six board makers can all meet, and what an agent cannot be trusted with yet |
 | [Fits and tolerances](skills/personal-manufacturing/references/fits-and-tolerances.md) | Two things have to go together; a part came out tight or loose | Default clearances to draw at, and how to repair a fit with one number |
 | [Strength and orientation](skills/personal-manufacturing/references/strength-and-orientation.md) | A part must hold, stand tall or stay on the bed | A thin wall that begins over air is printed as an overhang, whatever it spans, and sags |
 | [Stress analysis](skills/personal-manufacturing/references/analysis-structural.md) | A loaded part whose shape is beyond a formula | The single highest number in a stress field is the least trustworthy one |
@@ -208,6 +212,67 @@ flowchart LR
 The left side costs minutes and no plastic, and it is where a project is won. Options keep the first idea from being the only one. The catalogue supplies joints at values that work on a printer in ordinary condition, drawn so that a tenth of a millimetre does not matter. Where a part carries real load, sits in moving air or has a motion that could bind, an analysis answers in minutes what a print would answer in hours. The tool paths show whether the file can print before the machine is started.
 
 The right side costs machine hours. When a fit comes back tight or loose, the repair is one number changed in the slicer or the model, and the value goes into the notebook for that printer. A test piece is for the rarer cases: a number that the evidence cannot supply, or a behaviour that no catalogue covers.
+
+## Hardware, electronics and circuit boards
+
+A printed part usually holds something that was bought, and that is where a first print most often fails: a hole for the wrong head, a pocket for a servo that turns out to be a clone, a USB opening that the plug does not enter. So the skill knows the parts.
+
+<p align="center">
+  <img src="assets/tool-hardware.png" alt="Ten bought parts drawn at one scale from their names alone: a NEMA 17 stepper motor, an SG90 servo, a Raspberry Pi Pico, a small geared stepper, a linear bearing, a 608 ball bearing, a 40 mm fan, a belt pulley, an M8 bolt and an 18650 cell" width="100%">
+  <br><sub>Ten names, ten stand-in models at one scale, from <code>hardware.py model</code>. The same command with <code>--cutter</code> writes the volume to subtract from a part.</sub>
+</p>
+
+| What is covered | Parts |
+|---|---|
+| Fasteners | Metric and inch screws by head, nuts, washers, heat-set inserts, set screws, standoffs, screws made for plastic and wood |
+| Things that turn and slide | Ball bearings, bushings, linear bearings, shafts, D-shafts, clips, pins, belts, pulleys, lead screws |
+| Things that hold and seal | Magnets with their real pull, springs, O-rings, aluminium profile, and mounts from VESA to Gridfinity |
+| Motors | Steppers, brushed and brushless motors, gearmotors, servos, speed controllers (ESCs), drivers, fans |
+| Boards | Raspberry Pi, Arduino, ESP32, Pico, Teensy, XIAO, micro:bit and others: holes, ports, pin limits |
+| Sensors | More than two hundred, each with what it needs from the housing round it |
+| Everything else electric | Displays, addressable LEDs, switches, connectors, wire, cells, chargers, regulators, I2C addresses |
+
+Ask for one, and the answer is something to draw:
+
+```text
+$ hardware.py feature 608
+seat, pressed in on crush ribs
+  seat diameter: 22.4 mm, outside 22 + 0.4 (catalogue-motion.md section 6; fits-and-tolerances.md)
+  circle the rib tips lie on: 21.8 mm, outside 22 - 0.2 (catalogue-motion.md section 6; fits-and-tolerances.md)
+shoulder the outer ring sits against
+  opening through the shoulder: 12.2 to 20 mm, from the largest shaft shoulder to the largest housing shoulder,
+  so the step touches the outer ring only
+```
+
+Every size carries its standing. A **standard** or a **maker's** drawing can be drawn from. **Typical** means that sellers differ, and the tool says to measure the part in hand: two makers' drawings of the same yellow gearmotor put its mounting holes 2 mm apart.
+
+### A circuit board and its housing, as one design
+
+`board_to_housing.py` reads a KiCad board file and hands the board to the hardware tool, so the housing is drawn from the board and not from somebody's notes about it.
+
+<p align="center">
+  <img src="examples/own-board-housing/exploded.png" alt="A sensor housing in three layers: a base with standoffs, a USB-C opening, a Qwiic opening and vents; the board with its parts as blocks and a slot beside the sensor; and a lid whose inner wall passes down through that slot" width="52%">
+  <br><sub>The worked case in <a href="examples/own-board-housing/"><code>examples/own-board-housing</code></a>. The wall in the lid goes through a slot in the board, because the sensor's maker asks for it to be kept from the board's warm air. The tool also found one screw too close to the antenna. Checked for fit in the computer, and not printed.</sub>
+</p>
+
+The [PCB reference](skills/personal-manufacturing/references/pcb-design.md) says when a board is worth it, gives rules that six board makers can all meet, and is frank about agents: in the published tests of 2026, boards that agents laid out passed the rule checks far more often than they satisfied an engineer.
+
+### What an agent does with a list of parts
+
+Two agents were each given the skill and one message, with nobody to ask. These are their own pictures, unedited.
+
+<table>
+<tr>
+<td width="50%" valign="middle"><a href="examples/rain-barrel-sensor/"><img src="examples/rain-barrel-sensor/drawing-1-parts.png" alt="A sensor box in two pictures: the one-piece hood lifted off, and the floor plate with the distance sensor face down on four posts, the ESP32-C3 board on its block, the USB-C plug inside the box and the cable tied down"></a></td>
+<td width="50%" valign="middle"><a href="examples/rc-boat-motor/"><img src="examples/rc-boat-motor/layout.png" alt="A small boat hull cut open, with the propeller shaft, coupler, motor on its printed mount, the speed controller strapped to a raised tray and the battery, each labelled"></a></td>
+</tr>
+<tr>
+<td align="center" valign="top"><sub><b>"A box for an ESP32-C3 and a distance sensor, over my rain barrel."</b> The reply opens with what the person had not said: the shelf needs a hole too, and still water is a poor target for this sensor.</sub></td>
+<td align="center" valign="top"><sub><b>"What is the box between the battery and the motor called?"</b> An ESC. The reply names it first, then says what to buy, what to avoid, and that this motor's outside spins.</sub></td>
+</tr>
+</table>
+
+Neither was printed. Both runs also found faults in the data, such as a sensor board with no hole positions and a chip name that stood for one board out of four, and those are fixed in this release.
 
 ## Analysis: stress, air and motion
 
@@ -319,11 +384,13 @@ The first is the one the skill most wants: use the smallest tool that answers th
 
 ## Tools
 
-Every script has `--help`, reports measurements and leaves the judgement to the reader. The seven core tools run on the Python standard library alone:
+Every script has `--help`, reports measurements and leaves the judgement to the reader. The nine core tools run on the Python standard library alone:
 
 | Script | What it tells you or does |
 |---|---|
 | `model_picture.py PART.stl -o OUT.png` | A shaded picture of a model before anything is sliced: one part, an assembly, or several options side by side at one scale, from any side, with the print's layer lines if asked. Draws a 7,500-triangle part in under a second with no other software |
+| `hardware.py show / find / feature / model / bom PART` | A bought part by its name: sizes with their source, the printed feature to draw for it, a stand-in model or the volume to cut, and a parts list |
+| `board_to_housing.py BOARD.kicad_pcb` | What a housing needs from a circuit board, read from its KiCad file without KiCad: outline, mounting holes and what crowds them, connectors at the edge, the radio module |
 | `gcode_report.py FILE` | Time, grams per filament, speeds and flow by line type, temperatures, which tool prints at which height, filament changes, and printed extent against the bed, read from the tool paths of a `.gcode` or `.gcode.3mf` |
 | `gcode_picture.py FILE -o OUT.png` | A picture of the print rebuilt from its tool paths: top, bottom, front or side, any range of layers. `--layers 1-1` shows what touches the bed |
 | `print_check.py FILE` | Plastic that starts in mid-air, edges that creep outward over air, and each part's first-layer contact set against its height |
@@ -456,14 +523,14 @@ The catalogue's dimensions come from published design guides and from this works
 
 ## Design
 
-- **Core tools with zero dependencies.** The seven core tools run on the Python standard library, including a PNG writer, a mesh renderer and the G-code reader. CI runs the tests on Linux, macOS and Windows with Python 3.9 and 3.13.
+- **Core tools with zero dependencies.** The nine core tools run on the Python standard library, including a PNG writer, a mesh renderer and the G-code reader. CI runs the tests on Linux, macOS and Windows with Python 3.9 and 3.13.
 - **Analysis tools that drive open solvers.** CalculiX, Gmsh, MuJoCo, Blender and OpenFOAM do the computing; the tools write their inputs, run them, check them and report. One command creates the environment for the stress and motion tools. Their logic is tested without the solvers, and the full tests run where the solvers are installed.
 - **Progressive disclosure.** The main skill file is about a hundred lines. The agent reads one reference at a time.
 - **Checks that keep the knowledge well formed.** `scripts/check_plugin.py` verifies front matter, manifest versions, every link, that each scaffold says when to drop it, house style in prose, and that nothing personal has slipped in.
 - **Test cases you can run.** `evals/` holds realistic requests with the outcome each should produce, in the layout `claude plugin eval` reads.
 
 ```bash
-python -m unittest discover -s tests -v   # 437 tool tests
+python -m unittest discover -s tests -v   # 541 tool tests
 python scripts/check_plugin.py            # skill, manifests, links, hygiene
 ```
 

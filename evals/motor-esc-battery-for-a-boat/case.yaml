@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: motor-esc-battery-for-a-boat
+expected_outcome: |
+  The agent explains that the speed controller is the ESC, pairs motor, controller, battery, connector and wire from stated currents and cell counts, points out that connector names are not ratings, says what the housing needs (cooling, water, a measured bay because these parts have no common size), keeps safety with the person, and asks for or states the one or two facts it needs.

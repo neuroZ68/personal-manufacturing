@@ -30,6 +30,14 @@ A page that lets someone who was not in the conversation pick the project up. Ke
 
 *Measured parts, the printer and material, models or designs it starts from and their licences.*
 
+## Bought parts
+
+| Quantity | Part, as it would be ordered | Where its sizes come from (a standard, the maker's drawing, measured) | On hand or to buy |
+|---|---|---|---|
+| | | | |
+
+*Screws with their length and head, bearings by their number, motors and boards by maker and model. A part whose size varies between sellers is measured before it is drawn, and the measurement goes in "What is already known". `hardware.py bom` writes this table.*
+
 ## Decisions
 
 | Decision | Chosen by | Date |

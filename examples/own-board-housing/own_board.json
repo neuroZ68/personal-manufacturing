@@ -1,0 +1,97 @@
+{
+ "_file": {
+  "title": "This project's own board",
+  "note": "Written by board_to_housing.py. Run it again after the board changes."
+ },
+ "families": {
+  "own_board": {
+   "title": "This project's own boards",
+   "kind": "component",
+   "words": [
+    "own board",
+    "pcb"
+   ],
+   "frame": "Origin at the lower-left corner of the board seen from above, on its underside. x runs to the right. Parts stand on top along +z.",
+   "fields": {
+    "board": "outline: length, width, thickness",
+    "holes": "mounting holes",
+    "height_above": "tallest part above the board",
+    "height_below": "furthest reach below the board",
+    "ports": "connectors that must reach a wall"
+   },
+   "parts": {
+    "room_sensor": {
+     "board": [
+      48.0,
+      30.0,
+      1.6
+     ],
+     "holes": [
+      {
+       "x": 3.5,
+       "y": 3.5,
+       "d": 2.7,
+       "through": true,
+       "screw": "M2.5"
+      },
+      {
+       "x": 3.5,
+       "y": 26.5,
+       "d": 2.7,
+       "through": true,
+       "screw": "M2.5"
+      },
+      {
+       "x": 44.5,
+       "y": 3.5,
+       "d": 2.7,
+       "through": true,
+       "screw": "M2.5"
+      },
+      {
+       "x": 44.5,
+       "y": 26.5,
+       "d": 2.7,
+       "through": true,
+       "screw": "M2.5"
+      }
+     ],
+     "ports": [
+      {
+       "name": "USB-C",
+       "edge": "x0",
+       "centre": 15.0,
+       "w": 10.64,
+       "z": 1.6,
+       "overhang": 0.0,
+       "h": 3.31,
+       "plug": [
+        12.35,
+        6.5
+       ]
+      },
+      {
+       "name": "Qwiic",
+       "edge": "y0",
+       "centre": 14.0,
+       "w": 7.8,
+       "z": 1.6,
+       "overhang": 0.0,
+       "h": 2.95
+      }
+     ],
+     "height_above": 5.0,
+     "height_below": 3.0,
+     "standing": "maker",
+     "maker": "this project's own board file",
+     "source": [
+      "room_sensor.kicad_pcb"
+     ],
+     "notes": [
+      "Read from the board file. The outline is taken as its bounding rectangle."
+     ]
+    }
+   }
+  }
+ }
+}

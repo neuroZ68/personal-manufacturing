@@ -111,7 +111,7 @@ Each table lists the usual ways to do one job on a filament printer. "Fastening"
 | Seal or cushion | A TPU gasket, an O-ring in a groove, a printed soft lip | [multi-material.md](multi-material.md), Motion |
 | Fix to a wall or a desk | Countersunk screw holes, a keyhole slot, adhesive strips on a flat pad, a clamp, a hook over an edge | Fastening |
 | Join a system the person already owns | Its published pattern (a pegboard, a rail, a camera thread), from the maker's drawing | Fastening |
-| Hold a bought component | A seat with sprung fingers or a screwed cover, drawn from the real part | Fastening |
+| Hold a bought component | A seat with sprung fingers or a screwed cover, drawn from the real part | Fastening; [hardware](catalogue-hardware.md); [electronics](electronics.md) |
 | Lock a soft material to a hard one | A mechanical interlock printed into both | [multi-material.md](multi-material.md) |
 
 ## What one workshop built

@@ -2,7 +2,7 @@
 
 Each folder is a worked case with its inputs, its pictures and a short page on what was asked, what was done and what is not shown. Nothing in any of them was printed, flown or loaded unless its page says so.
 
-Five are the unedited replies of agents that were given the skill, one message and no chance to ask questions. They are the best evidence of what the skill changes. The others were made to prove a tool on a case with a checkable answer.
+Seven are the unedited replies of agents that were given the skill, one message and no chance to ask questions. They are the best evidence of what the skill changes. The others were made to prove a tool on a case with a checkable answer.
 
 ## Replies from test runs
 
@@ -13,6 +13,8 @@ Five are the unedited replies of agents that were given the skill, one message a
 | [tipping-stand-by-hand](tipping-stand-by-hand/) | A tablet stand that tips when tapped | A sum on paper where a simulator was to hand and not needed |
 | [motion-marble-jump](motion-marble-jump/) | Will the marble land in the cup? | The sum first, then a simulation that agrees with it and adds a clip and the margins |
 | [stress-shelf-bracket](stress-shelf-bracket/) | Will a printed bracket hold a microwave? | A load case, three stress runs, a buckling check, and an honest "not as drawn" |
+| [rain-barrel-sensor](rain-barrel-sensor/) | A box for a named board and sensor over a rain barrel | A housing drawn round the makers' dimensions, and what the person had not thought to mention |
+| [rc-boat-motor](rc-boat-motor/) | What is the box between battery and motor called, and how do I mount both? | The answer in the first sentence, then what to buy, what to avoid and two printed parts |
 
 ## Tools proved on cases
 
@@ -25,3 +27,4 @@ Five are the unedited replies of agents that were given the skill, one message a
 | [aero-glider-wing](aero-glider-wing/) | `aero_estimate.py` | Four wing sections for a small glider, and how far the method can tell them apart |
 | [flow-ahmed-body](flow-ahmed-body/) | `wind_tunnel.py` | The standard car-like test body: the drag the tunnel gives against the published values |
 | [flow-fairing-options](flow-fairing-options/) | `wind_tunnel.py` | Shapes for the same job ranked by drag |
+| [own-board-housing](own-board-housing/) | `board_to_housing.py`, `hardware.py` | A circuit board read from its KiCad file, and a housing drawn and checked from what was read |

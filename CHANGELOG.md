@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0 · 2026-12-24
+
+Bought parts. A printed object usually holds something with a size of its own, and an agent that draws it from memory gets some of those sizes wrong. This release gives the skill the parts, their sources, and the judgement that goes with them.
+
+- **`hardware.py`**: more than two thousand bought parts by name. It gives a part's sizes with their source and standing (standard, one maker's, or typical and to be measured), the printed feature to draw for it by the catalogue's own rules, a stand-in model or the volume to cut, and a parts list. Standard library only; the parts are plain JSON files, one part to a line.
+- **`catalogue-hardware.md`**: choosing screws, nuts, inserts, bearings, shafts, belts, lead screws, magnets, springs, seals, profiles and standard mounts, and which sizes cannot be trusted.
+- **`electronics.md`**: boards and their limits, power, driving motors, servos and speed controllers, what more than two hundred sensors need from the housing, buses and addresses, and where the work belongs to a qualified person.
+- **`pcb-design.md`**: whether a board is needed, designing it together with its housing, rules that six board makers can all meet, KiCad without a screen, how far agents get with boards today, and a list for before ordering.
+- **`board_to_housing.py`**: reads the outline, mounting holes, edge connectors and radio module from a KiCad board file, without KiCad, and passes the board to `hardware.py`.
+- **Example**: `examples/own-board-housing/`, a sensor board and the housing drawn from it, checked for fit.
+- **Corrections to the catalogue**, from reading the sources again. Insert holes for M4 and M5 are 5.7 and 6.5 mm on the maker's current sheet (they were 5.6 and 6.4). A screw made for plastic wants a boss of twice its own diameter, and a hole that depends on the material (the entry had the boss as a multiple of the hole). The statement that a press fit above 0.2 mm splits a bearing seat had no source; it now gives the two published tests. A bearing's shoulder is 0.6 to 1 mm by its size (it was 0.5 to 1).
+- **Tested with fresh readers.** Two agents answered realistic requests with only the skill, and their replies are examples (`examples/rain-barrel-sensor/`, `examples/rc-boat-motor/`). Their notes changed the data and the tool: hole positions for 28 sensor and driver boards, read from the maker's own board files; a chip's name such as ESP32-C3 now lists the boards that carry it, with size and plug, where it used to pick one; a sensor's opening follows the cone its maker wants kept clear, which can be wider than its view; the unbranded 2212 motor and cable ties are in; and the electronics guide covers motors whose outside spins, the kinds of speed controller, plugs kept inside a box, rain, and the level of a liquid.
+- The project brief has a table for bought parts. Two test cases: a box for a distance sensor, and a motor, speed controller and battery for a boat.
+
 ## 0.3.0 · 2026-12-24
 
 Analysis for designs that need it. A simulation is thinking, and thinking is the cheap part of this work: a run takes minutes where a print takes hours. This release adds three kinds, each with a reference, tools that run open solvers without a screen, and worked examples with their pictures and their limits.
