@@ -154,6 +154,17 @@ class Scenes(Files):
         self.refused(ball(tests=[{"name": "t", "do": ["Kick"], "expect": [{"what": "speed", "of": "ball", "below": 1}]}]), "Kick")
         self.refused(ball(cloth=[{"name": "rag", "kind": "sock", "at": [0, 0, 0], "mass": 10}]), "sock")
         self.refused(ball(change=[{"what": "size", "of": "ball", "from": 1, "to": 2, "label": "s"}]), "size")
+        self.refused(ball(watch=[{"what": "inside", "of": ["bal"], "box": [[0, 0, 0], [1, 1, 1]]}]), "bal")
+        self.refused(ball(watch=[{"what": "inside", "of": ["ball"], "box": [[0, 0, 0], [1, 0, 1]]}]), "lower")
+        self.refused(ball(watch=[{"what": "inside", "of": ["ball"], "box": [[0, 0, 0], [1, 1, 1]], "on": "floor"}]), "on")
+        self.refused(ball(watch=[{"what": "travel", "of": "ball", "box": [[0, 0, 0], [1, 1, 1]]}]), "box")
+
+    def test_things_are_counted_and_the_floor_has_a_grip(self):
+        away = {"what": "inside", "of": ["ball"], "box": [[-9, -9, 0], [9, 9, 40]], "label": "Still there"}
+        code, r = self.checked(ball(hint="Kick it", change=[{"what": "friction", "of": "floor", "from": 0.1, "to": 1}], tests=[
+            {"name": "left alone", "do": [], "seconds": 1, "expect": [dict(away, above=0.5)]},
+            {"name": "kicked", "do": [{"on": "ball", "force": [1, 0, 0], "for": 0.2}], "seconds": 1, "expect": [dict(away, below=0.5)]}]))
+        self.assertEqual(code, 0, r)
 
     def test_not_json_and_no_file(self):
         with open(self.path("bad.json"), "w") as fh:
@@ -318,6 +329,11 @@ class Examples(Files):
 
     def test_whale(self):
         self.assertEqual(len(self.passes("whale.json")["motion"]["tests"]), 4)
+
+    def test_truck(self):
+        r = json.loads(self.call(os.path.join(EXAMPLES, "tipper-truck", "truck.json"), "--check", "--json", "--engine", "node")[1])["motion"]
+        self.assertEqual([t["ok"] for t in r["tests"]], [True] * 6)
+        self.assertEqual(len(r["notes"]), len(set(r["notes"])))
 
     def test_hanger(self):
         r = self.passes("hanger.json")

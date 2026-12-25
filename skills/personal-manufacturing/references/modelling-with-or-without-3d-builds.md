@@ -99,7 +99,33 @@ The lines with `python3` need nothing installed. The others need the environment
 
 **Practice: look at it yourself first.** If you can view images, open the page in a headless browser or draw the model with `model_picture.py`, and look. A picture of the servo bracket in the example showed a shaft floating in front of the servo that every number had passed.
 
-**Practice: with no solid kernel at all, draw with meshes.** `hardware.py model` writes STL files, and any mesh library with booleans can cut the holes. The parts print the same. What is lost is the STEP file: exact round faces for a stress mesh, and a file another CAD program can edit.
+**Practice: with no solid kernel at all, draw with meshes.** `hardware.py model` writes STL files, and any mesh library with booleans can cut the holes. The parts print the same. What is lost is the STEP file: exact round faces for a stress mesh, and a file another CAD program can edit. With `manifold3d` (4.0.0, `pip install numpy manifold3d`), where `+`, `-` and `^` join, cut and intersect:
+
+```python
+import struct
+import numpy as np
+from manifold3d import Manifold
+
+def box(x0, x1, y0, y1, z0, z1):
+    return Manifold.cube([x1 - x0, y1 - y0, z1 - z0]).translate([x0, y0, z0])
+
+def rod(diameter, z0, z1, x=0, y=0, sides=96):                   # upright; .rotate([90, 0, 0]) lays one down
+    return Manifold.cylinder(z1 - z0, diameter / 2, diameter / 2, sides).translate([x, y, z0])
+
+def save(solid, path):
+    mesh = solid.to_mesh()
+    p, t = np.asarray(mesh.vert_properties)[:, :3], np.asarray(mesh.tri_verts)
+    with open(path, "wb") as out:
+        out.write(b"\0" * 80 + struct.pack("<I", len(t)))
+        for a, b, c in p[t]:
+            out.write(struct.pack("<12fH", 0, 0, 0, *a, *b, *c, 0))
+
+bracket = box(0, 40, 0, 20, 0, 4) + box(0, 4, 0, 20, 0, 30) - rod(4.4, -1, 5, x=28, y=10)
+save(bracket, "bracket.stl")
+print(bracket.status(), round(bracket.volume()), "mm3 in", len(bracket.decompose()), "piece")     # 5219 mm3 in 1 piece
+```
+
+A whole toy drawn this way, with chamfers, D-shaped holes and swept clearances, is in [`examples/tipper-truck/build_truck.py`](https://github.com/neuroZ68/personal-manufacturing/blob/main/examples/tipper-truck/build_truck.py).
 
 **Fact.** Gmsh writes STEP files without part names or colours (version 5.0, December 2026), which is why the call above names the parts. A stand-in made of several solids has to be joined into one before export, or it counts as several parts that overlap each other.
 

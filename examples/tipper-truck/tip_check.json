@@ -1,0 +1,119 @@
+{
+ "title": "Dump truck: how it goes together",
+ "note": "Designed, not printed yet",
+ "parts": [
+  {
+   "name": "Truck body",
+   "file": "parts/chassis.stl",
+   "color": "F2B705",
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "Tipping bed",
+   "file": "parts/bed.stl",
+   "color": "E8590C",
+   "explode": [
+    0,
+    0,
+    70
+   ]
+  },
+  {
+   "name": "Bed pin",
+   "file": "parts/pin.stl",
+   "color": "8FA9BF",
+   "explode": [
+    0,
+    -150,
+    0
+   ]
+  },
+  {
+   "name": "Front axle",
+   "file": "parts/axle_front.stl",
+   "color": "8FA9BF",
+   "explode": [
+    0,
+    -170,
+    0
+   ]
+  },
+  {
+   "name": "Front left wheel",
+   "file": "parts/wheel_front_left.stl",
+   "color": "3A3F45",
+   "explode": [
+    0,
+    50,
+    0
+   ]
+  },
+  {
+   "name": "Front right wheel",
+   "file": "parts/wheel_front_right.stl",
+   "color": "3A3F45",
+   "explode": [
+    0,
+    -190,
+    0
+   ]
+  },
+  {
+   "name": "Rear axle",
+   "file": "parts/axle_rear.stl",
+   "color": "8FA9BF",
+   "explode": [
+    0,
+    -170,
+    0
+   ]
+  },
+  {
+   "name": "Rear left wheel",
+   "file": "parts/wheel_rear_left.stl",
+   "color": "3A3F45",
+   "explode": [
+    0,
+    50,
+    0
+   ]
+  },
+  {
+   "name": "Rear right wheel",
+   "file": "parts/wheel_rear_right.stl",
+   "color": "3A3F45",
+   "explode": [
+    0,
+    -190,
+    0
+   ]
+  }
+ ],
+ "motion": [
+  {
+   "move": [
+    "Tipping bed",
+    "Bed pin"
+   ],
+   "rotate": {
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "through": [
+     -80.0,
+     0,
+     59.0
+    ],
+    "degrees": 60.0
+   },
+   "steps": 24,
+   "label": "tip the bed"
+  }
+ ]
+}

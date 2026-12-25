@@ -27,6 +27,19 @@ Ask for what only the person knows and what would change the design. Assume the 
 - **How many, and for whom.** One for themselves, a gift, or a batch to sell ([print-to-product.md](print-to-product.md)).
 - **What they have seen.** Something they liked or disliked elsewhere is the fastest brief there is.
 
+## When it is for a child
+
+**Fact.** In the United States, a toy for a child under three may have no part, loose or broken off, that fits whole into the small-parts cylinder, which stands for a small child's throat ([16 CFR 1501.4](https://www.law.cornell.edu/cfr/text/16/1501.4)). A ball counts as small if it passes a 44.4 mm (1.75 inch) hole, and a toy that holds one has to carry a warning when it is sold for ages three to seven ([16 CFR 1500.19](https://www.law.cornell.edu/cfr/text/16/1500.19)). Other countries have rules of their own. A gift made at home is not checked by anybody, and the throat is the same size.
+
+**Practice: ask the child's age, and whether a younger one is about,** before drawing anything loose. Then look at the design as a child would use it, which is by pulling, chewing, dropping and sitting on it:
+
+- What comes off when a wheel, a knob or an ear is pulled hard, and is the piece small enough to swallow? Glue plus a shape that locks beats glue.
+- Where can a finger go in and not come out, or be caught as something shuts? Keep moving gaps either too narrow for a fingertip or wide enough for the whole finger at every position.
+- Which edges and points meet a face in a fall? Round them, and print so that a break leaves no spike.
+- Are there magnets or button cells? Swallowed, both injure from inside. Leave them out, or shut them in with a screw.
+
+Say what is left in the reply, in a sentence the parent can act on: "20 mm balls are small enough to choke on; stay with him while he plays with them."
+
 ## Ways to open the problem
 
 **Practice: split the object into jobs, then list ways to do each job.** A wall holder has to attach to the wall, hold the thing, let the thing out, and perhaps come off the wall again. For each job the chooser in [joints-and-mechanisms.md](joints-and-mechanisms.md) lists several known ways. Taking one way for each job gives a whole concept, and taking a different combination gives another. Engineers call the table of jobs against ways a morphological chart.

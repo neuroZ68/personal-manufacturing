@@ -33,6 +33,9 @@ both, and each is a check on the other. What differs here:
   - A mesh collides AS DRAWN. A hook holds, a hole can be entered, a cup can
     be filled. Nothing has to be cut into convex pieces. A mesh that is round
     about its own hinge is a wheel, and rolls as a true cylinder.
+    A mesh of thousands of triangles makes the page slow. Give that shape
+    "collide": false, and beside it a plain one of the same outline with
+    "visible": false for things to touch.
   - The friction of a pair is the square root of the product of the two;
     mujoco_scene.py takes the larger. Give both sides one value to compare.
   - A joint takes "axle": {"radius": mm, "friction": 0.25} for a wheel or a
@@ -59,15 +62,23 @@ More entries, all optional (mm, g, N, seconds, degrees; z up)
      {"label": "Tilt the floor", "slope": 10}
      ]              "at" is a point of the design as drawn, in the scene.
                     "most" is the strongest a drive can turn (N mm) or push (N)
+                    "for" is 0.3 s if not given. A push comes on and goes off
+                    over 0.05 s (0.1 s on cloth), and force times "for" is what
+                    the part gets. "after": 1 waits first. "says" is the line
+                    shown when the pointer rests on the button
   "watch": [{"what": "tilt", "of": "hanger", "label": "Hanger tilts"}]
      what is        travel, rise, speed, tilt: "of" one part or cloth (travel
                     also "along": [1, 0, 0])
                     joint: "of" a part on a hinge or slide
                     force, touching: "between": ["coat", "hanger"]; the floor
                     is called "floor"
+                    inside: how many "of" ["ball", "ball 2"] have their middle in
+                    "box": [[x, y, z], [x, y, z]], as drawn; "on": "truck" lets
+                    the box ride on that part
                     "peak": true shows the most so far
   "change": [{"what": "mass", "of": "coat", "from": 300, "to": 4000, "label": "Coat, g"}]
-     what is        mass (of), friction (of), slope (degrees)
+     what is        mass (of), friction (of a part, a cloth or "floor"), slope
+                    (degrees)
   "tests": [
      {"name": "The coat stays on when tugged", "do": ["Tug the coat"], "seconds": 4,
       "expect": [{"what": "tilt", "of": "hanger", "below": 15, "peak": true},
@@ -75,6 +86,7 @@ More entries, all optional (mm, g, N, seconds, degrees; z up)
      ]              "do" names actions by their label, or holds them. A value is
                     read at the end, or with "peak" the most on the way
   "hand": 40        the strongest pull of the mouse, N
+  "hint": "..."     the first line over the picture; else "Drag the ..."
   "stress": {...}, or a list of them: the case of fea_run.py, with
      "part": "hanger"      a body with one mesh, or "file": "hanger.stl"
      "material": {"name": "PETG", "E": 1500, "poisson": 0.38, "strength": 47,
@@ -127,8 +139,8 @@ import model_viewer  # noqa: E402
 import mujoco_scene  # noqa: E402
 
 ASSETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
-MINE = ("title", "note", "settle", "ignore", "cloth", "actions", "watch", "change", "tests", "hand", "stress")
-READS = ("travel", "rise", "speed", "tilt", "joint", "force", "touching")
+MINE = ("title", "note", "settle", "ignore", "cloth", "actions", "watch", "change", "tests", "hand", "hint", "stress")
+READS = ("travel", "rise", "speed", "tilt", "joint", "force", "touching", "inside")
 CLOTH_COLOUR = "#5B7288"
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc"
 BROWSERS = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge",
@@ -452,8 +464,8 @@ def read_action(a, where, movable, cloths, jointed):
 
 
 def read_reading(r, where, things, movable, cloths, jointed, extra=()):
-    known(r, ("what", "of", "between", "along", "label", "peak") + tuple(extra), where)
     what = r.get("what")
+    known(r, ("what", "of", "between", "along", "label", "peak") + (("box", "on") if what == "inside" else ()) + tuple(extra), where)
     if what not in READS:
         raise TryError("%s: \"what\" is one of %s; got %s" % (where, ", ".join(READS), json.dumps(r.get("what"))))
     out = {"what": what, "peak": bool(r.get("peak"))}
@@ -463,6 +475,21 @@ def read_reading(r, where, things, movable, cloths, jointed, extra=()):
             raise TryError("%s: \"between\" wants two different names out of %s" % (where, ", ".join(things)))
         out["between"] = pair
         words = "%s on %s" % tuple(pair) if what == "force" else "%s touches %s" % tuple(pair)
+    elif what == "inside":
+        names = [r.get("of")] if isinstance(r.get("of"), str) else r.get("of")
+        if not isinstance(names, list) or not names or any(n not in movable + cloths for n in names) or len(set(names)) < len(names):
+            raise TryError("%s: \"of\" lists the things to count, out of %s" % (where, ", ".join(movable + cloths) or "(nothing can move)"))
+        if not isinstance(r.get("box"), list) or len(r["box"]) != 2:
+            raise TryError("%s: \"box\" wants two corners, as the design is drawn" % where)
+        lo, hi = (vector(c, where + ": \"box\"") for c in r["box"])
+        if any(a >= b for a, b in zip(lo, hi)):
+            raise TryError("%s: \"box\": the first corner must be the lower one" % where)
+        out.update(of=names, box=[lo, hi])
+        if "on" in r:
+            if r["on"] not in movable:
+                raise TryError("%s: \"on\" must be one of %s" % (where, ", ".join(sorted(movable)) or "(there is nothing it could name)"))
+            out["on"] = r["on"]
+        words = "%s inside" % (names[0] if len(names) == 1 else "how many")
     else:
         allowed = jointed if what == "joint" else movable if what == "tilt" else movable + cloths
         if r.get("of") not in allowed:
@@ -644,8 +671,9 @@ def build(data, base):
                                            "friction": q["friction"], "rolling": rolling, "bounce": bounce, "color": q["color"]})
                             q["collide"] = False
                         if not q["collide"]:
-                            meshes.notes.append("%s is round about its hinge, so it rolls as a true cylinder of radius %s mm, not as drawn"
-                                                % (b["name"], num(r)))
+                            note = "%s is round about its hinge, so it rolls as a true cylinder of radius %s mm, not as drawn" % (b["name"], num(r))
+                            if note not in meshes.notes:
+                                meshes.notes.append(note)
                 shapes.append(q)
             joint = dict(b["joint"], axle=axles.get(b["group"])) if b["joint"] else None
             out["bodies"].append({"name": b["name"], "group": b["group"], "pos": b["pos"], "euler": b["euler"], "parent": b["parent"],
@@ -677,7 +705,7 @@ def build(data, base):
             known(c, ("what", "of", "from", "to", "label"), where)
             if c.get("what") not in ("mass", "friction", "slope"):
                 raise TryError("%s: \"what\" is mass, friction or slope; got %s" % (where, json.dumps(c.get("what"))))
-            if c["what"] != "slope" and c.get("of") not in movable + cloths + (names if c["what"] == "friction" else []):
+            if c["what"] != "slope" and c.get("of") not in movable + cloths + (things if c["what"] == "friction" else []) or c.get("of") in groups:
                 raise TryError("%s: \"of\" must name a part or a cloth" % where)
             lo, hi = number(c.get("from", 0), where + ": \"from\""), number(c.get("to"), where + ": \"to\"")
             if hi <= lo or (c["what"] == "mass" and lo <= 0):
@@ -702,6 +730,8 @@ def build(data, base):
             out.setdefault("forces", []).append(f)
         if data.get("settle") is not None:
             out["settle"] = number(data["settle"], "\"settle\"", low=0.0)
+        if data.get("hint") is not None:
+            out["hint"] = str(data["hint"])
         if data.get("hand") is not None:
             out["hand"] = number(data["hand"], "\"hand\" (newtons)", above=0.0)
     else:
@@ -831,7 +861,8 @@ def report_lines(result, scene):
         lines.append("Try it: %s." % ", ".join(["%s %s g" % (b["name"], num(b["mass_g"])) for b in m["bodies"] if not b["fixed"]][:8]
                                                + ["%s %s g of cloth (%d points)" % (c["name"], num(c["mass_g"]), c["points"]) for c in m["cloth"]]))
         lines.append("  One second of motion takes this machine %s s%s." % (
-            num(m["seconds_per_second"], 2), "; the page will run in slow motion" if m["seconds_per_second"] > 0.8 else ""))
+            num(m["seconds_per_second"], 2), "" if m["seconds_per_second"] <= 0.6 else ", which is %s real time; %s" % (
+                "slower than" if m["seconds_per_second"] > 1 else "close to", "a plain unseen shape for things to touch makes it faster (see --help)")))
         for n in m["notes"]:
             lines.append("  note: " + n)
         for r in m["rest"]:
@@ -870,6 +901,8 @@ def plainly(e):
     label = e["label"] + (" at most" if e.get("peak") else "")
     if e["what"] == "touching":
         return "%s: %s" % (label, "yes" if e["value"] > 0.5 else "no")
+    if e["what"] == "inside":
+        return "%s: %d of %d" % (label, round(e["value"]), len(e["of"]))
     v, unit = e["value"], {"deg": "\u00b0"}.get(e["unit"], " " + e["unit"])
     if abs(v) < 0.1:
         return "%s under 0.1%s" % (label, unit)

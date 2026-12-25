@@ -169,7 +169,7 @@ Clearances are in catalogue-fastening.md, section 17: 0.5 mm round a component, 
 - **Lithium cells.** Buy cells or packs with a protection circuit, charge them with a charger made for them at no more than half their capacity an hour, between 0 and 45 °C, and never leave a first charge alone. In the housing: no screw point, sharp edge or solder tail that can reach the cell, 10 to 15 % of extra height for a pouch to swell into, no squeeze from a lid, a way for gas to escape, and no way to put the cell in backwards. A cell that is dented, puffed or hot goes outdoors and is not used again.
 - **Fuse the battery.** A fuse at about 1.3 times the normal current, next to the battery, turns a short circuit into a small annoyance.
 - **Things that move or get hot**: guards, an off switch that is easy to reach, and nothing that starts by itself after a power cut.
-- **Toys and products for others** come under rules on small parts, button cells and radio. Name that when the object is going to a child or to a customer.
+- **Toys and products for others** come under rules on small parts, button cells and radio. Name that when the object is going to a child or to a customer; [design-options.md](design-options.md) has what to look for.
 
 ## What this does not know
 

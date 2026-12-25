@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.1 · 2026-12-24
+
+What a first-time user of `try_it.py` ran into. An agent with only the skill designed a toy tipper truck and kept a list.
+
+- **A button's push now delivers its force for the whole time asked.** It used to lose a moment to a soft start, so a shove of 0.15 s arrived a sixth weaker than the same one in MuJoCo.
+- **`"what": "inside"`** counts things in a box, and the box can ride on a moving part. **`"hint"`** sets the first line over the picture. The grip of the floor can be a slider.
+- **The page**: many things of one kind are named once, a fixed camera steps back on a phone, and a part at rest reads 0° instead of -0.01°.
+- **The help** now covers `after`, `says`, how long a push lasts and how to make a slow page fast.
+- **New in the guides**: what to ask and look for when a thing is for a child, a wheel on a printed axle, a short program for drawing with meshes, and three traps, among them that the way a thing lands after a tumble is chance.
+- **Claude 3D Builds is named as the default** beside every mention of the page.
+- **Example**: `examples/tipper-truck/`.
+
 ## 0.6.0 · 2026-12-24
 
 Try it before it is made, on any platform. Claude 3D Builds lets a person tug, push and load a design in a simulation. An agent on Codex or anywhere else could run a simulation and describe it, and had nothing to hand the person. Now it has.

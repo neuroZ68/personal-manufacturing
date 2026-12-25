@@ -39,6 +39,13 @@ for (const f of [0.9, 1.1]) {
   const w = make({floor: 0, floor_friction: 1, bodies: [body("a", [{shape: "box", size: [40, 40, 120], friction: 1}], {mass: 200, joint: free(), pos: [0, 0, 60]})]});
   w.pushes.push({body: w.byName.a, local: [0, 0, 0.04], force: [0.2*g*0.02/0.1*f, 0, 0], start: 0.2, end: 0.8}); run(w, 1.5); check(`a box pushed with ${f} of the force that tips it lies over`, w.tilt("a") > 45 ? 90 : w.tilt("a"), f > 1 ? 90 : 0, 0.5, "deg");
 }
+{ // a button's push eases in and out and still gives force times time; things in a box that rides along are counted
+  const cube = [{shape: "box", size: [20, 20, 20]}], two = [body("cart", cube, {mass: 100, joint: free()}), body("ball", cube, {mass: 10, joint: free(), pos: [0, 0, 40]})];
+  for (const t of [0.02, 0.15, 0.4]) { const w = make({gravity: [0, 0, 0], bodies: two}); E.act(w, {on: "cart", force: [2, 0, 0], for: t}); run(w, t+0.2); check(`2 N for ${t} s on 100 g gives a speed of`, w.speed("cart")*1000, 2*t/0.1*1000, 0.5, "mm/s"); }
+  const w = make({gravity: [0, 0, 0], bodies: two}), r = {what: "inside", of: ["ball"], box: [[-10, -10, 30], [10, 10, 50]]}, on = {...r, on: "cart"};
+  check("a ball drawn in the box is counted", E.measure(w, r), 1, 0); for (const n of ["cart", "ball"]) w.byName[n].v = [1, 0, 0]; run(w, 0.5);
+  check("gone from the box that stays", E.measure(w, r), 0, 0); check("still in the box that rides along", E.measure(w, on), 1, 0);
+}
 { // a stack, a bounce
   const w = run(make({floor: 0, bodies: [0, 1, 2, 3, 4, 5].map(k => body("b"+k, [{shape: "box", size: [20, 20, 20]}], {joint: free(), pos: [0, 0, 10+20*k]}))}), 5);
   check("a stack of six stands after 5 s, top at", w.byName.b5.p[2]*1000, 110, 0.5, "mm"); check("and has wandered", Math.hypot(...w.travel("b5").slice(0, 2))*1000, 0, 0.05, "mm"); check("the lowest carries all six", w.forceBetween("b0", "floor"), 6*w.byName.b0.m*g, 0.004, "N");

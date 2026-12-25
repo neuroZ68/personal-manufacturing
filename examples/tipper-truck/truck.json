@@ -1,0 +1,570 @@
+{
+ "title": "Dump truck",
+ "note": "Designed, not printed yet; weights and grip are estimates.",
+ "hint": "Drag the truck, or lift the front edge of the orange bed",
+ "floor": 0,
+ "settle": 1.5,
+ "hand": 8,
+ "contact": {
+  "friction": 0.4,
+  "rolling": 0.4
+ },
+ "camera": {
+  "azimuth": -32,
+  "elevation": 24,
+  "distance": 760,
+  "look_at": [
+   -45,
+   0,
+   40
+  ]
+ },
+ "bodies": [
+  {
+   "name": "truck",
+   "mass": 224.5,
+   "shapes": [
+    {
+     "shape": "mesh",
+     "file": "parts/chassis.stl",
+     "color": "F2B705"
+    }
+   ],
+   "joint": {
+    "type": "free"
+   }
+  },
+  {
+   "name": "bed",
+   "parent": "truck",
+   "mass": 149.4,
+   "shapes": [
+    {
+     "shape": "mesh",
+     "file": "parts/bed.stl",
+     "color": "E8590C",
+     "collide": false
+    },
+    {
+     "shape": "mesh",
+     "file": "parts/pin.stl",
+     "color": "8FA9BF",
+     "collide": false
+    },
+    {
+     "shape": "mesh",
+     "file": "parts/bed_touch.stl",
+     "color": "E8590C",
+     "visible": false
+    }
+   ],
+   "joint": {
+    "type": "hinge",
+    "axis": [
+     0,
+     -1,
+     0
+    ],
+    "at": [
+     -80.0,
+     0,
+     59.0
+    ],
+    "range": [
+     0,
+     60.0
+    ],
+    "axle": {
+     "radius": 4,
+     "friction": 0.3
+    }
+   }
+  },
+  {
+   "name": "front wheels",
+   "parent": "truck",
+   "mass": 36.9,
+   "shapes": [
+    {
+     "shape": "mesh",
+     "file": "parts/axle_front.stl",
+     "color": "8FA9BF",
+     "collide": false
+    },
+    {
+     "shape": "mesh",
+     "file": "parts/wheel_front_left.stl",
+     "color": "3A3F45"
+    },
+    {
+     "shape": "mesh",
+     "file": "parts/wheel_front_right.stl",
+     "color": "3A3F45"
+    }
+   ],
+   "joint": {
+    "type": "hinge",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     58.0,
+     0,
+     23.0
+    ],
+    "axle": {
+     "radius": 5,
+     "friction": 0.3
+    }
+   }
+  },
+  {
+   "name": "rear wheels",
+   "parent": "truck",
+   "mass": 36.9,
+   "shapes": [
+    {
+     "shape": "mesh",
+     "file": "parts/axle_rear.stl",
+     "color": "8FA9BF",
+     "collide": false
+    },
+    {
+     "shape": "mesh",
+     "file": "parts/wheel_rear_left.stl",
+     "color": "3A3F45"
+    },
+    {
+     "shape": "mesh",
+     "file": "parts/wheel_rear_right.stl",
+     "color": "3A3F45"
+    }
+   ],
+   "joint": {
+    "type": "hinge",
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -56.0,
+     0,
+     23.0
+    ],
+    "axle": {
+     "radius": 5,
+     "friction": 0.3
+    }
+   }
+  },
+  {
+   "name": "ball 1",
+   "density": 0.7,
+   "shapes": [
+    {
+     "shape": "sphere",
+     "radius": 10.0,
+     "color": "D9B382"
+    }
+   ],
+   "joint": {
+    "type": "free"
+   },
+   "pos": [
+    15.4,
+    -26.7,
+    72
+   ]
+  },
+  {
+   "name": "ball 2",
+   "density": 0.7,
+   "shapes": [
+    {
+     "shape": "sphere",
+     "radius": 10.0,
+     "color": "D9B382"
+    }
+   ],
+   "joint": {
+    "type": "free"
+   },
+   "pos": [
+    -7.2,
+    -26.4,
+    72
+   ]
+  },
+  {
+   "name": "ball 3",
+   "density": 0.7,
+   "shapes": [
+    {
+     "shape": "sphere",
+     "radius": 10.0,
+     "color": "D9B382"
+    }
+   ],
+   "joint": {
+    "type": "free"
+   },
+   "pos": [
+    15.0,
+    0.9,
+    72
+   ]
+  },
+  {
+   "name": "ball 4",
+   "density": 0.7,
+   "shapes": [
+    {
+     "shape": "sphere",
+     "radius": 10.0,
+     "color": "D9B382"
+    }
+   ],
+   "joint": {
+    "type": "free"
+   },
+   "pos": [
+    -7.6,
+    0.0,
+    72
+   ]
+  },
+  {
+   "name": "ball 5",
+   "density": 0.7,
+   "shapes": [
+    {
+     "shape": "sphere",
+     "radius": 10.0,
+     "color": "D9B382"
+    }
+   ],
+   "joint": {
+    "type": "free"
+   },
+   "pos": [
+    15.8,
+    27.3,
+    72
+   ]
+  },
+  {
+   "name": "ball 6",
+   "density": 0.7,
+   "shapes": [
+    {
+     "shape": "sphere",
+     "radius": 10.0,
+     "color": "D9B382"
+    }
+   ],
+   "joint": {
+    "type": "free"
+   },
+   "pos": [
+    -8.0,
+    27.6,
+    72
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "label": "Push it",
+   "says": "1.2 newtons on the back of the cab",
+   "on": "truck",
+   "at": [
+    43,
+    0,
+    70
+   ],
+   "force": [
+    1.2,
+    0,
+    0
+   ],
+   "for": 0.4
+  },
+  {
+   "label": "Tip the bed",
+   "drive": "bed",
+   "speed": 30,
+   "most": 400,
+   "for": 3.5
+  },
+  {
+   "label": "Hard shove",
+   "says": "7 newtons from behind",
+   "on": "truck",
+   "at": [
+    43,
+    0,
+    70
+   ],
+   "force": [
+    7,
+    0,
+    0
+   ],
+   "for": 0.2
+  },
+  {
+   "label": "Side shove",
+   "says": "5 newtons, high on the bed",
+   "on": "bed",
+   "at": [
+    -20,
+    -54,
+    88
+   ],
+   "force": [
+    0,
+    5,
+    0
+   ],
+   "for": 0.15
+  },
+  {
+   "label": "Harder",
+   "says": "6.5 newtons at the same place",
+   "on": "bed",
+   "at": [
+    -20,
+    -54,
+    88
+   ],
+   "force": [
+    0,
+    6.5,
+    0
+   ],
+   "for": 0.15
+  }
+ ],
+ "watch": [
+  {
+   "what": "joint",
+   "of": "bed",
+   "label": "Bed tipped"
+  },
+  {
+   "what": "inside",
+   "of": [
+    "ball 1",
+    "ball 2",
+    "ball 3",
+    "ball 4",
+    "ball 5",
+    "ball 6"
+   ],
+   "box": [
+    [
+     -111,
+     -51,
+     50
+    ],
+    [
+     27,
+     51,
+     110
+    ]
+   ],
+   "on": "bed",
+   "label": "Balls in the bed"
+  },
+  {
+   "what": "travel",
+   "of": "truck",
+   "label": "Rolled"
+  },
+  {
+   "what": "tilt",
+   "of": "truck",
+   "peak": true,
+   "label": "Most it leaned over"
+  }
+ ],
+ "change": [
+  {
+   "what": "friction",
+   "of": "floor",
+   "from": 0.1,
+   "to": 1,
+   "label": "Grip of the floor"
+  },
+  {
+   "what": "slope",
+   "from": 0,
+   "to": 15,
+   "label": "Slope of the floor"
+  }
+ ],
+ "tests": [
+  {
+   "name": "Tip the bed: all the balls roll out",
+   "do": [
+    "Tip the bed"
+   ],
+   "seconds": 5,
+   "expect": [
+    {
+     "what": "inside",
+     "of": [
+      "ball 1",
+      "ball 2",
+      "ball 3",
+      "ball 4",
+      "ball 5",
+      "ball 6"
+     ],
+     "box": [
+      [
+       -111,
+       -51,
+       50
+      ],
+      [
+       27,
+       51,
+       110
+      ]
+     ],
+     "on": "bed",
+     "label": "Balls in the bed",
+     "below": 0.5
+    }
+   ]
+  },
+  {
+   "name": "Push it: it rolls, and the balls stay in",
+   "do": [
+    "Push it"
+   ],
+   "seconds": 3,
+   "expect": [
+    {
+     "what": "travel",
+     "of": "truck",
+     "above": 200,
+     "label": "Rolls"
+    },
+    {
+     "what": "inside",
+     "of": [
+      "ball 1",
+      "ball 2",
+      "ball 3",
+      "ball 4",
+      "ball 5",
+      "ball 6"
+     ],
+     "box": [
+      [
+       -111,
+       -51,
+       50
+      ],
+      [
+       27,
+       51,
+       110
+      ]
+     ],
+     "on": "bed",
+     "label": "Balls in the bed",
+     "above": 5.5
+    }
+   ]
+  },
+  {
+   "name": "Hard shove from behind: it stays on its wheels",
+   "do": [
+    "Hard shove"
+   ],
+   "seconds": 4,
+   "expect": [
+    {
+     "what": "tilt",
+     "of": "truck",
+     "peak": true,
+     "label": "Leaned over",
+     "below": 20
+    }
+   ]
+  },
+  {
+   "name": "That shove throws the balls out of the back",
+   "do": [
+    "Hard shove"
+   ],
+   "seconds": 4,
+   "expect": [
+    {
+     "what": "inside",
+     "of": [
+      "ball 1",
+      "ball 2",
+      "ball 3",
+      "ball 4",
+      "ball 5",
+      "ball 6"
+     ],
+     "box": [
+      [
+       -111,
+       -51,
+       50
+      ],
+      [
+       27,
+       51,
+       110
+      ]
+     ],
+     "on": "bed",
+     "label": "Balls in the bed",
+     "below": 0.5
+    }
+   ]
+  },
+  {
+   "name": "Side shove, high on the bed: it stays up",
+   "do": [
+    "Side shove"
+   ],
+   "seconds": 4,
+   "expect": [
+    {
+     "what": "tilt",
+     "of": "truck",
+     "peak": true,
+     "label": "Leaned over",
+     "below": 45
+    }
+   ]
+  },
+  {
+   "name": "A harder one knocks it over",
+   "do": [
+    "Harder"
+   ],
+   "seconds": 4,
+   "expect": [
+    {
+     "what": "tilt",
+     "of": "truck",
+     "peak": true,
+     "label": "Leaned over",
+     "above": 80
+    }
+   ]
+  }
+ ]
+}

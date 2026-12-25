@@ -56,7 +56,7 @@ On any platform the person can try the design before it is made, in a browser, w
 </tr>
 <tr>
 <td align="center"><sub><b>Tug the coat.</b> Cloth on a hook, pulled with the mouse. The arrow says how hard.</sub></td>
-<td align="center"><sub><b>Push the toy.</b> It rolls 34 cm on a light push and does not tip when shoved.</sub></td>
+<td align="center"><sub><b>Push the toy.</b> It rolls 43 cm on a light push and does not tip when shoved.</sub></td>
 <td align="center"><sub><b>Load it until it breaks.</b> Where, at how much, and for which way of printing.</sub></td>
 </tr>
 </table>
@@ -267,6 +267,11 @@ A picture answers the question the designer thought of. On this page the person 
 <p align="center">
   <a href="examples/try-it/"><img src="examples/try-it/page.png" alt="Two pictures of the page. Left, the Try it side: a coat pulled sideways on a rabbit-shaped hanger by an arrow of 28 newtons, with buttons Tug the coat, Pull one side and Bump the hanger, live readings, sliders for the coat's weight and the grip, and a list of checks. Right, the Stress test side: the hanger coloured by stress, a green box saying Should hold, arrows on both shoulders that can be dragged, and buttons for printing it lying flat or standing" width="100%"></a>
   <br><sub><a href="examples/try-it/">The rabbit hanger</a>, on both sides of its page. The strongest tug from the left can be put on the part on the right.</sub>
+</p>
+
+<p align="center">
+  <a href="examples/tipper-truck/"><img src="examples/tipper-truck/tip.gif" alt="A yellow toy truck tips its orange bed and six wooden balls roll out of the back, while a reading beside it counts the balls in the bed from six to none" width="82%"></a>
+  <br><sub><a href="examples/tipper-truck/">A toy tipper truck</a> by an agent that had only the skill and one message. The page counts the balls that are still in the bed. Not printed.</sub>
 </p>
 
 It is one file of about a megabyte that opens in any browser, on a phone too. The hook holds because it collides as it is drawn, where most physics engines would wrap it in a hull. The coat is a sheet of cloth whose weight arrives on the hanger. The agent runs the same scene with `--check` first and reads the numbers, and the page lists what was checked.

@@ -1,6 +1,6 @@
 {
   "name": "personal-manufacturing",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Take a physical object from a concept to a working printed product with your agent: design options to choose from, a catalogue of mechanisms with dimensions that work on the first print, two thousand bought parts from screws and bearings to motors, boards and sensors with the feature to draw for each, circuit boards designed together with their housing, a live model with Claude 3D Builds or a page to turn, tug and load the design on without it, analysis for designs that need it (stress with safety factors, a digital wind tunnel, motion checks and animation), fits, materials, slicing, print-ready checks, and the step from a working print to something another person can receive. Field-tested on desktop FDM printers, written so that a more capable agent is never held back by it.",
   "author": {
     "name": "Zimu Li",

@@ -877,7 +877,7 @@ class World {
       const f = b.force, k = b.torque; f[0] = f[1] = f[2] = k[0] = k[1] = k[2] = 0;
     }
     for (const p of this.pushes) if (tnow >= p.start - 0.01*this.dt && tnow < p.end - 0.01*this.dt) {      // whole steps, whatever the rounding
-      const b = p.body, F = scale(p.force, p.ramp ? Math.min(1, (tnow - p.start)/p.ramp + 0.01) : 1);
+      const b = p.body, F = scale(p.force, p.ramp ? eased(tnow + 0.5*this.dt - p.start, p.end - p.ramp - p.start, p.ramp) : 1);
       if (b.isCloth) { const n = p.points.length; for (const k of p.points) for (let a = 0; a < 3; a++) { b.V[3*k+a] += h*F[a]/n*b.im[k]; this.work += F[a]/n*b.V[3*k+a]*h; } continue; }
       const x = p.local ? b.world(p.local) : b.p, t = cross(sub(x, b.p), F);
       for (let a = 0; a < 3; a++) { b.force[a] += F[a]; b.torque[a] += t[a]; }
@@ -971,6 +971,11 @@ class World {
     for (const c of this.cloths) for (const [x, y] of [[a, b], [b, a]]) if (c.name === x) f += peak ? c.peak[y] || 0 : (c.force[y] || {size: 0}).size || 0;
     return f;
   }
+  inside(names, box, on) {                                 // how many have their middle in a box drawn in the scene; with "on" it rides on that part
+    const b = on ? this.byName[on] : null, was = b ? this.drawn.bodies[this.bodies.indexOf(b)] : null; let n = 0;
+    for (const name of names) { let p = this.spot(name); if (b) p = add(mul3(qmat(was[1]), b.local(p)), was[0]); if ([0, 1, 2].every(a => p[a] >= box[0][a]*MM && p[a] <= box[1][a]*MM)) n++; }
+    return n;
+  }
   tilt(name) { const b = this.byName[name], k = this.bodies.indexOf(b), q = this.drawn.bodies[k][1], R = qmat(q), up = tmul3(R, [0, 0, 1]); return Math.acos(Math.max(-1, Math.min(1, mul3(b.R, up)[2])))/DEG; }
   travel(name) { const t = this.byName[name], now = this.spot(name), k = t.isCloth ? this.cloths.indexOf(t) : this.bodies.indexOf(t); let was;
     if (t.isCloth) { was = [0, 0, 0]; const X = this.start.cloths[k][0]; for (let i = 0; i < t.n; i++) for (let a = 0; a < 3; a++) was[a] += X[3*i+a]*t.mass[i]/t.m; } else was = this.start.bodies[k][0];
@@ -986,12 +991,14 @@ function act(world, a) {
   if (a.drive) { const j = world.byName[a.drive].joint, turn = j.kind !== "slide"; j.motor = {speed: a.speed*(turn ? DEG : MM), most: a.most*(turn ? MM : 1), end}; return; }
   const b = world.byName[a.on];
   if (a.lift) { b.p = add(b.p, scale(a.lift, MM)); b.v = [0, 0, 0]; b.w = [0, 0, 0]; return; }
-  if (b.isCloth) world.pushes.push({body: b, points: a.at ? world.nearest(b, world.drawn.cloths[world.cloths.indexOf(b)][0], scale(a.at, MM)) : Array.from({length: b.n}, (_, k) => k), force: a.force, start: now, end, ramp: 0.1});
+  if (b.isCloth) world.pushes.push({body: b, points: a.at ? world.nearest(b, world.drawn.cloths[world.cloths.indexOf(b)][0], scale(a.at, MM)) : Array.from({length: b.n}, (_, k) => k), force: a.force, start: now, end: end+0.1, ramp: 0.1});
   else {                                                   // "at" is where the design is drawn; from there it rides on the part
     const [p, q] = world.drawn.bodies[world.bodies.indexOf(b)];
-    world.pushes.push({body: b, local: a.at ? tmul3(qmat(q), sub(scale(a.at, MM), p)) : null, force: a.force, start: now, end, ramp: 0.05});
+    world.pushes.push({body: b, local: a.at ? tmul3(qmat(q), sub(scale(a.at, MM), p)) : null, force: a.force, start: now, end: end+0.05, ramp: 0.05});
   }
 }
+/* A push comes on over a moment and goes off over the same moment, so force times time is what was asked for. */
+const eased = (t, whole, ramp) => Math.max(0, Math.min(1, t/ramp) - Math.max(0, Math.min(1, (t-whole)/ramp)));
 const UNIT = {travel: "mm", rise: "mm", speed: "mm/s", tilt: "deg", force: "N", joint: "deg", touching: ""};
 function measure(world, r) {
   const t = r.of ? world.byName[r.of] : null;
@@ -1000,10 +1007,11 @@ function measure(world, r) {
   if (r.what === "speed") return world.speed(r.of)/MM;
   if (r.what === "tilt") return world.tilt(r.of);
   if (r.what === "joint") return t.joint.value/(t.joint.kind === "slide" ? MM : DEG);
+  if (r.what === "inside") return world.inside(r.of, r.box, r.on);
   if (r.what === "force") return world.forceBetween(r.between[0], r.between[1]);
   return world.touching(r.between[0], r.between[1]) ? 1 : 0;
 }
-const unitOf = (world, r) => r.what === "joint" && world.byName[r.of].joint.kind === "slide" ? "mm" : UNIT[r.what];
+const unitOf = (world, r) => r.what === "inside" ? "of "+r.of.length : r.what === "joint" && world.byName[r.of].joint.kind === "slide" ? "mm" : UNIT[r.what];
 /* Every check of the scene: start again, do what it says, look at the end of it, or at the most on the way. */
 function check(world, tests) {
   const slope = world.slope, out = tests.map(test => {

@@ -111,6 +111,7 @@ A ball that snaps into a cup and can point anywhere. It suits lamp heads, phone 
 - **Shoulder.** A step that touches only the outer ring, so the inner ring turns free: 0.6 mm for a miniature bearing and 1 mm for a 608 and larger, because the ring's own rounded corner uses up the first part of it. `hardware.py feature 608` gives the opening through the shoulder, 12.2 to 20 mm for that one.
 - **The shaft through it.** A bolt, or a printed shaft at the bore diameter minus 0.05 to 0.1 mm.
 - **A bearing printed in place** is a toy and a demonstration. It rattles and wears.
+- **A wheel on a printed axle.** Let the axle turn in the body and fix the wheels to its ends, so that a long hole carries the load and the wheels cannot wobble. Print the axle lying down with a flat along it, a seventh of its diameter deep: the flat holds it to the bed, puts the layers along the axle, and keys the wheel, whose pocket has the same flat. The hole in the body gets 0.25 mm a side and a 45° roof if it lies on its side, the wheel stands 0.5 mm off the body on a small boss, and glue in the pocket keeps it on. Drawn this way for the [tipper truck](https://github.com/neuroZ68/personal-manufacturing/tree/main/examples/tipper-truck) and not yet printed.
 
 **On the bed.** Seat axis upright so the seat is round. A seat on its side needs support inside and goes out of round.
 

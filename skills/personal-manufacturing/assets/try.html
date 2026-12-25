@@ -401,9 +401,9 @@ function tick(now) {
 // ---- the panel beside it
 const units = [];
 function readings(now) {
-  S.watch.forEach((r, k) => { const v = r.peak ? st.peak[k] : T.measure(world, r); st.smooth[k] = st.smooth[k] === null || r.peak ? v : st.smooth[k]+(v-st.smooth[k])*0.22; });
+  S.watch.forEach((r, k) => { const v = r.peak ? st.peak[k] : T.measure(world, r); st.smooth[k] = st.smooth[k] === null || r.peak || r.what === "inside" ? v : st.smooth[k]+(v-st.smooth[k])*0.22; });
   if (now-(st.told || 0) < 90) return; st.told = now;
-  S.watch.forEach((r, k) => { const v = st.smooth[k]; units[k].firstChild.textContent = r.what === "touching" ? (v > 0.5 ? "yes" : "no") : show(Math.abs(v) < 0.005 ? 0 : v)+" "; units[k].lastChild.textContent = r.what === "deg" ? "" : T.unitOf(world, r).replace("deg", "°"); });
+  S.watch.forEach((r, k) => { const v = st.smooth[k]; units[k].firstChild.textContent = r.what === "touching" ? (v > 0.5 ? "yes" : "no") : r.what === "inside" ? Math.round(v)+" " : show(Math.abs(v) < (/tilt|joint/.test(r.what) ? 0.05 : 0.005) ? 0 : v)+" "; units[k].lastChild.textContent = r.what === "deg" ? "" : T.unitOf(world, r).replace("deg", "°"); });
 }
 function slider(label, from, to, value, text, on) {
   const l = make("label", undefined, {className: "slide"}), s = make("span", label), o = make("output"), i = make("input", undefined, {type: "range", min: 0, max: 1, step: 0.001}); s.append(o); l.append(s, i);
@@ -423,9 +423,9 @@ function trying() {
   $("s-change").hidden = !S.change.length;
   for (const t of S.checked || []) { const d = make("p", undefined, {className: t.ok ? "done" : "done no"}), b = make("span", t.name); b.append(make("small", t.says)); d.append(make("i", t.ok ? "✓" : "✗", {title: t.ok ? "passed" : "failed"}), b); $("checked").append(d); }
   $("s-checked").hidden = !(S.checked || []).length;
-  const names = [...world.cloths.map(c => c.name), ...world.bodies.filter(b => !b.fixed && !b.spec.parent).map(b => b.name)].slice(0, 2);
+  const names = [...new Set([...world.cloths.map(c => c.name), ...world.bodies.filter(b => !b.fixed && !b.spec.parent).map(b => b.group || b.name)])].slice(0, 2).map(n => n.replace(/_/g, " "));
   $("how").textContent = "Drag a loose part to pull it"+(world.cloths.length ? "; cloth too" : "")+". Drag beside it to look around, scroll or pinch to zoom, right-drag to move the view.";
-  if (names.length) { $("hint").textContent = "Drag the "+names.join(" or the "); $("hint").hidden = false; }
+  if (S.hint || names.length) { $("hint").textContent = S.hint || "Drag the "+names.join(" or the "); $("hint").hidden = false; }
   $("again").onclick = restart; $("pause").onclick = () => hush(!st.paused); $("slow").onclick = () => { st.slow = !st.slow; $("slow").setAttribute("aria-pressed", st.slow); wake(); };
 }
 
@@ -542,7 +542,7 @@ function turnTo(mode) {
 if (!gl) sorry("This browser cannot draw 3D here (it has no WebGL 2). Open the file in a current Chrome, Edge, Firefox or Safari.");
 else try {
   ready(); const c = S.camera || {}; cam.az = c.azimuth ?? 30; cam.el = c.elevation ?? 18;
-  if (st.mode === "try") { setUp(); trying(); frameAll(spread()); if (c.look_at) cam.at = scale(c.look_at, MM); if (c.distance) cam.dist = c.distance*MM; }
+  if (st.mode === "try") { setUp(); trying(); frameAll(spread()); if (c.look_at) cam.at = scale(c.look_at, MM); if (c.distance) cam.dist = canvas.clientWidth < 600 ? Math.max(cam.dist, c.distance*MM) : c.distance*MM; }
   if (S.stress.length) holding();
   $("tabs").hidden = !(world && S.stress.length); $("a-try").hidden = !world;
   if (world) { $("t-try").setAttribute("aria-selected", true); $("t-hold").setAttribute("aria-selected", false); $("limits").hidden = true; } else turnTo("hold");

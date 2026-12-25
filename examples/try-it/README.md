@@ -34,14 +34,14 @@ The second tab bends the part and colours it, and says in words what the numbers
 
 ## A whale on wheels, and a push
 
-<img src="push.gif" alt="A blue toy whale on four yellow wheels. An arrow of 0.35 newtons pushes it for a quarter of a second, and it rolls to the right across a grid floor and slows to a stop after about 34 centimetres" width="100%">
+<img src="push.gif" alt="A blue toy whale on four yellow wheels. An arrow of 0.35 newtons pushes it for a quarter of a second, and it rolls to the right across a grid floor and slows to a stop after about 43 centimetres" width="100%">
 
 The wheels turn on 3 mm pins with a friction of 0.25, which is a guess and the number that decides how far it rolls.
 
 | Asked | Found |
 |---|---|
 | Does it stand still on a level floor? | Yes |
-| How far does a light push take it (0.35 N for a quarter of a second)? | 34 cm |
+| How far does a light push take it (0.35 N for a quarter of a second)? | 43 cm |
 | Does a shove high on the tail tip it over? | No. With the axles 20 mm closer together, as first drawn, it did, and that is why they are where they are |
 | Does it roll down a 10° ramp by itself? | Yes, 1.3 m in the first second and a half |
 

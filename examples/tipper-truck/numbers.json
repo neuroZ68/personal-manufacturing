@@ -1,0 +1,24 @@
+{
+ "grams": {
+  "chassis": 224.5,
+  "bed": 144.8,
+  "pin": 4.6,
+  "axle_front": 6.9,
+  "wheel_front_left": 15.0,
+  "wheel_front_right": 15.0,
+  "axle_rear": 6.9,
+  "wheel_rear_left": 15.0,
+  "wheel_rear_right": 15.0
+ },
+ "tip": 60.0,
+ "hinge": [
+  -80.0,
+  59.0
+ ],
+ "axles": {
+  "front": 58.0,
+  "rear": -56.0
+ },
+ "wheel_radius": 23.0,
+ "ball": 20.0
+}

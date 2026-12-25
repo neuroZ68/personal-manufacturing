@@ -15,6 +15,7 @@ Nine are the replies of agents that were given the skill, one message and no cha
 | [stress-shelf-bracket](stress-shelf-bracket/) | Will a printed bracket hold a microwave? | A load case, three stress runs, a buckling check, and an honest "not as drawn" |
 | [rain-barrel-sensor](rain-barrel-sensor/) | A box for a named board and sensor over a rain barrel | A housing drawn round the makers' dimensions, and what the person had not thought to mention |
 | [desk-fan-arm](desk-fan-arm/) | A tilting fan clamped to a desk, to look at in 3D, on a platform without 3D Builds | A page to turn and play, and the sum that turned a fan on the edge into a fan on an arm |
+| [tipper-truck](tipper-truck/) | A toy dump truck for a four-year-old, to push about on the screen first, on a platform without 3D Builds | A page to tip, push and shove, a count of the balls, and what a parent has to know |
 | [pi-wall-case](pi-wall-case/) | A Raspberry Pi case to turn, resize and print, with Claude 3D Builds | The skill and 3D Builds each doing its half, and the one size the person is asked to measure |
 | [rc-boat-motor](rc-boat-motor/) | What is the box between battery and motor called, and how do I mount both? | The answer in the first sentence, then what to buy, what to avoid and two printed parts |
 

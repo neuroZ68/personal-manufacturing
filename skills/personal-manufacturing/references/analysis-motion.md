@@ -67,6 +67,8 @@ Reach for a sweep when the question is whether shapes clear each other through a
 - Two to four buttons, each a moment from the object's life: "Tug the coat", "Shove the tail", "Drop it". Everything loose can be dragged as well, without a button.
 - Two or three readings in words they would use ("Hanger tilts", "Most on the hook"), and one or two sliders for what they may want to change, such as the coat's weight or the slope.
 - The checks you ran, as `tests`. They print with `--check` for you and appear on the page for them.
+- "How many" as a reading when there are many of a thing: `"what": "inside"` counts the balls in a bed or the parts in a tray, and the box it counts in can ride on a part that moves.
+- A `hint` when the thing worth grabbing is not obvious, such as the lid or the edge of a tipping bed.
 - A `stress` entry when the part carries something, and `"measured"` on its load, so that the strongest tug they manage on one side can be put on the part on the other.
 
 **Practice: start from the scene you have.** The file is the one `mujoco_scene.py` reads, with more in it. Running one scene in both engines is a check on each: on a toy with four wheels they agreed within 1 %. What needs many bodies, chance or a video belongs in MuJoCo.
@@ -147,6 +149,9 @@ Apple M4 laptop, December 2026. Both cases are in the repository's examples with
 - **A fast impact sinks in by about its speed times the time step** (1.4 mm at 2 m/s), which looks alarming beside a 1 mm clearance. The figure at rest is the one to compare with a clearance.
 - **A bouncy contact at a coarse time step creates energy.** A marble at rest on a ramp took off at 13 m/s, with no warning, until a fresh reader caught it from the impossible speed. Bounce needs a time step of about a twentieth of the contact's time constant. The tool now refines the step itself, refuses a coarse one that was asked for, and checks the energy of every run.
 - **A wheel drawn as a mesh is a polygon** and stands on its flats. A light push did not move the toy until its wheels rolled as true cylinders. `try_it.py` does that by itself for a mesh that is round about its hinge, and says so; in MuJoCo give a wheel as a cylinder.
+- **How a thing lands after a tumble is chance.** A shove a little over the limit threw a toy truck clear of the floor. Two engines agreed on the force that tips it and on how far it leaned below that force, and one left it on its side where the other rolled it back onto its wheels. Ask for the most it leaned (`"peak": true`) and never for the pose at the end.
+- **A short push that eases in is a weaker push.** The page's buttons once lost a sixth of a 0.15 s shove to a soft start, which looked like a disagreement between engines. Force times time is now what arrives; when two engines differ on a short push, compare that product first.
+- **A detailed mesh is slow to touch and no better for it.** A truck bed of 7,550 triangles took 0.84 s for each second of motion. With a plain unseen bed for the balls to touch and the detailed one only to look at, it took 0.28 s.
 - **A hollow part can be weighed as solid.** MuJoCo's own default filled the space between two wheels on an axle and made them twice as heavy. `mujoco_scene.py` now asks it for the exact volume.
 - **A ball in a bowl never stops** unless rolling drag is switched on, so "still moving at the end" may mean only that.
 - **A jam is a chance event.** One run is one sample; repeat with different starting positions.
