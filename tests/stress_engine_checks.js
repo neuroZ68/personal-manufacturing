@@ -25,3 +25,8 @@ const solve = (loads, hold = {name: "wall", where: end(X, -50)}, budget = 40000)
 {
   const r = solve([{name: "pull", where: end(X, 50), force: [400, 0, 0]}]).result; check("a bar pulled lengthways carries force over area", r.von_mises.value, 400/(b*h), 0.02, "MPa"); check("and grows longer by", r.along[0], 400*L/(material.E*b*h), 0.02, "mm");
 }
+for (const [name, squeeze, all, more, apart] of [["a clamp that pulls the same way", 800, 40/15, 6, (40/3-10)/5], ["a clamp that presses against it", -800, 40/5, 10, (40/3+10)/5]]) {   // 10 MPa always there, 5 MPa on top
+  const r = solve([{name: "clamp", where: end(X, 50), force: [squeeze, 0, 0], steady: true}, {name: "pull", where: end(X, 50), force: [400, 0, 0]}], undefined, 12000).result;
+  check(name+": everything together", r.factor, all, 0.03); check(name+": how often the pull fits on top", r.takes.times, more, 0.03); check(name+": printed standing", r.layers[1].takes.times, apart, 0.04); check(name+": the clamp by itself", r.steady.factor, 4, 0.03);
+  check(name+": the least of them counts", r.layers[1].least.factor, Math.min(all, more, 4, apart, (40/3)/Math.max(1e-9, squeeze/80+5)), 0.04);
+}

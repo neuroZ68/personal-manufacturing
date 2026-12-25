@@ -65,6 +65,19 @@ for (const f of [0.9, 1.1]) {
   check("a tumbling block keeps its spin, share changed", E.norm(E.sub(L(), l))/E.norm(l), 0, 1e-6); check("and its energy", w.energy()/w.energy0-1, 0, 0.03);
 }
 
+// a clamp on a table: a jaw on a spring squeezed to 100 N, however light its parts and wherever its jaw is drawn
+for (const [what, mf, mw, k, off] of [["a light clamp", 85, 17, 100, 0], ["a heavy clamp", 300, 300, 100, 0], ["a soft clamp", 85, 17, 1, 0], ["a jaw drawn off its line", 85, 17, 100, 25]]) {
+  const jaw = {shape: "cylinder", radius: 12, length: 6, friction: 0.3, pos: [-off, 0, off ? -3 : 0]}, f3 = s => ({friction: 0.3, shape: "box", ...s});
+  const w = make({bodies: [body("table", [f3({size: [200, 200, 25], pos: [-100, 0, 12.5]})], {fixed: true}), body("frame", [f3({size: [50, 30, 8], pos: [-25, 0, 29]}), f3({size: [8, 30, 60], pos: [9, 0, 3]}), f3({size: [50, 30, 8], pos: [-25, 0, -26]})], {mass: mf, joint: free()}),
+    body("jaw", [jaw], {parent: "frame", pos: off ? [0, 0, 0] : [-25, 0, -3], mass: mw, joint: joint({type: "slide", spring: k, spring_rest: 100/k})})]});
+  run(w, 1); check(what+" presses with 100 N", w.forceBetween("jaw", "table"), 100, 10, "N"); check(what+" stands straight", w.tilt("jaw"), 0, 0.1, "deg");
+  const b = w.byName.frame, x0 = b.p[0], push = {body: b, local: [0, 0, 0], force: [0, 0, 0], start: 0, end: 1e9}; w.pushes.push(push); let F = 0; while (F < 130 && b.p[0]-x0 < 1e-3) { push.force = [F += 0.25, 0, 0]; w.step(); }
+  check(what+" slips when both faces give way", F, 2*0.3*100, 7, "N");
+}
+{ // a hand told how strong it is pulls that hard at the end of its reach, on a light part too
+  const w = make({bodies: [body("knob", [{shape: "box", size: [20, 20, 20]}], {mass: 5, joint: joint({type: "slide", axis: [1, 0, 0], spring: 1000})})]}), h = w.grab("knob", [0, 0, 0], 40, 0.1); h.target = [0.05, 0, 0]; run(w, 1); check("a hand of 40 N, half way to its reach", h.force, 20, 0.6, "N"); h.target = [0.3, 0, 0]; run(w, 1); check("and beyond it", h.force, 40, 0.4, "N");
+}
+
 // parts as drawn: a ring has a hole, a hook can hold it
 const boxMesh = (x, y, z) => { const s = E.shapeMesh({kind: "box", half: [x/2, y/2, z/2]}); return {v: Array.from(s.V), i: Array.from(s.I), name: "box"}; };
 const torus = (R, r, n = 72, m = 24) => { const v = [], i = [];

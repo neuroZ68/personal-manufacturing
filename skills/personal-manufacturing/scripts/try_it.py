@@ -41,6 +41,12 @@ both, and each is a check on the other. What differs here:
   - A joint takes "axle": {"radius": mm, "friction": 0.25} for a wheel or a
     lever on a plain pin: friction that grows with the load on it.
   - "timestep", "report", "record", "solver" and "memory" are not used.
+  A clamp is a jaw on a "slide" joint with a spring that is already squeezed:
+  "spring": 100 (N/mm, how stiff the clamp is) and "spring_rest": 1 (mm past
+  the closed place) press with 100 N. Test it with "force" between the two.
+  A knock is a heavy body, a leg of 4000 g, on a "slide" with a "drive"
+  action ("speed" in mm/s). A push with "force" goes on pushing a light part
+  after it has come loose, and flings it.
 
 More entries, all optional (mm, g, N, seconds, degrees; z up)
   "title", "note"   the heading and a line under it
@@ -85,7 +91,9 @@ More entries, all optional (mm, g, N, seconds, degrees; z up)
                  {"what": "force", "between": ["coat", "hanger"], "above": 8}]}
      ]              "do" names actions by their label, or holds them. A value is
                     read at the end, or with "peak" the most on the way
-  "hand": 40        the strongest pull of the mouse, N
+  "hand": 40        the strongest pull of the mouse, N. When given, a drag of
+                    about 40 percent of the picture reaches it; else the hand
+                    is as firm as the part is heavy, which is gentle
   "hint": "..."     the first line over the picture; else "Drag the ..."
   "stress": {...}, or a list of them: the case of fea_run.py, with
      "part": "hanger"      a body with one mesh, or "file": "hanger.stl"
@@ -94,10 +102,15 @@ More entries, all optional (mm, g, N, seconds, degrees; z up)
      "holds": [{"name": "rod", "where": {...}, "fix": "xyz"}], or "hold": "3-2-1"
      "loads": [{"name": "coat", "where": {...}, "force": [0, 0, -40]}]
      "aim": 3              the safety factor wanted
+     "bricks": 40000       how finely the part is cut up. 100000 takes two to
+                           three times as long and reads thin parts better
      "where" is as in fea_run.py --help (box, plane, cylinder, sphere, facing,
      except), in the axes of the STL file. "faces" numbers belong to
      fea_mesh.py and are not known here. A load may be "force", with "at" and
      "torque": [x, y, z], or "pressure"; "move" and "gravity" are not known.
+     A load with "steady": true is always there, such as the squeeze of a
+     clamp: the slider leaves it alone, and the answer says how many times the
+     other loads fit on top of it.
      A load with "measured": ["coat", "hanger"] offers the strongest force
      seen between those two on the page's Try it side.
   A scene with "stress" and no "bodies" makes a page with the stress test only.
@@ -110,7 +123,9 @@ How far to believe it
   second. Friction, weights and the stiffness of cloth are guesses unless
   they were measured. Parts are rigid here: nothing bends or snaps in.
   Stress: in four examples movement was within 5 percent of fea_run.py and
-  the largest stress within 20 percent. The part counts as solid; layers,
+  the largest stress within 20 percent; in a fifth, a slim clamp, the stress
+  read 21 to 27 percent low with 40000 bricks and 3 to 10 percent low with
+  100000. The part counts as solid; layers,
   infill, creep, impact and buckling are not in it. To run the same case in
   fea_run.py, mesh the STL with fea_mesh.py, give the case that "mesh" in
   place of "part", and leave out "aim" and "measured".
@@ -601,7 +616,7 @@ def read_stress(s, n, scene, meshes, base, things):
     loads = []
     for k, l in enumerate(s.get("loads") or [], 1):                          # noqa: E741
         what = "%s: load %d" % (where, k)
-        known(l, ("name", "faces", "where", "force", "at", "torque", "pressure", "measured", "move", "axis", "rigid"), what)
+        known(l, ("name", "faces", "where", "force", "at", "torque", "pressure", "measured", "steady", "move", "axis", "rigid"), what)
         if "move" in l:
             raise TryError("%s: \"move\" is not known here; give the force, or use fea_run.py" % what)
         if l.get("faces") and not l.get("where"):
@@ -616,6 +631,8 @@ def read_stress(s, n, scene, meshes, base, things):
             load["pressure"] = number(l["pressure"], what + ": \"pressure\" (MPa)")
         if "at" in l:
             load["at"] = vector(l["at"], what + ": \"at\"")
+        if l.get("steady"):
+            load["steady"] = True
         if "measured" in l:
             pair = l["measured"]
             if not isinstance(pair, list) or len(pair) != 2 or any(p not in things for p in pair):
@@ -624,6 +641,8 @@ def read_stress(s, n, scene, meshes, base, things):
         loads.append(load)
     if not loads:
         raise TryError("%s needs at least one entry in \"loads\"" % where)
+    if all(l.get("steady") for l in loads):                                  # noqa: E741
+        raise TryError("%s: every load is \"steady\"; leave it off the one the person is to turn up" % where)
     report = s.get("report") or {}
     known(report, ("away_mm", "percentile"), where + ": \"report\"")
     out = {"title": str(s.get("title") or meshes.list[mesh]["name"].rsplit(".", 1)[0].replace("-", " ").replace("_", " ")), "mesh": mesh,
@@ -777,8 +796,8 @@ const tell = () => { const out = {};
     }
     out.stress = SCENE.stress.map(s => { const m = SCENE.meshes[s.mesh], part = {V: Float64Array.from(unpack(m.v, "f")), I: unpack(m.i, "I")};
       const r = StressEngine.run(StressEngine.examine(part, s, null, s.bricks)), j = r.result;
-      return {title: s.title, material: s.material.name, aim: s.aim, bricks: r.study.m.cells.length, brick_mm: r.study.m.d, seconds: r.seconds, volume_mm3: r.study.m.volume, left_out: r.study.m.apart, open_places: r.study.m.odd,
-        factor: j.factor, von_mises: j.von_mises, moves: j.moves, along: j.along, layers: j.layers, reactions: j.reactions, applied: j.applied, change: r.change, away_mm: r.study.away}; });
+      return {title: s.title, material: s.material.name, aim: s.aim, asked: s.bricks, bricks: r.study.m.cells.length, brick_mm: r.study.m.d, seconds: r.seconds, volume_mm3: r.study.m.volume, left_out: r.study.m.apart, open_places: r.study.m.odd,
+        factor: j.factor, von_mises: j.von_mises, moves: j.moves, along: j.along, layers: j.layers, steady: j.steady || null, takes: j.takes || null, least: j.least || null, reactions: j.reactions, applied: j.applied, change: r.change, away_mm: r.study.away}; });
   } catch (e) { out.error = String(e && e.message || e); out.stack = String(e && e.stack || ""); }
   return "TRY-IT-RESULT" + JSON.stringify(out) + "TRY-IT-END"; };
 """
@@ -845,7 +864,7 @@ def run_scene(scene, only=None, seconds=600):
 def num(v, digits=3):
     if v is None:
         return "-"
-    if v and abs(v) >= 1000:
+    if v and abs(v) >= min(1000, 10 ** digits - 0.5):
         return "%.0f" % v
     return ("%.*g" % (digits, v)) if v else "0"
 
@@ -874,12 +893,19 @@ def report_lines(result, scene):
     for s in result.get("stress") or []:
         lines.append("Stress test: %s, solid %s, aim %s" % (s["title"], s["material"], num(s["aim"])))
         lines.append("  safety factor %s, %s. Largest stress %s MPa at (%s), counted from %s mm away from held and loaded places."
-                     % (num(s["factor"]), "below the aim" if s["factor"] < s["aim"] else "which meets the aim", num(s["von_mises"]["value"]), ", ".join(num(v, 4) for v in s["von_mises"]["where"]), num(s["away_mm"], 2)))
+                     % (num(s["factor"]), "below the aim" if (s.get("least") or s)["factor"] < s["aim"] else "which meets the aim", num(s["von_mises"]["value"]), ", ".join(num(v, 4) for v in s["von_mises"]["where"]), num(s["away_mm"], 2)))
         lines.append("  moves up to %s mm at (%s)." % (num(s["moves"]["value"]), ", ".join(num(v, 4) for v in s["moves"]["where"])))
         for q in s["layers"]:
             lines.append("  printed %s: %s MPa pulls the layers apart; the lower factor is %s%s" % (
                 q["name"], num(q["pull"]["value"]), num(q["factor"]) + (", below the aim" if q["factor"] < s["aim"] else ""),
                 "" if q["given"] is None else " (%s if layers hold a third of the strength)" % num(min(q["cautious"], s["factor"]))))
+        if s.get("takes"):
+            alone, takes = s["steady"], s["takes"]
+            lines.append("  the steady load alone: factor %s. On top of it the other loads fit %s times%s." % (
+                num(alone["factor"]), num(takes["times"]) if takes["times"] is not None else "any number of",
+                "".join("; printed %s %s times" % (q["name"], num(q["takes"]["times"])) for q in s["layers"] if (q.get("takes") or {}).get("times") is not None)))
+        if abs(s["change"]["von_mises"]) > 12:
+            lines.append("  the stress still moves with the size of the bricks; a larger \"bricks\" (now %d) gives a firmer number." % s["asked"])
         lines.append("  %d bricks of %s mm, %s s; against a coarser run the largest stress changed %+.0f %%, the movement %+.0f %%."
                      % (s["bricks"], num(max(s["brick_mm"]), 2), num(s["seconds"], 2), s["change"]["von_mises"], s["change"]["moves"]))
         off = [abs(s["applied"][a] + sum(r["force"][a] for r in s["reactions"])) for a in range(3)]
@@ -906,7 +932,7 @@ def plainly(e):
     v, unit = e["value"], {"deg": "\u00b0"}.get(e["unit"], " " + e["unit"])
     if abs(v) < 0.1:
         return "%s under 0.1%s" % (label, unit)
-    return "%s %s%s" % (label, "%.0f" % v if abs(v) >= 100 else "%.2g" % v, unit)
+    return "%s %s%s" % (label, "%.0f" % v if abs(v) >= 9.95 else "%.2g" % v, unit)
 
 
 def page_text(scene, result=None):

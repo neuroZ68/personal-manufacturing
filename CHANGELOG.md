@@ -2,12 +2,16 @@
 
 ## 0.6.1 · 2026-12-24
 
-What a first-time user of `try_it.py` ran into. An agent with only the skill designed a toy tipper truck and kept a list.
+What first-time users of `try_it.py` ran into. Two agents with only the skill designed a toy tipper truck and a headphone hook that clamps to a desk, and each kept a list.
 
 - **A button's push now delivers its force for the whole time asked.** It used to lose a moment to a soft start, so a shove of 0.15 s arrived a sixth weaker than the same one in MuJoCo.
+- **Clamps hold.** A light part pressed hard used to sink into what it pressed on, and a clamp set to 100 N gripped with 13. It now presses with 94 to 100 N whatever its parts weigh, and slips within a tenth of what a hand calculation says.
+- **A load can be `"steady"`**, such as the squeeze of a clamp. The slider leaves it alone, and the answer says how many times the other loads fit on top of it, checked against a bar worked out on paper.
+- **`"hand"` means what it says**: the pull you set is reached with a drag across under half the picture, on a light part too.
+- **The stress test says when its bricks are too coarse,** `"bricks"` is explained, and the note on how far to believe it includes a slim clamp that read 21 to 27 % low. The page says which colours do not count, and what the end of the scale stands for.
 - **`"what": "inside"`** counts things in a box, and the box can ride on a moving part. **`"hint"`** sets the first line over the picture. The grip of the floor can be a slider.
 - **The page**: many things of one kind are named once, a fixed camera steps back on a phone, and a part at rest reads 0° instead of -0.01°.
-- **The help** now covers `after`, `says`, how long a push lasts and how to make a slow page fast.
+- **The help** now covers `after`, `says`, how long a push lasts, how to model a clamp and a knock, and how to make a slow page fast.
 - **New in the guides**: what to ask and look for when a thing is for a child, a wheel on a printed axle, a short program for drawing with meshes, and three traps, among them that the way a thing lands after a tumble is chance.
 - **Claude 3D Builds is named as the default** beside every mention of the page.
 - **Example**: `examples/tipper-truck/`.

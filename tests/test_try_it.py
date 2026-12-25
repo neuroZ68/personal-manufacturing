@@ -179,7 +179,8 @@ class Scenes(Files):
                 "holds": [{"name": "end", "where": {"plane": {"point": [0, 0, 0], "normal": [0, 1, 0], "within": 0.1}}}],
                 "loads": [{"name": "tip", "where": {"plane": {"point": [0, 60, 0], "normal": [0, 1, 0], "within": 0.1}}, "force": [0, 0, -10]}]}
         for change, word in (({"holds": [{"name": "end", "faces": [1]}]}, "faces"), ({"gravity": [0, 0, -1]}, "gravity"),
-                             ({"loads": [dict(base["loads"][0], move=[1, 0, 0])]}, "move"), ({"loads": []}, "loads")):
+                             ({"loads": [dict(base["loads"][0], move=[1, 0, 0])]}, "move"), ({"loads": []}, "loads"),
+                             ({"loads": [dict(base["loads"][0], steady=True)]}, "steady")):
             with self.subTest(word):
                 self.refused({"stress": dict(base, **change)}, word)
         code, out, err = self.call(self.scene({"title": "Rod", "stress": base}), "-o", self.path("p.html"), "--no-run")

@@ -56,6 +56,10 @@ Reach for a sweep when the question is whether shapes clear each other through a
 
 **Practice: simulate what neither a catalogue nor a sum covers.** The catalogue's mechanisms need no simulation: their dimensions are known. One ball's flight and the point at which a stand tips are sums. Simulation earns its time where many bodies touch many times and chance plays a part: whether a pile of parts feeds through a chute, whether a hopper arches, whether a marble that lands in a cup stays there. This skill's case study learned by printing that scraps jam in a 6 mm slot; a ten-second simulation of spheres through pegs would have shown the trend first. It would still only be the trend, because real scraps are irregular and stringy.
 
+**Practice: a clamp is a jaw on a sprung slide, and a knock is a heavy body on a driven one.** Give the jaw's slide a spring as stiff as the clamp and squeeze it by force over stiffness, then test that the jaw presses with the force you meant before believing anything else about the clamp. It slips at two times friction times that force when both faces can slide, which is the sum to hold it against. For a leg, a knee or a dropped tool, drive a body of its real weight at its real speed. A fixed push is the wrong stand-in, because it goes on pushing a part that has already come loose. The force a rigid simulation reports in the instant of a knock is far too high, since nothing in it gives; use it for what moves and what falls off, and never as a load for the stress test.
+
+**Practice: run a knock many times.** Vary where and how fast it hits, and report how often the thing stayed on. In a trial, a headphone hook with a 12 mm lip lost the headphones in three of five knocks from below, and one with 18 mm in none of the same five; forty more knocks still found five that did it.
+
 **Practice: vary the number you guessed.** Friction is always a guess. Run the case at two or three friction values, and report the conclusion only if it holds across them.
 
 ## Let the person try it

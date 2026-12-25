@@ -340,7 +340,7 @@ canvas.onpointerdown = e => {
   gesture = {kind: e.button === 2 || e.shiftKey ? "slide" : "turn", last: [e.offsetX, e.offsetY], first: [e.offsetX, e.offsetY], time: performance.now()};
   if (st.mode === "try" && e.button === 0 && !e.shiftKey) {
     const h = under(e.offsetX, e.offsetY);
-    if (h && h.loose) { st.hand = world.grab(h.name, h.at, S.hand || 40); if (st.hand) { st.hand.plane = h.at; st.pointer = [e.offsetX, e.offsetY]; gesture.kind = "pull"; canvas.classList.add("held"); wake(); if (st.paused) hush(false); told(); } }
+    if (h && h.loose) { st.hand = world.grab(h.name, h.at, S.hand || 40, S.hand ? 0.4*cam.size : 0); if (st.hand) { st.hand.plane = h.at; st.pointer = [e.offsetX, e.offsetY]; gesture.kind = "pull"; canvas.classList.add("held"); wake(); if (st.paused) hush(false); told(); } }
   }
 };
 canvas.onpointermove = e => {
@@ -457,7 +457,7 @@ const hold = {k: -1, show: "stress", bend: 1, scale: 1, print: 0, seen: 0, cases
     const c = this.c, one = c.force.map(() => [1, 1, 1]), g = (function* () { yield {share: 0}; const p = study.prepare(one); let s; while (!(s = p.next()).done) yield {share: s.value}; return {}; })(); c.quietly = g; return g;
   },
   take(study) { const c = this.c; c.study = study; if (!c.mesh || c.meshed !== study) { const [V, I] = finer(c.part.V, c.part.I, 1.6*Math.max(...study.m.d)); c.V = V; c.I = I; c.meshed = study; c.read = study.m.readers(V); c.mesh = solid(...corners(V, I), true); c.moveBy = new Float32Array(I.length*3); c.value = new Float32Array(I.length); } this.settle(); },
-  get forces() { return this.c.force.map(f => scale(f, this.scale)); },
+  get forces() { return this.c.force.map((f, i) => this.c.s.loads[i].steady ? f : scale(f, this.scale)); },
   settle() {                                               // turning or scaling a load is only adding up
     const c = this.c; if (!c.study) { this.tell(); return; }
     if (c.study.needs(this.forces).length) { this.late = true; return; }
@@ -474,26 +474,28 @@ const hold = {k: -1, show: "stress", bend: 1, scale: 1, print: 0, seen: 0, cases
     for (let k = 0; k < c.I.length; k++) { const v = c.I[k]; c.value[k] = val[v]; c.moveBy[3*k] = mv[3*v]; c.moveBy[3*k+1] = mv[3*v+1]; c.moveBy[3*k+2] = mv[3*v+2]; }
     fill(c.mesh, 2, c.moveBy); fill(c.mesh, 3, c.value);
     const l = $("legend"); l.hidden = false; l.querySelector("b").textContent = {stress: "Stress, MPa", moves: "Moves, mm", layers: "Pull between layers, MPa"}[this.show]; l.querySelector("i").style.background = "linear-gradient(90deg,"+(this.show === "moves" ? MOVE : RAMP).join()+")";
-    l.querySelector("div").children[0].textContent = "0"; l.querySelector("div").children[1].textContent = show(most)+(this.show === "moves" ? "" : ", the limit");
+    l.querySelector("div").children[0].textContent = "0"; l.querySelector("div").children[1].textContent = show(most)+(this.show === "moves" ? "" : c.s.aim > 1 ? ", the aim" : ", all it takes");
   },
   // red is the limit with the aim in it, not the breaking point
   top() { const c = this.c, m = c.s.material; return this.show === "moves" ? Math.max(c.result.moves.value, 1e-9) : (this.show === "layers" ? m.strength_across_layers || m.strength/3 : m.strength)/c.s.aim; },
-  get lower() { const r = this.c.result, l = r.layers[this.print]; return l && l.factor < r.factor ? {factor: l.factor, where: l.pull.where, layers: true} : {factor: r.factor, where: r.von_mises.where, layers: false}; },
+  get lower() {
+    const r = this.c.result, l = r.layers[this.print]; if (r.least) return l ? l.least : r.least; return l && l.factor < r.factor ? {factor: l.factor, where: l.pull.where, layers: true} : {factor: r.factor, where: r.von_mises.where, layers: false}; },
   get much() { const c = this.c, d = c.result ? c.result.moves.value : 0, most = d > 1e-9 ? Math.max(1, 0.09*c.size/d) : 1; return this.bend <= 0.5 ? 2*this.bend : most**(2*this.bend-1); },   // none, then true size half way, then larger
   wrong(text) { $("verdict").style.setProperty("--tone", "var(--bad)"); $("verdict").children[0].textContent = "This could not be worked out"; $("verdict").children[1].textContent = text; },
   tell() {
-    const c = this.c, v = $("verdict"), total = this.forces.reduce((s, f) => s+norm(f), 0); $("hard").textContent = show(total)+" N, like "+short(total/9.81)+" kg"; $("force").value = Math.min(1, Math.log(1+this.scale*3)/Math.log(1+3*this.range));
+    const c = this.c, v = $("verdict"), kept = c.s.loads.filter(l => l.steady), total = this.forces.reduce((s, f, i) => s+(c.s.loads[i].steady ? 0 : norm(f)), 0); $("hard").textContent = show(total)+" N, like "+short(total/9.81)+" kg"; $("force").value = Math.min(1, Math.log(1+this.scale*3)/Math.log(1+3*this.range));
     [...$("prints").children].forEach((b, i) => b.setAttribute("aria-pressed", i === this.print));
     if (!c.result) { v.children[0].textContent = "Working it out"; v.children[1].textContent = "A first answer comes in a second or two."; v.style.setProperty("--tone", "var(--soft)"); return; }
-    const r = c.result, q = this.lower, aim = c.s.aim, f = q.factor, plain = !c.s.loads.some(l => l.torque || l.pressure);
+    const r = c.result, q = this.lower, aim = c.s.aim, f = q.factor, now = r.layers[this.print], grows = r.takes ? (r.steady.factor < 1 ? 0 : (now ? now.takes : r.takes).times) : f, plain = !c.s.loads.some(l => l.torque || l.pressure);
     v.style.setProperty("--tone", total < 1e-3 ? "var(--soft)" : f >= aim ? "var(--good)" : f >= 1 ? "var(--warn)" : "var(--bad)");
     v.children[0].textContent = total < 1e-3 && plain ? "Nothing pushes on it" : f >= aim ? "Should hold" : f >= 1 ? "Holds, with too little in hand" : "Likely to break";
-    v.children[1].textContent = total < 1e-3 && plain ? "" : f < 1 ? "The stress is "+short(1/f)+" times what the material takes"+(q.layers ? " between its layers." : ".") : "It could take about "+short(f)+" times this load; the aim is "+short(aim)+"."+(q.layers ? " The layers would part first." : "");
+    v.children[1].textContent = total < 1e-3 && plain ? "" : f < 1 ? q.why === "alone" ? kept[0].name+" alone is more than the material takes." : r.takes ? "Together with "+kept[0].name+" this is more than the material takes"+(q.layers ? " between its layers." : ".") : "The stress is "+short(1/f)+" times what the material takes"+(q.layers ? " between its layers." : ".") : q.why === "alone" ? kept[0].name+" by itself leaves "+short(f)+" times in hand; the aim is "+short(aim)+"." : q.why === "together" ? "Together with "+kept[0].name+" it has "+short(f)+" times in hand; the aim is "+short(aim)+"."+(q.layers ? " The layers would part first." : "") : "It could take about "+short(f)+" times this load; the aim is "+short(aim)+"."+(q.layers ? " The layers would part first." : "");
     const rows = [["Largest stress", show(r.von_mises.value)+" MPa"], ["The material takes", show(c.s.material.strength)+" MPa"], ["Moves up to", show(r.moves.value)+" mm"]];
-    if (plain && total > 1e-3) rows.push(["Would break at about", (total*f).toFixed(0)+" N, "+short(total*f/9.81)+" kg"]);
-    r.layers.forEach((l, i) => rows.push(["Printed "+l.name, short(l.factor)+" times"])); rows.push(["Material", c.s.material.name]);
+    if (plain && total > 1e-3) rows.push(["Would break at about", (total*grows).toFixed(0)+" N, "+short(total*grows/9.81)+" kg"]);
+    kept.forEach(l => rows.push(["Always there: "+l.name, show(norm(l.force))+" N"]));
+    r.layers.forEach((l, i) => rows.push(["Printed "+l.name, short(l.least ? l.least.factor : l.factor)+" times"])); rows.push(["Material", c.s.material.name]);
     $("numbers").replaceChildren(...rows.flatMap(([a, b]) => [make("dt", a), make("dd", b)])); const big = this.much; $("bendread").textContent = big < 0.02 ? "hidden" : big < 0.98 ? big.toFixed(1)+" of the real" : big < 1.05 ? "as it is" : "shown "+short(big)+" times larger";
-    $("limits").textContent = "Worked out for a solid part, "+c.study.m.cells.length.toLocaleString("en")+" bricks of "+show(Math.max(...c.study.m.d))+" mm."+(c.change ? " A coarser run differed by "+Math.abs(c.change.von_mises).toFixed(0)+" % in stress." : "")+" Infill, creep and knocks are not in it."+(r.moves.value > 0.08*c.size ? " With so much bending the numbers are rough." : "");
+    $("limits").textContent = "Worked out for a solid part, "+c.study.m.cells.length.toLocaleString("en")+" bricks of "+show(Math.max(...c.study.m.d))+" mm."+(c.change ? " A coarser run differed by "+Math.abs(c.change.von_mises).toFixed(0)+" % in stress." : "")+" Infill, creep and knocks are not in it. Colours within "+show(c.study.away)+" mm of a held or pushed place are too strong and do not count."+(r.moves.value > 0.08*c.size ? " With so much bending the numbers are rough." : "");
     this.offer();
   },
   offer() {                                                // what the other tab measured, as a load
@@ -508,13 +510,13 @@ const hold = {k: -1, show: "stress", bend: 1, scale: 1, print: 0, seen: 0, cases
   overlay(c) {
     const q = this.c; if (!q || !q.result) return; const first = q.spec.loads.reduce((s, l) => Math.max(s, norm(l.force)), 1e-9);
     q.force.forEach((f0, i) => {
-      const f = scale(f0, this.scale), n = norm(f); if (n < 1e-9 && !norm(q.spec.loads[i].force)) return; const at = scale(this.moved(this.base(i)), MM), a = onScreen(c, at), dir = n > 1e-9 ? scale(f, 1/n) : [0, 0, -1];
+      const f = q.s.loads[i].steady ? f0 : scale(f0, this.scale), n = norm(f); if (n < 1e-9 && !norm(q.spec.loads[i].force)) return; const at = scale(this.moved(this.base(i)), MM), a = onScreen(c, at), dir = n > 1e-9 ? scale(f, 1/n) : [0, 0, -1];
       const long = Math.min(130, 74*Math.sqrt(n/first)), b1 = onScreen(c, add(at, scale(dir, cam.size*0.1))), d = [b1[0]-a[0], b1[1]-a[1]], l = Math.hypot(...d)/(cam.size*0.1*c.f/a[2]), b = l > 0.05 ? [a[0]+d[0]/Math.hypot(...d)*long*l, a[1]+d[1]/Math.hypot(...d)*long*l] : a;
       arrow(a, b); mark("text", {x: b[0]+18, y: b[1]+9}, show(n)+" N"); const e = Math.hypot(b[0]-a[0], b[1]-a[1]) || 1, tip = mark("circle", {class: "tip", cx: b[0]+(b[0]-a[0])/e*11, cy: b[1]+(b[1]-a[1])/e*11+(b === a ? 11 : 0), r: 7}); tip.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); tip.setPointerCapture(e.pointerId); this.pull = {i, a, first}; };
-      tip.onpointermove = e => { if (!this.pull) return; const box = canvas.getBoundingClientRect(), v = view(), x = e.clientX-box.left-this.pull.a[0], y = e.clientY-box.top-this.pull.a[1], l = Math.min(130, Math.hypot(x, y)-11); q.force[this.pull.i] = l < 8 ? [0, 0, 0] : scale(unit(add(scale(v.right, x), scale(v.up, -y))), this.pull.first*(l/74)**2/this.scale); this.settle(); };
+      tip.onpointermove = e => { if (!this.pull) return; const box = canvas.getBoundingClientRect(), v = view(), x = e.clientX-box.left-this.pull.a[0], y = e.clientY-box.top-this.pull.a[1], l = Math.min(130, Math.hypot(x, y)-11); q.force[this.pull.i] = l < 8 ? [0, 0, 0] : scale(unit(add(scale(v.right, x), scale(v.up, -y))), this.pull.first*(l/74)**2/(q.s.loads[this.pull.i].steady ? 1 : this.scale)); this.settle(); };
       tip.onpointerup = tip.onpointercancel = () => { this.pull = null; again(); };
     });
-    if (this.show !== "moves") { const w = onScreen(c, scale(this.moved(this.lower.where), MM)); mark("circle", {class: "ring", cx: w[0], cy: w[1], r: 11}); mark("text", {x: w[0]+16, y: w[1]-10}, "would break here first"); }
+    if (this.show !== "moves") { const w = onScreen(c, scale(this.moved(this.lower.where), MM)); mark("circle", {class: "ring", cx: w[0], cy: w[1], r: 11}); const left = w[0]+175 > canvas.clientWidth; mark("text", {x: w[0]+(left ? -16 : 16), y: w[1]-10, "text-anchor": left ? "end" : "start"}, "would break here first"); }
   },
   press(x, y) {                                            // a new place for the push
     if (!this.moving) return; const c = this.c, v = view(), d = rayAt(v, x, y), best = hitMesh(scale(v.eye, 1000), d, c.V, c.I, {t: Infinity}); if (!best.hit) return;

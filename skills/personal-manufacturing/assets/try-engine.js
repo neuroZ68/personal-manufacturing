@@ -18,7 +18,7 @@
 const TryEngine = (() => {
 
 const MM = 1e-3, DEG = Math.PI / 180, STEP = 1 / 120, SUBSTEPS = 8;
-const CONTACT_RATE = 0.09, CONTACT_DAMPING = 10, JOINT_DAMPING = 5, PUSH_OUT = 1.5, BOUNCE_FROM = 0.04;   // ratios; m/s; m/s
+const CONTACT_RATE = 0.09, CONTACT_DAMPING = 10, JOINT_DAMPING = 5, PUSH_OUT = 1.5, BOUNCE_FROM = 0.04, SINK = 0.02e-3;   // ratios; m/s; m/s; m, how far a steady load may press a part in
 const PER_PAIR = 14;                       // contact points kept for one pair of shapes, each way
 
 // ---- quaternions (w, x, y, z) and 3x3 matrices, row by row
@@ -401,7 +401,7 @@ class World {
     this.meshes = scene.meshes.map(m => { const V = unpack(m.v, "f"), W = new Float64Array(V.length); for (let k = 0; k < V.length; k++) W[k] = V[k]*MM; return {V: W, I: unpack(m.i, "I"), name: m.name}; });
     this.ground = new Body("floor"); this.ground.fixed = true;                          // also stands for "the world" in a joint
     this.bodies = []; this.joints = []; this.byName = {floor: this.ground}; this.hands = []; this.pushes = [];
-    this.softContact = softness(CONTACT_RATE/this.h, CONTACT_DAMPING, this.h); this.softJoint = softness(0.25/this.h, JOINT_DAMPING, this.h);
+    this.softContact = softness(CONTACT_RATE/this.h, CONTACT_DAMPING, this.h); this.hardFrom = (2*Math.PI*CONTACT_RATE/this.h)**2; this.softJoint = softness(0.25/this.h, JOINT_DAMPING, this.h);
     if (scene.floor !== null && scene.floor !== undefined) {
       const s = {kind: "plane", pos: [0, 0, 0], R: qmat([1, 0, 0, 0]), friction: scene.floor_friction, collide: true, points: new Float64Array(0), rims: [], r: 0, bounce: 0, rolling: 0, body: this.ground, id: 0, reach: 1e9};
       this.ground.p = [0, 0, scene.floor*MM]; this.ground.shapes.push(s); this.ground.radius = 1e9;
@@ -471,7 +471,7 @@ class World {
         range: j.range ? [j.range[0]*a, j.range[1]*a] : null, axle: j.axle ? {radius: j.axle.radius*MM, friction: j.axle.friction} : null};
       const R = qmat(drawn.q), at = add(drawn.p, mul3(R, scale(j.at, MM))), axis = j.axis ? unit(mul3(R, j.axis)) : null;
       const joint = new Joint(j.type, body, base, spec);
-      joint.attach(at, axis);
+      joint.attach(j.type === "slide" ? body.p.slice() : at, axis);      // where along a slide it pushes makes no difference, and through its own middle it does not lean
       if (axis && j.start) {                               // move it to where the scene starts, as MuJoCo does
         joint.value = j.start*a;
         if (turning) { const t = qaxis(axis, j.start*DEG), T = qmat(t); body.q = qmul(t, body.q); body.p = add(at, mul3(T, sub(body.p, at))); }
@@ -685,7 +685,10 @@ class World {
   solveContact(c, correct) {
     let vn = this.closing(c), bias = 0, ms = 1, is = 0;
     if (c.s > 0) bias = c.quick ? 1e9 : c.s/this.h;
-    else if (correct) { const S = this.softContact; bias = Math.max(S.rate*c.s, -PUSH_OUT); ms = S.mass; is = S.keep; }
+    else if (correct) {
+      let S = this.softContact;                            // softness goes by weight, so a light part under a heavy preload, a clamp's wheel, would sink: there the contact gets stiffer
+      const hard = c.load/(c.kn*SINK); if (hard > this.hardFrom) { const o = Math.sqrt(hard), a = 2*CONTACT_DAMPING + this.h*o, e = this.h*o*a, f = 1/(1+e); S = {rate: o/a, mass: e*f, keep: f}; }
+      bias = Math.max(S.rate*c.s, -PUSH_OUT); ms = S.mass; is = S.keep; }
     let x = -c.kn*ms*(vn + bias) - is*c.n; const was = c.n; c.n = Math.max(0, was + x); x = c.n - was;
     if (x) this.press(c, x*c.nx, x*c.ny, x*c.nz);
     this.closing(c);
@@ -811,7 +814,7 @@ class World {
   }
 
   // ---- hands: a soft pull on one point, no stronger than `most`
-  grab(name, at, most, group) {                            // at: a point in the world, metres
+  grab(name, at, most, reach) {                            // at: a point in the world, metres; reach: how far the hand leads for its strongest pull, at the furthest
     const t = this.byName[name]; if (!t || t.fixed) return null;
     const hand = {t, target: at.slice(), most: most || 40, lam: [0, 0, 0], force: 0, name};
     if (t.isCloth) {
@@ -819,7 +822,7 @@ class World {
     } else hand.local = t.local(at);
     // stiff enough to lead what hangs on it, whatever that weighs
     let m = t.m; if (!t.isCloth) for (const b of this.bodies) if (b !== t && this.linked(b, t)) m += b.m;
-    hand.k = m*(2*Math.PI*4)**2; hand.d = 2*m*(2*Math.PI*4)*0.9;
+    hand.k = Math.max(m*(2*Math.PI*4)**2, reach ? hand.most/reach : 0); hand.d = 2*Math.sqrt(hand.k*m)*0.9;
     this.hands.push(hand); return hand;
   }
   nearest(t, X, at) {                                      // a handful of cloth: the points around the nearest one
@@ -909,7 +912,7 @@ class World {
     for (let k = 0; k < 2; k++) for (const c of list) this.solveContact(c, false);     // the same order as before: the other way round, tall stacks tremble
     for (const c of list) {
       if (c.pair.bounce && c.v0 < -BOUNCE_FROM && (c.n > 0 || c.big > 0)) { const x = Math.max(-c.n, -c.kn*(this.closing(c) + c.pair.bounce*c.v0)); c.n += x; this.press(c, x*c.nx, x*c.ny, x*c.nz); }
-      this.rollingDrag(c);
+      this.rollingDrag(c); c.load = (c.load || 0) + (c.n/h-(c.load || 0))*Math.min(1, h/0.02);
       c.fx = c.p1*c.tx+c.p2*c.ux; c.fy = c.p1*c.ty+c.p2*c.uy; c.fz = c.p1*c.tz+c.p2*c.uz;
       if (c.n) { const t = c.tot || (c.tot = [0, 0, 0]); t[0] += c.n*c.nx+c.fx; t[1] += c.n*c.ny+c.fy; t[2] += c.n*c.nz+c.fz; }
     }

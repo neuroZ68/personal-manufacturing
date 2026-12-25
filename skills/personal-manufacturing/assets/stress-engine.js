@@ -351,10 +351,10 @@ class Study {
   carry(other, u) {                                        // a result on other bricks, read at this one's corners
     const r = other.m.readers(this.m.pos), out = new Float64Array(3*this.m.N); for (let k = 0; k < r.n; k++) for (let j = 8*k; j < 8*k+8; j++) { if (r.at[j] < 0) break; for (let a = 0; a < 3; a++) out[3*k+a] += r.w[j]*u[3*r.at[j]+a]; } return out;
   }
-  mix(forces) {                                            // movement in mm and stress in MPa for these forces
+  mix(forces, only) {                                      // movement in mm and stress in MPa for these forces, or for some of the loads
     const {N} = this.m, u = new Float64Array(3*N), S = new Float64Array(6*N);
     const put = (r, f) => { const g = f/this.E; for (let k = 0; k < u.length; k++) u[k] += g*r.u[k]; for (let k = 0; k < S.length; k++) S[k] += f*r.S[k]; };
-    this.loads.forEach((l, i) => { for (let a = 0; a < 3; a++) if (l.unit[a] && forces[i][a]) put(l.unit[a], forces[i][a]); if (l.extra) put(l.extra, 1); });
+    this.loads.forEach((l, i) => { if (only && !only(l.spec)) return; for (let a = 0; a < 3; a++) if (l.unit[a] && forces[i][a]) put(l.unit[a], forces[i][a]); if (l.extra) put(l.extra, 1); });
     return {u, S};
   }
   judge(forces, mixed) {
@@ -364,6 +364,7 @@ class Study {
     let big = 0, bk = 0; for (let k = 0; k < N; k++) { const d = Math.hypot(u[3*k], u[3*k+1], u[3*k+2]); if (d > big) { big = d; bk = k; } } out.moves = {value: big, where: at(bk)};
     const b = this.loads.map((l, i) => { const n = norm(forces[i]); if (!n) return 0; const v = l.vector(scale(forces[i], 1/n), l.spec.at); let s = 0; for (let k = 0; k < v.length; k++) s += v[k]*u[k]; return s; }); out.along = b;
     out.layers = Object.entries(mat.print_up || {}).map(([name, up]) => { const n = unit(up), p = most(o => pull(S, o, n)), v = Math.max(p.value, 1e-9), cautious = mat.strength/3/v, given = mat.strength_across_layers ? mat.strength_across_layers/v : null; return {name, up: n, pull: p, given, cautious, factor: Math.min(out.factor, given === null ? cautious : given)}; });
+    if (this.loads.some(l => l.spec.steady)) this.beside(forces, S, out);
     // the forces at the holds: what the bricks push back with
     const L = this.m.levels[0], keep = L.free, y = new Float64Array(3*N); L.free = null; times(L, u, y); L.free = keep;
     out.reactions = this.m.holds.map(h => { const r = [0, 0, 0]; for (const k of h.nodes) for (const a of h.dirs) if (!keep[3*k+a]) r[a] += this.E*y[3*k+a]; return {name: h.name, force: r, balanced: !!h.balanced, size: h.nodes.reduce((s, k) => s + h.dirs.reduce((q, a) => q + (keep[3*k+a] ? 0 : Math.abs(this.E*y[3*k+a])), 0), 0)}; });
@@ -371,6 +372,22 @@ class Study {
     return out;
   }
 }
+
+/* Some loads are always there, such as the pull of a clamp. How many times can the others grow before the part breaks?
+   Stress adds up brick by brick, so each brick has its own answer: where the steady stress and that many times the other
+   reach the strength. The lowest one counts. */
+Study.prototype.beside = function (forces, S, out) {
+  const {pos, N, weight: W} = this.m, mat = this.spec.material, A = this.mix(forces, l => l.steady).S, B = S.map((v, k) => v-A[k]), steady = this.judgeAlone(A), at = k => [pos[3*k], pos[3*k+1], pos[3*k+2]];
+  const least = f => { let v = Infinity, w = -1; for (let k = 0; k < N; k++) { if (W[k] < 0.3 || this.near[k]) continue; const x = f(6*k); if (x < v) { v = x; w = k; } } return {times: v, where: w < 0 ? null : at(w)}; };
+  const vm2 = (p, q, o) => { const a = p[o], b = p[o+1], c = p[o+2], x = q[o], y = q[o+1], z = q[o+2]; return 0.5*((a-b)*(x-y)+(b-c)*(y-z)+(c-a)*(z-x)) + 3*(p[o+3]*q[o+3]+p[o+4]*q[o+4]+p[o+5]*q[o+5]); };
+  const limit = mat.strength**2, own = least(o => { const a = vm2(B, B, o), b = vm2(A, B, o), c = vm2(A, A, o)-limit; return c >= 0 ? 0 : a < 1e-18 ? Infinity : (-b+Math.sqrt(b*b-a*c))/a; });
+  out.steady = {factor: steady.factor, where: steady.where}; out.takes = own;
+  out.layers.forEach(l => { const most = mat.strength_across_layers || mat.strength/3, t = least(o => { const a = pull(A, o, l.up), b = pull(B, o, l.up); return a >= most ? 0 : b > 1e-12 ? (most-a)/b : Infinity; }); l.takes = t.times < own.times ? {...t, layers: true} : {...own, layers: false}; });
+  // three ways to run out: everything as it is, the steady load by itself, and the others growing on top of it. The least counts.
+  const least3 = (f, w, t) => [{factor: f, where: w, why: "together"}, {...out.steady, why: "alone"}, {factor: t.times, where: t.where || w, layers: !!t.layers, why: "more"}].reduce((a, b) => b.factor < a.factor ? b : a);
+  out.least = least3(out.factor, out.von_mises.where, own); out.layers.forEach(l => { const lay = l.factor < out.factor; l.least = least3(l.factor, lay ? l.pull.where : out.von_mises.where, l.takes); if (l.least.why === "together") l.least.layers = lay; });
+};
+Study.prototype.judgeAlone = function (S) { let v = 0, w = 0; for (let k = 0; k < this.m.N; k++) { if (this.m.weight[k] < 0.3 || this.near[k]) continue; const x = vonMises(S, 6*k); if (x > v) { v = x; w = k; } } return {factor: this.spec.material.strength/Math.max(v, 1e-9), where: [0, 1, 2].map(a => this.m.pos[3*w+a])}; };
 
 /* Both sizes, one after the other. Yields {step, share}; returns {study, first, mixed, result, change}. */
 function* examine(part, stress, forces, budget = 40000) {

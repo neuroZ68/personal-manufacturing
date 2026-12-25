@@ -56,4 +56,4 @@ Read this when deciding how to model, check, picture or lay out a part, and you 
 
 ## Not yet tried
 
-Of the CAD kernels only OpenCASCADE through Gmsh was used, for fillets and booleans; threads drawn in one, and CadQuery, build123d, OpenSCAD and FreeCAD, were not. Nor were a physics simulation of a snap or a spring, or an orientation search driven by strength. Each would replace a calculation in this skill with something better.
+Of the CAD kernels only OpenCASCADE through Gmsh was used, for fillets and booleans; threads drawn in one, and CadQuery, build123d, OpenSCAD and FreeCAD, were not. (A thread drawn as a twisted extrusion in the mesh library manifold3d worked at the first try, on screen; it has not been printed.) Nor were a physics simulation of a snap or a spring, or an orientation search driven by strength. Each would replace a calculation in this skill with something better.
