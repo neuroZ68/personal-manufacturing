@@ -46,7 +46,7 @@ A page that lets someone who was not in the conversation pick the project up. Ke
 
 ## Where it stands
 
-| Part or file | State (proposed, designed, sliced, printed, used) | Result in the person's words | Date |
+| Part or file | State (proposed, designed, predicted, sliced, printed, used) | Result in the person's words | Date |
 |---|---|---|---|
 | | | | |
 

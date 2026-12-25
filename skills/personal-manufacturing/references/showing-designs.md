@@ -4,11 +4,11 @@ Read this when how the object looks is the point: a figure, a sign, lettering, a
 
 ## What stays true
 
-**Fact.** Looks are decided by the person, and they cannot be computed. Every look in this record was settled by showing something and getting a reaction, and several reactions overturned work the agent considered finished.
+**Fact.** Looks are decided by the person. Every look in this record was settled by showing something and getting a reaction, and several reactions overturned work the agent considered finished.
 
 **Fact.** A preview is useful to the degree that it predicts the print. A glossy render predicted nothing about a small face printed in four flat colours: after hours of work the person's verdict was "the face looks horrible, remake it from scratch". A later version passed in the render and failed in the slicer: "looks kinda creepy still, like the model rendering looked cute". The printer has a nozzle width, a layer height and a short list of colours, and a picture that ignores them flatters the design.
 
-**Fact.** A simulation can pass where the object fails. A black code on a grey background decoded in simulation at a contrast of 6.5 to 1 and did not scan once printed. Only a scan of the printed part settled it.
+**Fact.** A simulation can pass where the object fails. A black code on a grey background decoded in simulation at a contrast of 6.5 to 1 and did not scan once printed. The simulation had not been compared with a print before, so nobody knew how far off it was.
 
 **Fact.** What is loaded in the printer decides the colour. Two jobs here came out in the wrong colour from correct files.
 
@@ -18,7 +18,7 @@ Read this when how the object looks is the point: a figure, a sign, lettering, a
 
 **Proof.** Before a looks-driven print is called ready, the sliced file has been compared with the design that was approved: the print as the tool paths will lay it, beside the approved picture at the same scale. A check against the agent's own render of its own model compares a claim with itself. In one case a figure was reported "built and sliced" on that basis, and a comparison made minutes later found a head 26 % too large, a face unlike the drawing and a neck cut through the chin. The person's response was "do some QA and see just how far your design is from the G-code preview".
 
-**Proof.** A function that depends on appearance (a code that scans, lettering that reads the right way round from the bed side, a colour that contrasts) is proven on the print.
+**Proof.** A function that depends on appearance (a code that scans, lettering that reads the right way round from the bed side, a colour that contrasts) is proven on the print, or predicted by a method that has been right on prints like this one, with that said.
 
 ## Ways that have worked
 
@@ -30,9 +30,9 @@ Read this when how the object looks is the point: a figure, a sign, lettering, a
 
 **Practice: draw the model before it is sliced.** `model_picture.py` turns STL files into a clean shaded picture with no other software: one part, an assembly as placed, or options in a row, from any side, with the layer lines of the print drawn at their real height if asked. It draws no text and prints the scale and pixel positions, so captions and arrows can be laid over it.
 
-**Practice: let them hold it on the screen.** A picture answers the question you thought of. A model the person can turn, cut open and measure answers theirs. With Claude 3D Builds that is the live design. Everywhere else `model_viewer.py` writes one page with the model inside, with design options behind buttons and movements that play, which opens in any browser and can be sent as a file. It shows the shape as drawn and says so; it does not show how a print will look.
+**Practice: let them hold it on the screen.** A picture answers the question you thought of. A model the person can turn, cut open and measure answers theirs. Where the platform has a live design tool, as Claude has in 3D Builds, that is it. Elsewhere `model_viewer.py` writes one page with the model inside, with design options behind buttons and movements that play, which opens in any browser and can be sent as a file. It shows the shape as drawn and says so; it does not show how a print will look.
 
-**Practice: let them try what it does.** For something that hangs, rolls, tips or carries, Claude 3D Builds has a Try it tab. Without it, `try_it.py` writes a page on which the person tugs and pushes the design and loads it until it would break ([analysis-motion.md](analysis-motion.md)).
+**Practice: let them try what it does.** For something that hangs, rolls, tips or carries, Claude 3D Builds has a Try it tab. Where the platform has nothing like it, `try_it.py` writes a page on which the person tugs and pushes the design and loads it until it would break ([analysis-motion.md](analysis-motion.md)).
 
 **Practice: put the thing in its place.** A clamp means more on a desk edge and a case on its wall. In `model_viewer.py` a part marked `"context": true` is drawn quietly, stays put when the rest is pulled apart, and is labelled as drawn for scale. A dimension can ride on the part it measures.
 
@@ -54,6 +54,6 @@ Read this when how the object looks is the point: a figure, a sign, lettering, a
 
 **Agreement.** This person wants pages that customers see to be bold from the first draft ("use your imagination"), chose among options quickly when the options were finished pieces, and judged toy faces by whether they read as friendly. These are one person's tastes, recorded as examples of the kind of thing to learn about yours.
 
-## Not yet known
+## Left open here, December 2026
 
 What makes a small printed face read well is known from a single case (smooth skin, clear eye whites, centred irises). How faithfully a tool-path picture predicts surface finish, sheen and the visibility of layer lines has not been compared with photographs of the prints.

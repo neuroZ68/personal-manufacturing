@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.0 · 2026-12-24
+
+No limits on the reader. The skill was written with the agents of one month in view, and in places it said so as if it were a law: an agent cannot see the printer, cannot be trusted with a board, can honestly deliver only a small simulation. A better agent reads that, believes it, and holds back. This release takes such sentences out.
+
+- **The skill describes the work and never the reader.** `SKILL.md` opens with it: read the text as a floor with a date on it. What was a limit is now a condition the reader can check ("if you can see the bed, look; if not, ask"), the proof a right result has to meet, or a dated note of what this workshop did. [written-for-the-next-model.md](skills/personal-manufacturing/references/written-for-the-next-model.md) explains how to tell them apart.
+- **What stays.** How materials and machines behave, what the person keeps for themselves, and that a claim needs something behind it. The reasons for the person's say no longer rest on what an agent can see.
+- **A standing permission counts**, when it is in the person's own words and written down with its date and what it covers. For an agent that has been handed the button there is now a list of what must be true before it is pressed.
+- **A new word for where a claim stands: predicted.** Calculated or simulated by a method whose error has been measured. An agent that can predict a fit well has an honest way to say so without printing a test.
+- **Boards, flow, motion and stress**: the best method you can reach is the one to use, whatever it is, and the proof is the same for all of them. Bans and warnings that came from one month's tools are gone, among them the one on placing tracks by hand.
+- **The tools draw fewer lines.** `wind_tunnel.py --level` takes any number of cells and not only four names. `model_picture.py` and `gcode_picture.py` draw a very large picture with `--large`. A clip can be as long and as large as you ask for. `try_it.py` notes a very fine mesh or many readouts and carries on. The file readers accept up to 128 filaments (16 before).
+- **Lithium and mains say so.** `hardware.py` opens with a warning for a lithium cell, a charger, a relay or a mains sensor, and the parts list repeats it. `SKILL.md` and [electronics.md](skills/personal-manufacturing/references/electronics.md) name what a qualified person checks. An agent that only wired bought modules had no page telling it so.
+- **Tested with fresh readers.** One played a much more capable agent on the old text and on the new, and then an ordinary one, to see that nothing either needs was lost. `evals/the-button-was-handed-over/` is new: a camera, a written permission, and a bed that is not clear.
+- **A check in CI** refuses a sentence that says what agents are unable to do, and [CONTRIBUTING.md](CONTRIBUTING.md) says what to write in its place.
+- **Claude 3D Builds is still the default** wherever it is present, and whatever succeeds it takes its place.
+
 ## 0.6.1 · 2026-12-24
 
 What first-time users of `try_it.py` ran into. Two agents with only the skill designed a toy tipper truck and a headphone hook that clamps to a desk, and each kept a list.

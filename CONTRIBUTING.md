@@ -16,6 +16,8 @@ Every statement in the skill is one of five kinds, and the kind decides how to w
 
 A sentence that fits none of the five is usually an opinion, and the skill is better without it.
 
+One kind of sentence is never added: one that says what an agent, a model or today's software is unable to do. The next reader may be able to, will take the sentence for a fact, and will hold back. Write what you found in one of three other ways: a condition the reader can check ("if you can read the printer's status, look; if not, ask"), the proof a right result has to meet, or a dated note of what you did and with what. The checker refuses the plainest forms of it; the rest is for you to notice.
+
 A few habits keep the record honest. Put a result where a reader will look for it, in the reference for its topic, and say what is still unknown at the bottom of the same file. Record failures with their cause, and write "cause not established" when it is not. When a new result replaces an old one, change the old entry and keep the date of both.
 
 ## Adding to the catalogue
@@ -24,7 +26,7 @@ The two catalogue files hold mechanisms and the dimensions they work at. A new e
 
 ## Reporting a rule that held you back
 
-If a practice or scaffold stopped you, or an agent working for you, from doing something better, open an issue with three things: the sentence, what it prevented, and the evidence that the better way works. That is a defect in the document and it will be treated as one. The same goes for a fact that is no longer true on a newer printer, firmware or slicer.
+If a practice or scaffold stopped you, or an agent working for you, from doing something better, open an issue with three things: the sentence, what it prevented, and the evidence that the better way works. That is a defect in the document and it will be treated as one. A cap in a script that stopped you is the same: say what you needed and what happened when you lifted it. The same goes for a fact that is no longer true on a newer printer, firmware or slicer.
 
 ## Tools
 

@@ -18,18 +18,18 @@
 [![Works with Claude 3D Builds](https://img.shields.io/badge/Claude%203D%20Builds-with%20or%20without-D97757)](#with-claude-3d-builds-or-without-it)
 [![Codex plugin](https://img.shields.io/badge/Codex-plugin-111111)](#codex)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-6E56CF)](#any-other-agent)
-[![Field-tested: A1 and X2D](https://img.shields.io/badge/field--tested-A1%20%C2%B7%20X2D-14181F)](#what-it-does-not-know)
+[![Field-tested: A1 and X2D](https://img.shields.io/badge/field--tested-A1%20%C2%B7%20X2D-14181F)](#what-is-still-open)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-2EA44F)](CONTRIBUTING.md)
 
-[Install](#install) · [Quick start](#quick-start) · [What is inside](#what-is-inside) · [How it works](#how-it-works) · [3D Builds, or without](#with-claude-3d-builds-or-without-it) · [Hardware and electronics](#hardware-electronics-and-circuit-boards) · [Analysis](#analysis-stress-air-and-motion) · [Tools](#tools) · [For the next model](#written-for-the-next-model) · [The Bell Curve](#one-whole-route-the-bell-curve) · [What it does not know](#what-it-does-not-know)
+[Install](#install) · [Quick start](#quick-start) · [What is inside](#what-is-inside) · [How it works](#how-it-works) · [3D Builds, or without](#with-claude-3d-builds-or-without-it) · [Hardware and electronics](#hardware-electronics-and-circuit-boards) · [Analysis](#analysis-stress-air-and-motion) · [Tools](#tools) · [For the next model](#written-for-the-next-model) · [The Bell Curve](#one-whole-route-the-bell-curve) · [What is still open](#what-is-still-open)
 
 <img src="assets/banner.png" alt="Think twice, print once. Four stages in a row: the idea as a dashed outline, three design options with one picked, the print half built in layers, and the finished product with a tick" width="100%">
 
 </div>
 
-A desktop 3D printer will make almost anything you can describe, a few hours at a time. The hours are the problem. An agent can draw a part in a minute, and the part then takes four hours to show that the lid will not screw on, the clip snaps at its foot, or the whole thing let go of the bed at 45 mm.
+A desktop 3D printer will make almost anything you can describe, a few hours at a time. The hours are the problem. A part is drawn in minutes, and then takes four hours to show that the lid will not screw on, the clip snaps at its foot, or the whole thing let go of the bed at 45 mm.
 
-Most of those failures are avoidable by knowing the craft. A snap hook that lies along its layers does not break at the foot. A thread with the right pitch and room starts on the first try. A press fit on three small ribs goes together where a plain one would not. Personal Manufacturing gives an agent that knowledge and a way of working with it: lay out real design options, choose one with the person, and draw it from mechanisms and dimensions that are known to work, so that the first print is the part. A test piece is kept for the two cases that need one: a fit that came out wrong, and a behaviour that no catalogue covers.
+Most of those failures are avoidable by knowing the craft. A snap hook that lies along its layers does not break at the foot. A thread with the right pitch and room starts on the first try. A press fit on three small ribs goes together where a plain one would not. Personal Manufacturing gives an agent that knowledge and a way of working with it: lay out real design options, choose one with the person, and draw it from mechanisms and dimensions that are known to work, so that the first print is the part. A test piece is kept for the two cases that need one: a fit that came out wrong, and a behaviour that no catalogue covers and no proven prediction reaches.
 
 For the designs that a rule cannot settle, it analyses: a stress run with a loads picture, a stress map and a safety factor; a digital wind tunnel; a motion checked step by step and animated. Each result comes with what was checked and what the model leaves out, because a coloured picture looks like knowledge whether or not the model behind it is right.
 
@@ -74,14 +74,14 @@ Printing advice is easy to find and ages badly. This is built differently.
 | **Options before geometry** | A request becomes a few real alternatives that differ in kind (one piece or two, a snap or a magnet or a thread), each drawn honestly with its trade-offs, and a recommendation. The person picks. |
 | **A catalogue of mechanisms with their numbers** | Snap hooks, press fits, threads, screws, inserts, magnets, rails, twist locks, hinges, print-in-place joints, detents, ratchets, springs, flexures, gears and bearings: when to choose each, how to draw it, how to lay it on the bed and how it goes wrong, with dimensions from published design guides and from this workshop's prints. |
 | **Bought parts, by name** | More than two thousand of them, from an M3 screw to a servo, an ESP32 board and a gas sensor. A part's name gives the hole, seat or opening to draw, where the size comes from, and whether sellers differ so much that the real part has to be measured first. |
-| **A model you can turn, on any platform** | With [Claude 3D Builds](https://claude.com/blog/claude-3d-builds) the design lives there, and the skill supplies the mechanism, the bought parts and the checks. On Codex and everywhere else it writes the person a page that turns, cuts open, comes apart, measures and moves, and a second one to [try the design on](#try-it-before-you-make-it). |
+| **A model you can turn, on any platform** | With [Claude 3D Builds](https://claude.com/blog/claude-3d-builds) the design lives there, and the skill supplies the mechanism, the bought parts and the checks. On a platform without a live 3D tool of its own it writes the person a page that turns, cuts open, comes apart, measures and moves, and a second one to [try the design on](#try-it-before-you-make-it). |
 | **Tried before it is made** | A person tugs the coat on its hanger, pushes the toy, tilts the floor and turns the load up until the part would break, on one page that opens in any browser. The physics and the stress solver are inside the file, and no solver, network or account is needed. |
 | **Fits that forgive** | Joints are drawn so that a tenth of a millimetre either way does not decide the outcome: a lead-in, a rib that crushes, a finger that flexes. That is what lets a first print work, and it is why a test piece is the exception. |
 | **Analysis that shows its working** | Stress, airflow and motion, run on open solvers without a screen. A stress report puts the loads beside the stress map and gives a safety factor, and for a print it judges the same stress field for each way of printing the part. Every tool checks its own result (reactions against loads, a refined mesh, a force that has settled) and prints what its model leaves out. |
-| **Five kinds of statement** | Every piece of guidance is marked as a **fact** about the world, an **agreement** with the person, a **proof** that is required, a **practice** that worked, or a **scaffold** against an old mistake. A more capable agent can tell what the plastic requires from what was only one way of doing it. |
+| **Five kinds of statement** | Every piece of guidance is marked as a **fact** about the world, an **agreement** with the person, a **proof** that is required, a **practice** that worked, or a **scaffold** against an old mistake. A more capable agent can tell what the plastic requires from what was only one way of doing it, and nothing in it says what an agent is unable to do. |
 | **A notebook that makes it personal** | Which gap comes apart on this printer and how this person likes to be asked are in no manual. The skill keeps a workshop notebook, and a value recorded there outranks the catalogue's default. |
-| **Proof from the tool paths** | A slicer will not refuse a file that cannot print. Standard-library tools read what the printer will really do: plastic that starts in mid-air, edges that creep out over nothing, a first layer made of specks, the wrong nozzle, a bed at the wrong temperature. |
-| **The person keeps the button** | Starting a machine, spending money and publishing stay with the person. That is an agreement and has nothing to do with capability: they can see the bed and the spools, and the agent cannot. |
+| **Proof from the tool paths** | A slicer can pass a file that will not print. Standard-library tools read what the printer will really do: plastic that starts in mid-air, edges that creep out over nothing, a first layer made of specks, the wrong nozzle, a bed at the wrong temperature. |
+| **The person keeps the button** | Starting a machine, spending money and publishing stay with the person. That is an agreement and has nothing to do with capability: it is their machine, their money and their name. If they hand the button over, the skill says what must be true before it is pressed. |
 | **Dated field notes** | Nineteen ways a command-line slice goes wrong when a person opens it in the application, each with its symptom, cause, fix, software version and date. |
 
 ## Install
@@ -112,7 +112,7 @@ source = "/Users/you/personal-manufacturing"   # the folder you cloned into
 enabled = true
 ```
 
-To use it as a plain skill instead, run `./install.sh --codex` from the clone. Codex has no 3D view of its own, so the skill [brings one](#with-claude-3d-builds-or-without-it).
+To use it as a plain skill instead, run `./install.sh --codex` from the clone. Where your platform has no live 3D view, the skill [brings one](#with-claude-3d-builds-or-without-it).
 
 ### Any other agent
 
@@ -180,13 +180,13 @@ One skill with twenty-six references. The agent reads the main file and then onl
 | [Catalogue: motion](skills/personal-manufacturing/references/catalogue-motion.md) | Drawing a hinge, a print-in-place joint, a detent, a spring, a flexure, gears or a bearing seat | The clearances that keep a print-in-place hinge from fusing |
 | [Catalogue: hardware](skills/personal-manufacturing/references/catalogue-hardware.md) | Anything bought goes into it: screws, bearings, rods, belts, magnets, springs, seals, profiles, standard mounts | Two standards share one name for M10 nuts, and both are sold |
 | [Electronics](skills/personal-manufacturing/references/electronics.md) | A board, a sensor, a motor, a servo, a speed controller, lights or a battery is inside | What each sensor needs from the wall in front of it |
-| [PCB design](skills/personal-manufacturing/references/pcb-design.md) | Loose modules are not good enough any more | Rules that six board makers can all meet, and what an agent cannot be trusted with yet |
+| [PCB design](skills/personal-manufacturing/references/pcb-design.md) | Loose modules are not good enough any more | Rules that six board makers can all meet, and what shows that a board will work beyond a clean rule check |
 | [Fits and tolerances](skills/personal-manufacturing/references/fits-and-tolerances.md) | Two things have to go together; a part came out tight or loose | Default clearances to draw at, and how to repair a fit with one number |
 | [Strength and orientation](skills/personal-manufacturing/references/strength-and-orientation.md) | A part must hold, stand tall or stay on the bed | A thin wall that begins over air is printed as an overhang, whatever it spans, and sags |
 | [With or without Claude 3D Builds](skills/personal-manufacturing/references/modelling-with-or-without-3d-builds.md) | A design is about to become a model somebody can turn and change | Which file carries names, colours and places from one tool to the other, and which one drops them |
 | [Stress analysis](skills/personal-manufacturing/references/analysis-structural.md) | A loaded part whose shape is beyond a formula | The single highest number in a stress field is the least trustworthy one |
-| [A digital wind tunnel](skills/personal-manufacturing/references/analysis-flow.md) | A part in moving air, or one that moves air | What laptop-scale flow simulation can honestly claim, and the reference cases that prove a set-up |
-| [Motion checks and animation](skills/personal-manufacturing/references/analysis-motion.md) | Parts that move against each other; things that fall or roll; letting the person try it; showing how it works | A sweep can say "no interference as drawn"; it cannot say "works" |
+| [A digital wind tunnel](skills/personal-manufacturing/references/analysis-flow.md) | A part in moving air, or one that moves air | How far each kind of flow method can be believed, and the reference cases that prove a set-up |
+| [Motion checks and animation](skills/personal-manufacturing/references/analysis-motion.md) | Parts that move against each other; things that fall or roll; letting the person try it; showing how it works | What each kind of motion check shows, and what it takes to say "clicks shut with 4 N" |
 | [Multi-material](skills/personal-manufacturing/references/multi-material.md) | Two materials or colours in one part | Which pairs bond, and how to lock together the pairs that do not |
 | [Materials](skills/personal-manufacturing/references/materials.md) | Choosing or troubleshooting a filament | Trace which nozzle can print it, which feeder may load it and which path reaches that nozzle, from the maker's pages |
 | [Print time](skills/personal-manufacturing/references/print-time.md) | A print is too long | A faster nozzle saved 6 %; turning off one travel setting saved a quarter |
@@ -197,7 +197,7 @@ One skill with twenty-six references. The agent reads the main file and then onl
 | [Working with a person](skills/personal-manufacturing/references/working-with-a-person.md) | Whose decision is it? | Record who set each constraint, in what words |
 | [Project records](skills/personal-manufacturing/references/project-records.md) | The notebook; resuming a project | Say what would make an entry stale: a new spool, nozzle, firmware or printer |
 | [Toolbox](skills/personal-manufacturing/references/toolbox.md) | How to model, check or picture a part | What one workshop used for each job, offered as practices that anything better may replace |
-| [Open questions](skills/personal-manufacturing/references/open-questions.md) | Nobody has measured it | Three experiments for a workshop that wants its own numbers |
+| [Open questions](skills/personal-manufacturing/references/open-questions.md) | This workshop has not measured it | Three experiments for a workshop that wants its own numbers |
 | [The Bell Curve](skills/personal-manufacturing/references/case-the-bell-curve.md) | One whole route | The one thing worth testing was the one nobody could look up: how real scraps fall through pegs |
 | [Written for the next model](skills/personal-manufacturing/references/written-for-the-next-model.md) | Adding knowledge | How to write a rule that can be retired |
 
@@ -205,7 +205,7 @@ There are also two blanks, a [workshop notebook](skills/personal-manufacturing/a
 
 ## How it works
 
-A print takes hours and the person's attention is limited. Thinking is the cheap part. So the work is done at the front, and an object is right because of what was known and weighed before anything was printed.
+A print takes hours and the person's attention is limited. So the work is done at the front, and an object is right because of what was known and weighed before anything was printed.
 
 ```mermaid
 flowchart LR
@@ -230,13 +230,13 @@ flowchart LR
 
 The left side costs minutes and no plastic, and it is where a project is won. Options keep the first idea from being the only one. The catalogue supplies joints at values that work on a printer in ordinary condition, drawn so that a tenth of a millimetre does not matter. Where a part carries real load, sits in moving air or has a motion that could bind, an analysis answers in minutes what a print would answer in hours. The tool paths show whether the file can print before the machine is started.
 
-The right side costs machine hours. When a fit comes back tight or loose, the repair is one number changed in the slicer or the model, and the value goes into the notebook for that printer. A test piece is for the rarer cases: a number that the evidence cannot supply, or a behaviour that no catalogue covers.
+The right side costs machine hours. When a fit comes back tight or loose, the repair is one number changed in the slicer or the model, and the value goes into the notebook for that printer. A test piece is for the rarer cases: a number that the evidence cannot supply, or a behaviour that no catalogue covers and no proven prediction reaches.
 
 ## With Claude 3D Builds, or without it
 
 [Claude 3D Builds](https://claude.com/blog/claude-3d-builds) gives Claude a place to keep a design as a live model that a person can turn and adjust. It answers a different question from this skill, so the two fit together: the skill settles what to draw and whether it will work on this person's printer, and 3D Builds holds the model.
 
-Codex and most other agents have nothing of the kind. There the skill does both halves itself. This is the page it hands over, one file that opens in any browser with no network:
+Where a platform has no such tool, the skill does both halves itself. This is the page it hands over, one file that opens in any browser with no network:
 
 <table>
 <tr>
@@ -349,7 +349,7 @@ Every size carries its standing. A **standard** or a **maker's** drawing can be 
   <br><sub>The worked case in <a href="examples/own-board-housing/"><code>examples/own-board-housing</code></a>. The wall in the lid goes through a slot in the board, because the sensor's maker asks for it to be kept from the board's warm air. The tool also found one screw too close to the antenna. Checked for fit in the computer, and not printed.</sub>
 </p>
 
-The [PCB reference](skills/personal-manufacturing/references/pcb-design.md) says when a board is worth it, gives rules that six board makers can all meet, and is frank about agents: in the published tests of 2026, boards that agents laid out passed the rule checks far more often than they satisfied an engineer.
+The [PCB reference](skills/personal-manufacturing/references/pcb-design.md) says when a board is worth it, gives rules that six board makers can all meet, and lists what to measure after the rule check has passed, because a clean check shows that a board can be made and the circuit still has to be shown to work.
 
 ### What an agent does with a list of parts
 
@@ -398,7 +398,7 @@ The tools were checked against beam and torsion theory (within 1 %) and then aga
 
 ### Does it move as intended?
 
-For a person to find out by hand, there is [the page above](#try-it-before-you-make-it). For the agent, three different things are easy to confuse, and the skill keeps them apart: a sweep (the real shapes moved step by step, with overlap and clearance measured), a simulation (rigid bodies under gravity and contact), and an animation (which proves nothing and says so).
+For a person to find out by hand, there is [the page above](#try-it-before-you-make-it). For the agent, three different things are easy to confuse, and the skill keeps them apart: a sweep (the real shapes moved step by step, with overlap and clearance measured), a simulation (bodies under gravity and contact), and an animation (which proves nothing and says so).
 
 <table>
 <tr>
@@ -429,7 +429,7 @@ The tunnel is for the shapes that no airfoil table covers:
   <br><sub>Three shapes for one 300 mm housing at 20 m/s, run at identical settings: 1.66 N as a box, 0.60 N with a rounded nose, 0.21 N with a tapered tail as well. The ranking held across two meshes and two wall settings.</sub>
 </p>
 
-This is laptop-scale practice, and the skill says so. "State of the art" for cars and aircraft means over a hundred million cells on a cluster. What an agent can honestly deliver is a steady simulation that has been checked on a body with a measured answer, on the same machine, with the error stated. So the tunnel was first run on the standard car-like test body:
+The bundled tunnel is a steady simulation that one desktop computer can run. The state of the art for cars and aircraft in 2026 is time-resolved, on over a hundred million cells, and an agent with the computing for it is told to use it. The proof is the same for both: the set-up has been checked on a body with a measured answer, and the error is stated. So this tunnel was first run on the standard car-like test body:
 
 | Rear slope | The tunnel's drag coefficient | Measured | |
 |---|---|---|---|
@@ -474,7 +474,7 @@ Each agent drew its own picture for the person, and these are unedited:
 </tr>
 </table>
 
-The first is the one the skill most wants: use the smallest tool that answers the question. The same runs found faults in the tools, among them a contact setting that silently created energy, and those are fixed in this release. [`examples/`](examples/) lists every worked case.
+The first is the one the skill most wants: use the least costly tool that answers the question. The same runs found faults in the tools, among them a contact setting that silently created energy, and those are fixed in this release. [`examples/`](examples/) lists every worked case.
 
 ## Tools
 
@@ -600,7 +600,9 @@ So every statement in the skill declares its kind, and the kind decides what a r
 | **Practice** | A better way exists | Use the better way, and record it |
 | **Scaffold** | The reader no longer makes that mistake | Drop it once the proof it protected is met without it |
 
-The skill has no step-by-step procedure that must be followed, no instruction to use a particular library, no quota of options or test prints and no hooks. Its catalogue is a floor: a reader who knows a better mechanism is told to use it. It states the goal, the fewest machine hours and the fewest minutes of the person's time to an object that works, and leaves the route open. A check in CI refuses any scaffold that does not say when to drop it. The reasoning is in [written-for-the-next-model.md](skills/personal-manufacturing/references/written-for-the-next-model.md).
+The same goes for what a reader is able to do. A line such as "an agent cannot route a board" is wrong on the day a better agent reads it, and that agent believes it. So the skill describes the work and never the reader. What was once such a limit is written as a condition the reader can check ("if you can see the bed, look; if not, ask"), as the proof a right result has to meet, or as a dated note of what this workshop did. Where a tool draws a line, it is a line of that tool on that date, and a better one is welcome in its place.
+
+The skill has no step-by-step procedure that must be followed, no instruction to use a particular library, no quota of options or test prints and no hooks. Its catalogue is a floor: a reader who knows a better mechanism is told to use it. It states the goal, the fewest machine hours and the fewest minutes of the person's time to an object that works, and leaves the route open. A check in CI refuses any scaffold that does not say when to drop it, and any sentence that says what agents are unable to do. The reasoning is in [written-for-the-next-model.md](skills/personal-manufacturing/references/written-for-the-next-model.md).
 
 ## One whole route: The Bell Curve
 
@@ -608,14 +610,14 @@ The skill has no step-by-step procedure that must be followed, no instruction to
 
 A waste flask for a two-nozzle printer, in which purged scraps fall through a board of pegs and pile up as a bell-shaped histogram. It went from an idea to a design submitted for publication in seven days. How real scraps fall through pegs could not be looked up, so that was tested: the first peg board jammed in an hour and ten minutes ("all gets stuck at the neck"), the second worked, and a five hour print was saved. Everything else that went wrong was already known to the craft, and each case is now in the catalogue: a tall part on thin walls came off the bed at 45 mm, a rigid lock sheared where a flexure was needed, and a mount copied from another design never fitted until it was redrawn from the printer maker's own screw list. The [case study](skills/personal-manufacturing/references/case-the-bell-curve.md) follows it day by day.
 
-## What it does not know
+## What is still open
 
 The catalogue's dimensions come from published design guides and from this workshop's prints, and each entry says which. They are values for a 0.4 mm nozzle on a printer in ordinary condition; a notebook entry for your own printer outranks them. The workshop's record is two printers, mostly PLA, two months. Every strength figure in it is a calculation, since nothing was broken on purpose, and several redesigns were sliced and never reported on; the references say which. The Bambu tools were verified against Bambu Studio 02.09.02.65 on macOS in December 2026, including one file opened in the application; the Windows and Linux paths in the tools are unverified. The page for trying a design was run in Chrome and in Safari's engine on a Mac and at a phone's size; its simulations were compared with formulas and other solvers and never with a printed part. [open-questions.md](skills/personal-manufacturing/references/open-questions.md) lists experiments for anyone who wants sharper numbers, and results from other workshops are welcome.
 
 ## Safety and privacy
 
-- **The person presses Print.** The skill has the agent open a file and say what to load and what the slice should read. Starting, pausing or cancelling a print stays with the person unless they say otherwise.
-- **Tools read files and write new ones.** Nothing talks to a printer, an account or the network. The tools that change a project write to a new file unless told otherwise.
+- **The person presses Print.** The skill has the agent open a file and say what to load and what the slice should read. Starting, pausing or cancelling a print stays with the person unless they say otherwise, and then the skill lists what to check first.
+- **Tools read files and write new ones.** None of the bundled tools talks to a printer, an account or the network. The tools that change a project write to a new file unless told otherwise.
 - **Nothing personal is recorded here.** The workshop's notes were cleared of names, orders and addresses, and a check in CI scans every file for email addresses, home-folder paths, private links and tokens.
 - **Your notebook is yours.** It lives with your projects or in your agent's memory, and the skill never asks for it to be shared.
 
@@ -624,11 +626,11 @@ The catalogue's dimensions come from published design guides and from this works
 - **Core tools with zero dependencies.** The eleven core tools run on the Python standard library, including a PNG writer, a mesh renderer and the G-code reader. CI runs the tests on Linux, macOS and Windows with Python 3.9 and 3.13.
 - **Analysis tools that drive open solvers.** CalculiX, Gmsh, MuJoCo, Blender and OpenFOAM do the computing; the tools write their inputs, run them, check them and report. One command creates the environment for the stress and motion tools. Their logic is tested without the solvers, and the full tests run where the solvers are installed.
 - **Progressive disclosure.** The main skill file is about a hundred lines. The agent reads one reference at a time.
-- **Checks that keep the knowledge well formed.** `scripts/check_plugin.py` verifies front matter, manifest versions, every link, that each scaffold says when to drop it, house style in prose, and that nothing personal has slipped in.
+- **Checks that keep the knowledge well formed.** `scripts/check_plugin.py` verifies front matter, manifest versions, every link, that each scaffold says when to drop it, that no sentence sets a limit on the agent reading it, house style in prose, and that nothing personal has slipped in.
 - **Test cases you can run.** `evals/` holds realistic requests with the outcome each should produce, in the layout `claude plugin eval` reads.
 
 ```bash
-python -m unittest discover -s tests -v   # 608 tool tests
+python -m unittest discover -s tests -v   # 638 tool tests
 python scripts/check_plugin.py            # skill, manifests, links, hygiene
 ```
 

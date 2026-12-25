@@ -405,6 +405,14 @@ class Tunnel(unittest.TestCase):
         self.assertEqual(sizes, sorted(sizes, reverse=True))
         self.assertAlmostEqual(sizes[1], math.sqrt(0.008) / wt.LEVELS["coarse"], places=12)
 
+    def test_a_level_can_be_a_number_of_cells(self):
+        body = box(0, 0, 0, 300, 100, 80)
+        fine, finer = plan_for(body, level="fine"), plan_for(body, level="100")
+        self.assertAlmostEqual(finer["mesh"]["surface_cell"], math.sqrt(0.008) / 100.0, places=12)
+        self.assertGreater(finer["mesh"]["expected_cells"], 1.5 * fine["mesh"]["expected_cells"])
+        self.assertGreater(finer["solver"]["iterations"], fine["solver"]["iterations"])
+        self.assertEqual(plan_for(body, level="40")["solver"]["iterations"], wt.ITERATIONS["medium"])
+
     def test_layers(self):
         none = wt.plan_layers(0.0019, 0.0026)                           # the first layer is nearly a whole cell
         self.assertEqual(none["count"], 0)
@@ -471,7 +479,7 @@ class Warnings(unittest.TestCase):
 
     def test_bad_input(self):
         tris = box(0, 0, 0, 300, 100, 80)
-        for kw in (dict(speed=0.0), dict(level="huge"), dict(ground="road"), dict(front="-x", up="+x"),
+        for kw in (dict(speed=0.0), dict(level="huge"), dict(level="nan"), dict(level="2"), dict(ground="road"), dict(front="-x", up="+x"),
                    dict(stl_units="feet"), dict(front="north"), dict(nu=0.0), dict(yplus=0.0)):
             args = dict(speed=20.0)
             args.update(kw)

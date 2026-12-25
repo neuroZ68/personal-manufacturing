@@ -30,7 +30,7 @@ Read this when two things have to go together: a pin in a hole, a lid on a body,
 
 ## Fits that forgive
 
-**Fact.** A printer in ordinary condition places a wall within about a tenth of a millimetre, and the same file can differ by that much between two spools or two machines. A fit that works only at one exact dimension will therefore fail some of the time. The fits that work first time are drawn so that the exact dimension does not matter.
+**Fact.** A printer in ordinary condition places a wall within about a tenth of a millimetre, and the same file can differ by that much between two spools or two machines. A fit that works only at one exact dimension will therefore fail some of the time, unless you know this printer and spool that closely and draw for them. The fits that work first time are drawn so that the exact dimension does not matter.
 
 - **A lead-in.** A chamfer or a funnel of 0.5 to 1 mm at the entry lets parts find each other and start. At the same diameter, a hole with a funnel accepted a thread that a plain hole refused.
 - **Crush ribs in place of a full-face press.** Draw the hole to clear the part, then add thin ribs that stand into it. The ribs deform on entry and hold, and they do so over a range of sizes that a plain press fit does not survive.
@@ -80,7 +80,7 @@ When the part prints in under an hour or so, or in about the time a strip would,
 
 ## What has to be shown
 
-**Proof.** "It fits" is said at the level of what stands behind it: drawn at a known value, read from the sliced tool paths, or assembled from printed parts. A computed overlap in the tool paths is a dimension check. In this record a script reported every press joint as gripping correctly, and on the printer the tabs did not go in.
+**Proof.** "It fits" is said at the level of what stands behind it: drawn at a known value, predicted from this printer's measured error, read from the sliced tool paths, or assembled from printed parts. A computed overlap in the tool paths is a dimension check. In this record a script reported every press joint as gripping correctly, and on the printer the tabs did not go in.
 
 **Proof.** A joint that moves is clear when it is clear through its whole travel. One closed pose says nothing about the path that reaches it.
 
@@ -129,7 +129,7 @@ Each of these cost a round, and each is a way a cut-down piece can fail to match
 
 **Agreement.** This person expects a joint to be drawn right from what is known, and wants a test "only when there are fitting problems". When a real part has come out wrong and one number is unknown, they welcome a quick numbered strip ("why don't you print a few sizes"); otherwise they prefer to print the real part. They report in a few words, often with a photo, and expect sizes to be read from the photo. Another person will differ, so ask yours and write the answer in the notebook.
 
-## Not yet known
+## Left open here, December 2026
 
 Whether a value found on one of these printers transfers to the other has not been checked in either direction. How much a fit moves between spools of the same material is known only from one failure. None of the workshop's fits has been tried in a material other than PLA; for other materials the catalogue relies on published values. [open-questions.md](open-questions.md) lists experiments for a workshop that wants its own numbers.
 

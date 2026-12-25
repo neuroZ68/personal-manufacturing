@@ -1,5 +1,9 @@
 {
  "_file": {"title": "Printed features for bought hardware: the numbers the tool applies", "note": "Every value here is a default taken from the skill's catalogue, for a 0.4 mm nozzle and 0.20 mm layers on a printer in ordinary condition. A value recorded in the person's workshop notebook for their printer outranks it: pass it with --set NAME=VALUE."},
+ "cautions": [
+  {"families": ["lipo", "charger"], "words": ["tp4056", "18650", "21700", "14500", "lipo", "li-ion", "li ion", "lithium", "powerboost"], "say": "lithium cell: shorted, pierced, squeezed or charged wrongly it can catch fire. Use a protected cell and a charger made for it. A pack or charging circuit of your own design is checked by a qualified person first. Read Safety in electronics.md."},
+  {"families": ["relay_data"], "words": ["mains", "relay", "ssr"], "say": "it can have mains voltage on its contacts. Mains wiring is done or checked by a qualified person, in a housing of flame-rated material. Read Safety in electronics.md."}
+ ],
  "rules": {
   "screw_clearance": {"value": "medium", "from": "catalogue-fastening.md section 9", "about": "Which ISO 273 clearance series a screw passes through: close, medium or coarse. Medium suits printed holes, which come out slightly small."},
   "counterbore_extra_d": {"value": 1.0, "from": "catalogue-fastening.md section 9", "about": "Counterbore diameter is the head diameter plus this."},

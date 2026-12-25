@@ -178,8 +178,8 @@ def parse_size(text):
         w, h = (int(v) for v in text.lower().split("x"))
     except (ValueError, AttributeError):
         raise AnimateError("--size wants WIDTHxHEIGHT in pixels, for example 960x720; got %r" % (text,))
-    if w < 64 or h < 64 or w > 4096 or h > 4096:
-        raise AnimateError("--size must be between 64 and 4096 pixels each way")
+    if w < 64 or h < 64:
+        raise AnimateError("--size must be at least 64 pixels each way")
     return w - w % 2, h - h % 2                              # video encoders want even numbers
 
 
@@ -633,9 +633,11 @@ def plan_from_args(args):
         seconds, position = motion_clock(motion, args.seconds, args.hold, args.speed)
     else:
         seconds = 5.0 if args.seconds is None else args.seconds
-    if not 0.0 < seconds <= 120.0:
-        raise AnimateError("the clip would be %g s long; it must be above 0 and at most 120 (--seconds, --speed)"
-                           % seconds)
+    if not seconds > 0.0:
+        raise AnimateError("the clip would be %g s long; it must be above 0 (--seconds, --speed)" % seconds)
+    if seconds > 120.0 and args.seconds is None:
+        raise AnimateError("the motion file and --speed make a clip of %g s; if you want one that long, say so with "
+                           "--seconds %g" % (seconds, seconds))
     count = max(1, int(round(seconds * args.fps)))
     orbit = args.orbit if args.orbit is not None else (360.0 if args.mode == "turntable" else 0.0)
     if args.poster_time is not None:

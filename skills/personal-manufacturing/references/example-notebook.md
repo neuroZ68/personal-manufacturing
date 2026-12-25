@@ -1,6 +1,6 @@
 # Example: one workshop's notebook
 
-This is the notebook of the workshop this skill came from, as it stood at the end of December 2026, with anything personal removed. It shows what a filled-in [workshop-notebook.md](../assets/workshop-notebook.md) looks like. If your person has the same printers and materials, it is a starting point; every value still deserves one confirming print on their machine.
+This is the notebook of the workshop this skill came from, as it stood at the end of December 2026, with anything personal removed. It shows what a filled-in [workshop-notebook.md](../assets/workshop-notebook.md) looks like. If your person has the same printers and materials, it is a starting point; the first real part made with a value confirms it for their machine.
 
 ## Machines
 
@@ -68,4 +68,4 @@ Not transferred: no value above has been confirmed by a strip on the other print
 | Does the stitched TPU interlock hold? | A report on a plate printed in November |
 | Does the click-together case close at full size? | The body print |
 | Do the ribbed screw holes turn more easily? | A report on a base already printed |
-| Why does the X2D fuse what the A1 does not? | A test nobody has designed small enough yet |
+| Why does the X2D fuse what the A1 does not? | A small test that separates heat from flow |

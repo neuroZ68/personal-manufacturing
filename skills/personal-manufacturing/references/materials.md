@@ -21,7 +21,7 @@ Read this when choosing a filament for a design, when a material prints badly, o
 
 **Fact.** What a material needs is decided by the material and by the route it takes through one specific printer: which nozzle can melt it, which feeder is allowed to load it, and which tube reaches that nozzle. These are documented by the printer's maker, and they change between models of the same brand.
 
-**Fact.** New hardware and new filaments appear after any reader's knowledge was fixed. On the day this was learned, advice given from memory told the person to feed a soft TPU through the second nozzle's inlet of a two-nozzle printer. On that printer TPU prints on the main nozzle only. The person's reply was "please educate yourself real quick on all things 3D print and then come back to me", and reading the maker's pages took an hour and corrected several other assumptions.
+**Fact.** New hardware and new filaments keep appearing, so read the maker's current pages for the exact printer. On the day this was learned, advice given from memory told the person to feed a soft TPU through the second nozzle's inlet of a two-nozzle printer. On that printer TPU prints on the main nozzle only. The person's reply was "please educate yourself real quick on all things 3D print and then come back to me", and reading the maker's pages took an hour and corrected several other assumptions.
 
 **Fact.** The slicer's preset for a filament is a starting point written for a typical part. Its speed limit can be too fast for a given spool and geometry, and the flow that a print really ran at is found by reading the tool paths (extruded volume divided by move time), since the preset's speeds are often not reached.
 
@@ -64,6 +64,6 @@ Bambu Lab A1 (open, single nozzle, filament changer) and Bambu Lab X2D (enclosed
 
 **Agreement.** This person chose TPU over the recommended PETG for a part that must survive being dropped, lowered a silk filament's temperature on their own judgement, and could not dry a spool at the temperature its label asks for. Material choice was theirs each time, with the recommendation and its reasons stated first.
 
-## Not yet known
+## Left open here, December 2026
 
 Nothing in this record establishes how PETG behaves on these machines, whether the slow matte profile stops splitting, how soft TPU feeds, or how any of these materials age in use. The route facts for the two-nozzle printer are from the maker's pages as read in December 2026 and should be read again before they are relied on. [open-questions.md](open-questions.md) lists the tests that would fill the table in.

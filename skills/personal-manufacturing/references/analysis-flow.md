@@ -4,18 +4,18 @@ Read this when a part sits in moving air or moves air: a fairing, a housing on a
 
 ## Which method for which question
 
-**Fact.** There are four families of method an agent can run, and they answer different questions.
+**Fact.** Four families of method answer different questions. The two right-hand columns say how each stood in December 2026.
 
-| Method | Good for | What to expect | Runs on |
+| Method | Good for | What to expect | What it ran on |
 |---|---|---|---|
 | A quick estimate for wings and airfoils (a surrogate of a 2D airfoil code, with a wing model on top) | Choosing an airfoil; lift, drag, stall speed and glide of a wing or a small aircraft | Good for smooth, attached flow; nothing for blunt bodies; uncertain below a Reynolds number of about 100,000 | Anything, in seconds |
-| A steady flow simulation (finite volumes with a turbulence model) | Drag and lift of any shape from an STL; pressure maps; comparing options | A few percent for streamlined shapes when the mesh is right; 10 to 20 % on the drag of a blunt body, and far more when the model puts a separation on the wrong side; differences between variants of one shape are more trustworthy than absolute values | A laptop, in tens of minutes to hours |
+| A steady flow simulation (finite volumes with a turbulence model) | Drag and lift of any shape from an STL; pressure maps; comparing options | A few percent for streamlined shapes when the mesh is right; 10 to 20 % on the drag of a blunt body, and far more when the model puts a separation on the wrong side; differences between variants of one shape are more trustworthy than absolute values | One desktop computer, in tens of minutes to hours |
 | A fast flow picture (lattice Boltzmann on a graphics card) | Seeing the wake, vortex shedding, where a jet goes | Convincing motion in minutes; forces read high by a factor of 1.3 to 2 without a wall model, by the maintainer's own statement | A graphics card |
-| Scale-resolving simulation, and models trained on it | The frontier for cars and aircraft | Still tens of drag counts from the tunnel at 100 million cells and more | Clusters |
+| Scale-resolving simulation, and models trained on it | Flow that separates or swings; the closest agreement with real tunnels | Tens of drag counts from the tunnel at 100 million cells and more | Many processors or graphics cards, for hours |
 
-**Fact.** "State of the art" in car and aircraft aerodynamics means the last row: simulations on meshes of over a hundred million cells run for many hours on over a thousand processors, and learned models that reproduce them for shapes near their training set. Neither reaches a laptop and a printed part. What an agent can honestly deliver is laptop-scale practice: a steady simulation set up by published rules, validated on a named reference case on the same machine, with the expected error stated. The open pretrained models for cars need a particular kind of graphics card and are valid only near full-size cars of one family; the one learned model that runs anywhere is the airfoil surrogate in the first row.
+**Practice: use the most faithful method you can reach for what the answer is worth.** The last row is what "state of the art" meant for cars and aircraft in late 2026, and which row is within reach is a matter of computing, which changes. If you have a cluster, a cloud solver, or a learned model that is valid for this shape and size, use it. A learned model answers for shapes near the ones it was trained on, so say which those were. The bundled tunnel is the second row: a steady simulation set up by published rules. Whatever runs the flow, the proof is the same: a named reference case on the same set-up, and the expected error stated.
 
-**Fact.** The fast-picture codes are the ones with the striking videos, and one widely used one is free for personal and research use only: its licence forbids commercial use. For anything that will be sold, or paid work, use the open simulation route.
+**Fact.** The fast-picture codes are the ones with the striking videos, and one widely used one is free for personal and research use only: its licence forbids commercial use. For anything that will be sold, or paid work, use a code whose licence allows it.
 
 ## A hand estimate first
 
@@ -28,7 +28,7 @@ Read this when a part sits in moving air or moves air: a fairing, a housing on a
 - **Reynolds number**: speed × length / 0.000015 for air, in metres and metres per second. It sets whether the flow is laminar or turbulent. A 4.5 m car at 30 m/s is at nine million; a 0.3 m model at 20 m/s is at four hundred thousand; a 0.06 m housing at 10 m/s is at forty thousand. Coefficients measured at one do not carry over to another.
 - **Mach number**: speed over about 340 m/s. Below 0.3, about 100 m/s, air can be treated as incompressible.
 
-**Fact.** Small and slow is the hard case. The ordinary turbulence models assume the flow is turbulent everywhere. Below a Reynolds number of a few hundred thousand that is often false: the flow stays laminar over part of the body, separates, and may or may not re-attach. The drag of a sphere falls by a factor of four between Reynolds numbers of 200,000 and 400,000 as its boundary layer turns turbulent, and surface roughness moves that drop. A printed part with layer lines is rough. For a small, slow part, say that the model assumes turbulent flow, and treat the absolute drag as indicative.
+**Fact.** Small and slow is the hard case. The ordinary turbulence models assume the flow is turbulent everywhere. Below a Reynolds number of a few hundred thousand that is often false: the flow stays laminar over part of the body, separates, and may or may not re-attach. The drag of a sphere falls by a factor of four between Reynolds numbers of 200,000 and 400,000 as its boundary layer turns turbulent, and surface roughness moves that drop. A printed part with layer lines is rough. For a small, slow part, either use a method that resolves or predicts the change to turbulence, or say that the model assumes turbulent flow and treat the absolute drag as indicative.
 
 **Fact.** A drag coefficient is a force divided by a reference area, and the area is the user's input. The simulation never checks it. A wrong area gives a wrong coefficient with no warning, so a report states the area, how it was measured (projected frontal area for bodies, planform for wings), and the force in newtons beside the coefficient.
 
@@ -42,11 +42,11 @@ Read this when a part sits in moving air or moves air: a fairing, a housing on a
 - **Refinement.** Fine cells at the body's surface, a box of intermediate cells wrapped round the body and several lengths of its wake, coarse cells elsewhere.
 - **At the wall.** The first cell's height decides which wall treatment applies, in units of wall distance called y-plus. Classical wall functions ask for the first cell centre between 30 and 300, a wall-resolved mesh for about 1, and friction is least certain between 5 and 30. A mismatch here is a named common cause of wrong drag. The classical range is not safe where the air may leave a sloped or curved surface: on the reference body below, a first cell near 60 kept the flow attached to a slope it really leaves, and a first cell at 15 to 35 with a wall law that is continuous down to the wall let it separate. On a small, slow part 30 to 300 is also a large share of a boundary layer only millimetres thick. Check the y-plus the run achieved, and when the answer matters run two.
 - **Turbulence model.** The k-omega SST model is the standard choice for external flow, with second-order schemes.
-- **Size and time.** Allow 1 to 2 GB of memory per million cells. A laptop with 16 GB handles about a million and a half. The reference guidance for the car-like test body asks for at least a million cells with wall functions.
+- **Size and time.** Allow 1 to 2 GB of memory per million cells. So 16 GB carries about a million and a half, and a finer mesh is a question of where you run it. The reference guidance for the car-like test body asks for at least a million cells with wall functions.
 
 ## Proving the set-up
 
-**Proof.** Before a result for a new shape is believed, the same recipe (mesh rules, boundary conditions, reference values, post-processing) has been run on a case with a known answer on the same machine, and the report says which and how close it came.
+**Proof.** Before a result for a new shape is believed, the same recipe (mesh rules, boundary conditions, reference values, post-processing) has been run on a case with a known answer, with the same solver and version, and the report says which and how close it came.
 
 **Fact: reference cases.**
 
@@ -55,16 +55,16 @@ Read this when a part sits in moving air or moves air: a fairing, a housing on a
 | Flat plate at zero incidence | Skin friction coefficient 0.00268 near the end of the plate at a Reynolds number of five million | The wall treatment |
 | NACA 0012 airfoil, fully turbulent, Reynolds number six million | Lift coefficient 1.08 at 10°; drag coefficient 0.0081 at 0° and 0.0124 at 10° (several codes within 1 % in lift and 5 % in drag) | Lift and drag bookkeeping |
 | The Ahmed body, a simplified car 1.044 m long | Drag coefficient at a 25° rear slant between 0.285 and 0.30 in different readings of the measurements, at 60 m/s | The whole tunnel set-up for a blunt body |
-| A sphere | Drag coefficient about 0.4 to 0.5 from a Reynolds number of 1,000 to 200,000, then the sharp drop | A check for fast-picture codes; a poor one for the standard turbulence models, which do not know where the flow turns turbulent |
+| A sphere | Drag coefficient about 0.4 to 0.5 from a Reynolds number of 1,000 to 200,000, then the sharp drop | A check for fast-picture codes, and for a time-resolved run on something small, slow and round; a poor one for the standard turbulence models, which do not know where the flow turns turbulent |
 
-**Fact.** The Ahmed body is the honest test for a blunt shape, and its lesson is humility: the expert guidance for it says that no steady turbulence model gets its drag quantitatively right at every slant angle, and that predictions are very sensitive to the mesh. One commercial validation got 0.299, 0.292 and 0.284 on three meshes against a reference of 0.2875. A match within a few percent is partly luck; a match within 10 to 15 % is what the method delivers.
+**Fact.** The Ahmed body is the honest test for a blunt shape. The expert guidance for it says that no steady turbulence model gets its drag quantitatively right at every slant angle, and that predictions are very sensitive to the mesh. One commercial validation got 0.299, 0.292 and 0.284 on three meshes against a reference of 0.2875. A match within a few percent is partly luck; a match within 10 to 15 % is what a steady run delivers on such a shape.
 
 ## Before believing a result
 
 **Proof.** A flow result is believed when these have been shown.
 
 - **The mesh passed its checks**, and the achieved y-plus matches the wall treatment.
-- **The force has settled.** Residuals falling is not enough. Take the mean of the drag over the last fifth of the run; it should change by under 1 % when the window is doubled. Report the mean and the spread. If the force keeps swinging by more than a few percent, the real flow is unsteady, a steady solver is averaging something that is not steady, and the report says so.
+- **The force has settled.** Residuals falling is not enough. For a time-resolved run, show that the average no longer moves as the run goes on, and give its uncertainty. For a steady one, take the mean of the drag over the last fifth of the run; it should change by under 1 % when the window is doubled. Report the mean and the spread. If the force keeps swinging by more than a few percent, the real flow is unsteady, a steady solver is averaging something that is not steady, and the report says so.
 - **The mesh was varied.** At least two meshes, better three, and the change in drag between them stated. A finer mesh that stops settling is not the better answer.
 - **The wall setting was varied** where the air may leave a smooth surface: a second first-cell distance, and the change stated.
 - **The validation case was run** with the same recipe.
@@ -73,21 +73,21 @@ Read this when a part sits in moving air or moves air: a fairing, a housing on a
 
 **Proof.** A flow report gives, in plain sentences: the shape, its scale, the speed, the Reynolds number and the length it is based on; drag and lift in newtons and as coefficients with the reference area and how it was measured; the split of drag into pressure and friction, which shows whether shape or surface dominates; the box size and the blockage; the cell count, the first-cell height and the y-plus achieved; how convergence was judged; how much the answer moved between meshes; which validation was run and how close it came; the expected error band, wider for the absolute value and narrower for a difference between variants; and what was left out.
 
-**Fact: what is left out, for a printed part.** The roughness of layer lines. The change from laminar to turbulent flow, which the model does not predict. Unsteadiness, which a steady run averages. Mounts, wires, gaps and flexing. For a vehicle, rotating wheels and the moving ground unless they were modelled.
+**Fact: what the bundled steady tunnel leaves out, for a printed part.** The roughness of layer lines. The change from laminar to turbulent flow, which its model does not predict. Unsteadiness, which a steady run averages. Mounts, wires, gaps and flexing. For a vehicle, rotating wheels and the moving ground unless they were modelled.
 
 **Practice: the picture set.** A slice of air speed through the centre plane with the wake in frame; the pressure on the body's surface; streamlines seeded upstream. Each with a scale, units and the free-stream value, and a plot of the force history beside them. A moving picture is persuasive, and it must never stand in for a force number that the method cannot support.
 
-**Practice: use the tunnel to compare options.** The most reliable use of a laptop-scale tunnel is the one that suits [design-options.md](design-options.md): two or three shapes for the same job, run at identical settings, ranked by drag in newtons. The ranking is sound where the differences are large and the flow separates at the same kind of place in each; it is weakest where a small change in angle flips the wake, as near 30° of rear slant on a car-like body.
+**Practice: with a steady tunnel, compare options.** Its most reliable use is the one that suits [design-options.md](design-options.md): two or three shapes for the same job, run at identical settings, ranked by drag in newtons. The ranking is sound where the differences are large and the flow separates at the same kind of place in each; it is weakest where a small change in angle flips the wake, as near 30° of rear slant on a car-like body.
 
 ## Internal flow: ducts, shrouds and fans
 
-**Fact.** A fan is given to the simulation as its data-sheet curve of pressure against flow rate, and the duct's own curve is found by running three flow rates and reading the pressure loss between two planes; where the curves cross is the working point. A 40 mm duct at 3 m/s is at a Reynolds number of about 8,000, which is barely turbulent, so a fully turbulent model overstates its friction. Propeller thrust and power come from blade-element tools and measured data sets and not from a 3D solver.
+**Fact.** A fan is given to the simulation as its data-sheet curve of pressure against flow rate, and the duct's own curve is found by running three flow rates and reading the pressure loss between two planes; where the curves cross is the working point. A 40 mm duct at 3 m/s is at a Reynolds number of about 8,000, which is barely turbulent, so a fully turbulent model overstates its friction. For propeller thrust and power, start from measured data sets and blade-element tools, which answer sooner than a 3D run and are the check on one.
 
 **Fact: a fan pulls from close by only.** In front of a plain suction opening the air speed falls with the square of the distance: V = Q / (10 x² + A), with the flow Q in m³/s, the distance x and the opening's area A in metres. This is Dalla Valle's formula of 1932, still the basis of extraction hoods, and it is meant for distances up to about one and a half openings. A 40 mm fan that moves 0.0026 m³/s (5.5 cubic feet a minute) pulls at 0.5 m/s 20 mm away, 0.15 m/s at 40 mm and 0.03 m/s at 100 mm (calculated). A flat flange round the opening gives the same speed for about a quarter less air. The blowing side carries many times farther than the sucking side. So for anything that collects smoke, dust or heat, the distance decides the layout, and this sum comes before the housing is drawn.
 
 ## The tools in this skill
 
-**Practice.** Two scripts carry the two routes an agent can run on a laptop. Any other route to the same checks is as good.
+**Practice.** Two scripts carry the first two rows of the table above. Any other route to the same checks is as good.
 
 | Script | What it does | Needs |
 |---|---|---|
@@ -114,7 +114,7 @@ Apple M4 laptop, December 2026. The cases are in the repository's examples.
 
 **Fact: four sections for a small printed glider.** At a 100 mm chord and 8 m/s the Reynolds number is about 55,000. Four candidate sections differed in drag by a factor of nearly two with a smooth surface and natural transition, and by under a quarter once the flow was tripped early, with the order changing. The firm finding was the modest one: avoid a 12 % thick section at this size. The margin between the two best was below what the method can resolve, and the example says so. The whole-glider estimate (stall about 6.3 m/s, best glide about 10 at 9 m/s for 160 g and 600 mm span) moved by 10 to 25 % under other reasonable assumptions. Nothing was flown.
 
-**Fact: the tunnel against a measured body.** The tool was run with its defaults on the Ahmed body at 60 m/s. With a 25° rear slope the drag coefficient came out 0.308, 0.310 and 0.326 on meshes of 0.34, 0.61 and 1.33 million cells, against published measurements of 0.285 to 0.299: 3 to 14 % high, with the air following the slope as it does in the real tunnel. The finest mesh did not settle (its force swung by a tenth) and was not the better answer. With a 35° slope it gave 0.313 and 0.321 against 0.26 to 0.28: 12 to 23 % high, with the air leaving the slope as it really does, and without the drop in drag that the real body shows between the two angles. This model would not have told a designer which slope has less drag. The runs took 2 to 29 minutes on six processes and at most 2.7 GB of memory.
+**Fact: the tunnel against a measured body.** The tool was run with its defaults on the Ahmed body at 60 m/s. With a 25° rear slope the drag coefficient came out 0.308, 0.310 and 0.326 on meshes of 0.34, 0.61 and 1.33 million cells, against published measurements of 0.285 to 0.299: 3 to 14 % high, with the air following the slope as it does in the real tunnel. The finest mesh did not settle (its force swung by a tenth) and was not the better answer. With a 35° slope it gave 0.313 and 0.321 against 0.26 to 0.28: 12 to 23 % high, with the air leaving the slope as it really does, and without the drop in drag that the real body shows between the two angles. So this steady model did not show which slope has less drag, and a designer who needed that would use a scale-resolving run. The runs took 2 to 29 minutes on six processes and at most 2.7 GB of memory.
 
 **Fact: one wall setting decided more than the mesh did.** With the first cell at a y-plus near 60, inside the classical 30 to 300, the model kept the air attached to the 35° slope, reported three times the lift and read 50 % high in drag. The mesh passed every check and the y-plus was where it had been asked to be. A second-order scheme for the turbulence quantities changed nothing; bringing the first cell to a y-plus of 15 to 35 let the flow separate. The tool's default of 10, and its smaller cells along sharp edges (which alone moved one result from 0.346 to 0.318), were set after seeing this case, so the figures above are not a blind test of those two defaults.
 
@@ -135,7 +135,7 @@ Apple M4 laptop, December 2026. The cases are in the repository's examples.
 - **A body standing on a floor** has to be sunk a hair into it for the mesher to see one solid, and its lift then leaves out the underside.
 - **For anyone writing their own OpenFOAM case files:** parallel field files need the constraint-types include or the first parallel step fails on a processor boundary; the mesher prints two layer tables and the last, five-column one is the result; the solver-information file has words in its rows, so a numeric reader drops them all; a cutting plane exactly on a symmetric mesh's centre lies on cell faces; changing the number of processes after meshing means meshing again.
 
-## Not yet known
+## Left open here, December 2026
 
 No result here has been compared with a measurement on a printed part: no glider was flown and no housing was put in an airstream. The tunnel was checked on one blunt body only. No flat plate or airfoil was run through it, so its friction is unvalidated, which matters most for streamlined shapes. Why the finer meshes oscillate was not found. The tunnel was run on macOS with one OpenFOAM version (v2612); Linux and other versions are untried. The effect of layer lines on drag at these Reynolds numbers has no published figure that was found. The fast-picture route was not run, because its licence does not suit work that may be sold.
 

@@ -6,7 +6,7 @@ Read this when slicing with Bambu Studio without its window, when a file made th
 
 **Fact.** When the person opens a command-line slice in the application and presses Slice or Print, the application slices the project again. It reloads its own presets by name and keeps a changed setting only if the project lists that setting as changed. The file they print is therefore the application's slice, built from whatever survived. Most rows below are consequences of this.
 
-**Proof.** The person's real slice exists only after they slice. On macOS the application writes it under its temporary folder (`$TMPDIR/bamboo_model/<date>/<time>#<pid>#.../Metadata/`), where it can be read back and compared with what was intended. A project that loaded correctly leaves an `origin.txt` beside it; one the application refused leaves only `lock.txt`.
+**Proof.** What will print is the slice made at the end, by whoever makes it. When the person slices in the application, their file exists only after that. On macOS the application writes it under its temporary folder (`$TMPDIR/bamboo_model/<date>/<time>#<pid>#.../Metadata/`), where it can be read back and compared with what was intended. A project that loaded correctly leaves an `origin.txt` beside it; one the application refused leaves only `lock.txt`.
 
 ## A command line that works
 
@@ -29,7 +29,7 @@ On macOS the program is `/Applications/BambuStudio.app/Contents/MacOS/BambuStudi
 |---|---|---|---|
 | Settings missing, and the printer's long start sequence absent | The command line resolves neither `inherits` nor `include` in a preset file | Merge the whole preset chain into one file first, reading the application's live preset folder (in the user's application-support folder), which is newer than the copy inside the application bundle | 02.09.01.70, November |
 | No process or filament preset seems to exist for the printer | Presets are named after one printer and list the others they serve inside: the P1S uses those named X1C | `bambu_presets.py list process --for "P1S 0.4"` reads that list, and `list machine --for P1S` names the usual process | 24 December |
-| Bed at 35 °C | No plate type given | Pass `--curr-bed-type` with the plate's name, and confirm with the person which plate is on the printer | November |
+| Bed at 35 °C | No plate type given | Pass `--curr-bed-type` with the plate's name, and make sure which plate is on the printer: look if you can, ask if not | November |
 | Output written somewhere unexpected | `--export-3mf` is relative to `--outputdir` | Give a path relative to the output folder | November |
 | The person's print ignores every change | The application reloads stock presets by name on its own slice | List each changed key in the project's `different_settings_to_system` (in order: process, each filament, printer) | 10 November |
 | The application refuses the file: "invalid configuration", no objects shown, Send reports an empty plate | The changed-settings list named keys whose number of values differs per nozzle type on a multi-nozzle printer | List only the keys the profile itself changes, compared with the live preset it was made from | 8 December, X2D |
@@ -58,7 +58,7 @@ On macOS the program is `/Applications/BambuStudio.app/Contents/MacOS/BambuStudi
 
 **Fact.** Bought nozzles did less than expected in the slicer's estimates. A high-flow nozzle saved 6 to 7 % on the parts tried, because short moves never reach the commanded speed and the preset slows steep overhangs on that nozzle.
 
-**Agreement.** This person prints on the main nozzle unless they say otherwise ("why are we printing with aux nozzle? just do the main one"), and presses Print themselves.
+**Agreement, in this workshop.** Its person prints on the main nozzle unless they say otherwise ("why are we printing with aux nozzle? just do the main one"), and presses Print themselves. Yours may choose differently.
 
 ## Ways that have worked
 
@@ -72,6 +72,6 @@ On macOS the program is `/Applications/BambuStudio.app/Contents/MacOS/BambuStudi
 
 **Practice: re-merge after every update.** A profile merged before an application update differs from the live presets in keys nobody changed, and the application then reports them as modifications.
 
-## Not yet known
+## Left open here, December 2026
 
 The cause of one printer error that refused a job (code HMS 0500-4003 on the A1) was never found; the file's content was ruled out. Whether the X2D's motion calibration was run is unrecorded, and it could shift fits that were chosen to 0.05 mm.

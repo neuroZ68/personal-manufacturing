@@ -10,7 +10,7 @@ The catalogue is a floor. It holds the mechanisms that are common on filament pr
 
 **Fact.** A part that flexes has to flex along its strands. A blade whose outline is drawn in each layer and which bends sideways behaves like the solid plastic, and so does a tongue lying flat that bends up and down, because in both the strands run the length of the beam. A finger whose length runs up through the layers bends across them and breaks at the foot. This decides the print orientation of every snap, latch, spring and clip, and it is often the reason to split an object into two parts.
 
-**Fact.** A joint works on the first print when a tenth of a millimetre either way does not decide the outcome. Printers in ordinary condition place a wall within about that much, and the features that absorb it are well known: a lead-in chamfer so parts find each other, a few thin ribs that crush in place of a full-face squeeze, a finger that flexes so the fit is sprung, a slot in place of a hole, a taper that seats wherever the sizes meet. A joint with none of these depends on an exact dimension, and that is the kind that needs a second print.
+**Fact.** A joint works on the first print when a tenth of a millimetre either way does not decide the outcome. Printers in ordinary condition place a wall within about that much, and the features that absorb it are well known: a lead-in chamfer so parts find each other, a few thin ribs that crush in place of a full-face squeeze, a finger that flexes so the fit is sprung, a slot in place of a hole, a taper that seats wherever the sizes meet. A joint with none of these depends on an exact dimension, and that is the kind that has needed a second print.
 
 **Fact.** Plastic that is held bent relaxes. A snap or a spring that stays deflected when the joint is closed loses force over days. Every printed plastic does this; warmth makes it far worse, and PLA worst of all once it is warm. Draw a snap so that it flexes while it is being closed and rests when it is shut. Where a part has to grip for good, as a clip on a shelf does, keep its strain to a few tenths of a percent and let rigid faces carry the load.
 
@@ -155,6 +155,6 @@ The pattern in the first column is worth more than any single row. The first att
 
 **Scaffold: when asked to make a fit tighter, change the kind of fit before the number, because a squeeze tightened by calculation once went straight into customer parts and would not assemble.** A pair of bumps or a sprung finger gives "tight" without depending on a few hundredths. Drop when your press fits are sprung or ribbed by default.
 
-## Not yet known
+## Left open here, December 2026
 
 How the printed click and press joints in this record hold up after months of use, and how much force each needs, have not been measured. Several rows above were never reported on. Interlocks between two different materials are covered in [multi-material.md](multi-material.md).

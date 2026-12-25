@@ -8,11 +8,11 @@ Read this when slicing, when handing a file to the person, or when asked whether
 
 **Fact.** The file the person prints may not be the file that was checked. A slicer application can slice a project again when it is opened, reload its own presets by name, and drop every setting it was not told had changed. In this workshop a month of prints "had in fact run on stock presets" for that reason, and nobody had noticed.
 
-**Fact.** A slicer does not refuse a file that cannot print. Plastic that starts in mid-air, a first layer made of specks, an edge creeping out over nothing and a part overlapping its neighbour all sliced without an error here.
+**Fact.** The slicers used here did not refuse a file that could not print. Plastic that starts in mid-air, a first layer made of specks, an edge creeping out over nothing and a part overlapping its neighbour all sliced without an error here.
 
 **Fact.** The header of a sliced file is not proof of what the machine will do. On a printer with two nozzles, the header named one nozzle while the wall speeds in the tool paths showed the other was printing.
 
-**Fact.** The agent cannot see the printer. Which spool is in which slot, whether the bed is clear and whether a part was nudged in the slicer window after the file was made are known only to the person. A correct file produced a wrong-colour print twice, and a part that was most likely dragged in the slicer window printed 15 to 20 mm inside its neighbours.
+**Fact.** A file knows nothing about the machine it will meet. Which spool is in which slot, whether the bed is clear and whether a part was nudged in the slicer window after the file was made are settled at the printer. If you can read its status or see it through a camera, look; ask the person for whatever is left. A correct file produced a wrong-colour print twice, and a part that was most likely dragged in the slicer window printed 15 to 20 mm inside its neighbours.
 
 ## What has to be shown
 
@@ -22,7 +22,17 @@ Read this when slicing, when handing a file to the person, or when asked whether
 
 **Proof.** "Your print will match this" means the person has been told what their own slicer should show when it slices the file (time, weight, colours, changes, which nozzle), so that a mismatch is visible to them before they start. Where possible, their real slice is read back afterwards.
 
-**Agreement.** Starting the machine belongs to the person unless they have said otherwise, in that conversation. The reasons go beyond trust: they can see the bed and the spools, and the agent cannot.
+**Agreement.** Starting the machine belongs to the person unless they have said otherwise, in that conversation or in a standing permission recorded in their own words. The reasons go beyond trust: it is their machine and their plastic, and something hot is left running in their home.
+
+**Proof: before you press it for them.** When they have handed the button over, these are true and you say how you know each one. If you cannot show one of them, ask, and start only when it is settled:
+
+1. The permission covers this print: this machine, this kind of job, this time of day.
+2. The bed is clear, and the plate on it is the type the file was sliced for.
+3. The spools in the slots are the materials and colours the file expects.
+4. The file is the one that was checked, on the printer's own list, by name and time.
+5. Somebody, or something that is watching, can stop it, and they know it is running.
+
+Then say that it started and when it should finish, and look at the first layer if you can see it. If you see it failing (a part loose, plastic in a tangle, smoke), stop it and say so: a permission to start includes stopping what is going wrong.
 
 ## Before there is a sliced file
 
@@ -73,6 +83,6 @@ Each row is a check that was run on a sliced file in this workshop and the fault
 
 **Scaffold: never describe a command-line slice as "prints as it is", because the slicer application re-slices it and an agent twice forgot that changed settings and colours can be lost on the way.** Drop when you read back what the person's own slice contains as a matter of course.
 
-## Not yet known
+## Left open here, December 2026
 
-How closely the slicer's time and weight estimates match the real print on these machines has not been measured. No check in this record predicts stringing, surface finish or warping.
+How closely the slicer's time and weight estimates match the real print on these machines has not been measured. None of the checks used here predicts stringing, surface finish or warping.

@@ -1,12 +1,12 @@
 # Where the model lives: Claude 3D Builds, a CAD program, or code
 
-Read this when a design is about to become a model, when the person wants to turn, open and change it, or when a model has to pass between a design tool and the tools here. It covers working together with Claude 3D Builds where the platform has it, and doing the same jobs where it has not, as on Codex. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
+Read this when a design is about to become a model, when the person wants to turn, open and change it, or when a model has to pass between a design tool and the tools here. It covers working together with Claude 3D Builds where the platform has it, and doing the same jobs where it has not. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
 
 ## Which route
 
-**Fact.** Claude 3D Builds is a kind of artifact in Claude's own apps: a design kept as text files, shown as a live model the person can turn, take apart and adjust, with checks, stress tests, print settings and exports. It went into beta on 21 December 2026 on paid plans ([announcement](https://claude.com/blog/claude-3d-builds), [help page](https://support.claude.com/en/articles/19151300)). Other agent platforms do not have it.
+**Fact.** Claude 3D Builds is a kind of artifact in Claude's own apps: a design kept as text files, shown as a live model the person can turn, take apart and adjust, with checks, stress tests, print settings and exports. It went into beta on 21 December 2026 on paid plans ([announcement](https://claude.com/blog/claude-3d-builds), [help page](https://support.claude.com/en/articles/19151300)). Other platforms may have a tool of their own, or gain one.
 
-**Practice: look at what is in front of you, then choose.** If your tools can make an artifact from a type and one of the types is 3D Builds, the model belongs there by default: the person gets a model they can change by hand, try and stress test in one place, and the pages from `model_viewer.py` and `try_it.py` are not needed. If the person named another CAD program, use that. If there is neither, write the model in code and give the person the page from `model_viewer.py`. The design work is the same on all three routes, and so is everything after the export.
+**Practice: look at what is in front of you, then choose.** If your tools can make an artifact from a type and one of the types is 3D Builds, the model belongs there by default: the person gets a model they can change by hand, try and stress test in one place, and the pages from `model_viewer.py` and `try_it.py` are not needed. Whatever succeeds 3D Builds takes its place. If your platform has another live design tool, treat it the same way: the table below says what each job needs, and the tool's own guide says how. If the person named a CAD program, use that. If there is none of these, make the model whichever way you do best and give the person a page they can turn; `model_viewer.py` writes one. The design work is the same on every route, and so is everything after the export.
 
 **Agreement.** Say once, in a clause, where the model lives and how to open it. The person asked for a bracket and does not need a description of the tooling.
 
@@ -17,8 +17,8 @@ Read this when a design is about to become a model, when the person wants to tur
 | Understanding the need, options that differ in kind, the choice | This skill ([design-options.md](design-options.md)) | The same |
 | Which mechanism, its dimensions, the fit, the person's printer | This skill: the catalogue, the fits table, the notebook | The same |
 | A bought part's size and the feature to draw for it | `hardware.py show` and `feature` | The same |
-| The bought part as a solid in the model | `hardware.py model PART -o part.part.txt`, a file 3D Builds reads | `hardware.py model PART -o part.step` |
-| Drawing the part | 3D Builds' own language | A program with a solid-modelling library, or the person's CAD program |
+| The bought part as a solid in the model | `hardware.py model PART -o part.part.txt`, a file 3D Builds reads (STEP, if a successor does not) | `hardware.py model PART -o part.step` |
+| Drawing the part | 3D Builds' own language | A program with a solid-modelling library, the person's CAD program, or a sculpted mesh for an organic shape |
 | Something to turn, cut open, measure, pull apart; options side by side | The live design | `model_viewer.py`: one file, opens in any browser |
 | Changing a dimension | The person drags or types it in the design | A named number at the top of the program; build again |
 | Does anything run into anything else | Its `no_collisions` check | `motion_sweep.py` on the parts as they stand |
@@ -74,7 +74,7 @@ Read this when a design is about to become a model, when the person wants to tur
 
 ## Without 3D Builds
 
-**Practice: write the model as a short program with named dimensions.** The Gmsh package in the skill's analysis environment carries the OpenCASCADE solid kernel: boxes, cylinders, extrusions, revolutions, lofts, fillets, chamfers and booleans, with STEP in and out. [`examples/servo-bracket/build_bracket.py`](https://github.com/neuroZ68/personal-manufacturing/blob/main/examples/servo-bracket/build_bracket.py) is a complete part in about a hundred lines, with the bought parts brought in and placed. CadQuery, build123d, OpenSCAD and FreeCAD do the same job and are more pleasant to write; none of them was tried in this workshop. Use what the platform has.
+**Practice: write the model as a short program with named dimensions.** The Gmsh package in the skill's analysis environment carries the OpenCASCADE solid kernel: boxes, cylinders, extrusions, revolutions, lofts, fillets, chamfers and booleans, with STEP in and out. [`examples/servo-bracket/build_bracket.py`](https://github.com/neuroZ68/personal-manufacturing/blob/main/examples/servo-bracket/build_bracket.py) is a complete part in about a hundred lines, with the bought parts brought in and placed. CadQuery, build123d, OpenSCAD and FreeCAD do the same job and are more pleasant to write; this workshop had not tried them by December 2026. Use the best one you have.
 
 The way through, each step a command that can be run again after a change:
 
@@ -133,7 +133,7 @@ A whole toy drawn this way, with chamfers, D-shaped holes and swept clearances, 
 
 ## Moving a design from one route to the other
 
-**Practice: the design is the numbers and the reasons.** A person who starts on Codex and continues in Claude, or the reverse, loses nothing if the project folder holds the brief, the named dimensions with where each came from, and the STEP file. Redraw from the numbers. An imported STEP is a solid without its history, good for looking at and poor for changing.
+**Practice: the design is the numbers and the reasons.** A person who starts on one platform and continues on another loses nothing if the project folder holds the brief, the named dimensions with where each came from, and the STEP file. Redraw from the numbers. An imported STEP is a solid without its history: a program can cut and add to it, and the named dimensions are gone.
 
 **Practice: redrawing is also a check.** The example's bracket was drawn twice, in 3D Builds and in code. The volumes came out 9,356 and 9,341 mm3, and the difference was a mistake: one version had rounded the wrong two corners, where another wall hid them. No check in either program had seen it. For a part that is costly to get wrong, a second drawing from the same numbers is cheap.
 
@@ -143,6 +143,6 @@ A whole toy drawn this way, with chamfers, D-shaped holes and swept clearances, 
 
 **Scaffold: the assembly comes out as one STEP file, because single parts lose their places.** Drop when a per-part export keeps the assembly's coordinates.
 
-## Not yet known
+## Left open here, December 2026
 
 Whether a design with moving joints exports its joints in any form these tools could read; none was found, so a motion has to be described again for `motion_sweep.py`. The two stress tools were compared on one bracket only. Neither route's bracket has been printed.

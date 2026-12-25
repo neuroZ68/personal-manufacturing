@@ -82,7 +82,7 @@ DEFAULT_ANGLE = 30.0           # degrees; an edge that folds less than this is s
 FLAT_TOLERANCE = 1.0           # degrees; triangles within this of one normal are one flat region
 FLAT_RATIO = 3.0               # a flat region is a face when it is this much larger than its smooth neighbours
 TARGET_ELEMENTS = 120000       # the default size keeps the estimate under this
-WARN_NODES = 150000            # above this a direct solve wants more memory than a 16 GB machine has
+WARN_NODES = 150000            # above this a direct solve can want more than 16 GB of memory
 ISO_ELEVATION = math.degrees(math.atan(math.sqrt(0.5)))
 VIEWS = {                      # name: (azimuth, elevation) in degrees, as in model_picture.py
     "iso": (45.0, ISO_ELEVATION),

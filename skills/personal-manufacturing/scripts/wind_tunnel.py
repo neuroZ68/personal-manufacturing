@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A digital wind tunnel: steady flow past a shape from an STL file, set up, run and reported with OpenFOAM.
 
-    wind_tunnel.py setup PART.stl CASE --speed M_PER_S [--level draft|coarse|medium|fine]
+    wind_tunnel.py setup PART.stl CASE --speed M_PER_S [--level draft|coarse|medium|fine|N]
                          [--ground none|fixed|moving] [--ground-clearance MM]
                          [--front AXIS] [--up AXIS] [--pitch DEG] [--yaw DEG]
                          [--stl-units mm|cm|m|in] [--ref-area M2] [--ref-length M]
@@ -20,13 +20,14 @@ and prints the plan, run takes minutes to hours, report takes seconds. Each
 step has its own --help (wind_tunnel.py setup --help).
 
 What this is, and what it is not
-  Laptop-scale practice: the steady, time-averaged flow (RANS) with the
-  k-omega SST turbulence model and wall functions, in a tunnel sized by
-  published rules, solved by OpenFOAM's simpleFoam. It is not a
-  state-of-the-art prediction: that takes a time-resolved simulation on a
-  hundred times more cells. Where the flow lets go of the body at sharp
-  edges, expect the drag coefficient to be within about 10 to 20 percent of
-  a measurement. Where it lets go of a smooth or sloped surface the model
+  The steady, time-averaged flow (RANS) with the k-omega SST turbulence
+  model and wall functions, in a tunnel sized by published rules, solved by
+  OpenFOAM's simpleFoam. A time-resolved simulation on many times more cells
+  gets closer to a real tunnel; run one where you have the computing and the
+  answer is worth it. The case folder is an ordinary OpenFOAM case, so it is
+  a place to start from. Where the flow lets go of the body at sharp edges,
+  expect the drag coefficient to be within about 10 to 20 percent of a
+  measurement. Where it lets go of a smooth or sloped surface the model
   can be on the wrong side of the separation and off by half, without any
   sign of it in the run. On the measured body it was checked on, it read 3
   to 14 percent high in one configuration and 12 to 23 percent high in the
@@ -80,7 +81,10 @@ Mesh levels
   draft   a smoke test of the set-up in under a minute. Not for numbers.
   coarse  the first real answer. Run this first, and look at the pictures.
   medium  the default.
-  fine    as far as a 16 GB machine should go.
+  fine    about as far as 16 GB of memory goes.
+  N       any number: surface cells across the square root of the frontal
+          area (the names are 12, 34, 49 and 69). 100 has about twice
+          the cells of fine. The case can be run on another computer.
   From one level to the next the cells are 1.4 times smaller and there are
   about twice as many. setup prints the expected cell count, memory and time
   before anything runs. Run two levels: how far the answer moves between
@@ -201,6 +205,22 @@ LEVELS = {
 }
 LEVEL_ORDER = ["draft", "coarse", "medium", "fine"]
 ITERATIONS = {"draft": 60, "coarse": 1200, "medium": 1500, "fine": 2000}
+
+
+def read_level(level):
+    """(name, surface cells across, iterations) for a named level or a number of cells."""
+    if level in LEVELS:
+        return level, LEVELS[level], ITERATIONS[level]
+    try:
+        across = float(level)
+    except (TypeError, ValueError):
+        across = 0.0
+    if not 4.0 <= across < float("inf"):
+        raise TunnelError("--level wants one of %s, or a number of surface cells from 4 up; got %r"
+                          % (", ".join(LEVEL_ORDER), level))
+    # as many iterations as the coarsest named level that is at least this fine, and more beyond the finest
+    steps = next((ITERATIONS[k] for k in LEVEL_ORDER[1:] if across <= LEVELS[k]), None)
+    return "%g" % across, across, steps or int(round(ITERATIONS["fine"] * across / LEVELS["fine"]))
 
 FEATURE_ANGLE = 30.0           # degrees between faces above which an edge is sharp and gets the smaller cells
 EDGE_CELLS = (75.0, 11.0)      # extra cells per surface-cell length of sharp edge: without wall layers, and more
@@ -659,8 +679,7 @@ def make_plan(stl_path, speed, level="medium", ground="none", clearance_mm=0.0, 
     """
     if speed is None or not speed > 0:
         raise TunnelError("--speed wants the air speed in m/s, a number above 0")
-    if level not in LEVELS:
-        raise TunnelError("--level wants one of %s; got %r" % (", ".join(LEVEL_ORDER), level))
+    level, cells_across, level_iterations = read_level(level)
     if ground not in ("none", "fixed", "moving"):
         raise TunnelError("--ground wants none, fixed or moving; got %r" % ground)
     if stl_units not in UNIT_TO_M:
@@ -694,7 +713,7 @@ def make_plan(stl_path, speed, level="medium", ground="none", clearance_mm=0.0, 
     sharp = sharp_edge_length(pts, tris)
     holes = open_edges(tris)
     cell_scale = math.sqrt(area)
-    ds = cell_scale / LEVELS[level]
+    ds = cell_scale / cells_across
     clearance = max(0.0, clearance_mm) * 1e-3
     sink = 0.0
     if ground != "none" and clearance == 0.0:
@@ -777,7 +796,7 @@ def make_plan(stl_path, speed, level="medium", ground="none", clearance_mm=0.0, 
                    "side": dom_hi[1] - hi[1], "above": dom_hi[2] - hi[2], "below": lo[2] - dom_lo[2],
                    "body_size": tunnel["size"], "blockage_percent": blockage,
                    "cross_section": cross_section, "grown": tunnel["grown"]},
-        "mesh": {"level": level, "cells_across": LEVELS[level], "surface_cell": ds, "edge_cell": 0.5 * ds,
+        "mesh": {"level": level, "cells_across": cells_across, "surface_cell": ds, "edge_cell": 0.5 * ds,
                  "surface_level": s_level,
                  "background_cell": d0, "background_cells": [nx, ny, nz],
                  "near_box": {"min": near_lo, "max": near_hi, "level": s_level - 1},
@@ -786,7 +805,7 @@ def make_plan(stl_path, speed, level="medium", ground="none", clearance_mm=0.0, 
                  "first_cell_height_wanted": yc, "yplus_expected": yplus_expected,
                  "boundary_layer_thickness": delta,
                  "location_in_mesh": [dom_lo[0] + 0.731 * d0, dom_hi[1] - 0.733 * d0, dom_hi[2] - 0.737 * d0]},
-        "solver": {"iterations": int(iterations or ITERATIONS[level]), "model": "kOmegaSST",
+        "solver": {"iterations": int(iterations or level_iterations), "model": "kOmegaSST",
                    "wall_function": "nutUSpaldingWallFunction"},
         "sampling": {"centre_plane_y": 0.13 * ds},
     }
@@ -1230,7 +1249,7 @@ def describe_plan(plan, cores=None):
                     nice_time(cost["solve_s"]), plan["solver"]["iterations"], cores))
     ram = total_memory_gb()
     if ram and cost["memory_gb"] > 0.5 * ram:
-        lines.append("That is more than half of this machine's %.0f GB of memory. Choose a coarser level." % ram)
+        lines.append("That is more than half of this machine's %.0f GB of memory. Run the case where there is more, or choose a coarser level." % ram)
     return lines
 
 
@@ -2730,7 +2749,8 @@ def build_parser():
     sp.add_argument("stl", metavar="PART.stl", help="the shape, binary or ASCII STL")
     sp.add_argument("case", metavar="CASE", help="folder to write the case into (made if missing)")
     sp.add_argument("--speed", type=float, required=True, metavar="M_PER_S", help="air speed in m/s")
-    sp.add_argument("--level", default="medium", choices=LEVEL_ORDER, help="mesh level (default medium)")
+    sp.add_argument("--level", default="medium", metavar="{%s,N}" % ",".join(LEVEL_ORDER),
+                    help="mesh level: a name, or a number of surface cells across the body (default medium)")
     sp.add_argument("--ground", default="none", choices=["none", "fixed", "moving"],
                     help="none: free air (default); fixed: a floor that stands still; moving: a floor that moves with the air")
     sp.add_argument("--ground-clearance", type=float, default=0.0, metavar="MM",

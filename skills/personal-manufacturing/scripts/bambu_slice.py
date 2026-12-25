@@ -30,8 +30,8 @@ Facts this tool encodes (Bambu Studio 02.09.01.70 in November 2026 and 02.09.02.
 - The slicer runs without a window only when it is given --slice. This tool never starts it any
   other way.
 - With no bed type the slicer heated the bed to 35 degrees C, so --bed-type is required. Use the
-  name the application shows, for example "Textured PEI Plate". Confirm the plate with the
-  person: it cannot be read from a file.
+  name the application shows, for example "Textured PEI Plate". Make sure which plate is
+  on the printer (look, or ask the person): it cannot be read from a file.
 - --export-3mf is taken relative to --outputdir.
 - The slicer writes a result.json (return_code, error_string, timings) into its current working
   directory, even for --help (02.09.02.65, December 2026). This tool runs it inside the work

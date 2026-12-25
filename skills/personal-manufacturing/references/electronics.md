@@ -19,7 +19,7 @@ python3 scripts/hardware.py find current sensor              # when only the job
 1. **What must it sense, move, show or say, and what feeds it?** A socket on the wall, a USB cable and a battery lead to three different products.
 2. **Choose parts that go together**: one logic voltage, addresses that do not clash, a supply that covers the worst moment.
 3. **Get the real parts, or the maker's drawing.** Most small modules have no common size (see below).
-4. **Try the circuit on a breadboard before the housing is printed.** Changing a sensor changes the hole for it.
+4. **Know that the circuit works before the housing is printed**, on a breadboard or by any other proof you trust. Changing a sensor changes the hole for it.
 5. **Draw the housing round the parts with their cables plugged in**, and with a way to reach the reset button, the USB socket and the battery.
 
 ## Choosing a board
@@ -163,19 +163,19 @@ Clearances are in catalogue-fastening.md, section 17: 0.5 mm round a component, 
 
 ## Safety
 
-**Agreement.** Some work stays with a person who is qualified for it, however able the agent is, and the person is told so plainly.
+**Agreement.** Mains wiring, high current, and any lithium pack or charging circuit of your own design are checked by a person who is qualified for it before they are built or switched on, whoever designed them, because people get hurt when they are wrong. For a bought, protected cell on a bought charger module, keep to the list under lithium cells below, tell the person plainly what can go wrong, and suggest that somebody who knows batteries looks at the first one.
 
-- **Mains voltage.** Use a certified, closed power supply and keep the printed object on its low-voltage side. The usual limit for safe extra-low voltage is 60 V DC. Ordinary filament burns; housings round mains parts need a flame-rated material (UL 94 V-2 or better), distances, earthing and testing that this skill does not cover.
+- **Mains voltage.** Use a certified, closed power supply and keep the printed object on its low-voltage side. The usual limit for safe extra-low voltage is 60 V DC. Ordinary filament burns; housings round mains parts need a flame-rated material (UL 94 V-2 or better), distances, earthing and testing by the standard that applies, which this skill does not hold.
 - **Lithium cells.** Buy cells or packs with a protection circuit, charge them with a charger made for them at no more than half their capacity an hour, between 0 and 45 °C, and never leave a first charge alone. In the housing: no screw point, sharp edge or solder tail that can reach the cell, 10 to 15 % of extra height for a pouch to swell into, no squeeze from a lid, a way for gas to escape, and no way to put the cell in backwards. A cell that is dented, puffed or hot goes outdoors and is not used again.
 - **Fuse the battery.** A fuse at about 1.3 times the normal current, next to the battery, turns a short circuit into a small annoyance.
 - **Things that move or get hot**: guards, an off switch that is easy to reach, and nothing that starts by itself after a power cut.
 - **Toys and products for others** come under rules on small parts, button cells and radio. Name that when the object is going to a child or to a customer; [design-options.md](design-options.md) has what to look for.
 
-## What this does not know
+## Left open here, December 2026
 
 - **No circuit here was built for this skill.** The limits are the makers' own. The workshop behind it has built small lit and motorised objects from a battery, a switch, LEDs with resistors and a gearmotor, and nothing with a microcontroller.
 - **Drive trains.** Propellers, boat shafts and their tubes, and the current a given propeller draws are not in the data. Work them out, say that they are estimates, and measure the current with a wattmeter.
-- **Current for a printed housing full of electronics.** No source gives a derating for wires, regulators or ESCs in a closed printed box. Leave margin and measure the temperature.
+- **Current for a printed housing full of electronics.** No derating for wires, regulators or ESCs in a closed printed box was found (December 2026). Leave margin and measure the temperature.
 - **Radio range through printed walls** beyond the material properties quoted in the data.
 - Prices and stock.
 

@@ -2,22 +2,22 @@
 
 Read this when a part carries a load that matters and its shape is beyond a formula: a bracket, a housing, a carrier, a hook, a clip with a real geometry, a part of a machine. It covers turning a use into loads, running a finite-element analysis without a screen, the checks that make a result believable, how to judge a printed part whose strength depends on direction, and what a report should show. Sizing rules for ordinary cases are in [strength-and-orientation.md](strength-and-orientation.md) and the catalogue. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
 
-## Use the smallest tool that answers the question
+## Use the least costly tool that answers the question
 
-**Practice.** There are four ways to know whether a part will hold, and each costs more than the one before.
+**Practice.** There are four ways to know whether a part will hold, in the order of what they usually cost. If one further down costs you nothing, start there and keep the sum as the check on it.
 
-1. **A rule.** A hook lies on its side; a snap hook is ten times as long as it is thick. The catalogue and the strength reference hold these, and for an ordinary printed part they are enough.
+1. **A rule.** A hook lies on its side; a snap hook is ten times as long as it is thick. The catalogue and the strength reference hold these, and they settle most ordinary printed parts.
 2. **A hand calculation.** A beam, a bar in tension, a shaft in torsion. It takes a minute and it is the check on everything that follows.
-3. **A simulation.** When the shape has no formula, when several loads combine, when the part is costly to make or to have fail, or when the question is where the weak place is. It comes in two sizes: the stress test of Claude 3D Builds, or `try_it.py` where there is no 3D Builds, answers in seconds with nothing installed, on a page where the person can move the load about, and `fea_run.py` drives a full solver for an answer that will be relied on.
-4. **A test.** The part, loaded. It is the only complete answer, and for long-term load on plastic it is the only answer at all.
+3. **A simulation.** When the shape has no formula, when several loads combine, when the part is costly to make or to have fail, or when the question is where the weak place is. It comes in two sizes: the stress test of the design tool (Claude 3D Builds has one), or `try_it.py` where there is none, answers in seconds with nothing installed, on a page where the person can move the load about, and `fea_run.py` drives a full solver for an answer that will be relied on.
+4. **A test.** The part, loaded. It includes everything a model may have left out. For a load that stays on plastic for months it is the one to rely on, unless you have creep data for that very material.
 
-A simulation is thinking, and thinking is the cheap part of this work: a run takes seconds to minutes where a print takes hours. That is its case. Its risk is that a colour picture looks like knowledge whether or not the model behind it is right, so the checks below matter more than the picture.
+A simulation costs no plastic, and here a run took seconds to minutes where a print took hours. That is its case. Its risk is that a colour picture looks like knowledge whether or not the model behind it is right, so the checks below matter more than the picture.
 
 ## What a stress run is
 
 **Fact.** The part is divided into small elements, tetrahedra with curved-capable edges for a solid of any shape. The solver finds how every point moves under the loads, and from that the stress. The ordinary run is linear and static: the material stretches in proportion to load, the shape change is small, the load does not vary in time, and nothing comes into or out of contact. Within those limits it is accurate to a few percent for displacement and a little less for stress.
 
-**Fact.** What it leaves out is usually what breaks a real part: contact and friction between parts, the give of bolts and bearings, yielding, the buckling of slender members in compression, residual stress, fatigue under repeated load, creep under steady load, and in a printed part the layers, the infill and the flaws. A report names the ones that apply.
+**Fact.** What a linear static run leaves out is usually what breaks a real part: contact and friction between parts, the give of bolts and bearings, yielding, the buckling of slender members in compression, residual stress, fatigue under repeated load, creep under steady load, and in a printed part the layers, the infill and the flaws. A report names the ones that apply. Solvers exist for each of them, and the bundled tool uses only the linear ones; where the question turns on contact, yielding or time, use a solver that has it.
 
 **Fact.** Units are whatever the numbers are, and the solver does not check. Work in millimetres, newtons and megapascals; the solver's density is then in tonnes per cubic millimetre (steel is 7.8E-9), and a torque is in newton millimetres. The bundled tool takes density in grams per cubic centimetre and converts it.
 
@@ -88,7 +88,7 @@ Stiffness changes little with direction, except with fibres. Strength and stretc
 
 **Practice: analyse the shape once and judge it for each orientation.** The stress field of a shape does not depend on how it is printed, to a good approximation, because stiffness barely changes with direction. So one run serves every candidate orientation: for each, take the print direction, read the largest tension across layers, and compare. The orientation that puts the least tension across the layers is the strong one, and the run shows by how much.
 
-**Fact.** Treating the print as a uniform material is the published default for solid or thick-walled parts. Infill, wall count and the quality of layer bonding are not in the model. Sparse infill has a far lower stiffness than the solid (gyroid at a quarter density has about a tenth), and the true density of an infill is a few percent under what the slicer names. For a part that carries real load, print it solid where the stress is, with walls enough that the loaded section is all wall, and say so in the hand-over.
+**Fact.** Treating the print as a uniform material is the published default for solid or thick-walled parts. Infill, wall count and the quality of layer bonding are not in what `fea_run.py` solves; if your solver can model them, do. Sparse infill has a far lower stiffness than the solid (gyroid at a quarter density has about a tenth), and the true density of an infill is a few percent under what the slicer names. For a part that carries real load, print it solid where the stress is, with walls enough that the loaded section is all wall, and say so in the hand-over.
 
 **Practice: judge across layers against two figures.** The data sheet's across-layer strength is the best case. Also judge against a third of the along-strand strength, which is the low end of published tests, and report both factors. A part that is safe only on the data-sheet figure depends on good layer bonding.
 
@@ -100,7 +100,7 @@ Stiffness changes little with direction, except with fibres. Strength and stretc
 
 **Fact.** A mesh is made most reliably from the design's own geometry (a STEP file), which keeps true fillets and holes and names each face. A part built in code can be built as true geometry and written as STEP by the mesher's own solid-modelling interface, which is already in the analysis environment. A mesh from an STL works, with two cautions: the surface has to be re-meshed robustly, since slicer-grade triangles are a poor starting point, and every fillet has become a row of flat facets, so a stress read at a fillet is cruder than the same read from STEP.
 
-**Fact.** Size costs memory quickly. The usual direct solver needs about 32 GB for a million equations, and a node carries three, so a laptop with 16 GB handles 100,000 to 150,000 points comfortably. Refine where the stress is high and keep the rest coarse.
+**Fact.** Size costs memory quickly. The usual direct solver needs about 32 GB for a million equations, and a node carries three, so 16 GB carries 100,000 to 150,000 points comfortably. Refine where the stress is high and keep the rest coarse.
 
 ## Before believing a result
 
@@ -113,7 +113,7 @@ Stiffness changes little with direction, except with fibres. Strength and stretc
 - **The hot spots are sorted.** Peaks at held faces, at loaded edges and at sharp inside corners grow without limit as the mesh is refined. They are artefacts of the model, and the report says which peaks were set aside and why.
 - **For a result that matters, a second route.** A second solver on the same mesh, or the same case built independently. In one published comparison two solvers agreed within 1 % on displacement away from the load points.
 
-**Fact.** Published agent-run analyses that can be re-run share four checks: the reaction balance, a hand calculation, a mesh refinement and an explicit warning about singular peaks. None of those found compares its result with a test of a printed part.
+**Fact.** The published analyses that can be re-run share four checks: the reaction balance, a hand calculation, a mesh refinement and an explicit warning about singular peaks. None of those read by December 2026 compared its result with a test of a printed part, so such a comparison is worth recording when you have one.
 
 ## Reading the result
 
@@ -147,7 +147,7 @@ A sentence such as "the neck is at about 310 MPa against a core yield of 850, a 
 | `fea_mesh.py PART.step -o FOLDER` | Meshes a STEP or STL into second-order tetrahedra, finds and numbers the part's faces, and draws them (`faces.png`) so that holds and loads can be chosen by looking |
 | `fea_run.py CASE.json` | Takes a short case file (material, which faces are held, which are loaded and how), writes the solver's input, runs it, checks it and reports: numbers, `loads.png`, `stress.png`, `deformed.png`, and for a print `layers.png` |
 
-- **`try_it.py` takes the same case without a solver installed,** for platforms without Claude 3D Builds, which has a stress test of its own. Put it under `"stress"` in a scene file, with regions in place of face numbers, and the page shows the part bending, the place that would break first, a slider for the force, arrows to turn it, and a button for each way of printing. `--check` prints the numbers. Mark a load that is always there, such as the squeeze of a clamp, as `"steady"`: the slider then moves the others only, and the answer says how often they fit on top. For a slim part raise `"bricks"`, because a coarse cut reads its stress low: 21 to 27 % low in one clamp with the default, 3 to 10 % with 100000. Use it for a first answer and to let the person explore; use `fea_run.py` when the factor is near its limit, for buckling, an enforced movement or the part's own weight, and for pictures in a report.
+- **`try_it.py` takes the same case without a solver installed,** for platforms whose design tool has no stress test of its own (Claude 3D Builds has one). Put it under `"stress"` in a scene file, with regions in place of face numbers, and the page shows the part bending, the place that would break first, a slider for the force, arrows to turn it, and a button for each way of printing. `--check` prints the numbers. Mark a load that is always there, such as the squeeze of a clamp, as `"steady"`: the slider then moves the others only, and the answer says how often they fit on top. For a slim part raise `"bricks"`, because a coarse cut reads its stress low: 21 to 27 % low in one clamp with the default, 3 to 10 % with 100000. Use it for a first answer and to let the person explore; use `fea_run.py` when the factor is near its limit, for buckling, an enforced movement or the part's own weight, and for pictures in a report.
 - **A case is a few lines.** A material with its stiffness and the strength to judge against; holds by face number or by a region; loads as a total force, a torque, a pressure or an enforced movement. `"hold": "3-2-1"` adds the three-point hold for balanced loads.
 - **For a print,** give the print direction and the strength across layers. Several named directions (`"standing"`, `"lying"`) judge one stress field for each way of printing it, and the report adds the cautious factor against a third of the along-strand strength.
 - **`--selftest`** runs a beam against theory and prints pass or fail. Run it once to prove an installation.
@@ -182,9 +182,9 @@ Apple M4 laptop, CalculiX 2.24, December 2026. Both cases are in the repository'
 - **The STL mesher** needs to be told to coarsen or it returns three times the elements asked for, and it gives slightly different meshes on each run (the clip's force varied by 0.1 %).
 - **Faces found on an STL have ragged borders** on the mesh, and a face narrower than an element may get no mesh faces at all. Choose small contact patches by position.
 
-## Not yet known
+## Left open here, December 2026
 
-None of these results has been compared with a loaded print. Stiffness is treated as the same in every direction; a model with direction-dependent stiffness was not built. Contact between parts, yielding and large movement are outside these tools. The second-solver check has not been run here. Convergence is judged on one refinement, where three would give an error estimate.
+None of these results has been compared with a loaded print. Stiffness is treated as the same in every direction; a model with direction-dependent stiffness was not built. Contact between parts, yielding and large movement are not in `fea_run.py`; the solver it drives has them, so a longer input file, or another program, reaches them. The second-solver check was not run here. Convergence is judged on one refinement, where three would give an error estimate.
 
 ## Sources
 

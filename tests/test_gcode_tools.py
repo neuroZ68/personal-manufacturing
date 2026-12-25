@@ -18,6 +18,7 @@ import tempfile
 import unittest
 import zipfile
 import zlib
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.normpath(os.path.join(HERE, "..", "skills", "personal-manufacturing", "scripts"))
@@ -202,11 +203,17 @@ class ReaderTests(Base):
         self.assertAlmostEqual(g.virtual_flush_e[1], 100.0)
         self.assertEqual(g.nozzle_of(1), 1)
 
-    def test_tool_numbers_of_16_and_above_are_ignored(self):
-        g = self.load(["M83", "G1 Z0.2", "T3", "G1 X0 Y0", "G1 X5 Y0 E1", "T16", "G1 X10 Y0 E1", "T1000",
+    def test_command_numbers_are_not_filaments_and_there_can_be_many_filaments(self):
+        g = self.load(["M83", "G1 Z0.2", "T3", "G1 X0 Y0", "G1 X5 Y0 E1", "T23", "G1 X10 Y0 E1", "T1000",
                        "G1 X15 Y0 E1", "M620 S255", "T255", "G1 X20 Y0 E1"])
-        self.assertEqual(set(g.tool), {3})
-        self.assertEqual(len(g.loads), 1)
+        self.assertEqual(set(g.tool), {3, 23})
+        self.assertEqual(len(g.loads), 2)
+        out = os.path.join(self.tmp, "many.png")
+        path = write(self.tmp, "many.gcode", ["M83", "G1 Z0.2", "T3", "G1 X0 Y0", "G1 X5 Y0 E1", "T23", "G1 X10 Y9 E1"])
+        for module, args in ((gcode_picture, [path, "-o", out]), (gcode_report, [path])):
+            code, _, err = self.run_tool(module, args)
+            self.assertEqual(code, 0, err)
+        self.assertTrue(os.path.exists(out))
 
     def test_arc_is_expanded_into_short_pieces(self):
         g = self.load(["M83", "G1 Z0.2", "G1 X10 Y0", "G3 X0 Y10 I-10 J0 E1 F1800"])
@@ -560,6 +567,16 @@ class PictureTests(Base):
         self.assertEqual(self.run_tool(gcode_picture, [path, "-o", out, "--region", "1,2,3"])[0], 2)
         self.assertEqual(self.run_tool(gcode_picture, [path + ".missing", "-o", out])[0], 2)
         self.assertFalse(os.path.exists(out))
+
+    def test_a_large_picture_is_asked_about_and_then_drawn(self):
+        path = self.make()
+        out = os.path.join(self.tmp, "large.png")
+        with mock.patch.object(gcode_picture, "MAX_PIXELS", 100):
+            for view in ("top", "front"):
+                code, _, err = self.run_tool(gcode_picture, [path, "-o", out, "--view", view])
+                self.assertEqual(code, 2)
+                self.assertIn("--large", err)
+                self.assertEqual(self.run_tool(gcode_picture, [path, "-o", out, "--view", view, "--large"])[0], 0)
 
     def test_picture_of_a_file_with_no_comments(self):
         path = write(self.tmp, "bare.gcode",

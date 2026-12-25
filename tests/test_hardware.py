@@ -1763,6 +1763,17 @@ class WhatFreshReadersFound(unittest.TestCase):
             self.assertAlmostEqual(got, want, delta=0.02)                                     # round walls are cut a hair wide, never tight
         self.assertEqual(self.lines("model", "wood screw 4 mm", "-o", os.path.join(folder, "s.stl"))[0], 0)
 
+    def test_lithium_and_mains_parts_say_so_first(self):
+        for name, word in (("tp4056", "lithium"), ("18650", "lithium"), ("ZMPT101B", "mains"),
+                           ("relay module, 1 channel", "mains")):
+            for command in ("show", "feature"):
+                text = self.lines(command, name)[1].splitlines()
+                self.assertTrue(text[1].strip().startswith("TAKE CARE") and word in text[1], (command, name, text[1]))
+        self.assertIn("take care", self.lines("bom", "2x 18650")[1])
+        self.assertIn("TAKE CARE", self.lines("show", "RC LiPo pack")[1])
+        for name in ("AA", "608", "M3 socket head"):
+            self.assertNotIn("TAKE CARE", self.lines("show", name)[1])
+
     def test_a_motor_is_found_by_its_speed_and_a_tie_by_its_name(self):
         self.assertIn("2212", self.lines("find", "2212", "1400kv")[1])
         self.assertIn("cable tie 2.5 x 100", self.lines("find", "zip", "tie")[1])

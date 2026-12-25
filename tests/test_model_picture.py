@@ -17,6 +17,7 @@ import sys
 import tempfile
 import unittest
 import zlib
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS = os.path.normpath(os.path.join(HERE, "..", "skills", "personal-manufacturing", "scripts"))
@@ -175,6 +176,13 @@ class Base(unittest.TestCase):
         code, text, err = self.run_tool(list(files) + ["-o", out, "--json"] + list(options))
         self.assertEqual(code, 0, err)
         return out, json.loads(text)
+
+    def test_a_large_picture_is_asked_about_and_then_drawn(self):
+        with mock.patch.object(model_picture, "MAX_PIXELS", 100):
+            code, _, err = self.run_tool([self.cube(), "-o", os.path.join(self.tmp, "x.png"), "--size", "160x120"])
+            self.assertEqual(code, 2)
+            self.assertIn("--large", err)
+            self.draw(self.cube(), "--large")
 
     def cube(self, name="cube.stl"):
         return write_binary(self.tmp, name, box(0, 0, 0, 10, 10, 10))

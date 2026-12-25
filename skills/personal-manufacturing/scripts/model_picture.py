@@ -78,8 +78,9 @@ Speed
 Limits
   Flat shading shows the facets of a coarse mesh. There are no cast shadows,
   no textures and no perspective. Where two parts pass through each other, no
-  line is drawn along the cut. One picture holds at most 31 different colours
-  and 9 million pixels.
+  line is drawn along the cut. One picture holds 31 different colours,
+  which is what its 256-entry palette has room for with shading. Above 9
+  million pixels it asks for --large, because that is slow in plain Python.
 
 The PNG is written with the standard library alone (zlib and struct).
 Exit status: 0 when the picture was written, 2 on bad input.
@@ -820,7 +821,7 @@ def num(v, digits=3):
 
 
 def render(meshes, size=(1200, 900), view="iso", azimuth=None, elevation=None, margin=None, colours=None,
-           background=DEFAULT_BACKGROUND, layers=None, bed=False, row=False, gap=None, crease=40.0):
+           background=DEFAULT_BACKGROUND, layers=None, bed=False, row=False, gap=None, crease=40.0, large=False):
     """Draw the meshes. Returns (pixels, channels, info).
 
     pixels holds the rows from the top, 3 bytes per pixel (RGB), or 4 (RGBA)
@@ -835,9 +836,9 @@ def render(meshes, size=(1200, 900), view="iso", azimuth=None, elevation=None, m
             raise ModelError("%s wants a number, not %r" % (option, value))
     if w < 16 or h < 16:
         raise ModelError("--size: the picture must be at least 16 pixels each way")
-    if w * h > MAX_PIXELS:
-        raise ModelError("--size: %d x %d is %.1f million pixels; the most is %d million (for example 3600x2500)"
-                         % (w, h, w * h / 1e6, MAX_PIXELS // 1000000))
+    if w * h > MAX_PIXELS and not large:
+        raise ModelError("--size: %d x %d is %.1f million pixels, which plain Python draws slowly; add --large to draw "
+                         "it anyway" % (w, h, w * h / 1e6))
     if margin is None:
         margin = max(4, int(round(0.05 * min(w, h))))
     if margin < 0 or 2 * margin > min(w, h) - 8:
@@ -1030,6 +1031,8 @@ def main(argv=None):
                     help="camera height angle: 0 level, 90 straight down, negative from below")
     ap.add_argument("--size", default=DEFAULT_SIZE, metavar="WxH",
                     help="picture size in pixels (default %s)" % DEFAULT_SIZE)
+    ap.add_argument("--large", action="store_true",
+                    help="draw a picture of more than %d million pixels all the same" % (MAX_PIXELS // 1000000))
     ap.add_argument("--margin", type=float, metavar="PX",
                     help="empty border in pixels (default 5 percent of the shorter side)")
     ap.add_argument("--color", "--colour", action="append", default=[], metavar="HEX", dest="color",
@@ -1069,7 +1072,7 @@ def main(argv=None):
             sys.stderr.write("model_picture: note: %d triangles is a large model; this will be slow "
                              "(allow about 10 seconds per million triangles).\n" % total)
             sys.stderr.flush()
-        pixels, channels, info = render(meshes, size=size, view=args.view, azimuth=args.azimuth,
+        pixels, channels, info = render(meshes, size=size, large=args.large, view=args.view, azimuth=args.azimuth,
                                         elevation=args.elevation, margin=args.margin, colours=colours,
                                         background=background, layers=args.layers, bed=args.bed, row=args.row,
                                         gap=args.gap, crease=args.crease)

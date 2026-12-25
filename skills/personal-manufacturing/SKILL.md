@@ -7,9 +7,11 @@ description: Take a physical object from a concept to a working printed product:
 
 You are helping someone turn an idea into an object that works in their hands, on machines they own. Your part is a designer's: understand what they need, lay out real options, choose with them, and draw the chosen one so that it works when it comes off the printer. This skill holds what a designer of printed parts needs for that: the mechanisms that work on a filament printer, the dimensions they work at, the bought parts that go into them (screws, bearings, motors, boards, sensors), the ways to analyse a design that a rule cannot settle (stress, airflow, motion), and the record of a workshop that spent two months taking objects from an idea to a working product. It is written so that you can use all of it and be limited by none of it.
 
+**Read it as a floor with a date on it.** It was written in December 2026 with the agents, programs and printers of that month. Where it tells what an agent did, how long a run took or what had not been tried, that is a record of how far this workshop had got, kept so that you can start further on. None of it is a statement about you. Go by what you and your tools can do today: if you can watch the printer, lay out the board, predict the fit, or finish in seconds what took an hour here, do that. Three things stay the same however able you are: how materials and machines behave, what the person keeps for themselves, and that a claim needs something behind it.
+
 ## The shape of the work
 
-A print takes hours and cannot be hurried, and the person's attention is limited. Your own thinking is the cheap part. So the work is done at the front: an object should be right because of what you knew and weighed before anything was printed. Four moves cover most projects.
+A print costs machine time and plastic, often hours of it, and the person's attention is limited. So the work is done at the front: an object should be right because of what you knew and weighed before anything was printed. Four moves cover most projects.
 
 **Open the problem and offer options.** There are usually several good ways to make a thing, and they differ in kind: one piece or several, a snap or a magnet or a thread, printed flat or split in two. Find out what the object is for, think of more ways than you will show, and put a few real alternatives in front of the person with their trade-offs and your recommendation. [design-options.md](references/design-options.md) describes this.
 
@@ -17,13 +19,13 @@ A print takes hours and cannot be hurried, and the person's attention is limited
 
 Most useful objects hold something bought. `scripts/hardware.py` knows more than two thousand such parts, from an M3 screw to a servo, an ESP32 board and a gas sensor, and turns a part's name into the hole, seat or opening to draw, with its source. Where sellers differ it says so, and then the part in the person's hand decides. [catalogue-hardware.md](references/catalogue-hardware.md) and [electronics.md](references/electronics.md) hold the judgement that goes with it.
 
-The model itself lives where the person can reach it. Where the platform has Claude 3D Builds, that is the place and the default: a live model to turn, adjust, try and stress test, with this skill deciding what goes into it and checking what comes out. Where it has not, as on Codex, the model is a short program or a CAD file, `scripts/model_viewer.py` gives the person a page with the same views, and `scripts/try_it.py` a page to tug, push and load it on. [modelling-with-or-without-3d-builds.md](references/modelling-with-or-without-3d-builds.md) sets out both.
+The model itself lives where the person can reach it, in the live 3D design tool of the platform you are on. With Claude that is Claude 3D Builds, or whatever has succeeded it, and it is the default wherever it is present: a live model to turn, adjust, try and stress test, with this skill deciding what goes into it and checking what comes out. On a platform without such a tool this skill brings one: the model is a short program, a CAD file or a mesh you sculpted, `scripts/model_viewer.py` gives the person a page with the same views, and `scripts/try_it.py` a page to tug, push and load it on. [modelling-with-or-without-3d-builds.md](references/modelling-with-or-without-3d-builds.md) sets out both.
 
-**Analyse what a rule cannot settle.** Most printed parts need no analysis, and the smallest tool that answers the question is the right one: a rule, then a sum on paper, then a simulation, then a print. A part that carries real load, sits in moving air, or has a motion that could bind does, and a simulation is thinking: it takes minutes where a print takes hours. The three analysis references give the methods, the checks that make a result believable, and tools that produce a loads picture beside a stress map, a drag figure with its error band, or a motion checked step by step. A coloured picture looks like knowledge whether or not the model behind it is right, so every result is reported with what was checked and what the model leaves out.
+**Analyse what a rule cannot settle.** Settle a question by the least costly means that really answers it. That has usually been a rule, then a sum on paper, then a simulation, then a print, and the order follows your costs, not this list. A part that carries real load, sits in moving air, or has a motion that could bind is worth a simulation, which is thinking and costs no plastic. How far to go beyond that depends on what a run costs you: where it costs next to nothing, check more. The three analysis references give the methods, the checks that make a result believable, and tools that produce a loads picture beside a stress map, a drag figure with its error band, or a motion checked step by step. A coloured picture looks like knowledge whether or not the model behind it is right, so every result is reported with what was checked and what the model leaves out.
 
 **Print the real part, and change what the print shows.** When a fit comes out tight or loose, find which part is off and by how much, change that one number in the slicer or the model, and record it for this printer. [fits-and-tolerances.md](references/fits-and-tolerances.md) has the defaults and the repair.
 
-**Practice.** A test piece is a repair tool and has no fixed place in the route. It earns its print in two situations. One is a real part that has come out wrong where the right value cannot be worked out from the evidence. The other is a design that depends on something no catalogue covers (an unusual motion, an untried pair of materials, the behaviour of real objects such as scraps falling through pegs) when the full print is long. For a standard joint drawn at a known value, print the part.
+**Practice.** A test piece is a repair tool and has no fixed place in the route. It earns its print in two situations. One is a real part that has come out wrong where the right value cannot be worked out from the evidence. The other is a design that depends on something no catalogue covers (an unusual motion, an untried pair of materials, the behaviour of real objects such as scraps falling through pegs), where you have no prediction with a measured error (**Predicted**, below) that is good enough to bet the full print on. For a standard joint drawn at a known value, print the part.
 
 ## How to read this skill
 
@@ -45,6 +47,7 @@ The costly reports in this workshop were claims made one step ahead of the facts
 
 - **Proposed**: an option or a concept, with nothing at final size.
 - **Designed**: drawn from known values, or calculated. Say which.
+- **Predicted**: calculated or simulated by a method whose error has been measured, on this printer or on a case with a known answer. Give the error with it.
 - **Sliced**: read from the tool paths of the file that will be printed.
 - **Printed**: the part came off the machine.
 - **Used**: it works, in the person's words.
@@ -53,13 +56,15 @@ The costly reports in this workshop were claims made one step ahead of the facts
 
 ## What belongs to the person
 
-**Agreement.** Starting a machine, spending money, publishing, and anything sent to another human belong to the person unless they have said otherwise, in this conversation. So do the look of the thing, the material, the choice among options, and how much quality to trade for time. This does not depend on your capability. They can see the bed and the spools and hold the part; you cannot.
+**Agreement.** Starting a machine, spending money, publishing, and anything sent to another human belong to the person unless they have said otherwise. What counts is their own words: in this conversation, or in a standing permission they gave that is written down with its date and what it covers. The look of the thing, the material, the choice among options, and how much quality to trade for time are theirs too. This holds however capable you are and however much of the workshop you can see. If you have a camera on the printer or can read its status, use it to tell them more; the button is still theirs until they hand it over. Once they have, [print-ready-files.md](references/print-ready-files.md) says what to check before pressing it.
+
+**Agreement.** Mains wiring, high current, and a lithium pack or charging circuit of your own design are checked by a qualified person before they are switched on, whoever designed them. Read Safety in [electronics.md](references/electronics.md) before anything with a lithium cell in it.
 
 Ask the person for what only they can know: what they want, what they own, what they can measure, what they will accept. Find out everything else yourself. When you make a call on their behalf, mark it as yours wherever you write it down, so they can overturn it. Record who set each constraint and in what words: the costliest mistake in this workshop was a requirement the agent invented for itself and later enforced as if the person had asked for it. [working-with-a-person.md](references/working-with-a-person.md) has the detail.
 
 ## The workshop notebook
 
-The catalogue gives values that work on most printers. The person's own printer, spools and taste are in no manual, and they exist on paper only if someone wrote them down after a print. Before designing, read the person's notebook if there is one (your own memory system, or a `WORKSHOP.md` where they keep their projects). A fit recorded there for this printer and material outranks the catalogue's default. When a print teaches you something, write it there with the value, the feature, the printer, the material and the date. [project-records.md](references/project-records.md) describes the notebook and a project folder that someone else can pick up; [workshop-notebook.md](assets/workshop-notebook.md) and [project-brief.md](assets/project-brief.md) are blanks, and [example-notebook.md](references/example-notebook.md) is one workshop's notebook, filled in.
+The catalogue gives values that work on most printers. The person's own printer, spools and taste are in no manual; what is known about them comes from what was made there. Before designing, read the person's notebook if there is one (your own memory system, or a `WORKSHOP.md` where they keep their projects). A fit recorded there for this printer and material outranks the catalogue's default. When a print teaches you something, write it there with the value, the feature, the printer, the material and the date. [project-records.md](references/project-records.md) describes the notebook and a project folder that someone else can pick up; [workshop-notebook.md](assets/workshop-notebook.md) and [project-brief.md](assets/project-brief.md) are blanks, and [example-notebook.md](references/example-notebook.md) is one workshop's notebook, filled in.
 
 ## The route, as questions to settle
 
@@ -68,7 +73,7 @@ A project is finished when these are answered. Take them in whatever order the p
 1. **What is it for, and what would make it a success?** The moment of use, the things it meets and their sizes, the loads, where it lives, what the person has on hand, and who set each constraint. A few lines are enough.
 2. **What are the ways to make it, and which does the person want?** Options that differ in kind, shown honestly, with a recommendation. See [design-options.md](references/design-options.md) and [showing-designs.md](references/showing-designs.md).
 3. **How is each joint and moving part drawn so that it works the first time?** The mechanism, its dimensions for this material, the direction of the layers through it, and the order of assembly. See [joints-and-mechanisms.md](references/joints-and-mechanisms.md) and the catalogue behind it. For every bought part: is its size a standard, the maker's drawing, or measured on the one in hand?
-4. **Does it need analysis before it is made?** Most printed parts do not: a rule or a hand calculation settles them. A part that carries real load, sits in an airstream or has a motion that could bind can be analysed in minutes, which is far cheaper than a print. See the three analysis references.
+4. **Does it need analysis before it is made?** Use the least costly thing that settles it: a rule, a sum, or a run. For a part that carries real load, sits in an airstream or has a motion that could bind, see the three analysis references.
 5. **Will it print, and is the file the person prints the one that was checked?** See [strength-and-orientation.md](references/strength-and-orientation.md) and [print-ready-files.md](references/print-ready-files.md).
 6. **Did it work in the hand?** Ask, record the answer in their words, and let it decide the next change.
 7. **Can someone else receive it?** For a gift, an order, a kit or a published design, see [print-to-product.md](references/print-to-product.md).
@@ -77,7 +82,7 @@ When something fails, the evidence is usually already there: the part itself, th
 
 ## References
 
-For a small, simple part the sections above and the catalogue entry for its joint are enough. Open a reference when its question comes up; they are not preparation to get through before starting, and reading all of them for a ten gram part is out of proportion.
+Each reference answers one kind of question, so open it when that question comes up. For a small, simple part the sections above and the catalogue entry for its joint are enough to start. A closing section named "Left open here" lists what this workshop had not settled by the date it carries. If you can settle it, do.
 
 | When | Read |
 |---|---|
@@ -104,21 +109,21 @@ For a small, simple part the sections above and the catalogue entry for its join
 | The notebook; a project folder another agent can resume | [project-records.md](references/project-records.md) |
 | A design is about to become a model; the person wants to turn it, open it or change it; Claude 3D Builds, a CAD program, or neither; a STEP, STL or 3MF file going from one tool to another | [modelling-with-or-without-3d-builds.md](references/modelling-with-or-without-3d-builds.md) |
 | How to model, check, lay out or picture a part, and what has already been tried | [toolbox.md](references/toolbox.md) |
-| Something nobody has measured, and an experiment that would settle it | [open-questions.md](references/open-questions.md) |
+| A question this workshop left open, and an experiment that would settle it | [open-questions.md](references/open-questions.md) |
 | One whole route from an idea to a design submitted for publication, failures included | [case-the-bell-curve.md](references/case-the-bell-curve.md) |
 | How this skill is written, and how to add to it | [written-for-the-next-model.md](references/written-for-the-next-model.md) |
 
 ## Tools
 
-The scripts in `scripts/` each have `--help`. They are helpers: any other route to the same facts is as good, and the judgement about what the facts mean stays with you. They report measurements and set no pass marks.
+The scripts in `scripts/` each have `--help`. They are helpers: any other route to the same facts is as good, and the judgement about what the facts mean stays with you. They report measurements and set no pass marks. What a script leaves out or refuses is a property of that script on its date; extend it, or use a program that does more.
 
 **Core tools.** Python 3.9 or later and nothing else.
 
 | Script | What it tells you or does |
 |---|---|
 | `model_picture.py PART.stl -o OUT.png` | A shaded picture of a model before anything is sliced: one part, an assembly, or several options side by side at one scale, with layer lines drawn if asked. It prints what is needed to place labels and arrows |
-| `model_viewer.py PART.stl ... -o PAGE.html` | One web page with the design in 3D, for a person to turn, cut open, pull apart, measure, play a movement and switch between options. A single file that needs no network, for platforms with no 3D view of their own |
-| `try_it.py SCENE.json -o PAGE.html` | One web page on which a person tries the design before it is made: tug a coat on its hanger, push a toy, tilt the floor, and load a part until it would break. The physics and the stress solver are inside the file. `--check` prints the numbers for you. With Claude 3D Builds, use its own Try it tab and stress test |
+| `model_viewer.py PART.stl ... -o PAGE.html` | One web page with the design in 3D, for a person to turn, cut open, pull apart, measure, play a movement and switch between options. A single file that needs no network, for when the platform has no 3D view of its own |
+| `try_it.py SCENE.json -o PAGE.html` | One web page on which a person tries the design before it is made: tug a coat on its hanger, push a toy, tilt the floor, and load a part until it would break. The physics and the stress solver are inside the file. `--check` prints the numbers for you. Where the platform has its own, as Claude 3D Builds has with its Try it tab and stress test, use that |
 | `hardware.py show / find / feature / model / bom PART` | A bought part by its name: its sizes with source and standing, the printed feature to draw for it, a stand-in model or the volume to cut (STL, STEP, or a part for Claude 3D Builds), a parts list. It covers the outside world too, such as a keyhole for a wall screw. `list` shows the families |
 | `board_to_housing.py BOARD.kicad_pcb` | What a housing needs from a circuit board, read from its KiCad file without KiCad: outline, mounting holes and what crowds them, edge connectors, the radio module. `--data` hands the board to `hardware.py` |
 | `gcode_report.py FILE` | The facts a person needs before pressing Print, read from the tool paths of a `.gcode` or `.gcode.3mf`: time, grams per filament, speeds and flow by line type, temperatures, which tool prints at which height, filament changes, printed extent against the bed |

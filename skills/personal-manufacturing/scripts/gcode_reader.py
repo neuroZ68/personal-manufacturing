@@ -64,7 +64,7 @@ __all__ = ["GcodeError", "Gcode", "Segment", "load", "role_of", "fill_line",
            "label_runs", "write_png", "parse_colour", "plain_output", "help_parts"]
 
 ARC_TOLERANCE = 0.01          # mm, largest gap between an arc and its chords
-MAX_TOOL = 16                 # T numbers from here up are not tools
+MAX_TOOL = 128                # T numbers from here up are not filaments: T255, T1000 and T65535 are commands
 
 Segment = namedtuple("Segment", "x0 y0 x1 y1 z layer tool type width e feed object")
 

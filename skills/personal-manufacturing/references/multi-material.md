@@ -47,7 +47,7 @@ When the pair is Weak or Medium, or the joint will be peeled or pulled, one mate
 
 ## What stays true
 
-**Fact.** Two different plastics do not reliably weld to each other. A flexible TPU relief printed straight onto a PLA base "did not bond well" (Bambu Lab A1, November 2026). When the pair is not rated to bond, or the joint matters, the joint has to be mechanical: one material has to be trapped by the shape of the other.
+**Fact.** A pair that is rated to bond can still come apart. A flexible TPU relief printed straight onto a PLA base "did not bond well" (Bambu Lab A1, November 2026). When the pair is not rated to bond, or the joint matters and you have no print of that pair that held, make the joint mechanical: one material has to be trapped by the shape of the other.
 
 **Fact.** The same property is useful in reverse. A support material that does not bond to the part can be printed with no gap under an overhang and then pulled away. Break-away ribs capped with two layers of such a material came out cleanly ("ribs came out", Bambu Lab X2D, December 2026).
 
@@ -101,7 +101,7 @@ Paint hidden in a designer's file causes changes nobody asked for. A model sold 
 
 **Practice: print parts one after another when each is one colour.** With parts arranged so the print head clears the finished ones, a plate of black parts followed by gold parts needed a single change. The clearances used were the slicer's preset values for each printer, and the tool paths were replayed to confirm the head never crossed a finished part. Only the last group may be tall.
 
-## Not yet known
+## Left open here, December 2026
 
 This workshop has not pulled on any of its own interlocks, and has not printed the slicer's beam interlocking; the guidance on both comes from the sources below. What a filament change really costs in minutes on a stopwatch is also unmeasured. [open-questions.md](open-questions.md) sets out a pull test for anyone who wants their own numbers.
 

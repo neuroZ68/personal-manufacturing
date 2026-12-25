@@ -58,7 +58,7 @@ Say what is left in the reply, in a sentence the parent can act on: "20 mm balls
 
 **Practice: bring a spread.** A useful set often holds the simplest thing that could work, the one that is nicest to use, and the one that uses the printer most fully. A bolder idea is welcome beside them when it is real.
 
-**Practice: think wide in private, and show a few.** List more ways than you will show. Drop the ones that fail the brief and the ones you could not draw today. Two to four options are usually enough to choose among. How many a particular person likes to see is worth noting once it is known.
+**Practice: think wide in private, and show a few.** List more ways than you will show. Drop the ones that fail the brief and the ones that could not be made on the person's machines. Two to four options are usually enough to choose among. How many a particular person likes to see is worth noting once it is known.
 
 **Practice: screen each option against the printer before showing it.** For each one, settle how it lies on the bed, which way the strands run where the load is highest, whether anything hangs over air, what the tightest fit is and whether its value is a known one, and roughly how long it prints. An option that survives this is one you would be content to have chosen.
 
@@ -68,7 +68,7 @@ Say what is left in the reply, in a sentence the parent can act on: "20 mm balls
 
 **Practice: a sketch is enough to choose from.** A plain labelled drawing of each option, at one scale, shows what the person needs to see. A rough model that takes minutes to build and render is better still, and `model_picture.py` in this skill draws STL files as a shaded picture, several side by side at one scale, in about a second. Elsewhere this skill has scaffolds against modelling before a look or a written design is approved; they guard against hours spent on a shape nobody chose, and a concept that costs minutes is not what they are about. Label the pictures as concepts: nothing at final size ([showing-designs.md](showing-designs.md)).
 
-**Practice: give size as a class until there is a file.** Before anything is sliced, a print time is a guess, so say "about two hours" or "overnight" and call it an estimate. As a yardstick, one part measured in this record ran at about three and a half minutes per gram in plain PLA at 0.20 mm layers. The slicer's figure for the real file replaces it ([print-time.md](print-time.md)).
+**Practice: give size as a class until there is a file.** Before anything is sliced, a print time is an estimate, so say "about two hours" or "overnight" and call it one. If you can estimate closer than that, say how close. As a yardstick, one part measured in this record ran at about three and a half minutes per gram in plain PLA at 0.20 mm layers. The slicer's figure for the real file replaces it ([print-time.md](print-time.md)).
 
 **Practice: compare on the person's own criteria.** When options are close, a small table helps: the options across the top, the things this person said they care about down the side, and each option marked better, the same or worse than the plainest one. Engineers call it a Pugh matrix. Its marks are opinions that look like measurements, so give the reasons and do not add up a score.
 
@@ -108,7 +108,7 @@ A spacer, a plain bracket or a remix whose concept is already fixed needs no set
 
 **Scaffold: mark each requirement in the brief with who set it, because an earlier agent wrote "no supports" into a brief on its own account and later ruled out good options with it.** Drop when your briefs separate the person's requirements from your own assumptions as a matter of course.
 
-## Not yet known
+## Left open here, December 2026
 
 How many options this kind of work is best served by has been settled by one person's taste on a few occasions. Whether a rough model is enough to choose from, or whether people need a finished picture, is known only for looks-driven objects, where finished pictures won. Nobody here has counted whether projects that began with options needed fewer reprints.
 

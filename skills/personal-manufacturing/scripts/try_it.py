@@ -13,13 +13,13 @@ What the person can do on the page
   Try it        drag any loose part or the cloth with the mouse or a finger
                 and feel what it does; the pull is shown in newtons
                 press the buttons the scene gives (Tug the coat, Push it)
-                watch up to four live readouts; change weights, friction or
+                watch live readouts (four fit a phone); change weights, friction or
                 the slope of the floor; slow motion; start again
   Stress test   see where the part bends and where it would break first,
                 turn the force up and down and every way, click the part to
                 push somewhere else, compare print directions
 
-What the agent gets
+What you get
   --check runs the scene's "tests" without a page and prints the numbers, and
   the stress estimate too. Writing a page does the same first, and lists the
   checks on it. Exit status 1 says that a check failed. Both need a
@@ -106,8 +106,9 @@ More entries, all optional (mm, g, N, seconds, degrees; z up)
                            three times as long and reads thin parts better
      "where" is as in fea_run.py --help (box, plane, cylinder, sphere, facing,
      except), in the axes of the STL file. "faces" numbers belong to
-     fea_mesh.py and are not known here. A load may be "force", with "at" and
-     "torque": [x, y, z], or "pressure"; "move" and "gravity" are not known.
+     fea_mesh.py, and "move" and "gravity" to fea_run.py: this solver does not
+     read them. A load may be "force", with "at" and "torque": [x, y, z], or
+     "pressure".
      A load with "steady": true is always there, such as the squeeze of a
      clamp: the slider leaves it alone, and the answer says how many times the
      other loads fit on top of it.
@@ -164,7 +165,7 @@ BROWSERS = ("google-chrome", "google-chrome-stable", "chromium", "chromium-brows
             "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
             r"C:\Program Files\Google\Chrome\Application\chrome.exe",
             r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
-MOST_TRIANGLES = 250000
+MANY_TRIANGLES = 250000                 # above this the page still works, and a note says it may be slow
 
 
 class TryError(Exception):
@@ -359,9 +360,9 @@ class Meshes:
             mesh = model_picture.read_stl(path)
             if mesh.note:
                 self.notes.append(mesh.note)
-            if len(mesh.tris) > MOST_TRIANGLES:
-                raise TryError("%s has %d triangles; a page keeps up with %d. Export it coarser"
-                               % (file, len(mesh.tris), MOST_TRIANGLES))
+            if len(mesh.tris) > MANY_TRIANGLES:
+                self.notes.append("%s has %d triangles: the page will be large and may be slow on a phone. A coarser "
+                                  "export looks the same" % (file, len(mesh.tris)))
             self.at[path] = len(self.list)
             self.read.append(mesh)
             self.list.append({"name": os.path.basename(file), "lo": list(mesh.lo), "hi": list(mesh.hi),
@@ -618,7 +619,7 @@ def read_stress(s, n, scene, meshes, base, things):
         what = "%s: load %d" % (where, k)
         known(l, ("name", "faces", "where", "force", "at", "torque", "pressure", "measured", "steady", "move", "axis", "rigid"), what)
         if "move" in l:
-            raise TryError("%s: \"move\" is not known here; give the force, or use fea_run.py" % what)
+            raise TryError("%s: \"move\" is not read by this solver; give the force, or use fea_run.py" % what)
         if l.get("faces") and not l.get("where"):
             raise TryError("%s names \"faces\" by number; those belong to fea_mesh.py. Say \"where\" it is" % what)
         load = {"name": str(l.get("name") or "load %d" % k), "where": read_where(l.get("where"), what)}
@@ -718,7 +719,7 @@ def build(data, base):
             labels[act["label"]] = act
         out["watch"] = [read_reading(r, "watch %d" % n, things, movable, cloths, jointed) for n, r in enumerate(data.get("watch") or [], 1)]
         if len(out["watch"]) > 4:
-            raise TryError("\"watch\" holds at most four readouts; a person cannot follow more")
+            meshes.notes.append("%d readouts: more than four push the rest of the page down on a phone" % len(out["watch"]))
         for n, c in enumerate(data.get("change") or [], 1):
             where = "change %d" % n
             known(c, ("what", "of", "from", "to", "label"), where)

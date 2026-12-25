@@ -57,6 +57,6 @@ A kit sold at a fair, customised by each buyer on a website, printed to order an
 
 **Practice: raise what the person may not have thought about.** A privacy notice for stored addresses, an order code that could be guessed and a review of names that customers ask to have printed were raised for the person to decide. Raising them is the agent's part; deciding is theirs.
 
-## Not yet known
+## Left open here, December 2026
 
 How the kits survive posting, how customers fare with the guide, and how the published profiles print on machines the maker does not own were not reported at the time of writing. Service terms, licence texts and postage steps are as read in December 2026.

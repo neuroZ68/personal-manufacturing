@@ -52,7 +52,8 @@ from gcode_reader import fill_line, parse_colour, write_png  # noqa: E402
 
 MAX_PIXELS = 36000000
 SHADES = 8
-TOO_LARGE = "the picture would be %d x %d pixels; use a larger --px, --crop or --region"
+TOO_LARGE = ("the picture would be %d x %d pixels, which plain Python draws slowly; use a larger --px, --crop or "
+             "--region, or add --large to draw it anyway")
 BACKGROUNDS = [(206, 210, 214), (244, 244, 240), (58, 60, 64), (150, 175, 200)]
 
 TYPE_COLOURS = [   # first match on the lower-case type name wins
@@ -126,7 +127,7 @@ def parse_layers(text, last):
     return first, min(stop, last)
 
 
-def render(g, view="top", layers=None, px=0.2, by="filament", crop=False, region=None, shading=None):
+def render(g, view="top", layers=None, px=0.2, by="filament", crop=False, region=None, shading=None, large=False):
     """Draw the print. Returns (buf, w, h, palette, info) with buf a bytearray of palette indexes.
 
     shading: True shades by height or nearness, False gives pure colours, None
@@ -256,7 +257,7 @@ def render(g, view="top", layers=None, px=0.2, by="filament", crop=False, region
             raise gcode_reader.GcodeError("--region is empty: give X0,Y0,X1,Y1 with X1 > X0 and Y1 > Y0")
         w = int(math.ceil((wx1 - wx0) / px))
         h = int(math.ceil((wy1 - wy0) / px))
-        if w * h > MAX_PIXELS:
+        if w * h > MAX_PIXELS and not large:
             raise gcode_reader.GcodeError(TOO_LARGE % (w, h))
         buf = bytearray(w * h)
         inv = 1.0 / px
@@ -314,7 +315,7 @@ def render(g, view="top", layers=None, px=0.2, by="filament", crop=False, region
             raise gcode_reader.GcodeError("--region is empty: give U0,Z0,U1,Z1 with U1 > U0 and Z1 > Z0")
         w = int(math.ceil((wu1 - wu0) / px))
         h = int(math.ceil((wz1 - wz0) / px))
-        if w * h > MAX_PIXELS:
+        if w * h > MAX_PIXELS and not large:
             raise gcode_reader.GcodeError(TOO_LARGE % (w, h))
         buf = bytearray(w * h)
         depth = array("f", [1e30]) * (w * h)
@@ -432,6 +433,8 @@ def main(argv=None):
                     help="layer numbers to draw, counted from 1 (default all); 1-1 is the first layer")
     ap.add_argument("--px", type=float, default=0.2, metavar="MM",
                     help="millimetres per pixel (default 0.2)")
+    ap.add_argument("--large", action="store_true",
+                    help="draw a picture of more than %d million pixels all the same" % (MAX_PIXELS // 1000000))
     ap.add_argument("--by", choices=["filament", "type"], default="filament",
                     help="colour by filament (the file's colours, default) or by line type (fixed palette)")
     ap.add_argument("--crop", action="store_true",
@@ -458,7 +461,7 @@ def main(argv=None):
             return 2
     try:
         g = gcode_reader.load(args.file, plate=args.plate)
-        buf, w, h, palette, info = render(g, view=args.view, layers=args.layers, px=args.px, by=args.by,
+        buf, w, h, palette, info = render(g, view=args.view, large=args.large, layers=args.layers, px=args.px, by=args.by,
                                           crop=args.crop, region=region,
                                           shading=False if args.flat else (True if args.shade else None))
         write_png(args.output, w, h, buf, palette)

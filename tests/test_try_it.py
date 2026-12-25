@@ -150,7 +150,6 @@ class Scenes(Files):
         self.refused(ball(colour="red"), "colour")
         self.refused(ball(actions=[{"label": "Push", "on": "bal", "force": [1, 0, 0]}]), "bal")
         self.refused(ball(watch=[{"what": "weight", "of": "ball", "label": "w"}]), "weight")
-        self.refused(ball(watch=[{"what": "speed", "of": "ball", "label": str(k)} for k in range(5)]), "four")
         self.refused(ball(tests=[{"name": "t", "do": ["Kick"], "expect": [{"what": "speed", "of": "ball", "below": 1}]}]), "Kick")
         self.refused(ball(cloth=[{"name": "rag", "kind": "sock", "at": [0, 0, 0], "mass": 10}]), "sock")
         self.refused(ball(change=[{"what": "size", "of": "ball", "from": 1, "to": 2, "label": "s"}]), "size")
@@ -158,6 +157,17 @@ class Scenes(Files):
         self.refused(ball(watch=[{"what": "inside", "of": ["ball"], "box": [[0, 0, 0], [1, 0, 1]]}]), "lower")
         self.refused(ball(watch=[{"what": "inside", "of": ["ball"], "box": [[0, 0, 0], [1, 1, 1]], "on": "floor"}]), "on")
         self.refused(ball(watch=[{"what": "travel", "of": "ball", "box": [[0, 0, 0], [1, 1, 1]]}]), "box")
+
+    def test_many_readouts_and_a_fine_mesh_are_noted_and_allowed(self):
+        write_stl(self.path("rod.stl"), prism(24, 5, 0, 60))
+        data = ball(watch=[{"what": "speed", "of": "ball", "label": str(k)} for k in range(6)])
+        data["bodies"].append({"name": "rod", "fixed": True, "shapes": [{"shape": "mesh", "file": "rod.stl"}]})
+        with mock.patch.object(try_it, "MANY_TRIANGLES", 10):
+            code, out, err = self.call(self.scene(data), "-o", self.path("p.html"), "--no-run", "--json")
+        self.assertEqual(code, 0, err)
+        notes = " ".join(json.loads(out)["notes"])
+        self.assertIn("6 readouts", notes)
+        self.assertIn("rod.stl has", notes)
 
     def test_things_are_counted_and_the_floor_has_a_grip(self):
         away = {"what": "inside", "of": ["ball"], "box": [[-9, -9, 0], [9, 9, 40]], "label": "Still there"}

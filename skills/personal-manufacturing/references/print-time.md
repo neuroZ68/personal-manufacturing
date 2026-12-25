@@ -4,7 +4,7 @@ Read this when a print is too long, when choosing between quality and hours, or 
 
 ## What stays true
 
-**Fact.** Once a file exists, the slicer's estimate for that exact file is the only number worth quoting, and it moves in ways that are hard to guess. Before there is a file, at the stage of comparing options, a size class ("about two hours", "overnight") labelled as an estimate is all that can honestly be given. In this record a faster nozzle saved 6 % on parts where it was expected to save half, and turning off one travel setting saved a quarter of a print.
+**Fact.** Once a file exists, the slicer's estimate for that exact file is the number to quote, and it moves in ways that surprise. Before there is a file, at the stage of comparing options, give a size class ("about two hours", "overnight") and call it an estimate, or a closer figure if you can say how good your figures have been. In this record a faster nozzle saved 6 % on parts where it was expected to save half, and turning off one travel setting saved a quarter of a print.
 
 **Fact.** The shape of the part sets a floor. A base with about 10,000 hops between separate islands in 160 layers took 3 h 09 min as sliced and 2 h 15 min with every setting pushed, because on short moves the head never reaches the commanded speed.
 
@@ -16,7 +16,7 @@ Read this when a print is too long, when choosing between quality and hours, or 
 
 ## What has to be shown
 
-**Proof.** A time or weight quoted to the person comes from slicing the file they will print, and says so. A figure for "about this many copies" comes from slicing that many copies, since time per copy falls as the plate fills.
+**Proof.** A time or weight quoted as the print's comes from slicing the file they will print, and says so. An estimate made any other way is called one, with how close such estimates have been. A figure for "about this many copies" comes from slicing that many copies, since time per copy falls as the plate fills.
 
 **Proof.** A setting that saves time has also been checked for what it costs. Faster accelerations and thicker layers were estimated here and never printed, so their effect on appearance and on fits measured at the old settings is unknown.
 
@@ -46,6 +46,6 @@ Estimates from Bambu Studio 02.09 for a Bambu Lab A1 and a Bambu Lab X2D, late 2
 
 **Practice: fill the plate when changes dominate.** Since the number of filament changes is the same for one copy or seven, a multi-colour print costs least per part on a full plate.
 
-## Not yet known
+## Left open here, December 2026
 
 How the estimates compare with real durations on these machines, and what the faster settings do to surface quality and to fits, has not been measured. A timed print of one familiar plate at two settings would calibrate every estimate in this file.

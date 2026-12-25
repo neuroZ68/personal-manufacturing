@@ -570,6 +570,10 @@ class AnimatePlanTest(Folder):
         self.assertEqual(plan["poster_frame"], int(round(2.0 * (still + out + 0.5 * held) * 10)))
         self.assertTrue(self.plan("turntable", self.a, self.b, "--hide", "lid")["parts"][1]["hidden"])
 
+    def test_a_long_or_a_large_clip_is_the_callers_choice(self):
+        self.assertEqual(self.plan("turntable", self.a, "--seconds", "300", "--fps", "10")["frames"], 3000)
+        self.assertEqual(self.plan("turntable", self.a, "--size", "7680x4320")["size"], (7680, 4320))
+
     def test_bad_arguments_are_explained(self):
         cases = [
             (("turntable", self.a, "--alpha", "lid=0.4"), "not one of the parts"),
@@ -577,7 +581,7 @@ class AnimatePlanTest(Folder):
             (("turntable", self.a, "--hide", "body"), "every part is hidden"),
             (("turntable", self.path("none.stl")), "no such file"),
             (("turntable", self.a, "--size", "100"), "WIDTHxHEIGHT"),
-            (("turntable", self.a, "--seconds", "500"), "at most 120"),
+            (("turntable", self.a, "--seconds", "0"), "above 0"),
             (("turntable", self.a, "--gif", "x.gif"), "give --mp4 or --frames as well"),
             (("exploded", self.a, self.b, "--explode", "lid=1,2"), "three numbers in mm"),
             (("turntable", self.a, "--elevation", "95"), "--elevation"),

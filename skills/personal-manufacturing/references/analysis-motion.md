@@ -1,20 +1,21 @@
 # Does it move as intended? Motion checks, simulation and animation
 
-Read this when a design has parts that move against each other, when something falls, rolls, swings or is thrown, when the person should be able to tug or push it before it is made, or when the person would understand the design faster by watching it: a lid going on, a hinge through its swing, an exploded view, a turntable of an option. It covers three different things that are easy to confuse (a geometric check of a motion, a physical simulation, and an animation made to show something) and a page on which the person tries the design. The mechanisms themselves are in [catalogue-motion.md](catalogue-motion.md). Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
+Read this when a design has parts that move against each other, when something falls, rolls, swings or is thrown, when the person should be able to tug or push it before it is made, or when the person would understand the design faster by watching it: a lid going on, a hinge through its swing, an exploded view, a turntable of an option. It covers different things that are easy to confuse (a geometric check of a motion, a physical simulation, and an animation made to show something) and a page on which the person tries the design. The mechanisms themselves are in [catalogue-motion.md](catalogue-motion.md). Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
 
-## Three things, three kinds of claim
+## Different things, different kinds of claim
 
 **Fact.** A moving picture looks like evidence whatever produced it, so the first thing to settle is which of these it is.
 
-| | What it is | What it can show | What it cannot |
+| | What it is | What it can show | What it leaves out |
 |---|---|---|---|
 | **Sweep** | The parts as drawn, moved step by step along the intended motion, with the overlap between them measured at each step | Whether the parts collide or bind anywhere in the travel, and the smallest gap, on the real shapes | Forces, friction, flex. An intended snap or press fit shows as an overlap |
-| **Simulation** | Rigid bodies under gravity, contact, springs and joints, advanced in time | The order of events; whether something falls shut, jams, tips over or rolls where intended; a trend when a size is changed | Bending parts; forces better than the friction and stiffness that were typed in; the click of a snap |
+| **Rigid simulation** | Rigid bodies under gravity, contact, springs and joints, advanced in time | The order of events; whether something falls shut, jams, tips over or rolls where intended; a trend when a size is changed | Bending parts; forces better than the friction and stiffness that were typed in; the click of a snap |
+| **Flexible simulation** | The same with bodies that bend as they touch: a solver with contact and large movement, or a physics engine with soft bodies. Not run here by December 2026 | The force that closes and opens a snap, a flexure through its swing, given the printed material's stiffness | Whatever the material values leave out: layers, wear, creep |
 | **Animation** | Parts moved by hand along a path and rendered | How a thing goes together and how it is used | Anything. It proves nothing and says so |
 
-A sweep can say "no interference as drawn, smallest gap 0.31 mm at 47°". It cannot say "works". A simulation can say "closes under its own weight with a friction of 0.3 assumed". It cannot say "clicks shut with 4 N".
+A sweep says "no interference as drawn, smallest gap 0.31 mm at 47°". A rigid simulation says "closes under its own weight with a friction of 0.3 assumed". "Clicks shut with 4 N" needs parts that bend, in a simulation, a formula or the hand. "Works" is what the person says.
 
-## Use the smallest tool that answers the question
+## Use the least costly tool that answers the question
 
 **Practice.** Most questions about motion are settled by a sum on paper, and that sum is also the check on any simulation of the same thing.
 
@@ -44,27 +45,27 @@ Reach for a sweep when the question is whether shapes clear each other through a
 
 ## Simulation
 
-**Fact.** The common open physics simulator takes one description file of bodies, joints and shapes, and runs a few seconds of motion in a few seconds of computing. It handles hinges, sliders, springs, drops, tumbling, closed linkages and gear trains (as a ratio between joints).
+**Fact.** MuJoCo, the open physics simulator used here (3.17, December 2026), takes one description file of bodies, joints and shapes, and runs a few seconds of motion in a few seconds of computing. It handles hinges, sliders, springs, drops, tumbling, closed linkages and gear trains (as a ratio between joints).
 
 **Fact: three properties of that simulator decide what may be claimed from it.**
 
-- **Meshes collide as their convex hulls.** A hook, a slot, a cavity and the teeth of a gear vanish inside the hull. (The page from `try_it.py` has its own engine, in which a mesh collides as drawn.) Anything concave has to be built from simple shapes (boxes, cylinders, spheres, capsules), or cut into convex pieces, and cutting has an error that is often larger than a 0.2 mm clearance. Build contact shapes from simple pieces where they matter.
+- **In MuJoCo, meshes collide as their convex hulls.** A hook, a slot, a cavity and the teeth of a gear vanish inside the hull. (The page from `try_it.py` has its own engine, in which a mesh collides as drawn.) Anything concave has to be built from simple shapes (boxes, cylinders, spheres, capsules), or cut into convex pieces, and cutting has an error that is often larger than a 0.2 mm clearance. Build contact shapes from simple pieces where they matter.
 - **Contact is soft by design.** Bodies sink into each other a little, and the default softness suits metre-sized robots. A scene of millimetre parts needs its contact settings and time step chosen for that scale, and a report gives the largest sinking-in that occurred beside any clearance it discusses.
 - **Units are the modeller's.** An STL has none. Parts drawn in millimetres have to be scaled to metres on the way in, or they are a thousand times too large and weigh tonnes.
 
-**Fact.** Rigid bodies do not bend. A snap fit, a living hinge or a sprung clip can be stood in for by a joint with a spring, which reproduces the timing of a latch with a spring you chose. Its force is then an input and never a result. The force to close a real snap comes from the beam formula ([catalogue-fastening.md](catalogue-fastening.md)), or from a stress analysis with contact, or from the print.
+**Fact.** Rigid bodies do not bend. A snap fit, a living hinge or a sprung clip can be stood in for by a joint with a spring, which reproduces the timing of a latch with a spring you chose. The force of such a stand-in is something you typed in. To find the force that closes a real snap, use the beam formula ([catalogue-fastening.md](catalogue-fastening.md)), a stress analysis with contact, a simulation with bodies that bend, or the print.
 
-**Practice: simulate what neither a catalogue nor a sum covers.** The catalogue's mechanisms need no simulation: their dimensions are known. One ball's flight and the point at which a stand tips are sums. Simulation earns its time where many bodies touch many times and chance plays a part: whether a pile of parts feeds through a chute, whether a hopper arches, whether a marble that lands in a cup stays there. This skill's case study learned by printing that scraps jam in a 6 mm slot; a ten-second simulation of spheres through pegs would have shown the trend first. It would still only be the trend, because real scraps are irregular and stringy.
+**Practice: simulate what neither a catalogue nor a sum covers.** The catalogue's mechanisms have known dimensions, so a simulation of one is for what the catalogue does not give, such as the force it takes. One ball's flight and the point at which a stand tips are sums. Simulation earns its time where many bodies touch many times and chance plays a part: whether a pile of parts feeds through a chute, whether a hopper arches, whether a marble that lands in a cup stays there. This skill's case study learned by printing that scraps jam in a 6 mm slot; a ten-second simulation of spheres through pegs would have shown the trend first. It would still only be the trend, because real scraps are irregular and stringy.
 
 **Practice: a clamp is a jaw on a sprung slide, and a knock is a heavy body on a driven one.** Give the jaw's slide a spring as stiff as the clamp and squeeze it by force over stiffness, then test that the jaw presses with the force you meant before believing anything else about the clamp. It slips at two times friction times that force when both faces can slide, which is the sum to hold it against. For a leg, a knee or a dropped tool, drive a body of its real weight at its real speed. A fixed push is the wrong stand-in, because it goes on pushing a part that has already come loose. The force a rigid simulation reports in the instant of a knock is far too high, since nothing in it gives; use it for what moves and what falls off, and never as a load for the stress test.
 
 **Practice: run a knock many times.** Vary where and how fast it hits, and report how often the thing stayed on. In a trial, a headphone hook with a 12 mm lip lost the headphones in three of five knocks from below, and one with 18 mm in none of the same five; forty more knocks still found five that did it.
 
-**Practice: vary the number you guessed.** Friction is always a guess. Run the case at two or three friction values, and report the conclusion only if it holds across them.
+**Practice: vary the number you guessed.** Friction is a guess until it is measured on the pair of surfaces in question. Run the case at two or three friction values, and report the conclusion only if it holds across them.
 
 ## Let the person try it
 
-**Practice: hand over the simulation, so the person can ask their own questions of it.** With Claude 3D Builds, its Try it tab does this inside the design, so use that. Everywhere else `try_it.py SCENE.json -o PAGE.html` writes one file that opens in any browser. On it a coat can be tugged on its hanger, a toy pushed along the floor, a stand shoved, a ramp made steeper, and the part loaded until it would break. A clip answers the question you thought of, and a page answers theirs.
+**Practice: hand over the simulation, so the person can ask their own questions of it.** Where the design tool does this itself, as Claude 3D Builds does in its Try it tab, use that. Elsewhere `try_it.py SCENE.json -o PAGE.html` writes one file that opens in any browser. On it a coat can be tugged on its hanger, a toy pushed along the floor, a stand shoved, a ramp made steeper, and the part loaded until it would break. A clip answers the question you thought of, and a page answers theirs.
 
 **Practice: choose what to put on it.** The person has a minute.
 
@@ -75,11 +76,11 @@ Reach for a sweep when the question is whether shapes clear each other through a
 - A `hint` when the thing worth grabbing is not obvious, such as the lid or the edge of a tipping bed.
 - A `stress` entry when the part carries something, and `"measured"` on its load, so that the strongest tug they manage on one side can be put on the part on the other.
 
-**Practice: start from the scene you have.** The file is the one `mujoco_scene.py` reads, with more in it. Running one scene in both engines is a check on each: on a toy with four wheels they agreed within 1 %. What needs many bodies, chance or a video belongs in MuJoCo.
+**Practice: start from the scene you have.** The file is the one `mujoco_scene.py` reads, with more in it. Running one scene in both engines is a check on each: on a toy with four wheels they agreed within 1 %. Many bodies, chance or a video are jobs for a full simulator, which here is MuJoCo.
 
 **Fact: how cloth behaves here.** A coat or a towel is a grid of points held by springs. It drapes, slides off a slippery shoulder and passes its weight and a tug to what holds it. It is an ordinary fabric with a guessed stiffness, with no buttons, seams or lining, and it can pass through itself.
 
-**Fact: what the page cannot do.** Parts are rigid while they move, so nothing bends, snaps in or breaks on that side. The stress side bends the part under a still load and knows nothing of impact. Friction, cloth and weights are guesses until somebody measures them.
+**Fact: what the page leaves out.** Parts are rigid while they move, so nothing bends, snaps in or breaks on that side. The stress side bends the part under a still load and knows nothing of impact. Friction, cloth and weights are guesses until somebody measures them.
 
 ## Animation
 
@@ -91,7 +92,7 @@ Reach for a sweep when the question is whether shapes clear each other through a
 
 **Practice: render what was computed.** When the picture is of a sweep or a simulation, play back the positions that run produced. An animation keyed by hand to look right is labelled as an illustration.
 
-**Fact.** The physics built into rendering programs is tuned for looks. Compute the motion in a simulator and use the rendering program to draw it.
+**Fact.** The physics built into rendering programs has been made to look right, which is a different aim. Compute the motion in a simulator whose answer you have checked, and draw it with whatever draws best.
 
 **Fact: formats.** An MP4 with H.264 video plays everywhere and is the small, sharp choice: 720p, 24 to 30 frames a second, 3 to 10 seconds comes to a few megabytes. A GIF or an animated WebP plays by itself and loops inline in a page or a chat with no player, which suits a short, flat-shaded mechanism clip at 480 pixels and 10 to 15 frames a second. Send a small looping picture as the preview and the MP4 as the file when unsure.
 
@@ -165,9 +166,9 @@ Apple M4 laptop, December 2026. Both cases are in the repository's examples with
 
 **Scaffold: write the kind of run into the file name of every clip (sweep, sim, illustration), because a hand-keyed animation is easily mistaken for a result once it has left the conversation.** Drop when your captions travel with your clips.
 
-## Not yet known
+## Left open here, December 2026
 
-How well a rigid-body run with assumed friction predicts whether small printed parts jam in a chute or a hopper has not been compared with a print in this record. No open tool was found that gives a trustworthy closing force for a snap fit without a stress analysis with contact.
+How well a rigid-body run with assumed friction predicts whether small printed parts jam in a chute or a hopper has not been compared with a print in this record. A snap's closing force was not computed here with parts that bend; a stress analysis with contact, or a simulator with soft bodies, would do it, and one printed snap on a kitchen scale would check it.
 
 ## Sources
 

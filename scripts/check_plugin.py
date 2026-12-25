@@ -97,6 +97,32 @@ for doc in [SKILL / "SKILL.md"] + sorted((SKILL / "references").glob("*.md")):
                 errors.append(f"{rel(doc)}:{n}: a scaffold must say when to drop it ('Drop when ...')")
 print(f"scaffolds: {scaffolds}, each with a drop-when")
 
+# 4a. nothing in the text sets a limit on the agent that reads it: the next one may be able to
+UNABLE = re.compile(
+    r"(?<!what an )(?<!what the )(?<!what )\b(?:agents?|language models?|AIs?|LLMs?)\s+(?:still\s+|simply\s+)?"
+    r"(?:cannot|can ?not|can't|could never|will never|(?:is|are) (?:unable|not able|incapable)|(?:is|are) not (?:yet )?capable)\b"
+    r"|\b(?:cannot|can't|can not) (?:yet )?be trusted with\b"
+    r"|\bagents? can (?:honestly|realistically|only)\b"
+    r"|\bbeyond (?:any|an|the|current|today's) (?:agents?|language models?)\b", re.I)
+for text, caught in (
+        ("The agent cannot see the printer.", True),
+        ("Rules, and what an agent cannot be trusted with yet", True),
+        ("What an agent can honestly deliver is a small run.", True),
+        ("Routing is beyond today's agents.", True),
+        ("A sentence that says what an agent cannot do is out of date.", False),
+        ("If you cannot see the bed, ask what is on it.", False),
+        ("The turbulence model cannot be right on both sides.", False)):
+    assert bool(UNABLE.search(text)) == caught, text
+reader_docs = [SKILL / "SKILL.md", ROOT / "README.md"] + sorted((SKILL / "references").glob("*.md"))
+reader_docs += sorted((SKILL / "assets").glob("*.md")) + sorted((SKILL / "scripts").glob("*.py"))
+for doc in reader_docs:
+    for n, line in enumerate(doc.read_text(encoding="utf-8").splitlines(), 1):
+        hit = UNABLE.search(line)
+        if hit and not re.search(r'"[^"]*' + re.escape(hit.group(0)) + r'[^"]*"', line):      # a quoted example is fine
+            errors.append(f"{rel(doc)}:{n}: says what an agent is unable to do ({hit.group(0)!r}); write the condition, "
+                          "the proof or a dated note instead (CONTRIBUTING.md)")
+print(f"limits: {len(reader_docs)} files set none on the reader")
+
 # 4b. house style in prose: no em or en dashes, "compared with"
 style = 0
 for doc in docs + [ROOT / "CHANGELOG.md"]:

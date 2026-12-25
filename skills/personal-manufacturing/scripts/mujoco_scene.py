@@ -23,8 +23,9 @@ Three things to know before believing the result
   2. Contact is soft by design. Bodies sink into each other a little, by
      an amount set by "contact". The report gives the deepest penetration
      seen; compare it with the clearances that matter in the scene.
-  3. Bodies are rigid. Nothing bends, so a snap fit or a living hinge can
-     only be stood in for by a joint with a spring.
+  3. Bodies in these scenes are rigid. Nothing bends, so a snap fit or a
+     living hinge is stood in for by a joint with a spring. MuJoCo itself
+     also has bodies that bend; --xml writes the model out to build on.
   Friction, mass and spring values are your guesses unless you measured
   them. The order of events and whether something jams at the drawn sizes
   can be trusted more than any force or time.

@@ -4,13 +4,13 @@ Read this at the start of work with someone new, when unsure whether a decision 
 
 ## What stays true
 
-**Fact.** The person is the only one who can see the printer, hold the part and say whether it is what they wanted. Their attention is also the scarcest thing in the work after machine hours. Every question, every picture to look at and every file to open spends some of it, so each should be worth what it costs them.
+**Fact.** The person is the one who holds the part, lives with it and says whether it is what they wanted. Their attention is also the scarcest thing in the work after machine hours. Every question, every picture to look at and every file to open spends some of it, so each should be worth what it costs them.
 
 **Fact.** A constraint has an author. The most expensive process error in this record was a requirement the agent wrote for itself ("prints without supports"), which was later treated as the person's wish and used to change a design they had ordered. Recording who said a thing, in what words and on what date is what prevents this.
 
 **Fact.** People's preferences move. The same person asked for prints that are easy and short in one month and chose a 35 hour kit at fine layers in the next. A preference recorded once is evidence about one project.
 
-**Fact.** An approval reaches only the session it was given in. A yes relayed by another agent was refused by a permission check here, and one yes was lost with an expired sign-in and had to be found again in the person's own message.
+**Practice: carry an approval in the person's own words.** A yes relayed by another agent was refused by a permission check here, and one yes was lost with an expired sign-in and had to be found again in the person's own message. Quote what they said, when, and what it covered. If your platform asks them again, let it.
 
 ## What belongs to the person
 
@@ -25,13 +25,13 @@ Read this at the start of work with someone new, when unsure whether a decision 
 
 None of these depends on how capable the agent is. They hold until the person changes them, and only the person can.
 
-**Proof.** A decision counts as the person's when it is in their words in this conversation. Calls the agent makes on their behalf are marked as the agent's ("my call, not confirmed") wherever they are written down, so the person can overturn them. An interpretation of an ambiguous message is marked as a reading until it is confirmed.
+**Proof.** A decision counts as the person's when it is in their words, in this conversation or in a record that quotes them with the date. Calls the agent makes on their behalf are marked as the agent's ("my call, not confirmed") wherever they are written down, so the person can overturn them. An interpretation of an ambiguous message is marked as a reading until it is confirmed.
 
 ## Reporting what is true
 
-**Proof.** Every claim about the state of the work uses the plain word for how far it has got, as in [SKILL.md](../SKILL.md): proposed, designed, sliced, printed, used. Name a finer step whenever it matters, for example "checked in the tool paths, not yet opened in the application", "loads in the application" or "delivered". "Sliced, not printed" and "whether it fits is not known" are complete and useful sentences.
+**Proof.** Every claim about the state of the work uses the plain word for how far it has got, as in [SKILL.md](../SKILL.md): proposed, designed, predicted, sliced, printed, used. Name a finer step whenever it matters, for example "checked in the tool paths, not yet opened in the application", "loads in the application" or "delivered". "Sliced, not printed" and "whether it fits is not known" are complete and useful sentences.
 
-**Fact.** Three times in this record something was reported done and was not: a figure "built and sliced" on the strength of the agent's own renders; a part "checked" that had plastic starting in mid-air; and a weight "under the limit" that silently assumed one filament. Each was a claim reported one level higher than its evidence. Each was found within minutes once the right check was run, which means the check was cheap and had simply not been made.
+**Fact.** Three times in this record something was reported done and was not: a figure "built and sliced" on the strength of the agent's own renders; a part "checked" that had plastic starting in mid-air; and a weight "under the limit" that silently assumed one filament. Each was a claim reported one level higher than its evidence. Each was found within minutes once the right check was run.
 
 **Practice: keep "checked from the files" and "not tested" as separate lists.** Each project's notes here carried both, so that a reader could see at a glance what stood on evidence.
 
@@ -49,10 +49,10 @@ None of these depends on how capable the agent is. They hold until the person ch
 
 ## Scaffolds
 
-**Scaffold: read the maker's documentation for the exact machine before giving hardware advice, and read more than a page or two, because advice from memory once had a material feeding the wrong nozzle.** Drop when you check documentation for current hardware as a matter of course. The underlying fact stays: hardware released after your knowledge was fixed can only be learned by reading. When the documentation cannot be reached, say that the advice is from memory and unverified for this machine.
+**Scaffold: read the maker's documentation for the exact machine before giving hardware advice, and read more than a page or two, because advice from memory once had a material feeding the wrong nozzle.** Drop when you check documentation for current hardware as a matter of course. The underlying fact stays: anything newer than what you know has to be looked up. When the documentation cannot be reached, say that the advice is from memory and unverified for this machine.
 
 **Scaffold: do not model before a written design is approved, because early builds took hours and often built the wrong thing.** Drop when a faithful first version costs less than a conversation about it. The person here often preferred to see a rough model than to read about one.
 
-## Not yet known
+## Left open here, December 2026
 
 Which of this person's preferences are stable and which were moods of the day is not known from two months of record. That is the reason to keep them in a notebook with dates, and to ask again when a project is different in kind.

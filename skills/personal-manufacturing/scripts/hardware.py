@@ -636,6 +636,7 @@ class Catalogue(object):
     def __init__(self):
         self.families = {}         # family id: its record, with "_id" and "_files" added
         self.rules = Rules()
+        self.cautions = []         # what to say first about parts that can hurt somebody
         self.files = []
         self.seed_files = []       # parts files marked as placeholder data
         self.seed_rule_files = []
@@ -692,6 +693,19 @@ class Catalogue(object):
             self.rules.load(rules, name)
             if seed:
                 self.seed_rule_files.append(name)
+        for c in doc.get("cautions") or []:
+            if not (isinstance(c, dict) and isinstance(c.get("say"), str)):
+                raise HardwareError("%s: each entry of \"cautions\" needs a \"say\"" % name)
+            self.cautions.append(c)
+
+    def caution(self, fid, pid, rec):
+        """What to say first about a part that can hurt somebody, or None."""
+        names = " ".join([pid] + [str(a) for a in rec.get("aliases") or []]).lower()
+        for c in self.cautions:
+            if fid in (c.get("families") or []) or any(
+                    re.search(r"(?<![a-z0-9])%s(?![a-z0-9])" % re.escape(w.lower()), names) for w in c.get("words") or []):
+                return c["say"]
+        return None
 
     # -- families
 
@@ -1815,6 +1829,10 @@ def start_report(cat, part, placeholder=True):
     head = {"query": part.query, "part": part.ref(), "family": part.fid, "id": part.pid, "kind": part.kind,
             "name": name, "standing": st, "standard": std, "placeholder": bool(cat.seed_files)}
     rep = Report(head, "%s  [%s]" % (name, part.ref()))
+    care = cat.caution(part.fid, part.pid, part.rec)
+    if care:
+        rep.top.append("TAKE CARE, " + care)
+        head["caution"] = care
     if st in STANDINGS:
         rep.top.append("standing: %s, %s%s" % (st, STANDINGS[st], (": " + std) if std and st == "standard" else ""))
     elif st:
@@ -4778,6 +4796,8 @@ def cmd_bom(cat, args):
             merged.append({"qty": qty, "name": written, "family": "", "standing": "", "note": why, "part": None})
             continue
         notes = []
+        if cat.caution(part.fid, part.pid, part.rec):
+            notes.append("take care: read Safety in electronics.md")
         if part.standing() == "typical":
             notes.append(TYPICAL_NOTE)
         if part.assumed:

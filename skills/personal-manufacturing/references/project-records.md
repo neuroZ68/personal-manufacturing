@@ -4,9 +4,9 @@ Read this when starting with a new person or a new machine, when picking up a pr
 
 ## What stays true
 
-**Fact.** The knowledge that makes this work fast is local. Which gap comes apart on this printer, which spool prints tight, what this person wants asked and what they want decided for them: none of it is in any model or any manual. It exists only if someone wrote it down after a print.
+**Fact.** The knowledge that makes this work fast is local. Which gap comes apart on this printer, which spool prints tight, what this person wants asked and what they want decided for them: none of it is in a manual. It comes from what was made here, so it lasts if somebody writes it down after a print.
 
-**Fact.** Work on a physical object outlasts a conversation. A print takes hours, a report comes back the next day, and the session that designed the part is often not the one that hears how it fitted. Whatever is not in a file is lost to the next reader, human or agent.
+**Fact.** Work on a physical object outlasts a conversation. A print takes hours, a report comes back the next day, and the session that designed the part is often not the one that hears how it fitted. So put it in a file, where the next reader, human or agent, will have it.
 
 **Fact.** A record goes stale the moment a decision is made and not written into it. In this workshop a brief still said six lights after the person had decided on three, a note said "unprinted" above a paragraph describing the print, and an order was listed as not shipped when the box may already have gone.
 
@@ -52,6 +52,6 @@ The notebook that proved useful here held five things. The machines: model, nozz
 
 **Agreement.** The person wanted an order tracker they could see at a glance, kept current by whoever touched an order, with no names or addresses in it. They did not want status reports that restated what had not changed.
 
-## Not yet known
+## Left open here, December 2026
 
 How large a notebook can grow before it stops being read is untested; this one was two months old. Splitting it by machine or by material is the likely next step.

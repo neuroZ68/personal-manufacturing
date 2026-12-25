@@ -1,12 +1,12 @@
 # The toolbox one workshop used
 
-Read this when deciding how to model, check, picture or lay out a part, and you want to know what has already been tried. Everything here is a practice: a tool or method that did a job in this workshop between November and December 2026. None is required. If you have a better instrument for the same job, use it, and note what you used in the person's notebook so the next reader knows it exists.
+Read this when deciding how to model, check, picture or lay out a part, and you want to know what has already been tried. Everything here is a practice: a tool or method that did a job in this workshop between November and December 2026. None is required. Tools change faster than anything else in this skill, so look at what you have before you look at this list. If it does the job better, use it, and note what you used in the person's notebook so the next reader knows it exists.
 
 ## Modelling
 
-**Practice: build solids in code.** Most parts were written as short programs using a solid-modelling library with boolean operations, with a mesh library alongside for reading, measuring and splitting other people's models. What this achieved: every dimension is a named number that a fit test can change, a model can be rebuilt after any change, and checks (closed solid, no overlap, layer-by-layer slices) run on the same objects. Its weakness is organic shape; faces and figures came from an image-to-shape model on a rented graphics card, which was slow and poor at faces.
+**Practice: build solids in code.** Most parts were written as short programs using a solid-modelling library with boolean operations, with a mesh library alongside for reading, measuring and splitting other people's models. What this achieved: every dimension is a named number that a fit test can change, a model can be rebuilt after any change, and checks (closed solid, no overlap, layer-by-layer slices) run on the same objects. Organic shapes came another way: faces and figures were made from pictures by an image-to-shape model. The one used here in November 2026 took hours and got faces wrong. Such models change quickly, so try the current one, or sculpt the shape yourself if you can, and judge the result as any looks-driven part is judged ([showing-designs.md](showing-designs.md)).
 
-**Practice: let the model live where the person can reach it.** With Claude 3D Builds that is a live design; without it, a program with named dimensions and a page from `model_viewer.py`. [modelling-with-or-without-3d-builds.md](modelling-with-or-without-3d-builds.md) has both routes and the files that pass between them.
+**Practice: let the model live where the person can reach it.** Where the platform has a live 3D design tool, as Claude has in 3D Builds, that is the place. Elsewhere it is a program with named dimensions and a page from `model_viewer.py`. [modelling-with-or-without-3d-builds.md](modelling-with-or-without-3d-builds.md) has both routes and the files that pass between them.
 
 **Practice: edit a downloaded project without touching its mesh.** A designer's file often carries per-part settings, paint and print-in-place joints that would be lost if the meshes were rebuilt. Copies, scaling, dropped plates, colour changes at a height and hole compensation were all done by editing the project's own text files. The bundled `bambu_project.py` covers the common cases for one slicer.
 
@@ -32,7 +32,7 @@ Read this when deciding how to model, check, picture or lay out a part, and you 
 
 **Practice: render concepts and guides in a 3D package.** A general 3D package run in the background produced concept pictures, exploded views and assembly-guide pictures from the same models that were printed. Pictures meant to show a printed object were drawn with wall thickness and layer lines, because smooth renders were rejected as looking unlike a print.
 
-**Practice: flat colour pictures for a first look.** An image model produced concept pictures restricted to the available filament colours. Lettering was set locally as vector type, since generated lettering was unreliable.
+**Practice: flat colour pictures for a first look.** An image model produced concept pictures restricted to the available filament colours. Lettering was set as vector type, so that every letter was right and could go into the model as it stood. Whatever makes the picture, read the words in it.
 
 ## Finding out what went wrong
 
@@ -46,14 +46,16 @@ Read this when deciding how to model, check, picture or lay out a part, and you 
 
 **Practice: a spreadsheet the person can see.** Orders and plates were tracked in a shared sheet with status fields and no personal data.
 
-## Scaffolds
+## Analysis
 
-**Practice: analyse with the bundled tools.** Stress, airflow and motion each have a tool that runs an open solver without a screen and reports checked numbers with pictures ([analysis-structural.md](analysis-structural.md), [analysis-flow.md](analysis-flow.md), [analysis-motion.md](analysis-motion.md)). They were built after two months in which every strength and force in this workshop was a hand calculation, and the first runs corrected two of those.
+**Practice: analyse with the bundled tools, or with better ones.** Stress, airflow and motion each have a tool that runs an open solver without a screen and reports checked numbers with pictures ([analysis-structural.md](analysis-structural.md), [analysis-flow.md](analysis-flow.md), [analysis-motion.md](analysis-motion.md)). They were built after two months in which every strength and force in this workshop was a hand calculation, and the first runs corrected two of those.
+
+## Scaffolds
 
 **Scaffold: software point-cloud renderers were written because the agent had no way to view a model.** Drop when you can view or render the model directly, which the bundled `model_picture.py` and `model_viewer.py` now do for STL files.
 
 **Scaffold: a script rebuilt a Python environment from a download cache because a temporary folder was cleared on every restart.** Drop when the environment lives in the project folder.
 
-## Not yet tried
+## Left open here, December 2026
 
 Of the CAD kernels only OpenCASCADE through Gmsh was used, for fillets and booleans; threads drawn in one, and CadQuery, build123d, OpenSCAD and FreeCAD, were not. (A thread drawn as a twisted extrusion in the mesh library manifold3d worked at the first try, on screen; it has not been printed.) Nor were a physics simulation of a snap or a spring, or an orientation search driven by strength. Each would replace a calculation in this skill with something better.

@@ -27,7 +27,7 @@ Read this when a part has to carry load, flex, survive a drop, stand tall, hang 
 - **An edge that creeps outward** by about a line's width in each layer, for six or more layers in a row, curls up until the nozzle catches it. The tops of pointed windows and shallow arches do this, with too little plastic in each layer to look like an overhang. One such part was knocked off the bed at 79 % twice. `stl_check.py` finds these edges in the model.
 - **Holes on their side** are drawn as teardrops or with a flat top.
 - **A slot that opens to one side** of a part lying on the bed has a roof fixed at one end only, which is an overhang and not a bridge. Turn the opening toward the bed or toward the top face, or close its far end.
-- **Smallest features for a 0.4 mm nozzle.** Walls are built from lines 0.4 to 0.45 mm wide. Two lines (0.8 to 0.9 mm) is the least, and three or four (1.2 to 1.35 mm, 1.6 to 1.8 mm) where they are handled. A wall between one and two lines wide does not print properly. A standing pin under 5 mm across is wall lines only and weak, so fillet its base or fit a metal pin. Lettering is better sunk than raised, with strokes of 0.6 mm or more and 0.5 mm deep.
+- **Smallest features for a 0.4 mm nozzle.** Walls are built from lines 0.4 to 0.45 mm wide. Two lines (0.8 to 0.9 mm) is the least, and three or four (1.2 to 1.35 mm, 1.6 to 1.8 mm) where they are handled. A wall between one and two lines wide comes out as a single line from the classic wall generator; the variable-width one fills it. A standing pin under 5 mm across is wall lines only and weak, so fillet its base or fit a metal pin. Lettering is better sunk than raised, with strokes of 0.6 mm or more and 0.5 mm deep.
 
 **Fact: what keeps a part on the bed.**
 
@@ -54,11 +54,11 @@ Read this when a part has to carry load, flex, survive a drop, stand tall, hang 
 
 ## What has to be shown
 
-**Proof.** "It will hold" names the load, the direction of the strands where the load is highest, and the level of evidence: calculated, or loaded on a print. A sizing calculation states the load, the lever arm and the section it assumed, because the answer scales with each of them. In this record every stress and spring force is a calculation. None of the parts was loaded to failure, so no strength claim here stands higher than that.
+**Proof.** "It will hold" names the load, the direction of the strands where the load is highest, and the level of evidence: calculated, predicted by a method whose error is known, or loaded on a print. A sizing calculation states the load, the lever arm and the section it assumed, because the answer scales with each of them. In this record every stress and spring force is a calculation. None of the parts was loaded to failure, so the numbers here stand no higher than that until you add yours.
 
-**Proof.** "It will print" is shown in the sliced file: no island of plastic starts in mid-air, no edge creeps outward over air without something under it, and the first layer of every part, small ones included, has an area in proportion to the part's height. A slicer does not refuse a file that fails any of these.
+**Proof.** "It will print" is shown in the sliced file: no island of plastic starts in mid-air, no edge creeps outward over air without something under it, and the first layer of every part, small ones included, has an area in proportion to the part's height. The slicers used here did not refuse a file that fails any of these.
 
-**Proof.** "It printed" comes from the person or from the printer's own record. After a failure, the printer's timelapse fixed the layer and the kind of failure in every case here, and it settled arguments that the file alone could not.
+**Proof.** "It printed" comes from the person, from the printer's own record, or from watching it. After a failure, the printer's timelapse fixed the layer and the kind of failure in every case here, and it settled arguments that the file alone could not.
 
 ## Supports are a tool
 
@@ -101,7 +101,7 @@ Bambu Lab A1 and X2D, PLA unless noted, November to December 2026.
 
 **Fact.** A break that is flat and follows a layer line means the layers separated: change the orientation, or print hotter and slower. A rough break that cuts across the strands means the section was too small for the load: add walls, thicken the section or fillet the corner. A break at an inside corner points at the corner.
 
-## Not yet known
+## Left open here, December 2026
 
 This workshop has not broken a single part on purpose, so the rules at the top rest on published tests and not on its own. How much stronger a blade is lying down than standing, for the particular spools on hand, is unmeasured here. [open-questions.md](open-questions.md) describes a simple experiment for anyone who wants that number.
 

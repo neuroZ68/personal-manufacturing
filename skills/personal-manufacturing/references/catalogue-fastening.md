@@ -61,7 +61,7 @@ A beam with a hook at its tip. It bends as the parts close, and springs back beh
 
 ## 3. Press fit with crush ribs
 
-A pin, a peg, a magnet or a bearing pushed into a hole and held by squeeze. A plain round press fit goes from loose to stuck within about a tenth of a millimetre, so it has to be tuned for each printer. Crush ribs make it dependable on the first print.
+A pin, a peg, a magnet or a bearing pushed into a hole and held by squeeze. A plain round press fit goes from loose to stuck within about a tenth of a millimetre, so it has to be tuned for each printer, or drawn from that printer's record. Crush ribs make it dependable on the first print.
 
 **Draw it.**
 
@@ -179,7 +179,7 @@ A steel nut held in a printed pocket. It needs no soldering iron and takes about
 - **Pocket from the back face.** A pocket on the far side of the wall from the screw head, so that tightening pulls the nut against solid plastic, was the strongest of all the methods in a published test of M3 fixings, stronger than an insert. Pull the nut into a snug pocket with the screw and it stays.
 - **Side slot.** A slot open to the side of the part lets the nut slide in after printing, and it was the weakest in the same test (about half), because the nut shears the thin wall beside it. Use it where the load is light. A square nut in a slot cannot turn; an M3 square nut is 5.5 mm across and 1.8 mm thick.
 - **A pocket in a wall that prints upright.** Turn one flat of the hexagon to the top, not a corner. The roof is then one short bridge, 3.3 mm for an M3 pocket, between sides that lean only 30° from upright. With a corner at the top both roof faces lean 60° and sag.
-- **Buried nut.** Pause the print at the layer that will roof the pocket, drop the nut in, and resume. Leave 0.15 mm round the nut and cover it with at least two or three layers. The pause is the person's to do, so say at which layer and what to insert.
+- **Buried nut.** Pause the print at the layer that will roof the pocket, drop the nut in, and resume. Leave 0.15 mm round the nut and cover it with at least two or three layers. The pause can be written into the file; somebody has to be there to drop the nut in, so say at which layer, about when, and what to insert.
 - **Roof over a pocket.** Where a screw hole continues above a pocket that opens downward, the first layer over the pocket has to bridge. Two thin bridging layers (one spanning the pocket and leaving a slot the width of the hole, the next crossing it to leave a square, then the round hole) print cleanly without support.
 
 **How it goes wrong.** The nut spins (pocket too loose or too shallow). The nut will not go in (first-layer spread when the pocket opens on the bed face: chamfer it). The wall beside a side slot shears.
@@ -202,7 +202,7 @@ Small neodymium discs or blocks in pockets. They close lids, hold tools and alig
 - **In a lid catch** the mate pulls the magnet straight out of its pocket and the faces should be bare, so the pocket's shape cannot trap it. Glue it, with cyanoacrylate or epoxy in a snug pocket, and let the glue cure before the lid is first closed.
 - **Pocket that opens downward.** Add one layer to the depth, because its roof sags.
 - **Loaded from the side.** A slot with a lip narrower than the magnet lets it slide in and stay with no glue, and hides it.
-- **Buried.** Pocket diameter is the magnet plus 0.3 mm, and depth its thickness plus 0.4 mm, under a skin of 0.4 mm. Pause before the layer that roofs the pocket, put a drop of glue in, place the magnet, wait a minute, and resume. An unglued magnet can jump out of its pocket to the steel of the print head. The pause is the person's to do.
+- **Buried.** Pocket diameter is the magnet plus 0.3 mm, and depth its thickness plus 0.4 mm, under a skin of 0.4 mm. Pause before the layer that roofs the pocket, put a drop of glue in, place the magnet, wait a minute, and resume. An unglued magnet can jump out of its pocket to the steel of the print head. The pause can be written into the file; somebody has to be there to place the magnet.
 - **How much they hold.** A seller's listed pull is measured in direct contact with thick steel. For the common grade: about 0.7 kg for a 5 × 2 or 6 × 2 mm disc, 1 kg for 6 × 3 mm, 1.5 kg for 8 × 3 mm and 1.8 kg for 10 × 3 mm. A real part holds less. Two pairs of 6 × 2 mm discs keep a small lid closed; they do not lock it.
 - **The gap costs force.** A gap of 0.5 mm can halve the hold. Leave the faces bare and touching where the hold matters, or keep a covering skin to 0.4 mm.
 - **Sliding load.** A magnet resists sliding with only 15 to 20 % of its rated pull. Where a lid could be knocked sideways, add a lip or pegs to take that load and let the magnets only pull.
@@ -295,7 +295,7 @@ A clip is a cantilever or a ring snap, and section 1 or 2 sizes it.
   - **The inner corners carry the peak.** Round them generously, and give the wood's square edge room with a relief cut into the spine or a stop pad. A frame 40 mm wide, with two M3 screws pressing 100 N each at 16 mm from the edge, came to 17 MPa at the inner corner with a 12 mm spine and top jaw and 11 MPa with 15 mm (calculated with `fea_run.py`, not printed).
   - **It is a part that stays loaded,** so it relaxes: half a turn past contact is enough for a light arm, and it may want another touch after a day.
   - **Print it on its side,** so each layer is the whole C.
-- **Systems the person already owns.** Camera gear uses a 1/4 inch, 20 threads per inch screw. Aluminium extrusion of the 20 mm series has a 6 mm slot for M5 hardware. Display mounts use M4 screws on a 75 or 100 mm square. Wall boards, bin systems and action-camera mounts each have a published pattern. Take the dimensions from the system's own drawing, never from a picture.
+- **Systems the person already owns.** Camera gear uses a 1/4 inch, 20 threads per inch screw. Aluminium extrusion of the 20 mm series has a 6 mm slot for M5 hardware. Display mounts use M4 screws on a 75 or 100 mm square. Wall boards, bin systems and action-camera mounts each have a published pattern. Take the dimensions from the system's own drawing. A picture will do when something of known size is in it.
 
 ## 17. Seats for bought components
 
