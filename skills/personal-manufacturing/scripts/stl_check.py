@@ -90,21 +90,27 @@ def open_edges(tris):
     return sum(1 for (p, q), n in seen.items() if n != seen.get((q, p), 0))
 
 
-def turned(solid, up):
-    """The solid with the direction `up` pointing up, standing on z = 0."""
+def turn_matrix(up):
+    """The three rows that turn the direction `up` to z."""
     far = math.sqrt(sum(c * c for c in up))
     if far < 1e-9:
         raise CheckError("--up must not be 0,0,0")
     z = [c / far for c in up]
-    if z[2] < 1 - 1e-12:
-        if z[2] < -1 + 1e-12:
-            rows = [[1, 0, 0], [0, -1, 0], [0, 0, -1]]
-        else:
-            x = [z[1], -z[0], 0.0]                       # lies flat, at a right angle to the new up
-            n = math.hypot(x[0], x[1])
-            x = [c / n for c in x]
-            y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]]
-            rows = [x, y, z]
+    if z[2] >= 1 - 1e-12:
+        return [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    if z[2] < -1 + 1e-12:
+        return [[1, 0, 0], [0, -1, 0], [0, 0, -1]]
+    x = [z[1], -z[0], 0.0]                               # lies flat, at a right angle to the new up
+    n = math.hypot(x[0], x[1])
+    x = [c / n for c in x]
+    y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]]
+    return [x, y, z]
+
+
+def turned(solid, up):
+    """The solid with the direction `up` pointing up, standing on z = 0."""
+    rows = turn_matrix(up)
+    if rows[2] != [0, 0, 1]:
         np, _ = motion_sweep.need_packages()
         solid = solid.transform(np.array([r + [0.0] for r in rows], dtype=np.float64))
     return solid.translate([0.0, 0.0, -solid.bounding_box()[2]])

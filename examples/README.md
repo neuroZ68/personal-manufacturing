@@ -2,12 +2,14 @@
 
 Each folder is a worked case with its inputs, its pictures and a short page on what was asked, what was done and what is not shown. Nothing in any of them was printed, flown or loaded unless its page says so.
 
-Nine are the replies of agents that were given the skill, one message and no chance to ask questions. They are unedited, except for a private link taken out of one, and they are the best evidence of what the skill changes. The others were made to prove a tool on a case with a checkable answer.
+Twelve are the replies of agents that were given the skill, one message and no chance to ask questions. They are unedited, except for private links taken out, and they are the best evidence of what the skill changes. The others were made to prove a tool on a case with a checkable answer.
 
 ## Replies from test runs
 
 | Folder | The request | What to look at |
 |---|---|---|
+| [whale-in-the-waves](whale-in-the-waves/) | A hand-cranked toy whale that bobs more than once per turn, on a platform without 3D Builds | The live workbench from the first block to the finished toy, a jam found before printing, and a note on the page that changed the handle |
+| [tablet-stand](tablet-stand/) | A folding stand to look at and play with first, on a platform without 3D Builds | "It shouldn't tip" as a number that is worked out at every change, and a page to download, fold and tap |
 | [earbud-box-options](earbud-box-options/) | "What are my options?" for a box that stays shut in a bag | Four options that differ in kind, drawn on one sheet, a recommendation and one question |
 | [cable-clip](cable-clip/) | A shelf clip for two cables, from one sentence to a checked print file | Options, the pick marked as the agent's own, a design from catalogue values, a sliced file read back |
 | [tipping-stand-by-hand](tipping-stand-by-hand/) | A tablet stand that tips when tapped | A sum on paper where a simulator was to hand and not needed |

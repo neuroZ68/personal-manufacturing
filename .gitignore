@@ -17,3 +17,7 @@ examples/*/work/
 examples/desk-fan-arm/print/
 examples/desk-fan-arm/fan-arm.html
 examples/tipper-truck/print/
+
+# what the live workbench keeps beside a design
+.bench/
+examples/*/out/

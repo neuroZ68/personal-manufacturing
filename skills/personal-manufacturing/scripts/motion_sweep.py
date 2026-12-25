@@ -51,6 +51,13 @@ MOTION.json
                         direction, counter-clockwise seen from the axis's tip
              steps      how many steps the segment is cut into (default 10)
              label      optional words for the report
+             with       other parts that move at the same time in their own way,
+                        each {"move", "translate", "rotate"}: the second gear of
+                        a pair, {"move": ["big"], "rotate": {... "degrees": -45}}
+             poses      for a crank, a cam or a linkage, instead of the above:
+                        {"rod": [M1, M2, ...], "slider": [...]}, one matrix of
+                        12 or 16 numbers (row by row) for each step, from where
+                        the part stood when the segment began
            A segment with both translate and rotate does both at once (a screw
            motion: down 1 mm while turning 30 degrees). Axis, point and vector
            are in the coordinates of the files. "frame": "part" on a segment
@@ -287,16 +294,10 @@ def parse_spec(data, base="."):
         motion = []                                          # nothing moves: the parts are checked as they stand
     elif not isinstance(motion, list) or not motion:
         raise SweepError("\"motion\" must list at least one segment with \"translate\" or \"rotate\"")
-    segments = []
-    for n, seg in enumerate(motion, 1):
-        where = "motion segment %d" % n
-        if not isinstance(seg, dict):
-            raise SweepError("%s must be an object" % where)
-        unknown = sorted(set(seg) - {"move", "translate", "rotate", "steps", "label", "frame"})
-        if unknown:
-            raise SweepError("%s: unknown entry %r (known: move, translate, rotate, steps, label, frame)"
-                             % (where, unknown[0]))
-        move = seg.get("move", default_move)
+
+    def way(seg, where, fallback=None):
+        """Which parts, and the straight move and the turn they make."""
+        move = seg.get("move", fallback)
         if isinstance(move, str):
             move = [move]
         if not isinstance(move, list) or not move:
@@ -323,6 +324,49 @@ def parse_spec(data, base="."):
             rotate = {"axis": axis, "through": through, "degrees": float(degrees)}
         if translate is None and rotate is None:
             raise SweepError("%s has neither \"translate\" nor \"rotate\"" % where)
+        return list(move), translate, rotate
+
+    segments = []
+    for n, seg in enumerate(motion, 1):
+        where = "motion segment %d" % n
+        if not isinstance(seg, dict):
+            raise SweepError("%s must be an object" % where)
+        unknown = sorted(set(seg) - {"move", "translate", "rotate", "steps", "label", "frame", "with", "poses"})
+        if unknown:
+            raise SweepError("%s: unknown entry %r (known: move, translate, rotate, steps, label, frame, with, poses)"
+                             % (where, unknown[0]))
+        poses, linked = {}, []
+        if seg.get("poses") is not None:
+            if any(seg.get(k) is not None for k in ("move", "translate", "rotate", "with")) or not isinstance(seg["poses"], dict) or not seg["poses"]:
+                raise SweepError("%s: \"poses\" stands alone and names each moving part with its list of matrices" % where)
+            for name, all_ in seg["poses"].items():
+                if name not in names:
+                    raise SweepError("%s moves %r, which is not one of the parts (%s)"
+                                     % (where, name, ", ".join(p["name"] for p in parts)))
+                if not isinstance(all_, list) or not all_:
+                    raise SweepError("%s: \"poses\" of %r must list one matrix for each step" % (where, name))
+                poses[name] = []
+                for one in all_:
+                    m = _numbers(one, 16 if isinstance(one, list) and len(one) == 16 else 12, "%s: a matrix of %r" % (where, name))
+                    poses[name].append([m[0:4], m[4:8], m[8:12], [0.0, 0.0, 0.0, 1.0]])
+            if len(set(len(v) for v in poses.values())) != 1:
+                raise SweepError("%s: every part in \"poses\" needs the same number of matrices" % where)
+            seg = dict(seg, steps=len(next(iter(poses.values()))))
+            move, translate, rotate = list(poses), None, None
+        else:
+            move, translate, rotate = way(seg, where, default_move)
+            if not isinstance(seg.get("with", []), list):
+                raise SweepError("%s: \"with\" must be a list of {\"move\", \"translate\", \"rotate\"}" % where)
+            seen = set(move)
+            for k, other in enumerate(seg.get("with", []), 1):
+                here = "%s, with %d" % (where, k)
+                if not isinstance(other, dict) or set(other) - {"move", "translate", "rotate"}:
+                    raise SweepError("%s must be {\"move\", \"translate\", \"rotate\"}" % here)
+                m, s, r = way(other, here)
+                if seen & set(m):
+                    raise SweepError("%s moves %r a second time" % (here, sorted(seen & set(m))[0]))
+                seen |= set(m)
+                linked.append({"move": m, "translate": s, "rotate": r})
         steps = seg.get("steps", DEFAULT_STEPS)
         if not isinstance(steps, int) or isinstance(steps, bool) or steps < 1:
             raise SweepError("%s: \"steps\" must be a whole number of at least 1" % where)
@@ -330,7 +374,7 @@ def parse_spec(data, base="."):
         if frame not in ("world", "part"):
             raise SweepError("%s: \"frame\" is \"world\" or \"part\"" % where)
         segments.append({"index": n, "move": list(move), "translate": translate, "rotate": rotate,
-                         "steps": steps, "label": str(seg.get("label", "")), "frame": frame})
+                         "steps": steps, "label": str(seg.get("label", "")), "frame": frame, "with": linked, "poses": poses})
     ignore = set()
     for pair in data.get("ignore", []) or []:
         if (not isinstance(pair, list) or len(pair) != 2 or pair[0] not in names or pair[1] not in names
@@ -368,6 +412,15 @@ def segment_matrix(seg, t):
     return m
 
 
+def segment_ways(seg):
+    """Every group of parts that moves in a segment, as (names, how)."""
+    return [(seg["move"], seg)] + [(w["move"], w) for w in seg.get("with") or []]
+
+
+def segment_names(seg):
+    return [n for names, _ in segment_ways(seg) for n in names]
+
+
 def num(v, digits=3):
     """A number for a message: rounded, and never "-0"."""
     r = round(v, digits)
@@ -375,6 +428,8 @@ def num(v, digits=3):
 
 
 def travel_text(seg, t):
+    if seg.get("poses"):
+        return "%d of %d" % (round(t * seg["steps"]), seg["steps"])
     bits = []
     if seg["translate"]:
         length = math.sqrt(sum(c * c for c in seg["translate"]))
@@ -396,7 +451,7 @@ def build_steps(spec):
     """
     movers = []
     for seg in spec["segments"]:
-        for name in seg["move"]:
+        for name in segment_names(seg):
             if name not in movers:
                 movers.append(name)
     left = dict((n, mat_identity()) for n in movers)
@@ -406,10 +461,17 @@ def build_steps(spec):
     for seg in spec["segments"]:
         for i in range(1, seg["steps"] + 1):
             t = i / float(seg["steps"])
-            s = segment_matrix(seg, t)
+            how = {}
+            if seg.get("poses"):
+                how = dict((n, m[i - 1]) for n, m in seg["poses"].items())
+            else:
+                for some, w in segment_ways(seg):
+                    s = segment_matrix(w, t)
+                    how.update((n, s) for n in some)
             lr = {}
             for n in movers:
-                if n in seg["move"]:
+                if n in how:
+                    s = how[n]
                     if seg["frame"] == "world":
                         lr[n] = (mat_mul(s, left[n]), right[n])
                     else:
@@ -625,13 +687,17 @@ def measure_pair(a, b, touch=DEFAULT_TOUCH, search=DEFAULT_SEARCH, locate=True):
     return out
 
 
-def sweep(spec, grow=0.0, touch=DEFAULT_TOUCH, search=DEFAULT_SEARCH, solids=None, progress=None):
+def sweep(spec, grow=0.0, touch=DEFAULT_TOUCH, search=DEFAULT_SEARCH, solids=None, progress=None, locate=True, known=None):
     """Run the sweep. Returns (result, extras).
 
     result is the dictionary that -o writes. extras holds what the frames
     need and JSON cannot: {"solids": {name: solid}, "overlaps": {step: [solid, ...]}}.
     `solids` may give ready-made manifold3d solids by part name (the tests
-    use it); otherwise every file is read.
+    use it); otherwise every file is read. Without `locate` the places where
+    parts come closest are left out, which takes most of the time. `known`
+    is (marks, memory): a word for the shape of each part, and a dictionary
+    that keeps what was measured, for a sweep that is repeated with some
+    parts unchanged.
     """
     need_packages()
     steps = build_steps(spec)
@@ -685,7 +751,12 @@ def sweep(spec, grow=0.0, touch=DEFAULT_TOUCH, search=DEFAULT_SEARCH, solids=Non
                 if m["solid"] is not None:
                     m["solid"] = _posed(m["solid"], carry)
             else:
-                m = measure_pair(posed[a], posed[b], touch, search)
+                mark = (known[0].get(a), known[0].get(b), key, touch, search) if known and not locate else None
+                m = known[1].get(mark) if mark else None
+                if m is None:
+                    m = measure_pair(posed[a], posed[b], touch, search, locate)
+                    if mark and m["solid"] is None:
+                        known[1][mark] = m
             last[(a, b)] = (key, pa, m)
             if m["solid"] is not None:
                 overlaps.setdefault(st["step"], []).append(m["solid"])
@@ -713,8 +784,9 @@ def sweep(spec, grow=0.0, touch=DEFAULT_TOUCH, search=DEFAULT_SEARCH, solids=Non
         "tool": "motion_sweep", "format": 1, "units": "mm", "versions": package_versions(),
         "drawn": spec["drawn"], "grow_mm": grow, "touch_mm3": touch, "search_mm": search,
         "parts": parts_out,
-        "segments": [{"index": s["index"], "move": s["move"], "translate": s["translate"],
-                      "rotate": s["rotate"], "steps": s["steps"], "label": s["label"], "frame": s["frame"]}
+        "segments": [dict({"index": s["index"], "move": s["move"], "translate": s["translate"],
+                           "rotate": s["rotate"], "steps": s["steps"], "label": s["label"], "frame": s["frame"]},
+                          **({"with": s["with"]} if s.get("with") else {}))
                      for s in spec["segments"]],
         "pairs": [[a, b] for a, b in pairs],
         "steps": steps_out,
@@ -764,8 +836,8 @@ def summarize(result):
     out = {"steps": len(result["steps"])}
     out.update(_summary_of(rows, touch))
     out["pairs"] = []
-    for a, b in result["pairs"]:
-        mine = _summary_of([(st, r) for st, r in rows if r["a"] == a and r["b"] == b], touch)
+    for k, (a, b) in enumerate(result["pairs"]):               # every step lists the pairs in this order
+        mine = _summary_of([(st, st["pairs"][k]) for st in result["steps"]], touch)
         out["pairs"].append(dict(mine, a=a, b=b))
     return out
 
@@ -785,7 +857,9 @@ def _segment_text(seg):
         bits.append("rotate %g deg about (%s) through (%s)"
                     % (num(r["degrees"]), ", ".join("%g" % num(c) for c in r["axis"]),
                        ", ".join("%g" % num(c) for c in r["through"])))
-    text = " and ".join(bits)
+    text = " and ".join(bits) or "along its own path"
+    for w in seg.get("with") or []:
+        text += ", while %s: %s" % (", ".join(w["move"]), _segment_text(dict(w, frame="world")))
     if seg["frame"] == "part":
         text += ", in the part's own frame"
     return text

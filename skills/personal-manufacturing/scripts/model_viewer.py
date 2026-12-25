@@ -181,18 +181,19 @@ def tracks_of(data, base, names):
         spec = motion_sweep.parse_spec(motion, base)
     except motion_sweep.SweepError as ex:
         raise ViewerError(str(ex))
-    for seg in spec["segments"]:
-        turn = abs(seg["rotate"]["degrees"]) if seg["rotate"] else 0.0
-        seg["steps"] = max(20, int(math.ceil(turn / 2.0)))
+    turns = [max(abs(w["rotate"]["degrees"]) if w["rotate"] else 0.0 for _, w in motion_sweep.segment_ways(seg)) for seg in spec["segments"]]
+    for seg, turn in zip(spec["segments"], turns):
+        if not seg["poses"]:         # a path given place by place is played as it was given
+            seg["steps"] = max(20, int(math.ceil(turn / 2.0)))
     weight = []                      # every segment gets time by how far it goes, so a long turn is not rushed
-    for seg in spec["segments"]:
-        way = math.sqrt(sum(c * c for c in seg["translate"])) if seg["translate"] else 0.0
-        weight.append(max(1.0, (abs(seg["rotate"]["degrees"]) if seg["rotate"] else 0.0) / 45.0, way / 25.0))
+    for seg, turn in zip(spec["segments"], turns):
+        way = max(math.sqrt(sum(c * c for c in w["translate"])) if w["translate"] else 0.0 for _, w in motion_sweep.segment_ways(seg))
+        weight.append(max(1.0, turn / 45.0, way / 25.0, seg["steps"] / 20.0 if seg["poses"] else 0.0))
     fine = max(1, max(seg["steps"] for seg in spec["segments"]))
     share = [max(1, int(round(fine * w))) for w in weight]
     labels = {seg["index"]: seg["label"] for seg in spec["segments"]}
     for seg, n in zip(spec["segments"], share):
-        seg["steps"] = max(seg["steps"], n)
+        seg["steps"] = seg["steps"] if seg["poses"] else max(seg["steps"], n)
     steps = motion_sweep.build_steps(spec)
     tracks = {}
     for k, name in enumerate(names):

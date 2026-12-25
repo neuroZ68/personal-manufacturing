@@ -124,6 +124,7 @@ A whole caption: "Rigid-body simulation, slowed four times. All parts rigid, con
 | `blender_animate.py turntable / exploded / motion` | Renders a turntable, an exploded view, or the positions written by either tool above, as an MP4, a GIF and a still, in a plain studio look | Blender |
 
 - **A motion is a short list.** "Down 12 mm in 12 steps, then turn 60° in 30" is two entries. A file drawn in its closed position can be swept backwards from there.
+- **Things that move together are one entry.** `"with"` adds parts that move in the same steps, such as a small gear three turns to the large one's one, and `"poses"` gives a place for every step where the movement is no plain slide or turn: a crank, a cam, a linkage. In the workbench that is `also=` and `path=` of `d.move`.
 - **A feature that matters is its own solid.** Two parts that rest on each other read as touching at every step and hide everything else. Export the working feature (the lugs of a lock) as a separate solid that moves with its parent, and the report gives it its own table.
 - **The sweep writes what the renderer reads,** so the animation shows the checked motion and nothing else.
 - **A scene can be pushed and measured.** A force on a body for a stated time (a 3 N tap); when and where a body crosses a plane; the closest two bodies come over the whole run; how many bodies end in each region. A `"bounce"` setting gives the share of speed a dropped body keeps.

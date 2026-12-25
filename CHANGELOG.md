@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0 · 2026-12-25
+
+A live workbench for every platform without a 3D design tool of its own. Until now an agent on Codex or elsewhere drew a part, exported it and handed over a page. The person saw the design when it was finished. Now they watch it being made and join in.
+
+- **`workbench.py`**: a design is one Python file, and a page in the browser follows it while it is written. The person sees each step, turns the model, cuts it open, pulls it apart and measures it, drags its sizes, clicks a face to leave a note, and goes back to an earlier version. The agent reads the notes with the part, the step, the line and the sizes behind the place that was clicked. `look` draws four views without a browser, `keep` writes the sizes a person chose into the file, and `guide` prints all that a design can say.
+- **Checked at every change**: overlaps, gaps, collisions along a movement, what starts in mid-air, whether it fits the bed, skins with holes in them, and whatever the design itself says must hold.
+- **Try it, in the same page**: `d.trial` and `d.stress` bring the physics, cloth and stress test of `try_it.py` into the design, and their tests run with every build.
+- **`solids.py`**: exact shapes on OpenCASCADE through Gmsh, with rounded edges, hollow shells, lofts, pipes, involute gears, lettering and bought parts. Every number remembers which size it came from, and a step that has not changed is not made again, so a slider moves a six-part box in about 0.2 s. About 130 MB to install.
+- **`shape_files.py`**: a logo from an SVG as a shape to raise or sink, by colour if asked. A downloaded STL, OBJ or 3MF to cut and join with exact shapes. A flat part of plywood, card, acrylic or felt as an outline at true size, in SVG and DXF.
+- **Files to make it from**: print plates laid out for 94 printers, STL, STEP, a parts list with assembly steps, and one offline page with the model, its making, its movement and its tests.
+- **Linked movement**: `motion_sweep.py` moves several parts in the same steps (`"with"`) and along any path (`"poses"`), so gear trains, cranks and cams are swept as they run. `model_viewer.py` plays them.
+- **Claude 3D Builds is still the default** wherever it is present.
+- **Soft shapes**: `blob`, `limb`, `pebble` and `melt` draw animals, handles and figures in a few lines, and join with and are cut by the exact shapes.
+- **Tested with fresh agents** on two everyday requests with the skill alone: a [whale that bobs three times per turn of a crank](examples/whale-in-the-waves/) and a [tablet stand that folds into a drawer](examples/tablet-stand/). Both designed in front of a person, took in a size that was dragged or a note that was left, and had a jam found by the sweep before anything was printed. Neither was sliced or printed. Their lists of what went wrong led to about thirty repairs, among them a part left off the plates, STL files that lay as drawn and not as they print, a rounded edge that kept the kernel busy for minutes, checks that took 24 s and now take 2 to 5, and `ends`, which tries both ends of every size.
+- **New in the motion catalogue**: turning into up and down (rod, scotch yoke, cam), hand cranks, and a handle that spins.
+
 ## 0.7.0 · 2026-12-24
 
 No limits on the reader. The skill was written with the agents of one month in view, and in places it said so as if it were a law: an agent cannot see the printer, cannot be trusted with a board, can honestly deliver only a small simulation. A better agent reads that, believes it, and holds back. This release takes such sentences out.

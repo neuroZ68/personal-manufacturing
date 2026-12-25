@@ -1,12 +1,12 @@
 # Where the model lives: Claude 3D Builds, a CAD program, or code
 
-Read this when a design is about to become a model, when the person wants to turn, open and change it, or when a model has to pass between a design tool and the tools here. It covers working together with Claude 3D Builds where the platform has it, and doing the same jobs where it has not. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
+Read this when a design is about to become a model, when the person wants to turn, open and change it, or when a model has to pass between a design tool and the tools here. It covers working together with Claude 3D Builds where the platform has it, and doing the same jobs with the live workbench of this skill where it has not. Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
 
 ## Which route
 
 **Fact.** Claude 3D Builds is a kind of artifact in Claude's own apps: a design kept as text files, shown as a live model the person can turn, take apart and adjust, with checks, stress tests, print settings and exports. It went into beta on 21 December 2026 on paid plans ([announcement](https://claude.com/blog/claude-3d-builds), [help page](https://support.claude.com/en/articles/19151300)). Other platforms may have a tool of their own, or gain one.
 
-**Practice: look at what is in front of you, then choose.** If your tools can make an artifact from a type and one of the types is 3D Builds, the model belongs there by default: the person gets a model they can change by hand, try and stress test in one place, and the pages from `model_viewer.py` and `try_it.py` are not needed. Whatever succeeds 3D Builds takes its place. If your platform has another live design tool, treat it the same way: the table below says what each job needs, and the tool's own guide says how. If the person named a CAD program, use that. If there is none of these, make the model whichever way you do best and give the person a page they can turn; `model_viewer.py` writes one. The design work is the same on every route, and so is everything after the export.
+**Practice: look at what is in front of you, then choose.** If your tools can make an artifact from a type and one of the types is 3D Builds, the model belongs there by default: the person gets a model they can change by hand, try and stress test in one place, and the workbench and pages of this skill are not needed. Whatever succeeds 3D Builds takes its place. If your platform has another live design tool, treat it the same way: the table below says what each job needs, and the tool's own guide says how. If the person named a CAD program, use that. If there is none of these, open the workbench: `workbench.py open FOLDER` gives the person a live page of the same kind, in any browser. Shapes made some other way you do better go into that page too. The design work is the same on every route, and so is everything after the export.
 
 **Agreement.** Say once, in a clause, where the model lives and how to open it. The person asked for a bracket and does not need a description of the tooling.
 
@@ -17,19 +17,22 @@ Read this when a design is about to become a model, when the person wants to tur
 | Understanding the need, options that differ in kind, the choice | This skill ([design-options.md](design-options.md)) | The same |
 | Which mechanism, its dimensions, the fit, the person's printer | This skill: the catalogue, the fits table, the notebook | The same |
 | A bought part's size and the feature to draw for it | `hardware.py show` and `feature` | The same |
-| The bought part as a solid in the model | `hardware.py model PART -o part.part.txt`, a file 3D Builds reads (STEP, if a successor does not) | `hardware.py model PART -o part.step` |
-| Drawing the part | 3D Builds' own language | A program with a solid-modelling library, the person's CAD program, or a sculpted mesh for an organic shape |
-| Something to turn, cut open, measure, pull apart; options side by side | The live design | `model_viewer.py`: one file, opens in any browser |
-| Changing a dimension | The person drags or types it in the design | A named number at the top of the program; build again |
-| Does anything run into anything else | Its `no_collisions` check | `motion_sweep.py` on the parts as they stand |
-| Does it move without binding, and with how much room | Its joints show the motion; `motion_sweep.py` measures the room | `motion_sweep.py`, played in the page by `model_viewer.py` |
-| Let the person try it: tug, push, drop, roll | Its Try it tab | `try_it.py`: one page with the physics inside |
-| Will it hold | Its stress test for a first answer; `fea_run.py` for what that leaves out | The stress test on the same `try_it.py` page for a first answer; `fea_run.py` for what that leaves out |
+| The bought part as a solid in the model | `hardware.py model PART -o part.part.txt`, a file 3D Builds reads (STEP, if a successor does not) | `d.bought("M3x12 socket head", at=...)`; `hardware.py model PART -o part.step` for another program |
+| Drawing the part | 3D Builds' own language | `design.py`, a short Python program on `solids.py`, CadQuery, build123d or manifold3d; the person's CAD program. Animals, handles and figures: its soft shapes, or a sculpted mesh |
+| Watching it being made; turning, cutting open, measuring, pulling apart | The live design | The workbench page, which also plays the steps one by one |
+| Options side by side | The live design | `d.choice(...)`, a button for each on the page; `model_viewer.py` for finished STL files |
+| Changing a dimension | The person drags or types it in the design | The same: `d.size(...)` is a slider on the page |
+| The person points at a place and says what they want | A comment on the design | A click on the face and a note; `workbench.py notes` gives the part, the point, the step, its line and the sizes behind it |
+| Does anything run into anything else | Its `no_collisions` check | Checked at every build, the overlap in red |
+| Does it move without binding, and with how much room | Its joints show the motion; `motion_sweep.py` measures the room | `d.move(...)`: played on the page and swept for collisions at every build |
+| Let the person try it: tug, push, drop, roll | Its Try it tab | `d.trial(...)`: the Try it tab of the page |
+| Will it hold | Its stress test for a first answer; `fea_run.py` for what that leaves out | `d.stress(...)` for a first answer, on the page and among the checks; `fea_run.py` for what that leaves out |
 | Air, many bodies and chance, animation | The tools here | The same |
-| Which side goes on the bed, supports | Decided here, written into the design; its `--overhangs` check compares the sides | Decided here; `stl_check.py --six` compares the sides |
-| The print file | Its 3MF, sliced with `bambu_slice.py --project` | The STL, sliced with `bambu_slice.py --stl` |
+| Which side goes on the bed, supports | Decided here, written into the design; its `--overhangs` check compares the sides | Decided here, `up="-z"` on the part; `stl_check.py --six` compares the sides |
+| Parts cut from plywood, card, acrylic or felt | Its cut list and DXF | `material="plywood"` on the part; `export` writes the outline at true size as SVG and DXF |
+| The print file | Its 3MF, sliced with `bambu_slice.py --project` | `workbench.py export`: a 3MF for each plate and an STL for each part, sliced with `bambu_slice.py --project` or `--stl` |
 | Is the sliced file good | `gcode_report.py`, `gcode_picture.py`, `print_check.py` | The same |
-| Parts list | `hardware.py bom` | The same |
+| Parts list, steps of assembly | Its Build it tab; `hardware.py bom` | The Build it tab of the page, `PARTS.md` in the export |
 
 **Practice: let its own instructions rule its files.** 3D Builds brings its own guide, and that guide is newer than this page. Follow it on how a design is written, checked and saved. Follow this skill on what to draw and whether it will work when printed.
 
@@ -74,32 +77,65 @@ Read this when a design is about to become a model, when the person wants to tur
 
 ## Without 3D Builds
 
-**Practice: write the model as a short program with named dimensions.** The Gmsh package in the skill's analysis environment carries the OpenCASCADE solid kernel: boxes, cylinders, extrusions, revolutions, lofts, fillets, chamfers and booleans, with STEP in and out. [`examples/servo-bracket/build_bracket.py`](https://github.com/neuroZ68/personal-manufacturing/blob/main/examples/servo-bracket/build_bracket.py) is a complete part in about a hundred lines, with the bought parts brought in and placed. CadQuery, build123d, OpenSCAD and FreeCAD do the same job and are more pleasant to write; this workshop had not tried them by December 2026. Use the best one you have.
-
-The way through, each step a command that can be run again after a change:
+**Practice: open the page first and design in front of the person.** They see a block become a part, and can say "thinner" at the second step where it costs nothing.
 
 ```bash
+python3 -m pip install gmsh numpy manifold3d       # once, about 130 MB
 S=<the skill>/scripts
-python3 $S/hardware.py feature "SG90"                          # what to draw for the servo
-python3 $S/hardware.py model "SG90" -o work/sg90.step          # the servo as a solid
-python build_bracket.py                                        # bracket.step and work/assembly.step
-python $S/step_parts.py work/assembly.step -o work/parts --name Bracket --name SG90
-python $S/motion_sweep.py work/parts/scene.json                # does anything overlap
-python $S/stl_check.py work/parts/bracket.stl --six            # which side down, and what hangs
-python3 $S/model_viewer.py work/parts/scene.json -o bracket.html
+python3 $S/workbench.py guide                      # all that a design can say; read it once
+python3 $S/workbench.py open lamp-clip             # starts lamp-clip/design.py, prints the page's address
+python3 $S/workbench.py build lamp-clip --say "The clip body" --next "The finger"
+python3 $S/workbench.py notes lamp-clip            # what the person wrote, and about which face
+python3 $S/workbench.py reply lamp-clip n1 "Done: 9 mm, and the wall followed"
+python3 $S/workbench.py ends lamp-clip             # both ends of every size: what breaks when it is dragged there
+python3 $S/workbench.py export lamp-clip --printer "Bambu Lab A1"
 ```
 
-The lines with `python3` need nothing installed. The others need the environment that `analysis_env.py` describes.
+A design is a Python function that names its sizes, makes shapes and says what must hold:
 
-**Practice: show it as a page.** `model_viewer.py` writes one HTML file with the model inside. The person can turn it, hide parts, pull it apart, cut it open along any axis and see each part's cut face, measure between two points, play a movement and switch between design options. It needs no network and no server. Send the file, or open it with `--open`. If the platform shows HTML in its own panel, show it there. `model_picture.py` makes the still pictures.
+```python
+from solids import *
 
-**Practice: let the person try it before it is made.** When the design hangs, rolls, tips, swings or carries something, `try_it.py` writes a second page on which they pull it with the mouse, push it, drop it, tilt the floor and turn the load up until it would break. The scene file says what there is, which buttons to offer and which numbers to show; [analysis-motion.md](analysis-motion.md) has the rest. Run it with `--check` first and read the numbers yourself: a page on which the coat falls through the hanger is worse than none.
+def design(d):
+    d.title("Cable clip", "Holds one cable under a desk")
+    cable = d.size("cable", 6, 3, 12, 0.5, "Cable", why="measured on the person's lamp")
+    wall = d.size("wall", 2.4, 1.6, 4, 0.2, "Wall", why="six lines of a 0.4 mm nozzle")
+    body = box(cable + 2 * wall + 14, 12, cable + wall).round(2, "|y >z")
+    body = body.hole(cable + 0.4, at=(-7, -6, cable / 2), along="y", depth=12).named("Cable channel")
+    body = body.hole(4.4, at=(cable / 2 + wall + 1, 0, cable + wall), head=(9, 2)).named("Screw hole")
+    d.part("Clip", body, "#2F6F62", material="PETG", up="y")
+    d.check("Wall over the cable", wall - 0.2, at_least=1.2)
+```
+
+**Practice: when the kind of thing is still open, put the kinds on the page first.** Two to four rough blocks that work differently, one `d.choice` with a button for each, take minutes, and the person picks by turning them. An agent that opened the page and went straight to its own first idea made a sound design nobody had chosen (test runs, December 2026). [design-options.md](design-options.md) says what makes options differ in kind.
+
+**Practice: save early, in stages, and say what is new.** The page follows every save. `--say` and `--next` put one line each in front of the person, so they know what they are looking at and when it is worth stopping you. A part drawn in one go and shown at the end is a report; one drawn in five saves is a conversation.
+
+**Practice: make a size of whatever the person might want otherwise, and give it a range that still works.** Everything on the page follows a slider within a fraction of a second (0.2 s for a six-part box, December 2026), and the checks follow when it comes to rest. What they drag stays on the page until `keep` writes it into `design.py`. `build` tells you about it, so ask or keep before you overwrite a number they chose. Derive one part from another's sizes, and the lid follows the box. `ends` then builds the design at both ends of every size and with every choice, out of sight, and lists what fails; run it before you hand over, because the person will drag every slider as far as it goes.
+
+**Practice: read the notes when you have finished a step, and before you say you are done.** `notes --wait 600` waits for the next one. A note says which face was clicked, which step and line drew it, and which sizes stand behind it, so "a bit wider here" is a number to change and not a riddle.
+
+**Practice: turn every "must" into a check.** A gap, a wall under a screw, the height a battery needs: written as `d.gap` or `d.check` it is measured again whenever anybody changes anything. `build` leaves with 1 when one fails.
+
+**Practice: look at it yourself.** `workbench.py look FOLDER -o view.png` draws four views without a browser; `--cut x:0.5` opens the part, `--explode 1` pulls the parts apart, `--move 0.5` stops the movement half way. A picture of the servo bracket in the example showed a shaft floating in front of the servo that every number had passed.
+
+**Practice: start from what the person already has.** `mesh("whale.3mf")` reads a downloaded STL, OBJ or 3MF, and `+`, `-` and `&` join, cut and trim it with exact shapes: a flat base, a peg, a hole for a magnet. `drawing("logo.svg", width=40)` turns the filled shapes of a drawing into one flat shape to raise or sink, and `only="#d40000"` takes one of its colours, for a print in several. `letters("...")` sets type the same way. `python3 $S/shape_files.py FILE` says what is in a file and how large. A download has a licence; say what it allows when the result is to be sold or shared. If it is to be printed as it is, leave its mesh alone ([toolbox.md](toolbox.md)).
+
+**Practice: let what moves together move together.** `d.move("One turn", ["Crank"], turn=360, axis="y")` turns or slides parts, `also=[...]` moves others at the same time, and `path=` takes a function of time for a crank, a cam or a linkage. `gear(teeth, module=1.5)` draws an involute outline with its play. The sweep then names the two parts that come closest and when, and every pair that hits, so a wrong tooth or a rod that meets its frame shows as a failed check.
+
+**Practice: draw what is alive with soft shapes.** `blob`, `limb` and `pebble` are eggs, rounded rods and rounded blocks, and `melt(..., by=6)` lets them run into each other with a seam of that width, so a whale is a head, a tail, a fin and a fluke on six lines. `.both("y")` makes the two sides alike, `.relief(...)` adds folds or scales, and `skin(...)` takes any field of your own. They join with and are cut by exact shapes, which is how such a body gets its flat foot, its screw hole and its peg. Start from the outline seen from the side, get the large masses right, and look at the picture from four sides before adding detail. A likeness of a particular person or a complicated figure is better sculpted elsewhere and brought in as a mesh.
+
+**Practice: shapes from elsewhere go on the same page.** `d.part` takes a CadQuery or build123d object, a manifold3d or trimesh solid, triangles, or the path of a STEP, STL, OBJ or 3MF file. Exact solids from `solids.py` bring the timeline, the sizes behind a face and a STEP export; a sculpted mesh brings its triangles, and everything else works as before. (Of these, manifold3d, triangles and files were tried here; CadQuery and build123d were tried only through stand-ins, December 2026.)
+
+**Practice: when the person is somewhere else, send the page.** `export` writes `design.html`, one file with the model, its steps, the movement, the plates and the Try it tab, that opens in any browser without this program. The sizes in it are as saved. On a remote machine, forward the port that `open` prints.
+
+**Practice: let the person try it before it is made.** When the design hangs, rolls, tips, swings or carries something, `d.trial` and `d.stress` fill the Try it tab: they pull it with the mouse, push it, drop it, tilt the floor and turn the load up until it would break. The tests you write there run at every build; read those numbers, because a page on which the coat falls through the hanger is worse than none. [analysis-motion.md](analysis-motion.md) has the rest.
 
 **Agreement.** The page ends with a line that says it is an early estimate, and that anything which holds weight or affects safety is to be tested as a real part. Say it in your reply as well when the design is of that kind.
 
-**Practice: look at it yourself first.** If you can view images, open the page in a headless browser or draw the model with `model_picture.py`, and look. A picture of the servo bracket in the example showed a shaft floating in front of the servo that every number had passed.
+**Practice: the same jobs without the workbench.** Each tool behind it also works alone, on STL and STEP files from any program: `hardware.py model`, `step_parts.py`, `motion_sweep.py`, `stl_check.py`, `model_viewer.py` for a page to turn and cut open, `try_it.py` for a page to try it on. [`examples/servo-bracket`](https://github.com/neuroZ68/personal-manufacturing/tree/main/examples/servo-bracket) goes that way from a bare Gmsh script to a page. `hardware.py`, `model_viewer.py`, `try_it.py` and `model_picture.py` need nothing installed.
 
-**Practice: with no solid kernel at all, draw with meshes.** `hardware.py model` writes STL files, and any mesh library with booleans can cut the holes. The parts print the same. What is lost is the STEP file: exact round faces for a stress mesh, and a file another CAD program can edit. With `manifold3d` (4.0.0, `pip install numpy manifold3d`), where `+`, `-` and `^` join, cut and intersect:
+**Practice: with no solid kernel at all, draw with meshes.** Where Gmsh cannot be installed, `hardware.py model` still writes STL files, and any mesh library with booleans can cut the holes. The parts print the same. What is lost is the STEP file: exact round faces for a stress mesh, and a file another CAD program can edit. With `manifold3d` (4.0.0, `pip install numpy manifold3d`), where `+`, `-` and `^` join, cut and intersect:
 
 ```python
 import struct
@@ -129,7 +165,7 @@ A whole toy drawn this way, with chamfers, D-shaped holes and swept clearances, 
 
 **Fact.** Gmsh writes STEP files without part names or colours (version 5.0, December 2026), which is why the call above names the parts. A stand-in made of several solids has to be joined into one before export, or it counts as several parts that overlap each other.
 
-**Fact.** Three more traps in the same kernel (December 2026). `chamfer` fails on an outline that was fused from pieces, so chamfer the simple block first and cut and join afterwards. A cone with a zero-radius tip never finishes meshing when the mesh size follows the curvature; give the tip a tenth of a millimetre. Two solids fused with an overlap of 0.01 mm leave sliver faces that spoil the mesh, so overlap them by a millimetre or make the faces meet exactly.
+**Fact.** Three more traps in the same kernel when it is used directly (December 2026); `solids.py` steps round them. `chamfer` fails on an outline that was fused from pieces, so chamfer the simple block first and cut and join afterwards. A cone with a zero-radius tip never finishes meshing when the mesh size follows the curvature; give the tip a tenth of a millimetre. Two solids fused with an overlap of 0.01 mm leave sliver faces that spoil the mesh, so overlap them by a millimetre or make the faces meet exactly.
 
 ## Moving a design from one route to the other
 

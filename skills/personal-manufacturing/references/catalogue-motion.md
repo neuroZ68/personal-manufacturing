@@ -227,6 +227,8 @@ Published guides give few numbers for these, so the values below are common prac
 - **Play adds up.** Each pin joint contributes its clearance, so a chain of four joints has four times the slop of one, and a scissor multiplies it. Keep linkages short and pivots close, or take up the play with a spring or a rubber band that keeps every joint loaded in one direction.
 - **A flexure for a pin.** Where a joint turns through a small angle only, a flexure (section 12) has no play and no wear.
 - **Fewer parts.** Ask of each part whether it has to move relative to its neighbours, has to be a different material, or has to come apart. A part that needs none of these can be merged into its neighbour, and a printer makes merged parts at no extra cost.
+- **Turning into up and down.** Three ways. A crank with a connecting rod gives a stroke of twice the crank's radius, and the rod also pushes the slide sideways, more so the shorter it is. A pin on a disc that runs in a slot across the slide (a scotch yoke) gives the same stroke in very little height, moves up and down at the same pace, and drives both ways, so nothing has to fall or spring back. A cam gives any timing you can draw, and needs weight or a spring to come back.
+- **The slot of a scotch yoke** is as long as the stroke plus the pin's diameter plus the play, measured from end to end with its round ends. Draw it a millimetre short and the crank stops twice in every turn. Play of 0.2 to 0.25 mm a side on the pin, a pin of 6 mm or more if it is printed (lying down or as part of a stout disc), and a sleeve for the slide as section 7 asks.
 - **Cams.** A smooth cam printed flat with the follower riding on its wall. A bought bearing as the roller, or a rounded steel pin, wears far less than a printed point; printed on printed needs grease.
 
 ## 15. Screw motion
@@ -234,6 +236,8 @@ Published guides give few numbers for these, so the values below are common prac
 - **Jacks, clamps and adjusters.** A coarse printed thread with a trapezoidal profile and rounded roots and crests ([catalogue-fastening.md](catalogue-fastening.md), section 5), with a pitch of 2 to 4 mm, turns rotation into slow, strong movement. A plain lead-in of about 1 mm ahead of the first turn helps it start. A thread of several starts moves further per turn.
 - **A metal screw in a captive nut** is smoother, stronger and finer than a printed thread, and is the better choice for anything adjusted often or loaded along its axis, where printed crests shear between layers.
 - **Knobs.** A printed knob round a hex-head bolt or a nut, pressed in (fastening, section 8), with flutes or a knurl of 1 to 2 mm for grip.
+- **Hand cranks.** For a toy or a winder turned with a finger or two, an arm of 18 to 25 mm; 40 to 60 mm where the hand has work to do. Leave 10 mm under the handle at its lowest point, or knuckles meet the table. Fix the arm to its shaft with a flat and a screw into the shaft's end.
+- **A handle that spins.** Let it turn on a post that is one piece with the arm, 0.25 mm of play a side, and hold it with a cap screwed to the post. The cap must touch the post and not the handle: the screw can then be driven home and the handle still turns. A screw through the handle itself either jams it or works loose. For children, 14 to 18 mm thick, and size the arm and the post for a rough hand, about 40 N on the handle.
 
 ## 16. Joints that hold a pose
 
@@ -247,6 +251,8 @@ A lamp arm, a phone stand, a fan that tilts: the joint turns when a hand moves i
 - **The wire goes through the joint too.** Leave a loop at each joint, and check it at both ends of the travel.
 
 The friction sum is textbook mechanics. The coefficient of 0.2 is a cautious guess, and no joint in this entry has been printed here.
+
+The scotch yoke, the hand crank and the spinning handle of sections 14 and 15 come from a crank toy that an agent drew, swept through a whole turn and stress tested in December 2026 (the example [whale in the waves](https://github.com/neuroZ68/personal-manufacturing/tree/main/examples/whale-in-the-waves)). It has not been printed either.
 
 ## Sources
 

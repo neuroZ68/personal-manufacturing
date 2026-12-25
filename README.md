@@ -46,6 +46,12 @@ For the designs that a rule cannot settle, it analyses: a stress run with a load
 </tr>
 </table>
 
+And the person watches it being designed. This is the skill's own workbench, on a platform that brings no 3D design tool: a page that follows the agent's work step by step, takes a dragged size or a note on a face, and checks the design again at every change.
+
+<a href="#with-claude-3d-builds-or-without-it"><img src="examples/whale-in-the-waves/workbench.gif" alt="The workbench page while a teal box, gears, a deck of waves and a blue whale appear step by step; then the box is cut open and one turn of the crank moves two gears and lifts the whale three times; then the toy comes apart into its parts" width="100%"></a>
+
+<p align="center"><sub><b>One sentence in, a toy out.</b> "You turn a crank on the side and a whale bobs up and down out of the waves", <a href="examples/whale-in-the-waves/">designed by an agent that had only this skill</a>: made in 93 steps, then cut open for one turn of the crank, then pulled apart. Designed and checked, not yet printed.</sub></p>
+
 On any platform the person can try the design before it is made, in a browser, with the physics inside the page:
 
 <table>
@@ -74,7 +80,7 @@ Printing advice is easy to find and ages badly. This is built differently.
 | **Options before geometry** | A request becomes a few real alternatives that differ in kind (one piece or two, a snap or a magnet or a thread), each drawn honestly with its trade-offs, and a recommendation. The person picks. |
 | **A catalogue of mechanisms with their numbers** | Snap hooks, press fits, threads, screws, inserts, magnets, rails, twist locks, hinges, print-in-place joints, detents, ratchets, springs, flexures, gears and bearings: when to choose each, how to draw it, how to lay it on the bed and how it goes wrong, with dimensions from published design guides and from this workshop's prints. |
 | **Bought parts, by name** | More than two thousand of them, from an M3 screw to a servo, an ESP32 board and a gas sensor. A part's name gives the hole, seat or opening to draw, where the size comes from, and whether sellers differ so much that the real part has to be measured first. |
-| **A model you can turn, on any platform** | With [Claude 3D Builds](https://claude.com/blog/claude-3d-builds) the design lives there, and the skill supplies the mechanism, the bought parts and the checks. On a platform without a live 3D tool of its own it writes the person a page that turns, cuts open, comes apart, measures and moves, and a second one to [try the design on](#try-it-before-you-make-it). |
+| **A live design, on any platform** | With [Claude 3D Builds](https://claude.com/blog/claude-3d-builds) the design lives there, and the skill supplies the mechanism, the bought parts and the checks. On a platform without a live 3D tool of its own it brings [a workbench](#with-claude-3d-builds-or-without-it): a page that follows the design while it is being drawn, with sliders, notes on the model, checks, physics and print plates. |
 | **Tried before it is made** | A person tugs the coat on its hanger, pushes the toy, tilts the floor and turns the load up until the part would break, on one page that opens in any browser. The physics and the stress solver are inside the file, and no solver, network or account is needed. |
 | **Fits that forgive** | Joints are drawn so that a tenth of a millimetre either way does not decide the outcome: a lead-in, a rib that crushes, a finger that flexes. That is what lets a first print work, and it is why a test piece is the exception. |
 | **Analysis that shows its working** | Stress, airflow and motion, run on open solvers without a screen. A stress report puts the loads beside the stress map and gives a safety factor, and for a print it judges the same stress field for each way of printing the part. Every tool checks its own result (reactions against loads, a refined mesh, a force that has settled) and prints what its model leaves out. |
@@ -112,7 +118,7 @@ source = "/Users/you/personal-manufacturing"   # the folder you cloned into
 enabled = true
 ```
 
-To use it as a plain skill instead, run `./install.sh --codex` from the clone. Where your platform has no live 3D view, the skill [brings one](#with-claude-3d-builds-or-without-it).
+To use it as a plain skill instead, run `./install.sh --codex` from the clone. Where your platform has no live 3D view, the skill [brings one](#with-claude-3d-builds-or-without-it); it needs `python3 -m pip install gmsh numpy manifold3d`, about 130 MB, and the agent asks for that when it is time.
 
 ### Any other agent
 
@@ -125,7 +131,7 @@ The skill follows the open [Agent Skills](https://agentskills.io) layout (`SKILL
 ./install.sh --all      # all three; add --link to symlink instead of copy
 ```
 
-Or copy `skills/personal-manufacturing/` into your agent's skills folder by hand. The tools need Python 3.9 or later and nothing else.
+Or copy `skills/personal-manufacturing/` into your agent's skills folder by hand. The core tools need Python 3.9 or later and nothing else.
 
 ## Quick start
 
@@ -236,33 +242,41 @@ The right side costs machine hours. When a fit comes back tight or loose, the re
 
 [Claude 3D Builds](https://claude.com/blog/claude-3d-builds) gives Claude a place to keep a design as a live model that a person can turn and adjust. It answers a different question from this skill, so the two fit together: the skill settles what to draw and whether it will work on this person's printer, and 3D Builds holds the model.
 
-Where a platform has no such tool, the skill does both halves itself. This is the page it hands over, one file that opens in any browser with no network:
+Where a platform has no such tool, the skill does both halves itself. `workbench.py open` starts a page on the person's own computer, and the agent designs in front of them:
 
 <table>
 <tr>
-<td width="50%"><a href="examples/servo-bracket/"><img src="examples/servo-bracket/viewer-apart.png" alt="A page with a servo bracket in 3D, its parts pulled apart: an orange bracket, a dark servo in front of its opening and two screws above the base, beside a panel with the parts, a movement slider and cut controls"></a></td>
-<td width="50%"><a href="examples/servo-bracket/"><img src="examples/servo-bracket/viewer-cut.png" alt="The same page with the model cut open down the middle, the cut faces hatched, showing the servo sitting in its opening"></a></td>
+<td width="50%"><a href="examples/tablet-stand/"><img src="examples/tablet-stand/workbench.png" alt="The workbench page with a folding tablet stand: sliders for angles, bolts and cable room on the left, the stand with a see-through tablet in the middle, what the agent wrote on the right"></a></td>
+<td width="50%"><a href="examples/tablet-stand/"><img src="examples/tablet-stand/try-it.png" alt="The Try it tab of the same page: the tablet in its stand with buttons to tap the middle, tap a corner, lean on the top edge or bump the counter"></a></td>
 </tr>
 <tr>
-<td align="center"><sub><b>Pulled apart.</b> The person turns it, hides parts, measures between two clicks and plays the servo sliding in.</sub></td>
-<td align="center"><sub><b>Cut open.</b> The cut follows a slider and stays put while a movement plays.</sub></td>
+<td align="center"><sub><b>Drag, click, write.</b> A note about the charging cable, left on the page, put the gap in the front of this stand.</sub></td>
+<td align="center"><sub><b>Then lean on it.</b> The same design in its Try it tab: tap a corner, push until it goes, bump the counter.</sub></td>
 </tr>
 </table>
 
+- **The person joins in while it is being made.** They drag a size and the model follows in a fraction of a second. They click a face and write "a bit wider here", and the agent receives the note with the part, the step, the line that drew it and the sizes behind it.
+- **It checks itself at every change.** Overlaps, gaps, collisions along a movement, plastic that would start in the air, and every "must" the agent wrote down are measured again each time anybody changes anything.
+- **It is tried before it is made.** Physics, cloth and a stress test are on the same page, in [its Try it tab](#try-it-before-you-make-it).
+- **It ends in files.** Print plates for any of 94 printers, STL and STEP, outlines at true size for parts cut from wood or card, a parts list, the steps of assembly, and the whole page as one file that opens anywhere without the program.
+- **It starts from what is there.** A downloaded model to change, a logo as an SVG, a bought part by its name, or a shape from CadQuery, build123d or a mesh library. Animals and handles are drawn from soft shapes that melt into each other.
+
 | | With Claude 3D Builds | Without it |
 |---|---|---|
-| The model | A live design in 3D Builds' own language | A short program with named dimensions, or any CAD program |
-| Bought parts | `hardware.py model SG90 -o servo.part.txt`, with source and mass written in | `hardware.py model SG90 -o servo.step` |
-| Turning it, options, movement | The live design | `model_viewer.py`, one page |
-| Trying it: tug, push, drop, roll | Its Try it tab | `try_it.py`, one page with the physics inside |
-| Do parts run into each other? | Its own checks | `step_parts.py`, then `motion_sweep.py` |
-| Will it hold as a print? | Its stress test, and `fea_run.py` for each way of printing | The stress test on the `try_it.py` page, and `fea_run.py` for each way of printing |
-| Which side down, and what hangs? | Its overhang check | `stl_check.py --six` |
-| The print file | Its 3MF goes straight into `bambu_slice.py`, walls and infill included | `bambu_slice.py` |
+| The model | A live design in 3D Builds' own language | A live page that follows a short Python program with named sizes |
+| Bought parts | `hardware.py model SG90 -o servo.part.txt`, with source and mass written in | `d.bought("SG90")` |
+| Turning it, changing a size, pointing at a place | The live design | The workbench page |
+| Trying it: tug, push, drop, roll | Its Try it tab | The Try it tab of the workbench page |
+| Do parts run into each other, also on the way? | Its own checks, and `motion_sweep.py` | Checked at every build |
+| Will it hold as a print? | Its stress test, and `fea_run.py` for each way of printing | The stress test on the page, and `fea_run.py` for each way of printing |
+| Which side down, and what hangs? | Its overhang check | Checked at every build; `stl_check.py --six` compares the sides |
+| The print file | Its 3MF goes straight into `bambu_slice.py`, walls and infill included | `workbench.py export`: a 3MF for each plate, for any slicer |
+
+With Claude, 3D Builds stays the default. The workbench is there so that no other platform has to do without.
 
 ### Try it before you make it
 
-A picture answers the question the designer thought of. On this page the person asks their own: they drag the coat, shove the toy, make the ramp steeper, or turn a load up until the part gives.
+A picture answers the question the designer thought of. Here the person asks their own: they drag the coat, shove the toy, make the ramp steeper, or turn a load up until the part gives.
 
 <p align="center">
   <a href="examples/try-it/"><img src="examples/try-it/page.png" alt="Two pictures of the page. Left, the Try it side: a coat pulled sideways on a rabbit-shaped hanger by an arrow of 28 newtons, with buttons Tug the coat, Pull one side and Bump the hanger, live readings, sliders for the coat's weight and the grip, and a list of checks. Right, the Stress test side: the hanger coloured by stress, a green box saying Should hold, arrows on both shoulders that can be dragged, and buttons for printing it lying flat or standing" width="100%"></a>
@@ -274,7 +288,7 @@ A picture answers the question the designer thought of. On this page the person 
   <br><sub><a href="examples/tipper-truck/">A toy tipper truck</a> by an agent that had only the skill and one message. The page counts the balls that are still in the bed. Not printed.</sub>
 </p>
 
-It is one file of about a megabyte that opens in any browser, on a phone too. The hook holds because it collides as it is drawn, where most physics engines would wrap it in a hull. The coat is a sheet of cloth whose weight arrives on the hanger. The agent runs the same scene with `--check` first and reads the numbers, and the page lists what was checked.
+The page is one file of about a megabyte that opens in any browser, on a phone too; it is a tab of the workbench, and `try_it.py` writes it from any STL file as well. The hook holds because it collides as it is drawn, where most physics engines would wrap it in a hull. The coat is a sheet of cloth whose weight arrives on the hanger. The agent runs the same scene with `--check` first and reads the numbers, and the page lists what was checked.
 
 | Held against | The page | The answer |
 |---|---|---|
@@ -478,7 +492,15 @@ The first is the one the skill most wants: use the least costly tool that answer
 
 ## Tools
 
-Every script has `--help`, reports measurements and leaves the judgement to the reader. The eleven core tools run on the Python standard library alone:
+Every script has `--help`, reports measurements and leaves the judgement to the reader. The live workbench needs three packages (`pip install gmsh numpy manifold3d`):
+
+| Script | What it does |
+|---|---|
+| `workbench.py open / build / notes / reply / look / ends / keep / export FOLDER` | A design as one Python file and a page that follows it live. `guide` prints all that a design can say, `look` draws it for the agent, `export` writes everything somebody needs to make it |
+| `solids.py` | The shapes a design is drawn with, exact and usable on their own: boxes, holes, rounded edges, hollow shells, lofts, pipes, involute gears, lettering, logos, downloaded models and bought parts. `soft_shapes.py` adds the ones that melt into each other: animals, handles, pebbles |
+| `shape_files.py FILE` | What an SVG drawing or an STL, OBJ or 3MF model holds, and how large it is |
+
+ The eleven core tools run on the Python standard library alone:
 
 | Script | What it tells you or does |
 |---|---|
@@ -612,31 +634,34 @@ A waste flask for a two-nozzle printer, in which purged scraps fall through a bo
 
 ## What is still open
 
-The catalogue's dimensions come from published design guides and from this workshop's prints, and each entry says which. They are values for a 0.4 mm nozzle on a printer in ordinary condition; a notebook entry for your own printer outranks them. The workshop's record is two printers, mostly PLA, two months. Every strength figure in it is a calculation, since nothing was broken on purpose, and several redesigns were sliced and never reported on; the references say which. The Bambu tools were verified against Bambu Studio 02.09.02.65 on macOS in December 2026, including one file opened in the application; the Windows and Linux paths in the tools are unverified. The page for trying a design was run in Chrome and in Safari's engine on a Mac and at a phone's size; its simulations were compared with formulas and other solvers and never with a printed part. [open-questions.md](skills/personal-manufacturing/references/open-questions.md) lists experiments for anyone who wants sharper numbers, and results from other workshops are welcome.
+The catalogue's dimensions come from published design guides and from this workshop's prints, and each entry says which. They are values for a 0.4 mm nozzle on a printer in ordinary condition; a notebook entry for your own printer outranks them. The workshop's record is two printers, mostly PLA, two months. Every strength figure in it is a calculation, since nothing was broken on purpose, and several redesigns were sliced and never reported on; the references say which. The Bambu tools were verified against Bambu Studio 02.09.02.65 on macOS in December 2026, including one file opened in the application; the Windows and Linux paths in the tools are unverified. The page for trying a design was run in Chrome and in Safari's engine on a Mac and at a phone's size; its simulations were compared with formulas and other solvers and never with a printed part. The workbench was run in the same two browsers, on macOS only; its print plates were sliced with Bambu Studio, and nothing designed on it has been printed yet. CadQuery and build123d objects were tried through stand-ins. [open-questions.md](skills/personal-manufacturing/references/open-questions.md) lists experiments for anyone who wants sharper numbers, and results from other workshops are welcome.
 
 ## Safety and privacy
 
 - **The person presses Print.** The skill has the agent open a file and say what to load and what the slice should read. Starting, pausing or cancelling a print stays with the person unless they say otherwise, and then the skill lists what to check first.
-- **Tools read files and write new ones.** None of the bundled tools talks to a printer, an account or the network. The tools that change a project write to a new file unless told otherwise.
+- **Tools read files and write new ones.** None of the bundled tools talks to a printer, an account or the network. The workbench page is served to the computer it runs on and opens only with the key in its address. The tools that change a project write to a new file unless told otherwise.
 - **Nothing personal is recorded here.** The workshop's notes were cleared of names, orders and addresses, and a check in CI scans every file for email addresses, home-folder paths, private links and tokens.
 - **Your notebook is yours.** It lives with your projects or in your agent's memory, and the skill never asks for it to be shared.
 
 ## Design
 
 - **Core tools with zero dependencies.** The eleven core tools run on the Python standard library, including a PNG writer, a mesh renderer and the G-code reader. CI runs the tests on Linux, macOS and Windows with Python 3.9 and 3.13.
+- **A workbench without a framework.** The page is one file with its own drawing code, the server is Python's own, and the exact shapes come from OpenCASCADE through Gmsh. A step made once is kept, so a dragged size rebuilds only what depends on it.
 - **Analysis tools that drive open solvers.** CalculiX, Gmsh, MuJoCo, Blender and OpenFOAM do the computing; the tools write their inputs, run them, check them and report. One command creates the environment for the stress and motion tools. Their logic is tested without the solvers, and the full tests run where the solvers are installed.
 - **Progressive disclosure.** The main skill file is about a hundred lines. The agent reads one reference at a time.
 - **Checks that keep the knowledge well formed.** `scripts/check_plugin.py` verifies front matter, manifest versions, every link, that each scaffold says when to drop it, that no sentence sets a limit on the agent reading it, house style in prose, and that nothing personal has slipped in.
 - **Test cases you can run.** `evals/` holds realistic requests with the outcome each should produce, in the layout `claude plugin eval` reads.
 
 ```bash
-python -m unittest discover -s tests -v   # 638 tool tests
+python -m unittest discover -s tests -v   # 698 tool tests
 python scripts/check_plugin.py            # skill, manifests, links, hygiene
 ```
 
 ## Credits
 
 The lessons came from printing: original designs, and remixes of public models by designers who share their work on MakerWorld. The catalogue's design rules come from published guides by plastics makers, printer makers and people who test printed parts and publish the results; each catalogue file lists its sources.
+
+The workbench answers the same wish as Claude 3D Builds and as [Open3DBuilds](https://github.com/limin112/Open3DBuilds), an open-source project for the same platforms. It was written from scratch and shares no code with either.
 
 The practice of explaining why, in place of issuing rules, follows the guidance in Anthropic's skill-authoring material. The repository layout follows [AADR](https://github.com/neuroZ68/aadr).
 

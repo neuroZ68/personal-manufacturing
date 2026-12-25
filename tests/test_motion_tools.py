@@ -211,6 +211,34 @@ class TransformTest(unittest.TestCase):
         self.assertPoint(p_world, [-1, 0, 0])       # y went to -x, and a turn about the world's x leaves it
         self.assertPoint(p_part, [0, 0, 1])         # y went to z in the part, and the part's z is still z
 
+    def test_parts_that_move_at_the_same_time(self):
+        spec = motion_sweep.parse_spec({"parts": [{"name": n, "file": "x.stl"} for n in ("small", "big", "base")], "motion": [
+            {"move": ["small"], "rotate": {"axis": [0, 0, 1], "degrees": 90}, "steps": 2,
+             "with": [{"move": "big", "rotate": {"axis": [0, 0, 1], "through": [10, 0, 0], "degrees": -45}}]}]})
+        steps = motion_sweep.build_steps(spec)
+        self.assertEqual(sorted(steps[2]["poses"]), ["big", "small"])
+        self.assertPoint(motion_sweep.mat_apply(steps[2]["poses"]["small"], [1, 0, 0]), [0, 1, 0])
+        self.assertPoint(motion_sweep.mat_apply(steps[2]["poses"]["big"], [10, 0, 0]), [10, 0, 0])
+        self.assertPoint(motion_sweep.mat_apply(steps[2]["poses"]["big"], [11, 0, 0]), [10 + math.sqrt(0.5), -math.sqrt(0.5), 0])
+
+    def test_a_path_given_place_by_place(self):
+        there = [[1, 0, 0, 5, 0, 1, 0, 0, 0, 0, 1, 2], [1, 0, 0, 9, 0, 1, 0, 0, 0, 0, 1, 0]]
+        spec = motion_sweep.parse_spec({"parts": [{"name": n, "file": "x.stl"} for n in ("slider", "base")],
+                              "motion": [{"move": "slider", "translate": [0, 1, 0], "steps": 1}, {"poses": {"slider": there}, "label": "crank"}]})
+        steps = motion_sweep.build_steps(spec)
+        self.assertEqual(len(steps), 4)
+        self.assertPoint(motion_sweep.mat_apply(steps[2]["poses"]["slider"], [0, 0, 0]), [5, 1, 2])
+        self.assertPoint(motion_sweep.mat_apply(steps[3]["poses"]["slider"], [0, 0, 0]), [9, 1, 0])
+
+    def test_linked_movements_say_what_is_wrong(self):
+        parts = [{"name": n, "file": "x.stl"} for n in ("a", "b")]
+        go = {"move": "a", "translate": [1, 0, 0]}
+        for seg, words in [(dict(go, **{"with": [{"move": "a", "translate": [1, 0, 0]}]}), "a second time"), (dict(go, **{"with": [{"move": "b"}]}), "neither"),
+                           (dict(go, poses={"b": []}), "stands alone"), ({"poses": {"b": [[1, 2]]}}, "12 numbers"),
+                           ({"poses": {"a": [[0.0] * 12], "b": [[0.0] * 12] * 2}}, "same number")]:
+            with self.assertRaisesRegex(motion_sweep.SweepError, words):
+                motion_sweep.parse_spec({"parts": parts, "motion": [seg]})
+
     def test_parts_that_are_in_no_segment_do_not_get_a_pose(self):
         spec = two_part_spec([{"move": ["bar"], "translate": [1, 0, 0], "steps": 1}])
         self.assertEqual(list(motion_sweep.build_steps(spec)[0]["poses"]), ["bar"])
@@ -360,6 +388,8 @@ class SweepReportTest(unittest.TestCase):
     def test_many_pairs_share_one_table(self):
         result = made_up_result()
         result["pairs"] = [["lid", "body"]] * (motion_sweep.PAIR_TABLES + 1)
+        for st in result["steps"]:                             # every step lists every pair, in the same order
+            st["pairs"] = st["pairs"] * (motion_sweep.PAIR_TABLES + 1)
         text = "\n".join(motion_sweep.format_report(result))
         self.assertIn("per step, all %d pairs together" % (motion_sweep.PAIR_TABLES + 1), text)
 
