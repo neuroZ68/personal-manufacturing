@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.6.0 · 2026-12-24
+
+Try it before it is made, on any platform. Claude 3D Builds lets a person tug, push and load a design in a simulation. An agent on Codex or anywhere else could run a simulation and describe it, and had nothing to hand the person. Now it has.
+
+- **`try_it.py`**: one web page on which a person tries a design. They drag any loose part or a piece of cloth and see how hard they pull, press buttons such as "Tug the coat" or "Push it", tilt the floor, change weights and friction, and watch live readings. On its second tab they load a part, turn the force, move it to another place, compare print directions, and see where it would break first and at what load. One file, no network, light or dark, with a mouse or a finger. Written with the standard library.
+- **A physics engine of its own** (`assets/try-engine.js`), because the job needs what the common one does not do: meshes collide as they are drawn, so a hook holds and a cup can be filled; a mesh that is round about its hinge rolls as a true cylinder; axles rub with a friction that grows with the load; cloth hangs, slides and passes its weight on.
+- **A stress solver of its own** (`assets/stress-engine.js`), which answers in a second or two in the browser, refines the answer while the person looks, and judges it for each way of printing.
+- **`--check`** runs the scene's tests and the stress estimate for the agent and prints numbers. It uses Node, Bun, Deno, macOS's own engine or an installed Chrome, whichever is there.
+- **Held against known answers**: fifty checks against closed formulas run with the tests; a toy on wheels agrees with MuJoCo within 1 %; a wall hook agrees with CalculiX within 1 % in movement and 7 % in stress.
+- **Example**: `examples/try-it/`, a coat on a rabbit-shaped hanger and a whale on wheels.
+- **`mujoco_scene.py` weighed some mesh parts too heavy, and is fixed.** MuJoCo's own default fills the hollows of a shape: two wheels on an axle came out at 33 g where 15 g is right. The tool now asks for the exact volume, and says so when an open surface makes that impossible. It also reads the scene files of `try_it.py` and names what it leaves out.
+
 ## 0.5.0 · 2026-12-24
 
 A model the person can turn, on any platform. Claude 3D Builds arrived on 21 December 2026 and holds a live design; Codex and most other agents have nothing like it. This release makes the skill work with it where it exists, and do the job itself where it does not.

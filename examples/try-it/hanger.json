@@ -1,0 +1,51 @@
+{
+  "title": "Rabbit hanger",
+  "note": "A child's coat hanger on a 25 mm rail. Tug the coat.",
+  "settle": 2.5,
+  "contact": {"friction": 0.35},
+  "bodies": [
+    {"name": "rail", "fixed": true, "shapes": [{"shape": "cylinder", "radius": 12.5, "length": 260, "axis": [0, 1, 0], "color": "#A8A39A", "friction": 0.25}]},
+    {"name": "hanger", "joint": {"type": "free"}, "density": 1.27, "shapes": [{"shape": "mesh", "file": "hanger.stl", "color": "#E9A23B"}]}
+  ],
+  "cloth": [
+    {"name": "coat", "kind": "coat", "at": [0, 0, -74], "mass": 400, "shoulders": 270, "length": 400, "sleeves": 270, "neck": 104, "slope": 18, "color": "#5C8FBF"}
+  ],
+  "ignore": [["coat", "rail"]],
+  "actions": [
+    {"label": "Tug the coat", "on": "coat", "at": [40, -40, -300], "force": [0, -4, -30], "for": 1.0},
+    {"label": "Pull one side", "on": "coat", "at": [120, 0, -350], "force": [0, 0, -15], "for": 1.0},
+    {"label": "Bump the hanger", "on": "hanger", "at": [100, 0, -115], "force": [0, 6, 0], "for": 0.15}
+  ],
+  "watch": [
+    {"what": "tilt", "of": "hanger", "label": "Hanger tilts"},
+    {"what": "force", "between": ["coat", "hanger"], "label": "Coat on hanger"},
+    {"what": "force", "between": ["hanger", "rail"], "label": "Most on the hook", "peak": true}
+  ],
+  "change": [
+    {"what": "mass", "of": "coat", "from": 100, "to": 3000, "label": "Coat, g"},
+    {"what": "friction", "of": "hanger", "from": 0.05, "to": 1, "label": "Grip of the hanger"}
+  ],
+  "tests": [
+    {"name": "The coat hangs still", "do": [], "seconds": 3, "expect": [
+      {"what": "tilt", "of": "hanger", "label": "hanger tilts", "below": 6},
+      {"what": "rise", "of": "hanger", "label": "hanger rises", "above": -3},
+      {"what": "force", "between": ["coat", "hanger"], "label": "coat on hanger", "above": 3.5, "below": 4.4}]},
+    {"name": "Tugged with 30 N, coat and hanger stay up", "do": ["Tug the coat"], "seconds": 4, "expect": [
+      {"what": "rise", "of": "hanger", "label": "hanger rises", "above": -5},
+      {"what": "force", "between": ["coat", "hanger"], "label": "coat on hanger", "above": 3.5}]},
+    {"name": "Pulled on one side, the hook stays on the rail", "do": ["Pull one side"], "seconds": 4, "expect": [
+      {"what": "rise", "of": "hanger", "label": "hanger rises", "above": -20},
+      {"what": "touching", "between": ["hanger", "rail"], "label": "hook on the rail", "above": 0.5}]}
+  ],
+  "stress": {
+    "part": "hanger",
+    "material": {"name": "PETG", "E": 1500, "poisson": 0.38, "strength": 45, "strength_across_layers": 28,
+                 "print_up": {"lying flat": [0, 1, 0], "standing": [0, 0, 1]}},
+    "holds": [{"name": "rail", "where": {"cylinder": {"point": [0, 0, 0], "axis": [0, 1, 0], "radius": 13.2}}}],
+    "loads": [
+      {"name": "left shoulder", "where": {"box": [[-126, -10, -130], [-60, 10, -80]], "facing": [0, 0, 1], "within_deg": 50}, "force": [0, 0, -25], "measured": ["coat", "hanger"]},
+      {"name": "right shoulder", "where": {"box": [[60, -10, -130], [126, 10, -80]], "facing": [0, 0, 1], "within_deg": 50}, "force": [0, 0, -25], "measured": ["coat", "hanger"]}
+    ],
+    "aim": 3
+  }
+}

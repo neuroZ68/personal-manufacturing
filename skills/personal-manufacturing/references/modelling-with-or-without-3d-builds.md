@@ -6,7 +6,7 @@ Read this when a design is about to become a model, when the person wants to tur
 
 **Fact.** Claude 3D Builds is a kind of artifact in Claude's own apps: a design kept as text files, shown as a live model the person can turn, take apart and adjust, with checks, stress tests, print settings and exports. It went into beta on 21 December 2026 on paid plans ([announcement](https://claude.com/blog/claude-3d-builds), [help page](https://support.claude.com/en/articles/19151300)). Other agent platforms do not have it.
 
-**Practice: look at what is in front of you, then choose.** If your tools can make an artifact from a type and one of the types is 3D Builds, the model belongs there: the person gets a model they can change by hand. If the person named another CAD program, use that. If there is neither, write the model in code and give the person the page from `model_viewer.py`. The design work is the same on all three routes, and so is everything after the export.
+**Practice: look at what is in front of you, then choose.** If your tools can make an artifact from a type and one of the types is 3D Builds, the model belongs there by default: the person gets a model they can change by hand, try and stress test in one place, and the pages from `model_viewer.py` and `try_it.py` are not needed. If the person named another CAD program, use that. If there is neither, write the model in code and give the person the page from `model_viewer.py`. The design work is the same on all three routes, and so is everything after the export.
 
 **Agreement.** Say once, in a clause, where the model lives and how to open it. The person asked for a bracket and does not need a description of the tooling.
 
@@ -23,8 +23,9 @@ Read this when a design is about to become a model, when the person wants to tur
 | Changing a dimension | The person drags or types it in the design | A named number at the top of the program; build again |
 | Does anything run into anything else | Its `no_collisions` check | `motion_sweep.py` on the parts as they stand |
 | Does it move without binding, and with how much room | Its joints show the motion; `motion_sweep.py` measures the room | `motion_sweep.py`, played in the page by `model_viewer.py` |
-| Will it hold | Its stress test for a first answer; `fea_run.py` for what that leaves out | `fea_run.py` |
-| Air, falling and rolling things, animation | The tools here | The same |
+| Let the person try it: tug, push, drop, roll | Its Try it tab | `try_it.py`: one page with the physics inside |
+| Will it hold | Its stress test for a first answer; `fea_run.py` for what that leaves out | The stress test on the same `try_it.py` page for a first answer; `fea_run.py` for what that leaves out |
+| Air, many bodies and chance, animation | The tools here | The same |
 | Which side goes on the bed, supports | Decided here, written into the design; its `--overhangs` check compares the sides | Decided here; `stl_check.py --six` compares the sides |
 | The print file | Its 3MF, sliced with `bambu_slice.py --project` | The STL, sliced with `bambu_slice.py --stl` |
 | Is the sliced file good | `gcode_report.py`, `gcode_picture.py`, `print_check.py` | The same |
@@ -91,6 +92,10 @@ python3 $S/model_viewer.py work/parts/scene.json -o bracket.html
 The lines with `python3` need nothing installed. The others need the environment that `analysis_env.py` describes.
 
 **Practice: show it as a page.** `model_viewer.py` writes one HTML file with the model inside. The person can turn it, hide parts, pull it apart, cut it open along any axis and see each part's cut face, measure between two points, play a movement and switch between design options. It needs no network and no server. Send the file, or open it with `--open`. If the platform shows HTML in its own panel, show it there. `model_picture.py` makes the still pictures.
+
+**Practice: let the person try it before it is made.** When the design hangs, rolls, tips, swings or carries something, `try_it.py` writes a second page on which they pull it with the mouse, push it, drop it, tilt the floor and turn the load up until it would break. The scene file says what there is, which buttons to offer and which numbers to show; [analysis-motion.md](analysis-motion.md) has the rest. Run it with `--check` first and read the numbers yourself: a page on which the coat falls through the hanger is worse than none.
+
+**Agreement.** The page ends with a line that says it is an early estimate, and that anything which holds weight or affects safety is to be tested as a real part. Say it in your reply as well when the design is of that kind.
 
 **Practice: look at it yourself first.** If you can view images, open the page in a headless browser or draw the model with `model_picture.py`, and look. A picture of the servo bracket in the example showed a shaft floating in front of the servo that every number had passed.
 

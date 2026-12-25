@@ -60,6 +60,21 @@ The identical shape has a safety factor of about 3 lying down and about 1.7 stan
 
 The numbers the conclusion rests on moved by less than 1 %. The peak at the screw hole moved by 43 %, which is what an artefact does.
 
+## The same hook on a page anyone can push
+
+[hook_try.json](hook_try.json) puts the same case, from the same solid as an STL, into the solver of `try_it.py`, which runs in a browser and needs nothing installed:
+
+| | CalculiX, 1.3 mm tetrahedra | The page, 0.69 mm bricks |
+|---|---|---|
+| Largest stress away from the screws, MPa | 15.9 | 16.9, at the same place |
+| Movement along the load, mm | 2.92 | 2.89 |
+| Pull across the layers, standing, MPa | 17.3 | 18.5 |
+| Pull across the layers, lying, MPa | 4.3 | 5.2 |
+| Safety factor, lying | 2.96 | 2.77 |
+| Time to solve | about a minute | 2.3 s |
+
+That is close enough to find the weak place and to choose between two shapes. A factor that sits near its limit wants `fea_run.py`.
+
 ## What is NOT shown
 
 - **The wall.** Nothing models the plate bearing on the wall, so the plate is free to bend below the lower screw. The tip movement is therefore too large, and the stress in the plate next to that screw is too high. The stress in the bend, which the conclusion uses, does not depend on this: the bend has to carry the full 49 N at its 25 mm lever arm whatever the wall does.
@@ -84,6 +99,7 @@ $PY $S/fea_run.py hook.json -o work/results --converge
 | [report.txt](report.txt), [results.json](results.json) | What `fea_run.py` printed and wrote, unedited |
 | [faces.png](faces.png) | The numbered faces from `fea_mesh.py`, used to choose what is held and loaded |
 | [loads.png](loads.png), [stress.png](stress.png), [deformed.png](deformed.png), [layers.png](layers.png) | The pictures, as the tool drew them |
-| [build_hook.py](build_hook.py), [hook.step](hook.step) | The model's source and the model |
+| [build_hook.py](build_hook.py), [hook.step](hook.step), [hook.stl](hook.stl) | The model's source and the model |
+| [hook_try.json](hook_try.json) | The same case for `try_it.py` |
 
 <img src="deformed.png" alt="The hook's deformed shape at true size over a grey outline of the undeformed hook: the arm tips down and outward by 3.7 mm" width="100%">

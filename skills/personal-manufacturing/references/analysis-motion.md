@@ -1,6 +1,6 @@
 # Does it move as intended? Motion checks, simulation and animation
 
-Read this when a design has parts that move against each other, when something falls, rolls, swings or is thrown, or when the person would understand the design faster by watching it: a lid going on, a hinge through its swing, an exploded view, a turntable of an option. It covers three different things that are easy to confuse: a geometric check of a motion, a physical simulation, and an animation made to show something. The mechanisms themselves are in [catalogue-motion.md](catalogue-motion.md). Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
+Read this when a design has parts that move against each other, when something falls, rolls, swings or is thrown, when the person should be able to tug or push it before it is made, or when the person would understand the design faster by watching it: a lid going on, a hinge through its swing, an exploded view, a turntable of an option. It covers three different things that are easy to confuse (a geometric check of a motion, a physical simulation, and an animation made to show something) and a page on which the person tries the design. The mechanisms themselves are in [catalogue-motion.md](catalogue-motion.md). Each statement is marked with its kind; [SKILL.md](../SKILL.md) explains the kinds.
 
 ## Three things, three kinds of claim
 
@@ -48,7 +48,7 @@ Reach for a sweep when the question is whether shapes clear each other through a
 
 **Fact: three properties of that simulator decide what may be claimed from it.**
 
-- **Meshes collide as their convex hulls.** A hook, a slot, a cavity and the teeth of a gear vanish inside the hull. Anything concave has to be built from simple shapes (boxes, cylinders, spheres, capsules), or cut into convex pieces, and cutting has an error that is often larger than a 0.2 mm clearance. Build contact shapes from simple pieces where they matter.
+- **Meshes collide as their convex hulls.** A hook, a slot, a cavity and the teeth of a gear vanish inside the hull. (The page from `try_it.py` has its own engine, in which a mesh collides as drawn.) Anything concave has to be built from simple shapes (boxes, cylinders, spheres, capsules), or cut into convex pieces, and cutting has an error that is often larger than a 0.2 mm clearance. Build contact shapes from simple pieces where they matter.
 - **Contact is soft by design.** Bodies sink into each other a little, and the default softness suits metre-sized robots. A scene of millimetre parts needs its contact settings and time step chosen for that scale, and a report gives the largest sinking-in that occurred beside any clearance it discusses.
 - **Units are the modeller's.** An STL has none. Parts drawn in millimetres have to be scaled to metres on the way in, or they are a thousand times too large and weigh tonnes.
 
@@ -57,6 +57,23 @@ Reach for a sweep when the question is whether shapes clear each other through a
 **Practice: simulate what neither a catalogue nor a sum covers.** The catalogue's mechanisms need no simulation: their dimensions are known. One ball's flight and the point at which a stand tips are sums. Simulation earns its time where many bodies touch many times and chance plays a part: whether a pile of parts feeds through a chute, whether a hopper arches, whether a marble that lands in a cup stays there. This skill's case study learned by printing that scraps jam in a 6 mm slot; a ten-second simulation of spheres through pegs would have shown the trend first. It would still only be the trend, because real scraps are irregular and stringy.
 
 **Practice: vary the number you guessed.** Friction is always a guess. Run the case at two or three friction values, and report the conclusion only if it holds across them.
+
+## Let the person try it
+
+**Practice: hand over the simulation, so the person can ask their own questions of it.** With Claude 3D Builds, its Try it tab does this inside the design, so use that. Everywhere else `try_it.py SCENE.json -o PAGE.html` writes one file that opens in any browser. On it a coat can be tugged on its hanger, a toy pushed along the floor, a stand shoved, a ramp made steeper, and the part loaded until it would break. A clip answers the question you thought of, and a page answers theirs.
+
+**Practice: choose what to put on it.** The person has a minute.
+
+- Two to four buttons, each a moment from the object's life: "Tug the coat", "Shove the tail", "Drop it". Everything loose can be dragged as well, without a button.
+- Two or three readings in words they would use ("Hanger tilts", "Most on the hook"), and one or two sliders for what they may want to change, such as the coat's weight or the slope.
+- The checks you ran, as `tests`. They print with `--check` for you and appear on the page for them.
+- A `stress` entry when the part carries something, and `"measured"` on its load, so that the strongest tug they manage on one side can be put on the part on the other.
+
+**Practice: start from the scene you have.** The file is the one `mujoco_scene.py` reads, with more in it. Running one scene in both engines is a check on each: on a toy with four wheels they agreed within 1 %. What needs many bodies, chance or a video belongs in MuJoCo.
+
+**Fact: how cloth behaves here.** A coat or a towel is a grid of points held by springs. It drapes, slides off a slippery shoulder and passes its weight and a tug to what holds it. It is an ordinary fabric with a guessed stiffness, with no buttons, seams or lining, and it can pass through itself.
+
+**Fact: what the page cannot do.** Parts are rigid while they move, so nothing bends, snaps in or breaks on that side. The stress side bends the part under a still load and knows nothing of impact. Friction, cloth and weights are guesses until somebody measures them.
 
 ## Animation
 
@@ -90,12 +107,13 @@ A whole caption: "Rigid-body simulation, slowed four times. All parts rigid, con
 
 ## The tools in this skill
 
-**Practice.** Three scripts carry these routes. Any other route to the same checks is as good.
+**Practice.** Four scripts carry these routes. Any other route to the same checks is as good.
 
 | Script | What it does | Needs |
 |---|---|---|
 | `motion_sweep.py MOTION.json` | Moves named parts through a sequence of slides and turns and reports, step by step and for every pair, the shared volume and the smallest gap, with pictures of the steps that matter. `--grow 0.1` repeats it with every face moved out by a tenth | numpy, manifold3d |
 | `mujoco_scene.py SCENE.json` | Builds a physics scene from simple shapes, STL files, joints and springs, runs it, and reports what happened in numbers (what reached where and when, how many bodies ended in each region, the deepest sinking-in), with a video | mujoco |
+| `try_it.py SCENE.json -o PAGE.html` | The same scene as a page for the person: drag, push, drop, tilt, with live readings, cloth, and a stress test of any part. Meshes collide as drawn, hooks and holes included. `--check` runs the scene's tests and prints the numbers | nothing to write the page; Node, Bun, Deno, macOS's own engine or Chrome to run the checks |
 | `blender_animate.py turntable / exploded / motion` | Renders a turntable, an exploded view, or the positions written by either tool above, as an MP4, a GIF and a still, in a plain studio look | Blender |
 
 - **A motion is a short list.** "Down 12 mm in 12 steps, then turn 60° in 30" is two entries. A file drawn in its closed position can be swept backwards from there.
@@ -113,6 +131,8 @@ Apple M4 laptop, December 2026. Both cases are in the repository's examples with
 
 **Fact: the tools against known answers.** A block pushed by a force slid and tipped at the forces statics predicts. A pin in a hole, a bar turning in a square hole and a block in a slot each gave the clearance, the overlap volume and the step of first contact that geometry predicts, to four figures. Growing a cube, an L-block and a tube by 0.1 mm gave the exact volumes. In the simulator a pendulum's period, a free fall, a mass on a spring and a sprung hinge each matched theory within 1 %, and a ball dropped on an L-shaped mesh landed on the mesh's hull, 3 mm above the real step, as the documentation says it will.
 
+**Fact: the page's engine against known answers.** Forty-one checks run with the tests: sliding, rolling, tipping, a pendulum, springs, bounce, a cart that coasts to a stop on its axle friction, a hook that holds, the weight of a cloth arriving on a bar. The closed formulas are met within 1 to 6 %. On a whale with four wheels it agreed with MuJoCo: 621 mm against 621 mm after a second on a 10° ramp, 545 against 547 mm for a push. Shoved until it tumbles, the toy tumbles in both, along different paths, and nothing finer than "it tumbles" should be read from either.
+
 **Fact: a quarter-turn lid.** A 50 mm box with a three-lug lid, drawn from the catalogue, clears through its whole travel as drawn: 0.25 mm on the way down and 0.20 mm through the turn. With every face grown by 0.1 mm the lugs bind under the ledge, about 0.05 mm deep, from the first step of the turn. The tight direction is along the axis, where four faces stack up between the lid's seat and the ledge, so 0.4 mm of room over the lug is used up by 0.1 mm on each. At 0.6 mm it clears. That finding went into the catalogue ([catalogue-fastening.md](catalogue-fastening.md), section 12). A detent bump added to the model showed as an overlap from 40° to 56° of the turn and none at the locked position: an intended interference reads as overlap, and the reader has to know which is which.
 
 **Fact: balls through a peg board.** 210 balls of 6 mm in a hopper above a funnel, a neck, eight rows of pegs and nine bins. With a neck 7 or 12 mm wide (1.2 and 2 ball widths) they jammed in every one of five starts; with 18 mm (3 widths) all 210 came through in every one of ten. Halving the time step did not change the jam. The spread across the bins was not robust: it changed from hollow in the middle to nearly flat when the assumed bounce was changed. The run supports "a neck under about three widths arches" and does not support any claim about the shape of the pile. Real scraps are irregular and stringy, so even the first is a trend to confirm on a print.
@@ -126,6 +146,8 @@ Apple M4 laptop, December 2026. Both cases are in the repository's examples with
 - **A collision that begins and ends between two steps is missed.** Choose steps so that the point furthest from the axis moves less per step than the smallest feature that could catch.
 - **A fast impact sinks in by about its speed times the time step** (1.4 mm at 2 m/s), which looks alarming beside a 1 mm clearance. The figure at rest is the one to compare with a clearance.
 - **A bouncy contact at a coarse time step creates energy.** A marble at rest on a ramp took off at 13 m/s, with no warning, until a fresh reader caught it from the impossible speed. Bounce needs a time step of about a twentieth of the contact's time constant. The tool now refines the step itself, refuses a coarse one that was asked for, and checks the energy of every run.
+- **A wheel drawn as a mesh is a polygon** and stands on its flats. A light push did not move the toy until its wheels rolled as true cylinders. `try_it.py` does that by itself for a mesh that is round about its hinge, and says so; in MuJoCo give a wheel as a cylinder.
+- **A hollow part can be weighed as solid.** MuJoCo's own default filled the space between two wheels on an axle and made them twice as heavy. `mujoco_scene.py` now asks it for the exact volume.
 - **A ball in a bowl never stops** unless rolling drag is switched on, so "still moving at the end" may mean only that.
 - **A jam is a chance event.** One run is one sample; repeat with different starting positions.
 - **The simulator and the renderer change between releases.** The tools were run on MuJoCo 3.17 and Blender 5.2.5 and say so in their output; treat a failure on another version as something to report.

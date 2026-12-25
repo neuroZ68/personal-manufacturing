@@ -17,10 +17,10 @@ jobs:
         os: [ubuntu-24.04, macos-latest, windows-latest]  # ubuntu-24.04 still ships Python 3.9
         python: ["3.9", "3.13"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Skill front matter, manifests, links, hygiene

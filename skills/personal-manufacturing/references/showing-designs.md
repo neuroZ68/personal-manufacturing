@@ -32,6 +32,8 @@ Read this when how the object looks is the point: a figure, a sign, lettering, a
 
 **Practice: let them hold it on the screen.** A picture answers the question you thought of. A model the person can turn, cut open and measure answers theirs. With Claude 3D Builds that is the live design. Everywhere else `model_viewer.py` writes one page with the model inside, with design options behind buttons and movements that play, which opens in any browser and can be sent as a file. It shows the shape as drawn and says so; it does not show how a print will look.
 
+**Practice: let them try what it does.** For something that hangs, rolls, tips or carries, Claude 3D Builds has a Try it tab. Without it, `try_it.py` writes a page on which the person tugs and pushes the design and loads it until it would break ([analysis-motion.md](analysis-motion.md)).
+
 **Practice: put the thing in its place.** A clamp means more on a desk edge and a case on its wall. In `model_viewer.py` a part marked `"context": true` is drawn quietly, stays put when the rest is pulled apart, and is labelled as drawn for scale. A dimension can ride on the part it measures.
 
 **Practice: send the view you mean.** The page keeps its state in its address, so a link or a headless screenshot can open on one side, with one option, cut open or half way through the movement: `page.html#view=left&move=0.5&cut=x:0.4`. That is also the quick way to look at each state yourself before sending it.

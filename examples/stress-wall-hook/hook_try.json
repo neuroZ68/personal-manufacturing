@@ -1,0 +1,18 @@
+{
+  "title": "Wall hook, 5 kg hung on the tip of the arm",
+  "note": "The same hook and load as in hook.json, worked out in the page.",
+  "stress": {
+    "file": "hook.stl",
+    "material": {
+      "name": "PETG", "E": 1500, "poisson": 0.38, "strength": 47, "strength_across_layers": 30,
+      "print_up": {"standing, as it hangs": [0, 0, 1], "lying on its side": [0, 1, 0]}
+    },
+    "holds": [
+      {"name": "upper screw", "where": {"cylinder": {"point": [0, 11, 62], "axis": [1, 0, 0], "radius": 4.45, "between": [0.01, 4.99]}}},
+      {"name": "lower screw", "where": {"cylinder": {"point": [0, 11, 36], "axis": [1, 0, 0], "radius": 4.45, "between": [0.01, 4.99]}}}
+    ],
+    "loads": [{"name": "5 kg", "where": {"box": [[24, -1, 29.01], [31, 23, 40]]}, "force": [0, 0, -49.05]}],
+    "aim": 3,
+    "report": {"away_mm": 10}
+  }
+}

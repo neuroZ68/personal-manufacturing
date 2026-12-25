@@ -328,11 +328,14 @@ def parse_shape(s, where, base, colour):
     return out
 
 
+TRY_IT_KEYS = ("title", "note", "settle", "ignore", "cloth", "actions", "watch", "change", "tests", "hand", "stress")
+
+
 def parse_joint(j, where):
     if not isinstance(j, dict) or j.get("type") not in JOINTS:
         raise SceneError("%s needs \"type\": one of %s" % (where, ", ".join(JOINTS)))
     _known(j, ("type", "axis", "at", "range", "start", "start_speed", "spring", "spring_rest", "damping",
-               "friction", "velocity", "spin"), where)
+               "friction", "velocity", "spin", "axle"), where)
     kind = j["type"]
     out = {"type": kind, "axis": None, "at": _vector(j.get("at", [0, 0, 0]), where + ": \"at\""),
            "range": None, "start": 0.0, "start_speed": 0.0, "spring": 0.0, "spring_rest": 0.0, "damping": 0.0,
@@ -366,7 +369,9 @@ def parse_scene(data, base="."):
     if not isinstance(data, dict) or not isinstance(data.get("bodies"), list) or not data["bodies"]:
         raise SceneError("the scene must be a JSON object with a list of \"bodies\"")
     _known(data, ("gravity", "seconds", "timestep", "floor", "contact", "camera", "bodies", "forces", "report",
-                  "record", "background", "memory", "solver"), "the scene")
+                  "record", "background", "memory", "solver") + TRY_IT_KEYS, "the scene")
+    if data.get("cloth"):
+        raise SceneError("cloth is for try_it.py; this tool moves rigid parts only")
     if data.get("solver", "auto") not in ("auto", "newton", "cg"):
         raise SceneError("\"solver\" is \"newton\" or \"cg\"; got %s" % json.dumps(data.get("solver")))
     timestep = _number(data.get("timestep", DEFAULT_TIMESTEP), "\"timestep\"", above=0.0)
@@ -394,6 +399,12 @@ def parse_scene(data, base="."):
         "solimp": _vector(contact_in.get("solimp", [0.95, 0.99, 0.0002, 0.5, 2.0]), "contact \"solimp\"", 5),
     }
     notes = []
+    spare = [k for k in TRY_IT_KEYS if k in data and k not in ("title", "note")]
+    if spare:
+        notes.append("Not used here, they are for try_it.py: %s." % ", ".join(spare))
+    if any(isinstance(b, dict) and isinstance(b.get("joint"), dict) and "axle" in b["joint"] for b in data["bodies"]):
+        notes.append("Axle friction (\"axle\") follows the load in try_it.py and is left out here; a joint's \"friction\" "
+                     "gives a fixed drag in N mm.")
     if contact["time_constant"] < 2.0 * timestep:
         notes.append("contact time_constant %g s is below twice the timestep; %g s is used."
                      % (contact["time_constant"], 2.0 * timestep))
@@ -678,7 +689,7 @@ def build_xml(scene, size=(960, 720)):
             "    <geom%s friction=\"%s %s\" solref=\"%s %s\" solimp=\"%s\" density=\"1000\"/>"
             % (" condim=\"6\"" if rolling else "", _f(c["friction"]), drag, _f(c["time_constant"]),
                _f(c["damping_ratio"]), _vec(c["solimp"])),
-            "    <mesh scale=\"0.001 0.001 0.001\"/>",
+            "    <mesh scale=\"0.001 0.001 0.001\" inertia=\"exact\"/>",
             "  </default>",
             "  <asset>",
             "    <texture type=\"skybox\" builtin=\"flat\" rgb1=\"%s\" rgb2=\"%s\" width=\"32\" height=\"32\"/>"
@@ -914,7 +925,18 @@ def compile_model(scene, size=(960, 720)):
     try:
         model = mujoco.MjModel.from_xml_string(xml, files)
     except Exception as ex:                                  # MuJoCo reports model errors as ValueError
-        raise SceneError("MuJoCo could not build the model: %s" % str(ex).strip())
+        # an open mesh has no exact volume: weigh its hull and say so
+        try:
+            if not files:
+                raise ex
+            xml = xml.replace(" inertia=\"exact\"", " inertia=\"convex\"")
+            model = mujoco.MjModel.from_xml_string(xml, files)
+        except Exception:
+            raise SceneError("MuJoCo could not build the model: %s" % str(ex).strip())
+        said = "A mesh here is not one closed solid, so every mesh is weighed as its convex hull, which is too heavy. " \
+               "Repair the mesh (stl_check.py shows where it is open) or give the body its \"mass\"."
+        if said not in scene["notes"]:
+            scene["notes"].append(said)
     # a given mass replaces the one worked out from density
     for b in scene["bodies"]:
         if b["mass"] is not None:

@@ -8,7 +8,7 @@ Read this when a part carries a load that matters and its shape is beyond a form
 
 1. **A rule.** A hook lies on its side; a snap hook is ten times as long as it is thick. The catalogue and the strength reference hold these, and for an ordinary printed part they are enough.
 2. **A hand calculation.** A beam, a bar in tension, a shaft in torsion. It takes a minute and it is the check on everything that follows.
-3. **A simulation.** When the shape has no formula, when several loads combine, when the part is costly to make or to have fail, or when the question is where the weak place is.
+3. **A simulation.** When the shape has no formula, when several loads combine, when the part is costly to make or to have fail, or when the question is where the weak place is. It comes in two sizes: the stress test of Claude 3D Builds, or `try_it.py` where there is no 3D Builds, answers in seconds with nothing installed, on a page where the person can move the load about, and `fea_run.py` drives a full solver for an answer that will be relied on.
 4. **A test.** The part, loaded. It is the only complete answer, and for long-term load on plastic it is the only answer at all.
 
 A simulation is thinking, and thinking is the cheap part of this work: a run takes seconds to minutes where a print takes hours. That is its case. Its risk is that a colour picture looks like knowledge whether or not the model behind it is right, so the checks below matter more than the picture.
@@ -147,6 +147,7 @@ A sentence such as "the neck is at about 310 MPa against a core yield of 850, a 
 | `fea_mesh.py PART.step -o FOLDER` | Meshes a STEP or STL into second-order tetrahedra, finds and numbers the part's faces, and draws them (`faces.png`) so that holds and loads can be chosen by looking |
 | `fea_run.py CASE.json` | Takes a short case file (material, which faces are held, which are loaded and how), writes the solver's input, runs it, checks it and reports: numbers, `loads.png`, `stress.png`, `deformed.png`, and for a print `layers.png` |
 
+- **`try_it.py` takes the same case without a solver installed,** for platforms without Claude 3D Builds, which has a stress test of its own. Put it under `"stress"` in a scene file, with regions in place of face numbers, and the page shows the part bending, the place that would break first, a slider for the force, arrows to turn it, and a button for each way of printing. `--check` prints the numbers. Use it for a first answer and to let the person explore; use `fea_run.py` when the factor is near its limit, for buckling, an enforced movement or the part's own weight, and for pictures in a report.
 - **A case is a few lines.** A material with its stiffness and the strength to judge against; holds by face number or by a region; loads as a total force, a torque, a pressure or an enforced movement. `"hold": "3-2-1"` adds the three-point hold for balanced loads.
 - **For a print,** give the print direction and the strength across layers. Several named directions (`"standing"`, `"lying"`) judge one stress field for each way of printing it, and the report adds the cautious factor against a third of the along-strand strength.
 - **`--selftest`** runs a beam against theory and prints pass or fail. Run it once to prove an installation.
@@ -161,6 +162,8 @@ A sentence such as "the neck is at about 310 MPa against a core yield of 850, a 
 Apple M4 laptop, CalculiX 2.24, December 2026. Both cases are in the repository's examples with their pictures.
 
 **Fact: the tools against theory.** A cantilever came within 0.8 % of beam theory in deflection and 0.1 % in stress by each of three meshing routes, with the reactions equal to the load. A round bar in torsion matched theory in twist and in shear stress to four figures, and a column's buckling load matched Euler's formula within 0.4 %.
+
+**Fact: the page's quick solver against CalculiX.** On the wall hook, the servo bracket, the shelf clip and the coat hanger of the examples the movement agreed within 5 % and the largest stress away from held places within 20 %, at the same place each time. On the hook: 16.9 against 15.9 MPa and 2.89 against 2.92 mm, in 2.3 s. It builds the part from small bricks, so its surface is a little rough, and thin walls want at least three or four bricks across; the tool says how many it used and how much the answer moved from a coarser run.
 
 **Fact: a shelf bracket, by an agent that had only this skill.** Asked whether a printed PETG bracket would hold a microwave, a fresh agent built the bracket, ran three cases and a buckling check in thirteen minutes, and found its numbers within 2 % of a hand sum on the arm's bending and 7 % on the brace force. Its verdict was that the bracket holds when new and should not be used as drawn, because the plastic would sit at a quarter of its short-term strength for years. Its notes on where the tools misled it led to four fixes, which are in this release.
 

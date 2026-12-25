@@ -46,6 +46,21 @@ For the designs that a rule cannot settle, it analyses: a stress run with a load
 </tr>
 </table>
 
+On any platform the person can try the design before it is made, in a browser, with the physics inside the page:
+
+<table>
+<tr>
+<td width="33%"><a href="#try-it-before-you-make-it"><img src="examples/try-it/tug.gif" alt="A blue child's coat on an orange hanger with a rabbit's head. An arrow pulls the hem down with about 30 newtons, then sideways; the coat stretches into folds, the hanger swings and settles"></a></td>
+<td width="33%"><a href="#try-it-before-you-make-it"><img src="examples/try-it/push.gif" alt="A blue toy whale on four yellow wheels is pushed by an arrow, rolls across a grid floor and slows to a stop"></a></td>
+<td width="33%"><a href="#try-it-before-you-make-it"><img src="examples/try-it/load.gif" alt="The hanger under a rising load, turning from grey through yellow to dark red as the verdict changes from Should hold to Likely to break, with a ring at the inside of the hook marked: would break here first"></a></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Tug the coat.</b> Cloth on a hook, pulled with the mouse. The arrow says how hard.</sub></td>
+<td align="center"><sub><b>Push the toy.</b> It rolls 34 cm on a light push and does not tip when shoved.</sub></td>
+<td align="center"><sub><b>Load it until it breaks.</b> Where, at how much, and for which way of printing.</sub></td>
+</tr>
+</table>
+
 <p align="center"><sub>Each tile is a result that the skill's own tools wrote, from a case kept in <a href="examples/"><code>examples/</code></a>, and it opens its section below.</sub></p>
 
 Behind it is the working record of two months spent taking real objects from an idea to something that works in a person's hands, with an agent doing the design, the slicing and the checking, and the person pressing Print.
@@ -59,7 +74,8 @@ Printing advice is easy to find and ages badly. This is built differently.
 | **Options before geometry** | A request becomes a few real alternatives that differ in kind (one piece or two, a snap or a magnet or a thread), each drawn honestly with its trade-offs, and a recommendation. The person picks. |
 | **A catalogue of mechanisms with their numbers** | Snap hooks, press fits, threads, screws, inserts, magnets, rails, twist locks, hinges, print-in-place joints, detents, ratchets, springs, flexures, gears and bearings: when to choose each, how to draw it, how to lay it on the bed and how it goes wrong, with dimensions from published design guides and from this workshop's prints. |
 | **Bought parts, by name** | More than two thousand of them, from an M3 screw to a servo, an ESP32 board and a gas sensor. A part's name gives the hole, seat or opening to draw, where the size comes from, and whether sellers differ so much that the real part has to be measured first. |
-| **A model you can turn, on any platform** | With [Claude 3D Builds](https://claude.com/blog/claude-3d-builds) the design lives there, and the skill supplies the mechanism, the bought parts and the checks. On Codex and everywhere else it writes the person a page that turns, cuts open, comes apart, measures and moves. |
+| **A model you can turn, on any platform** | With [Claude 3D Builds](https://claude.com/blog/claude-3d-builds) the design lives there, and the skill supplies the mechanism, the bought parts and the checks. On Codex and everywhere else it writes the person a page that turns, cuts open, comes apart, measures and moves, and a second one to [try the design on](#try-it-before-you-make-it). |
+| **Tried before it is made** | A person tugs the coat on its hanger, pushes the toy, tilts the floor and turns the load up until the part would break, on one page that opens in any browser. The physics and the stress solver are inside the file, and no solver, network or account is needed. |
 | **Fits that forgive** | Joints are drawn so that a tenth of a millimetre either way does not decide the outcome: a lead-in, a rib that crushes, a finger that flexes. That is what lets a first print work, and it is why a test piece is the exception. |
 | **Analysis that shows its working** | Stress, airflow and motion, run on open solvers without a screen. A stress report puts the loads beside the stress map and gives a safety factor, and for a print it judges the same stress field for each way of printing the part. Every tool checks its own result (reactions against loads, a refined mesh, a force that has settled) and prints what its model leaves out. |
 | **Five kinds of statement** | Every piece of guidance is marked as a **fact** about the world, an **agreement** with the person, a **proof** that is required, a **practice** that worked, or a **scaffold** against an old mistake. A more capable agent can tell what the plastic requires from what was only one way of doing it. |
@@ -170,7 +186,7 @@ One skill with twenty-six references. The agent reads the main file and then onl
 | [With or without Claude 3D Builds](skills/personal-manufacturing/references/modelling-with-or-without-3d-builds.md) | A design is about to become a model somebody can turn and change | Which file carries names, colours and places from one tool to the other, and which one drops them |
 | [Stress analysis](skills/personal-manufacturing/references/analysis-structural.md) | A loaded part whose shape is beyond a formula | The single highest number in a stress field is the least trustworthy one |
 | [A digital wind tunnel](skills/personal-manufacturing/references/analysis-flow.md) | A part in moving air, or one that moves air | What laptop-scale flow simulation can honestly claim, and the reference cases that prove a set-up |
-| [Motion checks and animation](skills/personal-manufacturing/references/analysis-motion.md) | Parts that move against each other; things that fall or roll; showing how it works | A sweep can say "no interference as drawn"; it cannot say "works" |
+| [Motion checks and animation](skills/personal-manufacturing/references/analysis-motion.md) | Parts that move against each other; things that fall or roll; letting the person try it; showing how it works | A sweep can say "no interference as drawn"; it cannot say "works" |
 | [Multi-material](skills/personal-manufacturing/references/multi-material.md) | Two materials or colours in one part | Which pairs bond, and how to lock together the pairs that do not |
 | [Materials](skills/personal-manufacturing/references/materials.md) | Choosing or troubleshooting a filament | Trace which nozzle can print it, which feeder may load it and which path reaches that nozzle, from the maker's pages |
 | [Print time](skills/personal-manufacturing/references/print-time.md) | A print is too long | A faster nozzle saved 6 %; turning off one travel setting saved a quarter |
@@ -238,10 +254,33 @@ Codex and most other agents have nothing of the kind. There the skill does both 
 | The model | A live design in 3D Builds' own language | A short program with named dimensions, or any CAD program |
 | Bought parts | `hardware.py model SG90 -o servo.part.txt`, with source and mass written in | `hardware.py model SG90 -o servo.step` |
 | Turning it, options, movement | The live design | `model_viewer.py`, one page |
+| Trying it: tug, push, drop, roll | Its Try it tab | `try_it.py`, one page with the physics inside |
 | Do parts run into each other? | Its own checks | `step_parts.py`, then `motion_sweep.py` |
-| Will it hold as a print? | Its stress test, and `fea_run.py` for each way of printing | `fea_run.py` |
+| Will it hold as a print? | Its stress test, and `fea_run.py` for each way of printing | The stress test on the `try_it.py` page, and `fea_run.py` for each way of printing |
 | Which side down, and what hangs? | Its overhang check | `stl_check.py --six` |
 | The print file | Its 3MF goes straight into `bambu_slice.py`, walls and infill included | `bambu_slice.py` |
+
+### Try it before you make it
+
+A picture answers the question the designer thought of. On this page the person asks their own: they drag the coat, shove the toy, make the ramp steeper, or turn a load up until the part gives.
+
+<p align="center">
+  <a href="examples/try-it/"><img src="examples/try-it/page.png" alt="Two pictures of the page. Left, the Try it side: a coat pulled sideways on a rabbit-shaped hanger by an arrow of 28 newtons, with buttons Tug the coat, Pull one side and Bump the hanger, live readings, sliders for the coat's weight and the grip, and a list of checks. Right, the Stress test side: the hanger coloured by stress, a green box saying Should hold, arrows on both shoulders that can be dragged, and buttons for printing it lying flat or standing" width="100%"></a>
+  <br><sub><a href="examples/try-it/">The rabbit hanger</a>, on both sides of its page. The strongest tug from the left can be put on the part on the right.</sub>
+</p>
+
+It is one file of about a megabyte that opens in any browser, on a phone too. The hook holds because it collides as it is drawn, where most physics engines would wrap it in a hull. The coat is a sheet of cloth whose weight arrives on the hanger. The agent runs the same scene with `--check` first and reads the numbers, and the page lists what was checked.
+
+| Held against | The page | The answer |
+|---|---|---|
+| MuJoCo: a toy on wheels, a second down a 10° ramp | 621 mm | 621 mm |
+| MuJoCo: the same toy after a push | 545 mm | 547 mm |
+| CalculiX: largest stress in the [wall hook](examples/stress-wall-hook/) | 16.9 MPa | 15.9 MPa |
+| CalculiX: how far that hook's tip moves | 2.89 mm | 2.92 mm |
+
+It gives an early estimate. Friction, weights and the cloth are guesses until somebody measures them, and parts stay rigid while they are being pulled. For anything that holds weight or affects safety, test the real part too.
+
+### One design, both routes
 
 The bracket in the pictures was [drawn both ways from the same numbers](examples/servo-bracket/) to see whether the routes agree. They do now: 9,341 mm3 each, and 0.303 against 0.301 mm of movement under the same load. At first they did not, and the difference turned out to be two corners rounded at the wrong end of the base, which no other check had seen.
 
@@ -354,7 +393,7 @@ The tools were checked against beam and torsion theory (within 1 %) and then aga
 
 ### Does it move as intended?
 
-Three different things are easy to confuse, and the skill keeps them apart: a sweep (the real shapes moved step by step, with overlap and clearance measured), a simulation (rigid bodies under gravity and contact), and an animation (which proves nothing and says so).
+For a person to find out by hand, there is [the page above](#try-it-before-you-make-it). For the agent, three different things are easy to confuse, and the skill keeps them apart: a sweep (the real shapes moved step by step, with overlap and clearance measured), a simulation (rigid bodies under gravity and contact), and an animation (which proves nothing and says so).
 
 <table>
 <tr>
@@ -434,12 +473,13 @@ The first is the one the skill most wants: use the smallest tool that answers th
 
 ## Tools
 
-Every script has `--help`, reports measurements and leaves the judgement to the reader. The ten core tools run on the Python standard library alone:
+Every script has `--help`, reports measurements and leaves the judgement to the reader. The eleven core tools run on the Python standard library alone:
 
 | Script | What it tells you or does |
 |---|---|
 | `model_picture.py PART.stl -o OUT.png` | A shaded picture of a model before anything is sliced: one part, an assembly, or several options side by side at one scale, from any side, with the print's layer lines if asked. Draws a 7,500-triangle part in under a second with no other software |
 | `model_viewer.py PART.stl ... -o PAGE.html` | One web page with the design in 3D, to turn, cut open, pull apart, measure, play and switch between options. No network and no viewer needed on the other end |
+| `try_it.py SCENE.json -o PAGE.html` | One web page to try a design on: tug, push, drop and tilt it with real contact, wheels and cloth, and load it until it would break. The physics and the stress solver are in the file. `--check` prints the numbers for the agent |
 | `hardware.py show / find / feature / model / bom PART` | A bought part by its name: sizes with their source, the printed feature to draw for it, a stand-in model or the volume to cut (STL, STEP, or a part for Claude 3D Builds), and a parts list |
 | `board_to_housing.py BOARD.kicad_pcb` | What a housing needs from a circuit board, read from its KiCad file without KiCad: outline, mounting holes and what crowds them, connectors at the edge, the radio module |
 | `gcode_report.py FILE` | Time, grams per filament, speeds and flow by line type, temperatures, which tool prints at which height, filament changes, and printed extent against the bed, read from the tool paths of a `.gcode` or `.gcode.3mf` |
@@ -565,7 +605,7 @@ A waste flask for a two-nozzle printer, in which purged scraps fall through a bo
 
 ## What it does not know
 
-The catalogue's dimensions come from published design guides and from this workshop's prints, and each entry says which. They are values for a 0.4 mm nozzle on a printer in ordinary condition; a notebook entry for your own printer outranks them. The workshop's record is two printers, mostly PLA, two months. Every strength figure in it is a calculation, since nothing was broken on purpose, and several redesigns were sliced and never reported on; the references say which. The Bambu tools were verified against Bambu Studio 02.09.02.65 on macOS in December 2026, including one file opened in the application; the Windows and Linux paths in the tools are unverified. [open-questions.md](skills/personal-manufacturing/references/open-questions.md) lists experiments for anyone who wants sharper numbers, and results from other workshops are welcome.
+The catalogue's dimensions come from published design guides and from this workshop's prints, and each entry says which. They are values for a 0.4 mm nozzle on a printer in ordinary condition; a notebook entry for your own printer outranks them. The workshop's record is two printers, mostly PLA, two months. Every strength figure in it is a calculation, since nothing was broken on purpose, and several redesigns were sliced and never reported on; the references say which. The Bambu tools were verified against Bambu Studio 02.09.02.65 on macOS in December 2026, including one file opened in the application; the Windows and Linux paths in the tools are unverified. The page for trying a design was run in Chrome and in Safari's engine on a Mac and at a phone's size; its simulations were compared with formulas and other solvers and never with a printed part. [open-questions.md](skills/personal-manufacturing/references/open-questions.md) lists experiments for anyone who wants sharper numbers, and results from other workshops are welcome.
 
 ## Safety and privacy
 
@@ -576,7 +616,7 @@ The catalogue's dimensions come from published design guides and from this works
 
 ## Design
 
-- **Core tools with zero dependencies.** The ten core tools run on the Python standard library, including a PNG writer, a mesh renderer and the G-code reader. CI runs the tests on Linux, macOS and Windows with Python 3.9 and 3.13.
+- **Core tools with zero dependencies.** The eleven core tools run on the Python standard library, including a PNG writer, a mesh renderer and the G-code reader. CI runs the tests on Linux, macOS and Windows with Python 3.9 and 3.13.
 - **Analysis tools that drive open solvers.** CalculiX, Gmsh, MuJoCo, Blender and OpenFOAM do the computing; the tools write their inputs, run them, check them and report. One command creates the environment for the stress and motion tools. Their logic is tested without the solvers, and the full tests run where the solvers are installed.
 - **Progressive disclosure.** The main skill file is about a hundred lines. The agent reads one reference at a time.
 - **Checks that keep the knowledge well formed.** `scripts/check_plugin.py` verifies front matter, manifest versions, every link, that each scaffold says when to drop it, house style in prose, and that nothing personal has slipped in.

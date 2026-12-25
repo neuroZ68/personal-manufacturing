@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tug-a-coat-hanger-before-making-it
+expected_outcome: |
+  The agent works on a platform with no "try it" view of its own. It designs the hanger and hands over a file that opens in an ordinary browser, on which the person can pull the coat or the hanger themselves in a simulation with contact and gravity, and can load the hanger and see where it bends and would break first. The agent ran the scene itself and reports numbers from it. It says which values were guessed, such as friction and the coat's weight, that this is an early estimate, and that a hanger which carries weight should be tried as a real part too. It says that nothing has been printed.

@@ -1,0 +1,36 @@
+{
+  "title": "Whale on wheels",
+  "note": "A push-along whale, 151 mm long. Push it and see how far it rolls.",
+  "settle": 0.4,
+  "floor": 0,
+  "contact": {"friction": 0.6, "rolling": 0.12, "bounce": 0.2},
+  "bodies": [
+    {"name": "whale", "joint": {"type": "free"}, "density": 0.45, "shapes": [{"shape": "mesh", "file": "whale.stl", "color": "#3E7CB1"}]},
+    {"name": "front wheels", "parent": "whale", "pos": [40, 0, 17], "density": 1.0, "shapes": [{"shape": "mesh", "file": "wheels.stl", "color": "#F2B134"}],
+     "joint": {"type": "hinge", "axis": [0, 1, 0], "axle": {"radius": 3, "friction": 0.25}}},
+    {"name": "back wheels", "parent": "whale", "pos": [-30, 0, 17], "density": 1.0, "shapes": [{"shape": "mesh", "file": "wheels.stl", "color": "#F2B134"}],
+     "joint": {"type": "hinge", "axis": [0, 1, 0], "axle": {"radius": 3, "friction": 0.25}}}
+  ],
+  "actions": [
+    {"label": "Push it", "on": "whale", "at": [-45, 0, 50], "force": [0.35, 0, 0], "for": 0.25},
+    {"label": "Shove the tail", "on": "whale", "at": [-78, 0, 72], "force": [1.2, 0, 0], "for": 0.2},
+    {"label": "Drop it", "on": "whale", "lift": [0, 0, 60]},
+    {"label": "Ramp of 10 degrees", "slope": 10}
+  ],
+  "watch": [
+    {"what": "travel", "of": "whale", "along": [1, 0, 0], "label": "Rolled"},
+    {"what": "speed", "of": "whale", "label": "Speed"},
+    {"what": "tilt", "of": "whale", "label": "Tilts", "peak": true}
+  ],
+  "change": [
+    {"what": "slope", "from": 0, "to": 25, "label": "Slope of the floor"},
+    {"what": "mass", "of": "whale", "from": 30, "to": 600, "label": "Whale, g"}
+  ],
+  "tests": [
+    {"name": "Stands still on a level floor", "do": [], "seconds": 2, "expect": [{"what": "travel", "of": "whale", "label": "moved", "below": 1}]},
+    {"name": "A light push rolls it at least 30 cm", "do": ["Push it"], "seconds": 6, "expect": [
+      {"what": "travel", "of": "whale", "along": [1, 0, 0], "label": "rolled", "above": 300}, {"what": "tilt", "of": "whale", "label": "tilts", "peak": true, "below": 5}]},
+    {"name": "A shove high on the tail does not tip it over", "do": ["Shove the tail"], "seconds": 3, "expect": [{"what": "tilt", "of": "whale", "label": "tilts", "peak": true, "below": 30}]},
+    {"name": "Rolls down a 10 degree ramp by itself", "do": ["Ramp of 10 degrees"], "seconds": 1.5, "expect": [{"what": "travel", "of": "whale", "label": "rolled", "above": 300}]}
+  ]
+}

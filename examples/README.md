@@ -29,5 +29,6 @@ Nine are the replies of agents that were given the skill, one message and no cha
 | [aero-glider-wing](aero-glider-wing/) | `aero_estimate.py` | Four wing sections for a small glider, and how far the method can tell them apart |
 | [flow-ahmed-body](flow-ahmed-body/) | `wind_tunnel.py` | The standard car-like test body: the drag the tunnel gives against the published values |
 | [flow-fairing-options](flow-fairing-options/) | `wind_tunnel.py` | Shapes for the same job ranked by drag |
+| [try-it](try-it/) | `try_it.py` | A coat to tug on a rabbit-shaped hanger, a toy whale to push, and the hanger loaded until it would break: pages for a person, with the checks an agent reads |
 | [servo-bracket](servo-bracket/) | `hardware.py`, `step_parts.py`, `model_viewer.py`, `fea_run.py` | One bracket drawn in Claude 3D Builds and again in code: the same shape and stiffness both ways, a page to turn and cut open, and the mistake that comparing them caught |
 | [own-board-housing](own-board-housing/) | `board_to_housing.py`, `hardware.py` | A circuit board read from its KiCad file, and a housing drawn and checked from what was read |

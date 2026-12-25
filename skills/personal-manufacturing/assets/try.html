@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#f4f3f0;--panel:#ffffff;--ink:#1d2126;--soft:#5c646d;--line:#dcdad4;--accent:#c2410c;--on:#ffffff;--stage:#eceae5;--stage2:#f8f7f4;--good:#1e7a46;--warn:#9a5b00;--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#15181c;--panel:#1d2126;--ink:#eceae5;--soft:#a2aab3;--line:#343a42;--accent:#ff9a4d;--on:#1d2126;--stage:#1b1f24;--stage2:#2b3138;--good:#6fd39a;--warn:#f0b45c;--bad:#ff8f85}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 332px;height:100dvh}
+[hidden]{display:none!important}
+#stage{position:relative;background:radial-gradient(120% 90% at 50% 38%,var(--stage2),var(--stage));overflow:hidden;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:default}
+canvas.loose{cursor:grab}canvas.held{cursor:grabbing}canvas.pick{cursor:crosshair}
+#over{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#over text{font:650 14px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round;font-variant-numeric:tabular-nums}
+#over line{stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+#over polygon,#over .dot{fill:var(--accent)}
+#over .ring{fill:none;stroke:var(--ink);stroke-width:2}
+#over .tip{fill:var(--panel);stroke:var(--accent);stroke-width:3;pointer-events:auto;cursor:move;touch-action:none}
+#tabs{position:absolute;left:14px;top:14px;display:flex;gap:2px;padding:3px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+#tabs button{border:0;min-height:34px;padding:6px 14px;font-size:14px;font-weight:600}
+#doing{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:10px;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#doing>div{display:flex;flex-wrap:wrap;gap:7px;pointer-events:auto}
+#actions button{font-size:15px;font-weight:600;padding:9px 16px;min-height:42px;border-radius:9px;background:var(--accent);border-color:var(--accent);color:var(--on)}
+#actions button:hover{filter:brightness(1.08)}
+#actions button:active{transform:translateY(1px)}
+#hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:9px;padding:7px 13px;font-size:14px;pointer-events:none;transition:opacity .5s;text-align:center;width:max-content;max-width:calc(100% - 28px)}
+#speed{position:absolute;right:16px;top:20px;color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+#legend{pointer-events:none;position:absolute;right:16px;bottom:16px;width:230px;font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+#legend b{color:var(--ink);font-weight:600}
+#legend i{display:block;height:11px;border-radius:3px;margin:5px 0 4px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+#legend div{display:flex;justify-content:space-between}
+#busy{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 14px 10px;font-size:13.5px;width:230px}
+#busy i{display:block;height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}
+#busy b{display:block;height:100%;width:0;background:var(--accent)}
+aside{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:20px 20px 22px;display:flex;flex-direction:column}
+h1{font-size:20px;line-height:1.25;margin:0 0 4px;text-wrap:balance}
+#note{color:var(--soft);margin:0 0 14px;font-size:14px}
+section{border-top:1px solid var(--line);padding:14px 0 13px}
+h2{font-size:13px;margin:0 0 8px;font-weight:650}
+button{font:inherit;font-size:13px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer;min-height:32px}
+button:hover{border-color:var(--soft)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.read{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0}
+.read b{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read small{font-size:13px;font-weight:500;color:var(--soft)}
+.slide{margin:0 0 10px;display:block}
+.slide span{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.slide output{font-variant-numeric:tabular-nums;color:var(--soft)}
+input[type=range]{width:100%;accent-color:var(--accent);margin:3px 0 0;height:24px}
+.quiet{color:var(--soft);font-size:13.5px;margin:0;font-variant-numeric:tabular-nums}
+.done{display:grid;grid-template-columns:18px 1fr;gap:7px;margin:0 0 8px;font-size:14px}
+.done i{font-style:normal;font-weight:700;color:var(--good)}.done.no i{color:var(--bad)}
+.done small{display:block;color:var(--soft);font-size:12.5px;font-variant-numeric:tabular-nums}
+#verdict{border-radius:10px;padding:13px 15px;margin:2px 0 14px;background:color-mix(in srgb,var(--tone) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--tone) 45%,var(--panel));--tone:var(--soft)}
+#verdict strong{display:block;font-size:19px;line-height:1.25;color:var(--tone);margin-bottom:3px}
+#verdict p{margin:0;font-size:14px}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0;font-size:14px}
+dt{color:var(--soft)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#foot{color:var(--ink);font-size:13.5px;border-top:1px solid var(--line);padding-top:12px;margin:auto 0 0}
+#foot span{display:block;color:var(--soft);font-size:12.5px;margin-top:4px}
+#fail{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center}
+@media (max-width:760px){body{display:block;height:auto}#stage{height:66dvh}aside{border-left:0;border-top:1px solid var(--line)}button{min-height:40px}#hint{top:62px}#legend{width:150px;bottom:12px;right:12px}#doing{flex-direction:column;align-items:stretch}#doing>div{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){#hint{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" tabindex="0" aria-label="The design in 3D. Drag a loose part to pull it, drag beside it to look around, scroll or pinch to zoom. Arrow keys turn the view, space holds the time."></canvas>
+  <svg id="over"></svg>
+  <div id="tabs" role="tablist" aria-label="What to try"><button id="t-try" role="tab">Try it</button><button id="t-hold" role="tab">Stress test</button></div>
+  <div id="speed" aria-live="off"></div>
+  <div id="hint" hidden></div>
+  <div id="doing"><div id="actions" role="group" aria-label="Things to do"></div><div id="time" role="group" aria-label="Time"><button id="slow" aria-pressed="false">Slow motion</button><button id="pause" aria-pressed="false">Pause</button><button id="again">Start again</button></div></div>
+  <div id="legend" hidden><b></b><i></i><div><span></span><span></span></div></div>
+  <div id="busy" hidden role="status"><span></span><i><b></b></i></div>
+  <div id="fail" hidden></div>
+</div>
+<aside>
+  <h1 id="title"></h1>
+  <p id="note"></p>
+  <div id="a-try">
+    <section id="s-watch"><h2>Right now</h2><div id="watch"></div></section>
+    <section id="s-change"><h2>Change it</h2><div id="change"></div></section>
+    <section id="s-checked"><h2>Checked by simulation</h2><div id="checked"></div></section>
+    <section><h2>How</h2><p class="quiet" id="how"></p></section>
+  </div>
+  <div id="a-hold" hidden>
+    <div class="row" id="cases" style="margin-bottom:12px"></div>
+    <div id="verdict" aria-live="polite"><strong></strong><p></p></div>
+    <section><h2>Load</h2>
+      <label class="slide"><span>How hard<output id="hard"></output></span><input id="force" type="range" min="0" max="1" step="0.001" aria-label="How hard it is loaded"></label>
+      <div class="row"><button id="move" aria-pressed="false">Push somewhere else</button><button id="seen" hidden></button><button id="back">Put back</button></div>
+      <p class="quiet" style="margin-top:8px">Drag the end of an arrow to change its direction and strength.</p></section>
+    <section id="s-print"><h2>Printed</h2><div class="row" id="prints"></div></section>
+    <section><h2>Show</h2><div class="row" id="shows"></div>
+      <label class="slide" style="margin:10px 0 0"><span>Bending<output id="bendread"></output></span><input id="bend" type="range" min="0" max="1" step="0.001" value="1" aria-label="How much the bending is exaggerated"></label></section>
+    <section><h2>Numbers</h2><dl id="numbers"></dl></section>
+  </div>
+  <p id="foot">An early estimate. For anything that holds weight or affects safety, test the real part too.<span id="limits"></span></p>
+</aside>
+<script type="application/json" id="scene">__SCENE__</script>
+<script>
+__TRY_ENGINE__
+</script>
+<script>
+__STRESS_ENGINE__
+</script>
+<script>
+"use strict";
+const S = JSON.parse(document.getElementById("scene").textContent);
+const $ = id => document.getElementById(id), T = TryEngine, MM = 1e-3;
+const canvas = $("gl"), over = $("over"), NS = "http://www.w3.org/2000/svg";
+const gl = canvas.getContext("webgl2", {antialias: true, alpha: true, premultipliedAlpha: true});
+$("title").textContent = S.title; $("note").textContent = S.note || ""; $("note").hidden = !S.note;
+const sorry = text => { $("fail").hidden = false; $("fail").textContent = text; };
+const unpack = (t, kind) => { const s = atob(t), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return kind === "f" ? new Float32Array(a.buffer) : new Uint32Array(a.buffer); };
+const {add, sub, scale, dot, cross, norm, unit, mul3, tmul3} = T;
+const show = v => !Number.isFinite(v) ? "-" : Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : Math.abs(v) < 0.005 ? "0" : v.toFixed(2);
+const short = v => !Number.isFinite(v) ? "-" : Math.abs(v) >= 9.95 ? v.toFixed(0) : String(+v.toFixed(1));
+const make = (tag, text, more) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; return Object.assign(e, more || {}); };
+const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k+2), 16)/255);
+const css = name => { const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return rgb(v.length === 4 ? "#"+[1, 2, 3].map(k => v[k]+v[k]).join("") : v); };
+
+// ---- drawing
+const RAMP = ["#DDE5EC", "#FFF3B0", "#FED976", "#FEB24C", "#FD8D3C", "#FC4E2A", "#E31A1C", "#BD0026", "#800026"], MOVE = ["#F7FBFF", "#DEEBF7", "#C6DBEF", "#9ECAE1", "#6BAED6", "#4292C6", "#2171B5", "#08519C", "#08306B"];
+const VS = `#version 300 es
+layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 u; layout(location=3) in float s;
+uniform mat4 M, VP, LP; uniform float big; uniform vec3 sun; out vec3 w, wn; out vec4 l; out float v;
+void main(){ vec4 q = M*vec4(p + big*u, 1.); w = q.xyz; wn = mat3(M)*n; v = s; l = LP*vec4(w + normalize(wn + 1e-9)*lineWidth_ , 1.); gl_Position = VP*q; }`.replace("lineWidth_", "PUFF");
+const FS = `#version 300 es
+precision highp float; precision highp sampler2DShadow; in vec3 w, wn; in vec4 l; in float v; out vec4 o;
+uniform vec3 col, eye, sun, ramp[9], soft, mid; uniform float alpha, gridStep, reach, shade; uniform int mode; uniform sampler2DShadow dark;
+float sunlit(float nl){ vec3 q = l.xyz/l.w*.5+.5; if (any(lessThan(q, vec3(0.))) || any(greaterThan(q, vec3(1.)))) return 1.;
+  float s = 0.; for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) s += texture(dark, vec3(q.xy + vec2(i, j)*1.1/2048., q.z - .0012)); return s/9.; }
+float rule(vec2 c, float d){ vec2 f = abs(fract(c/d - .5) - .5)*d, a = fwidth(c); return 1. - min(min(f.x/max(a.x, 1e-9), f.y/max(a.y, 1e-9)), 1.); }
+void main(){
+  if (mode == 2) {                                         // the floor: lines that fade out, and the shadow
+    float far = clamp(length(w.xy - mid.xy)/reach, 0., 1.), sh = 1. - sunlit(1.), g = max(rule(w.xy, gridStep)*.35, rule(w.xy, gridStep*5.)*.75)*(1. - far*far);
+    float a = max(g*.55, sh*shade*(1. - far*far)); o = vec4(mix(soft, vec3(0.), sh*shade > g*.55 ? 1. : 0.)*a, a); return; }
+  vec3 n = normalize(gl_FrontFacing ? wn : -wn), e = normalize(eye - w), c = col;
+  if (mode == 1) { float t = clamp(v, 0., 1.)*8.; int k = int(min(floor(t), 7.)); c = mix(ramp[k], ramp[k+1], t - float(k)); }
+  if (mode == 3 && !gl_FrontFacing) c *= .72;
+  float nl = max(dot(n, sun), 0.), lit = nl*sunlit(nl), fill = max(dot(n, e), 0.);
+  float k = .40 + .16*(n.z*.5+.5) + .46*lit + .17*fill;
+  float gloss = mode == 3 ? 0. : .16*pow(max(dot(n, normalize(sun + e)), 0.), 42.)*min(lit*2., 1.);
+  c = k < 1. ? c*k : mix(c, vec3(1.), (k-1.)*.6);
+  o = vec4((c + gloss)*alpha, alpha);
+}`;
+let P, U = {}, D, DU = {}, shadowTex, shadowBuf, floorVao;
+function build(vs, fs) {
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}; for (let k = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); k < n; k++) { const a = gl.getActiveUniform(p, k).name.replace("[0]", ""); u[a] = gl.getUniformLocation(p, a); }
+  return [p, u];
+}
+function ready() {
+  [P, U] = build(VS.replace("PUFF", "0.0006"), FS);
+  [D, DU] = build(`#version 300 es
+layout(location=0) in vec3 p; layout(location=2) in vec3 u; uniform mat4 M, LP; uniform float big; void main(){ gl_Position = LP*M*vec4(p + big*u, 1.); }`, `#version 300 es
+precision mediump float; void main(){}`);
+  shadowTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, shadowTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, 2048, 2048);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  shadowBuf = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, shadowBuf); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowTex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  floorVao = solid(new Float32Array(18), new Float32Array(18).map((_, k) => k % 3 === 2 ? 1 : 0));
+}
+/* Buffers of one thing to draw: places and normals, and for the stress view how far each corner moves and its value. */
+function solid(pos, nor, live) {
+  const a = {vao: gl.createVertexArray(), n: pos.length/3, buf: []}; gl.bindVertexArray(a.vao);
+  [[pos, 3], [nor, 3], [live ? new Float32Array(pos.length) : null, 3], [live ? new Float32Array(pos.length/3) : null, 1]].forEach(([d, size], k) => {
+    if (!d) { gl.disableVertexAttribArray(k); return; }
+    const b = a.buf[k] = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, live || k > 1 ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, size, gl.FLOAT, false, 0, 0); });
+  gl.bindVertexArray(null); return a;
+}
+const fill = (a, k, d) => { gl.bindBuffer(gl.ARRAY_BUFFER, a.buf[k]); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d); };
+/* Every triangle on its own, with normals that keep sharp edges sharp. */
+function corners(V, I) {
+  const nf = I.length/3, nv = V.length/3, N = new Float32Array(3*nf), A = new Float32Array(nf), start = new Uint32Array(nv+1), at = new Uint32Array(3*nf);
+  for (let f = 0; f < nf; f++) {
+    const a = 3*I[3*f], b = 3*I[3*f+1], c = 3*I[3*f+2], ux = V[b]-V[a], uy = V[b+1]-V[a+1], uz = V[b+2]-V[a+2], vx = V[c]-V[a], vy = V[c+1]-V[a+1], vz = V[c+2]-V[a+2];
+    const x = uy*vz-uz*vy, y = uz*vx-ux*vz, z = ux*vy-uy*vx, l = Math.hypot(x, y, z) || 1; N[3*f] = x/l; N[3*f+1] = y/l; N[3*f+2] = z/l; A[f] = l;
+  }
+  for (const k of I) start[k+1]++; for (let k = 0; k < nv; k++) start[k+1] += start[k];
+  const put = start.slice(); for (let k = 0; k < I.length; k++) at[put[I[k]]++] = (k/3) | 0;
+  const pos = new Float32Array(9*nf), nor = new Float32Array(9*nf);
+  for (let k = 0; k < I.length; k++) {
+    const f = (k/3) | 0, v = I[k]; let x = 0, y = 0, z = 0;
+    for (let j = start[v]; j < start[v+1]; j++) { const g = at[j]; if (N[3*g]*N[3*f]+N[3*g+1]*N[3*f+1]+N[3*g+2]*N[3*f+2] > 0.78) { x += N[3*g]*A[g]; y += N[3*g+1]*A[g]; z += N[3*g+2]*A[g]; } }
+    const l = Math.hypot(x, y, z) || 1; for (let a = 0; a < 3; a++) pos[3*k+a] = V[3*v+a]; nor[3*k] = x/l; nor[3*k+1] = y/l; nor[3*k+2] = z/l;
+  }
+  return [pos, nor];
+}
+/* Split long edges in half until none is longer than size, so that colours follow the bricks and not the triangles. */
+function finer(V, I, size) {
+  let P = Array.from(V), F = Array.from(I);
+  for (let round = 0; round < 9 && F.length < 900000; round++) {
+    const mid = new Map(), out = [], n = P.length/3, half = (a, b) => {
+      if (Math.hypot(P[3*a]-P[3*b], P[3*a+1]-P[3*b+1], P[3*a+2]-P[3*b+2]) <= size) return -1;
+      const key = a < b ? a*n+b : b*n+a; let m = mid.get(key); if (m === undefined) { m = P.length/3; P.push((P[3*a]+P[3*b])/2, (P[3*a+1]+P[3*b+1])/2, (P[3*a+2]+P[3*b+2])/2); mid.set(key, m); } return m; };
+    for (let f = 0; f < F.length; f += 3) {
+      let a = F[f], b = F[f+1], c = F[f+2], x = half(a, b), y = half(b, c), z = half(c, a);
+      const cuts = (x >= 0) + (y >= 0) + (z >= 0);
+      if (!cuts) { out.push(a, b, c); continue; }
+      if (cuts === 3) { out.push(a, x, z, x, b, y, z, y, c, x, y, z); continue; }
+      while (cuts === 1 ? x < 0 : z >= 0) [a, b, c, x, y, z] = [b, c, a, y, z, x];         // turn it: the cut side first, or the whole side last
+      if (cuts === 1) out.push(a, x, c, x, b, c); else out.push(a, x, c, x, y, c, x, b, y);
+    }
+    F = out; if (!mid.size) break;
+  }
+  return [new Float32Array(P), new Uint32Array(F)];
+}
+
+// ---- the camera
+const cam = {az: 30, el: 18, dist: 1, at: [0, 0, 0], slope: 0, moved: [0, 0, 0]}, FOV = 28*Math.PI/180;
+function view() {
+  const a = cam.az*Math.PI/180, e = cam.el*Math.PI/180, W = canvas.clientWidth || 1, H = canvas.clientHeight || 1, s = Math.sin(cam.slope), c = Math.cos(cam.slope);
+  const turn = v => [v[0]*c - v[2]*s, v[1], v[0]*s + v[2]*c];                      // a tilted floor is a turned pull in the engine; here the picture turns with it
+  const back = turn([Math.sin(a)*Math.cos(e), -Math.cos(a)*Math.cos(e), Math.sin(e)]), right = turn([Math.cos(a), Math.sin(a), 0]), up = cross(back, right);
+  const at = add(cam.at, cam.moved), eye = add(at, scale(back, cam.dist)), f = H/2/Math.tan(FOV/2);
+  return {back, right, up, at, eye, W, H, f};
+}
+const onScreen = (c, p) => { const d = sub(p, c.eye), z = -dot(d, c.back); return [c.W/2 + dot(d, c.right)*c.f/z, c.H/2 - dot(d, c.up)*c.f/z, z]; };
+const rayAt = (c, x, y) => unit(add(add(scale(c.right, (x-c.W/2)/c.f), scale(c.up, (c.H/2-y)/c.f)), scale(c.back, -1)));
+const mat = (R, p, k = 1) => [k*R[0], k*R[3], k*R[6], 0, k*R[1], k*R[4], k*R[7], 0, k*R[2], k*R[5], k*R[8], 0, p[0], p[1], p[2], 1];
+const times = (A, B) => { const o = new Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[4*c+r] += A[4*k+r]*B[4*c+k]; return o; };
+const looking = (x, y, z, eye) => [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1];
+function frameAll(points) {                                // look at all of it, with room for the buttons
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of points) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); }
+  cam.at = lo.map((v, k) => (v+hi[k])/2); cam.dist = 1; const c = view(); let d = 0;
+  const top = 58+(c.W < 600 && !$("hint").hidden ? 46 : 0), low = 22+(st.mode === "try" ? $("doing").offsetHeight : 58), wide = (c.W-56)/2/c.f, high = Math.max(60, (c.H-top-low)/2)/c.f;
+  for (let k = 0; k < 8; k++) { const v = [0, 1, 2].map(i => (k >> i & 1 ? hi[i] : lo[i])-cam.at[i]); d = Math.max(d, Math.abs(dot(v, c.right))/wide + dot(v, c.back), Math.abs(dot(v, c.up))/high + dot(v, c.back)); }
+  cam.dist = d*1.04; cam.size = Math.max(...lo.map((v, k) => hi[k]-v)); cam.at = add(cam.at, scale(c.up, -(low-top)/2*cam.dist/c.f)); cam.own = false; cam.shape = c.W/c.H;
+}
+
+// ---- the things to try
+const st = {mode: S.bodies.length || S.cloth.length ? "try" : "hold", paused: false, slow: false, lag: 1, hand: null, pointer: null, still: 0, peak: S.watch.map(() => 0), smooth: S.watch.map(() => null)};
+let world = null, things = [], follow = null;
+function setUp() {
+  world = new T.World(S, unpack);
+  for (const b of world.bodies) for (const s of b.shapes) if (s.visible !== false && s.draw) things.push({b, s, rgb: rgb(s.color), alpha: s.alpha === undefined ? 1 : s.alpha, a: solid(...corners(s.draw.V, s.draw.I))});
+  for (const c of world.cloths) { const n = c.T.length; things.push({c, rgb: rgb(c.color), alpha: 1, pos: new Float32Array(3*n), nor: new Float32Array(3*n), a: solid(new Float32Array(3*n), new Float32Array(3*n), true)}); }
+  if (S.floor !== null && !S.bodies.some(b => b.fixed && !b.parent)) follow = world.bodies.find(b => !b.fixed) || null;
+}
+function spread() {
+  const out = [];
+  for (const t of things) if (t.c) { for (let k = 0; k < t.c.X.length; k += 3) out.push([t.c.X[k], t.c.X[k+1], t.c.X[k+2]]); } else { const V = t.s.draw.V; for (let k = 0; k < V.length; k += 3*Math.max(1, Math.floor(V.length/3/400))) out.push(add(mul3(t.b.R, [V[k], V[k+1], V[k+2]]), t.b.p)); }
+  return out;
+}
+function drape(t) {                                        // the cloth, as it lies now: smooth normals from its triangles
+  const {X, T: I, n} = t.c, N = new Float32Array(3*n);
+  for (let f = 0; f < I.length; f += 3) {
+    const a = 3*I[f], b = 3*I[f+1], c = 3*I[f+2], ux = X[b]-X[a], uy = X[b+1]-X[a+1], uz = X[b+2]-X[a+2], vx = X[c]-X[a], vy = X[c+1]-X[a+1], vz = X[c+2]-X[a+2], x = uy*vz-uz*vy, y = uz*vx-ux*vz, z = ux*vy-uy*vx;
+    for (const q of [a, b, c]) { N[q] += x; N[q+1] += y; N[q+2] += z; }
+  }
+  for (let k = 0; k < I.length; k++) for (let a = 0; a < 3; a++) { t.pos[3*k+a] = X[3*I[k]+a]; t.nor[3*k+a] = N[3*I[k]+a]*1e6; }
+  fill(t.a, 0, t.pos); fill(t.a, 1, t.nor);
+}
+
+// ---- one picture
+function draw() {
+  const c = view(), dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(c.W*dpr), H = Math.round(c.H*dpr);
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  const near = Math.max(cam.dist*0.02, cam.dist-6*cam.size), far = cam.dist+14*cam.size, q = 1/Math.tan(FOV/2);
+  const VP = times([q*c.H/c.W, 0, 0, 0, 0, q, 0, 0, 0, 0, (far+near)/(near-far), -1, 0, 0, 2*far*near/(near-far), 0], looking(c.right, c.up, c.back, c.eye));
+  const sun = unit(add(add(scale(c.back, 0.45), scale(c.right, -0.5)), scale(upward(), 1.05))), sx = unit(cross([0.3, 1, 0.1], sun)), sy = cross(sun, sx), r = 1.15*cam.size;
+  const LP = times([1/r, 0, 0, 0, 0, 1/r, 0, 0, 0, 0, -1/(3*r), 0, 0, 0, 0, 1], looking(sx, sy, sun, c.at));
+  const list = st.mode === "try" ? things.map(t => { if (t.c) drape(t); return {a: t.a, M: t.c ? mat([1, 0, 0, 0, 1, 0, 0, 0, 1], [0, 0, 0]) : mat(t.b.R, t.b.p), rgb: t.rgb, alpha: t.alpha, mode: t.c ? 3 : 0, big: 0}; }) : hold.draw();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, shadowBuf); gl.viewport(0, 0, 2048, 2048); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.useProgram(D); gl.uniformMatrix4fv(DU.LP, false, LP);
+  for (const t of list) if (t.alpha > 0.5) { gl.uniformMatrix4fv(DU.M, false, t.M); gl.uniform1f(DU.big, t.big); gl.bindVertexArray(t.a.vao); gl.drawArrays(gl.TRIANGLES, 0, t.a.n); }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.useProgram(P); gl.uniformMatrix4fv(U.VP, false, VP); gl.uniformMatrix4fv(U.LP, false, LP); gl.uniform3fv(U.sun, sun); gl.uniform3fv(U.eye, c.eye); gl.uniform1i(U.dark, 0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+  gl.uniform3fv(U.ramp, (hold.show === "moves" ? MOVE : RAMP).flatMap(rgb));
+  if (st.mode === "try" && S.floor !== null) {
+    const z = S.floor*MM, k = 5*cam.size, o = c.at, Q = [[-k, -k], [k, -k], [k, k], [-k, -k], [k, k], [-k, k]].flatMap(([x, y]) => [o[0]+x, o[1]+y, z]);
+    fill(floorVao, 0, new Float32Array(Q)); gl.bindVertexArray(floorVao.vao); gl.uniformMatrix4fv(U.M, false, mat([1, 0, 0, 0, 1, 0, 0, 0, 1], [0, 0, 0])); gl.uniform1f(U.big, 0); gl.uniform1i(U.mode, 2); gl.uniform3fv(U.soft, css("--soft")); gl.uniform3fv(U.mid, o);
+    gl.uniform1f(U.gridStep, 10**Math.round(Math.log10(cam.size/8))); gl.uniform1f(U.reach, 4.2*cam.size); gl.uniform1f(U.shade, 0.3); gl.depthMask(false); gl.drawArrays(gl.TRIANGLES, 0, 6); gl.depthMask(true);
+  }
+  list.sort((a, b) => b.alpha-a.alpha);
+  for (const t of list) { gl.uniformMatrix4fv(U.M, false, t.M); gl.uniform1f(U.big, t.big); gl.uniform1i(U.mode, t.mode); gl.uniform3fv(U.col, t.rgb); gl.uniform1f(U.alpha, t.alpha); gl.bindVertexArray(t.a.vao); gl.drawArrays(gl.TRIANGLES, 0, t.a.n); }
+  gl.bindVertexArray(null); overlay(c);
+}
+const upward = () => { const s = Math.sin(cam.slope), k = Math.cos(cam.slope); return [-s, 0, k]; };
+const marks = [];
+function mark(kind, attr, text) {                          // the drawing over the picture is reused from one frame to the next
+  let e = marks[marks.used]; if (!e || e.kind !== kind) { if (e) e.el.remove(); e = marks[marks.used] = {kind, el: document.createElementNS(NS, kind)}; const next = marks[marks.used+1]; over.insertBefore(e.el, next ? next.el : null); }
+  marks.used++; for (const k in attr) e.el.setAttribute(k, attr[k]); if (text !== undefined) e.el.textContent = text; e.el.style.display = ""; return e.el;
+}
+function arrow(a, b, text) {
+  const d = [b[0]-a[0], b[1]-a[1]], l = Math.hypot(...d); mark("circle", {class: "dot", cx: a[0], cy: a[1], r: 4.5});
+  if (l > 6) { const u = [d[0]/l, d[1]/l], h = Math.min(13, l*0.6), t = [b[0]-u[0]*h, b[1]-u[1]*h]; mark("line", {x1: a[0], y1: a[1], x2: t[0], y2: t[1]}); mark("polygon", {points: [[b[0], b[1]], [t[0]-u[1]*h*0.55, t[1]+u[0]*h*0.55], [t[0]+u[1]*h*0.55, t[1]-u[0]*h*0.55]].map(p => p.map(v => v.toFixed(1)).join()).join(" ")}); }
+  if (text) mark("text", {x: Math.min(b[0]+12, canvas.clientWidth-text.length*8), y: Math.max(66, Math.min(b[1]+5, canvas.clientHeight-70)), "text-anchor": "start"}, text);
+}
+function overlay(c) {
+  marks.used = 0;
+  if (st.mode === "try") {
+    if (st.hand) arrow(onScreen(c, world.handAt(st.hand)), onScreen(c, st.hand.target), show(st.hand.force)+" N");
+    for (const p of world.pushes) if (world.time >= p.start && p.end < Infinity) {
+      const b = p.body, at = b.isCloth ? p.points.reduce((s, k) => add(s, [b.X[3*k], b.X[3*k+1], b.X[3*k+2]]), [0, 0, 0]).map(v => v/p.points.length) : p.local ? b.world(p.local) : b.p, n = norm(p.force), dir = scale(p.force, 0.16*cam.size/n);
+      arrow(onScreen(c, at), onScreen(c, add(at, dir)), show(n)+" N");
+    }
+  } else hold.overlay(c);
+  for (let k = marks.used; k < marks.length; k++) marks[k].el.style.display = "none";
+}
+
+// ---- what the pointer is on
+function hitMesh(o, d, V, I, best) {
+  for (let f = 0; f < I.length; f += 3) {
+    const a = 3*I[f], b = 3*I[f+1], c = 3*I[f+2], e1x = V[b]-V[a], e1y = V[b+1]-V[a+1], e1z = V[b+2]-V[a+2], e2x = V[c]-V[a], e2y = V[c+1]-V[a+1], e2z = V[c+2]-V[a+2];
+    const px = d[1]*e2z-d[2]*e2y, py = d[2]*e2x-d[0]*e2z, pz = d[0]*e2y-d[1]*e2x, det = e1x*px+e1y*py+e1z*pz; if (Math.abs(det) < 1e-18) continue;
+    const tx = o[0]-V[a], ty = o[1]-V[a+1], tz = o[2]-V[a+2], u = (tx*px+ty*py+tz*pz)/det; if (u < 0 || u > 1) continue;
+    const qx = ty*e1z-tz*e1y, qy = tz*e1x-tx*e1z, qz = tx*e1y-ty*e1x, v = (d[0]*qx+d[1]*qy+d[2]*qz)/det; if (v < 0 || u+v > 1) continue;
+    const t = (e2x*qx+e2y*qy+e2z*qz)/det; if (t > 1e-9 && t < best.t) { best.t = t; best.n = unit(cross([e1x, e1y, e1z], [e2x, e2y, e2z])); best.hit = true; }
+  }
+  return best;
+}
+function under(x, y) {
+  const c = view(), d = rayAt(c, x, y); let best = {t: Infinity};
+  for (const t of things) {
+    const was = best.t; best.hit = false;
+    if (t.c) hitMesh(c.eye, d, t.c.X, t.c.T, best); else hitMesh(tmul3(t.b.R, sub(c.eye, t.b.p)), tmul3(t.b.R, d), t.s.draw.V, t.s.draw.I, best);
+    if (best.t < was) best.thing = t.c || t.b;
+  }
+  return best.thing ? {name: best.thing.name, loose: best.thing.isCloth || !best.thing.fixed, at: add(c.eye, scale(d, best.t))} : null;
+}
+const fingers = new Map(); let gesture = null;
+function lead() {                                          // the hand follows the pointer in the plane it took hold in
+  const c = view(), d = rayAt(c, ...st.pointer), t = dot(sub(st.hand.plane, c.eye), c.back)/dot(d, c.back); st.hand.target = add(c.eye, scale(d, t));
+}
+const told = () => { if (!$("hint").hidden) { $("hint").style.opacity = 0; setTimeout(() => $("hint").hidden = true, 500); } };
+canvas.onpointerdown = e => {
+  canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.offsetX, e.offsetY]);
+  if (fingers.size === 2) { drop(); const [a, b] = [...fingers.values()]; gesture = {kind: "pinch", d: Math.hypot(a[0]-b[0], a[1]-b[1]), mid: [(a[0]+b[0])/2, (a[1]+b[1])/2]}; return; }
+  gesture = {kind: e.button === 2 || e.shiftKey ? "slide" : "turn", last: [e.offsetX, e.offsetY], first: [e.offsetX, e.offsetY], time: performance.now()};
+  if (st.mode === "try" && e.button === 0 && !e.shiftKey) {
+    const h = under(e.offsetX, e.offsetY);
+    if (h && h.loose) { st.hand = world.grab(h.name, h.at, S.hand || 40); if (st.hand) { st.hand.plane = h.at; st.pointer = [e.offsetX, e.offsetY]; gesture.kind = "pull"; canvas.classList.add("held"); wake(); if (st.paused) hush(false); told(); } }
+  }
+};
+canvas.onpointermove = e => {
+  const now = [e.offsetX, e.offsetY];
+  if (!fingers.has(e.pointerId)) { if (st.mode === "try" && e.pointerType === "mouse" && performance.now()-(st.looked || 0) > 70) { st.looked = performance.now(); const h = under(...now); canvas.classList.toggle("loose", !!(h && h.loose)); } return; }
+  fingers.set(e.pointerId, now); if (!gesture) return;
+  if (gesture.kind === "pinch" && fingers.size === 2) {
+    const [a, b] = [...fingers.values()], d = Math.hypot(a[0]-b[0], a[1]-b[1]), mid = [(a[0]+b[0])/2, (a[1]+b[1])/2]; zoom(gesture.d/d); slide(mid[0]-gesture.mid[0], mid[1]-gesture.mid[1]); gesture.d = d; gesture.mid = mid;
+  } else if (gesture.kind === "pull") { st.pointer = now; lead(); }
+  else if (gesture.last) { const d = [now[0]-gesture.last[0], now[1]-gesture.last[1]]; if (gesture.kind === "slide") slide(...d); else { cam.az -= d[0]*0.35; cam.el = Math.max(-85, Math.min(89, cam.el+d[1]*0.35)); } gesture.last = now; }
+  again();
+};
+canvas.onpointerup = canvas.onpointercancel = e => {
+  fingers.delete(e.pointerId); const g = gesture;
+  if (g && g.first && st.mode === "hold" && Math.hypot(e.offsetX-g.first[0], e.offsetY-g.first[1]) < 6) hold.press(e.offsetX, e.offsetY);
+  drop(); if (!fingers.size) gesture = null; again();
+};
+function drop() { if (st.hand) { world.release(st.hand); st.hand = null; } canvas.classList.remove("held"); }
+canvas.oncontextmenu = e => e.preventDefault();
+canvas.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(e.deltaY*(e.ctrlKey ? 0.01 : 0.0015))); }, {passive: false});
+const refit = () => { if (cam.own || Math.abs(cam.shape/(canvas.clientWidth/canvas.clientHeight)-1) < 0.02) return; if (st.mode === "try") { if (S.camera.look_at || S.camera.distance) return; const m = cam.moved; frameAll(spread().map(p => sub(p, m))); } else hold.look(); };
+const zoom = k => { cam.own = true; cam.dist = Math.max(0.3*cam.size, Math.min(12*cam.size, cam.dist*k)); again(); };
+const slide = (x, y) => { cam.own = true; const c = view(), k = cam.dist/c.f; cam.at = add(cam.at, add(scale(c.right, -x*k), scale(c.up, y*k))); again(); };
+canvas.onkeydown = e => {
+  const k = {ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, 5], ArrowDown: [0, -5]}[e.key];
+  if (k) { cam.az += k[0]; cam.el = Math.max(-85, Math.min(89, cam.el+k[1])); } else if (e.key === " " && world) hush(!st.paused); else if (e.key === "+" || e.key === "=") zoom(0.9); else if (e.key === "-") zoom(1.1); else return;
+  e.preventDefault(); again();
+};
+
+// ---- time
+let last = 0, owed = 0, asked = false;
+const again = () => { if (!asked) { asked = true; requestAnimationFrame(tick); } };
+const wake = () => { st.still = 0; again(); };
+function hush(on) { st.paused = on; $("pause").setAttribute("aria-pressed", on); $("pause").textContent = on ? "Go on" : "Pause"; wake(); }
+function tick(now) {
+  asked = false; const dt = Math.min(0.05, (now-last)/1000 || 0.016); last = now;
+  if (st.mode === "try" && world) {
+    cam.slope += (world.slope-cam.slope)*Math.min(1, 9*dt);
+    if (!st.paused && st.still < 2) {
+      owed += dt*(st.slow ? 0.2 : 1); const t0 = performance.now(); let ran = 0;
+      while (owed >= world.dt && performance.now()-t0 < 24) {
+        world.step(); owed -= world.dt; ran += world.dt; S.watch.forEach((r, k) => { if (r.peak) { const v = T.measure(world, r); if (Math.abs(v) > Math.abs(st.peak[k])) st.peak[k] = v; } });
+      }
+      if (owed > 2*world.dt) { st.lag += (ran/(ran+owed)-st.lag)*0.1; owed = 0; } else st.lag += (1-st.lag)*0.05;
+      let fast = 0; for (const b of world.bodies) if (!b.fixed) fast = Math.max(fast, norm(b.v)+norm(b.w)*0.05); for (const c of world.cloths) for (const v of c.V) fast = Math.max(fast, Math.abs(v)*0.12);
+      if (!Number.isFinite(fast)) { world.reset(); hush(true); }
+      st.still = fast < 0.002 && !world.hands.length && !world.pushes.length ? st.still+dt : 0;
+      if (follow) { const d = sub(follow.p, world.start.bodies[world.bodies.indexOf(follow)][0]); cam.moved = cam.moved.map((v, k) => { const w = v+follow.v[k]*ran; return w+(d[k]-w)*Math.min(1, 6*dt); }); }
+      if (st.hand) lead();
+    }
+    readings(now);
+    $("speed").textContent = st.paused ? "Paused" : st.slow ? "Slow motion, 1/5" : st.lag < 0.85 ? "Running at "+Math.round(st.lag*100)+" % speed" : "";
+    if (!st.paused && st.still < 2 || Math.abs(world.slope-cam.slope) > 1e-4) again();
+  }
+  draw();
+}
+
+// ---- the panel beside it
+const units = [];
+function readings(now) {
+  S.watch.forEach((r, k) => { const v = r.peak ? st.peak[k] : T.measure(world, r); st.smooth[k] = st.smooth[k] === null || r.peak ? v : st.smooth[k]+(v-st.smooth[k])*0.22; });
+  if (now-(st.told || 0) < 90) return; st.told = now;
+  S.watch.forEach((r, k) => { const v = st.smooth[k]; units[k].firstChild.textContent = r.what === "touching" ? (v > 0.5 ? "yes" : "no") : show(Math.abs(v) < 0.005 ? 0 : v)+" "; units[k].lastChild.textContent = r.what === "deg" ? "" : T.unitOf(world, r).replace("deg", "°"); });
+}
+function slider(label, from, to, value, text, on) {
+  const l = make("label", undefined, {className: "slide"}), s = make("span", label), o = make("output"), i = make("input", undefined, {type: "range", min: 0, max: 1, step: 0.001}); s.append(o); l.append(s, i);
+  const wide = from > 0 && to/from > 12, real = x => wide ? from*(to/from)**x : from+(to-from)*x, back = v => wide ? Math.log(v/from)/Math.log(to/from) : (v-from)/(to-from);
+  const set = v => { i.value = Math.max(0, Math.min(1, back(v))); o.textContent = text(v); }; i.oninput = () => { const v = real(+i.value); o.textContent = text(v); on(v); }; set(value); return {l, set, first: value};
+}
+const dials = [];
+function restart() { drop(); world.reset(); owed = 0; st.peak.fill(0); st.smooth.fill(null); cam.moved = [0, 0, 0]; hush(false); }
+function trying() {
+  for (const a of S.actions) $("actions").append(make("button", a.label, {title: a.says || "", onclick: () => { if (a.slope !== undefined) { const on = Math.abs(world.slope*180/Math.PI-a.slope) < 0.01; T.act(world, {slope: on ? 0 : a.slope}); dials.forEach(d => d.c.what === "slope" && d.set(on ? 0 : a.slope)); } else T.act(world, a); hush(false); told(); }}));
+  S.watch.forEach((r, k) => { const d = make("div", undefined, {className: "read"}), b = make("b"); b.append(make("span"), make("small")); d.append(make("span", r.label), b); units[k] = b; $("watch").append(d); }); $("s-watch").hidden = !S.watch.length;
+  for (const c of S.change) {
+    const t = c.of && world.byName[c.of], v = c.what === "slope" ? 0 : c.what === "mass" ? t.m*1000 : t.isCloth ? t.friction : t.shapes[0].friction;
+    const d = slider(c.label, c.from, c.to, v, x => c.what === "mass" ? (x >= 1000 ? (x/1000).toFixed(2)+" kg" : x.toFixed(0)+" g") : c.what === "slope" ? x.toFixed(0)+"°" : x.toFixed(2), x => { if (c.what === "mass") world.setMass(c.of, x); else if (c.what === "friction") world.setFriction(c.of, x); else world.slope = x*Math.PI/180; wake(); });
+    dials.push({...d, c}); $("change").append(d.l);
+  }
+  $("s-change").hidden = !S.change.length;
+  for (const t of S.checked || []) { const d = make("p", undefined, {className: t.ok ? "done" : "done no"}), b = make("span", t.name); b.append(make("small", t.says)); d.append(make("i", t.ok ? "✓" : "✗", {title: t.ok ? "passed" : "failed"}), b); $("checked").append(d); }
+  $("s-checked").hidden = !(S.checked || []).length;
+  const names = [...world.cloths.map(c => c.name), ...world.bodies.filter(b => !b.fixed && !b.spec.parent).map(b => b.name)].slice(0, 2);
+  $("how").textContent = "Drag a loose part to pull it"+(world.cloths.length ? "; cloth too" : "")+". Drag beside it to look around, scroll or pinch to zoom, right-drag to move the view.";
+  if (names.length) { $("hint").textContent = "Drag the "+names.join(" or the "); $("hint").hidden = false; }
+  $("again").onclick = restart; $("pause").onclick = () => hush(!st.paused); $("slow").onclick = () => { st.slow = !st.slow; $("slow").setAttribute("aria-pressed", st.slow); wake(); };
+}
+
+// ---- will it hold
+const hold = {k: -1, show: "stress", bend: 1, scale: 1, print: 0, seen: 0, cases: S.stress.map(s => ({s: JSON.parse(JSON.stringify(s)), spec: s, study: null, job: null})),
+  get c() { return this.cases[this.k]; },
+  open(k) {
+    this.k = k; const c = this.c; [...$("cases").children].forEach((b, i) => b.setAttribute("aria-pressed", i === k));
+    if (!c.V) { const m = S.meshes[c.spec.mesh]; c.part = {V: Float64Array.from(unpack(m.v, "f")), I: unpack(m.i, "I")}; c.lo = m.lo; c.hi = m.hi; c.size = Math.max(...m.hi.map((v, a) => v-m.lo[a])); c.force = c.s.loads.map(l => l.force.slice()); }
+    this.prints = Object.keys(c.s.material.print_up || {}); this.print = Math.min(this.print, Math.max(0, this.prints.length-1)); $("prints").replaceChildren(...this.prints.map((n, i) => make("button", n, {onclick: () => { this.print = i; this.tell(); again(); }}))); $("s-print").hidden = !this.prints.length;
+    const kinds = [["stress", "Stress"], ["moves", "Movement"], ...(this.prints.length ? [["layers", "Between layers"]] : [])]; if (!kinds.some(q => q[0] === this.show)) this.show = "stress";
+    $("shows").replaceChildren(...kinds.map(([id, name]) => make("button", name, {onclick: () => { this.show = id; this.paint(); again(); }}))); this.kinds = kinds;
+    if (!c.study && !c.job) this.solve(); else this.settle();
+  },
+  look() { const c = this.c, p = []; for (let k = 0; k < 8; k++) p.push([0, 1, 2].map(a => (k >> a & 1 ? c.hi[a] : c.lo[a])*MM)); frameAll(p); },
+  solve() {                                                // in slices of a frame, so the page stays alive
+    const c = this.c; c.study = null; c.job = StressEngine.examine(c.part, c.s, c.force.map(f => norm(f) ? f : [0, 0, 1e-6]), c.s.bricks); this.work();
+  },
+  work() {
+    clearTimeout(this.timer); const c = this.c; if (!c || !c.job) { $("busy").hidden = true; return; }
+    const t0 = performance.now(); let s;
+    try { do { s = c.job.next(); if (s.value && s.value.early) { this.take(s.value.early.study); break; } } while (!s.done && performance.now()-t0 < 26); }
+    catch (e) { c.job = null; $("busy").hidden = true; this.wrong(e.message); return; }
+    if (s.done) { c.job = null; if (s.value.study) { this.take(s.value.study); c.change = s.value.change; c.job = this.rest(c.study); } else { this.settle(); } this.work(); return; }
+    $("busy").hidden = c.quietly === c.job; $("busy").firstChild.textContent = s.value.step === "finer" ? "Refining the result" : "Working out the stress"; $("busy").querySelector("b").style.width = Math.round(100*(s.value.share || 0))+"%";
+    this.timer = setTimeout(() => this.work(), 0);
+  },
+  rest(study) {                                            // the directions nobody asked for yet, so that turning an arrow answers at once
+    const c = this.c, one = c.force.map(() => [1, 1, 1]), g = (function* () { yield {share: 0}; const p = study.prepare(one); let s; while (!(s = p.next()).done) yield {share: s.value}; return {}; })(); c.quietly = g; return g;
+  },
+  take(study) { const c = this.c; c.study = study; if (!c.mesh || c.meshed !== study) { const [V, I] = finer(c.part.V, c.part.I, 1.6*Math.max(...study.m.d)); c.V = V; c.I = I; c.meshed = study; c.read = study.m.readers(V); c.mesh = solid(...corners(V, I), true); c.moveBy = new Float32Array(I.length*3); c.value = new Float32Array(I.length); } this.settle(); },
+  get forces() { return this.c.force.map(f => scale(f, this.scale)); },
+  settle() {                                               // turning or scaling a load is only adding up
+    const c = this.c; if (!c.study) { this.tell(); return; }
+    if (c.study.needs(this.forces).length) { this.late = true; return; }
+    this.late = false; c.mixed = c.study.mix(this.forces); c.result = c.study.judge(this.forces, c.mixed); this.paint(); this.tell(); again();
+  },
+  paint() {
+    [...$("shows").children].forEach((b, i) => b.setAttribute("aria-pressed", this.kinds[i][0] === this.show)); const c = this.c; if (!c.mixed) return;
+    const {u, S: Q} = c.mixed, {at, w, n} = c.read, up = this.prints.length ? unit(c.s.material.print_up[this.prints[this.print]]) : null, val = new Float32Array(n), mv = new Float32Array(3*n), t = new Float64Array(6);
+    const most = this.top();
+    for (let k = 0; k < n; k++) {
+      t.fill(0); let x = 0, y = 0, z = 0; for (let j = 8*k; j < 8*k+8 && at[8*k] >= 0; j++) { const a = at[j], g = w[j]; if (a < 0) continue; x += g*u[3*a]; y += g*u[3*a+1]; z += g*u[3*a+2]; for (let q = 0; q < 6; q++) t[q] += g*Q[6*a+q]; }
+      mv[3*k] = x; mv[3*k+1] = y; mv[3*k+2] = z; val[k] = (this.show === "moves" ? Math.hypot(x, y, z) : this.show === "layers" ? Math.max(0, StressEngine.pull(t, 0, up)) : StressEngine.vonMises(t, 0))/most;
+    }
+    for (let k = 0; k < c.I.length; k++) { const v = c.I[k]; c.value[k] = val[v]; c.moveBy[3*k] = mv[3*v]; c.moveBy[3*k+1] = mv[3*v+1]; c.moveBy[3*k+2] = mv[3*v+2]; }
+    fill(c.mesh, 2, c.moveBy); fill(c.mesh, 3, c.value);
+    const l = $("legend"); l.hidden = false; l.querySelector("b").textContent = {stress: "Stress, MPa", moves: "Moves, mm", layers: "Pull between layers, MPa"}[this.show]; l.querySelector("i").style.background = "linear-gradient(90deg,"+(this.show === "moves" ? MOVE : RAMP).join()+")";
+    l.querySelector("div").children[0].textContent = "0"; l.querySelector("div").children[1].textContent = show(most)+(this.show === "moves" ? "" : ", the limit");
+  },
+  // red is the limit with the aim in it, not the breaking point
+  top() { const c = this.c, m = c.s.material; return this.show === "moves" ? Math.max(c.result.moves.value, 1e-9) : (this.show === "layers" ? m.strength_across_layers || m.strength/3 : m.strength)/c.s.aim; },
+  get lower() { const r = this.c.result, l = r.layers[this.print]; return l && l.factor < r.factor ? {factor: l.factor, where: l.pull.where, layers: true} : {factor: r.factor, where: r.von_mises.where, layers: false}; },
+  get much() { const c = this.c, d = c.result ? c.result.moves.value : 0, most = d > 1e-9 ? Math.max(1, 0.09*c.size/d) : 1; return this.bend <= 0.5 ? 2*this.bend : most**(2*this.bend-1); },   // none, then true size half way, then larger
+  wrong(text) { $("verdict").style.setProperty("--tone", "var(--bad)"); $("verdict").children[0].textContent = "This could not be worked out"; $("verdict").children[1].textContent = text; },
+  tell() {
+    const c = this.c, v = $("verdict"), total = this.forces.reduce((s, f) => s+norm(f), 0); $("hard").textContent = show(total)+" N, like "+short(total/9.81)+" kg"; $("force").value = Math.min(1, Math.log(1+this.scale*3)/Math.log(1+3*this.range));
+    [...$("prints").children].forEach((b, i) => b.setAttribute("aria-pressed", i === this.print));
+    if (!c.result) { v.children[0].textContent = "Working it out"; v.children[1].textContent = "A first answer comes in a second or two."; v.style.setProperty("--tone", "var(--soft)"); return; }
+    const r = c.result, q = this.lower, aim = c.s.aim, f = q.factor, plain = !c.s.loads.some(l => l.torque || l.pressure);
+    v.style.setProperty("--tone", total < 1e-3 ? "var(--soft)" : f >= aim ? "var(--good)" : f >= 1 ? "var(--warn)" : "var(--bad)");
+    v.children[0].textContent = total < 1e-3 && plain ? "Nothing pushes on it" : f >= aim ? "Should hold" : f >= 1 ? "Holds, with too little in hand" : "Likely to break";
+    v.children[1].textContent = total < 1e-3 && plain ? "" : f < 1 ? "The stress is "+short(1/f)+" times what the material takes"+(q.layers ? " between its layers." : ".") : "It could take about "+short(f)+" times this load; the aim is "+short(aim)+"."+(q.layers ? " The layers would part first." : "");
+    const rows = [["Largest stress", show(r.von_mises.value)+" MPa"], ["The material takes", show(c.s.material.strength)+" MPa"], ["Moves up to", show(r.moves.value)+" mm"]];
+    if (plain && total > 1e-3) rows.push(["Would break at about", (total*f).toFixed(0)+" N, "+short(total*f/9.81)+" kg"]);
+    r.layers.forEach((l, i) => rows.push(["Printed "+l.name, short(l.factor)+" times"])); rows.push(["Material", c.s.material.name]);
+    $("numbers").replaceChildren(...rows.flatMap(([a, b]) => [make("dt", a), make("dd", b)])); const big = this.much; $("bendread").textContent = big < 0.02 ? "hidden" : big < 0.98 ? big.toFixed(1)+" of the real" : big < 1.05 ? "as it is" : "shown "+short(big)+" times larger";
+    $("limits").textContent = "Worked out for a solid part, "+c.study.m.cells.length.toLocaleString("en")+" bricks of "+show(Math.max(...c.study.m.d))+" mm."+(c.change ? " A coarser run differed by "+Math.abs(c.change.von_mises).toFixed(0)+" % in stress." : "")+" Infill, creep and knocks are not in it."+(r.moves.value > 0.08*c.size ? " With so much bending the numbers are rough." : "");
+    this.offer();
+  },
+  offer() {                                                // what the other tab measured, as a load
+    const c = this.c, k = c.s.loads.findIndex(l => l.measured), b = $("seen"); if (k < 0 || !world) { b.hidden = true; return; }
+    const pair = c.s.loads[k].measured, f = world.forceBetween(pair[0], pair[1], true); b.hidden = !(f > 0.01); b.textContent = "Use the "+show(f)+" N from Try it";
+    b.onclick = () => { const mine = c.s.loads.map((l, i) => l.measured ? i : -1).filter(i => i >= 0), sum = mine.reduce((s, i) => s+norm(c.force[i]), 0) || 1; mine.forEach(i => c.force[i] = scale(c.force[i], f/sum/this.scale)); this.settle(); };
+  },
+  range: 5,
+  draw() { const c = this.c; return c && c.mesh && c.result ? [{a: c.mesh, M: mat([1, 0, 0, 0, 1, 0, 0, 0, 1], [0, 0, 0], MM), rgb: [1, 1, 1], alpha: 1, mode: 1, big: this.much}] : []; },
+  base(i) { const l = this.c.study.loads[i], at = l.spec.at, n = l.marks.length; if (at) return at; const s = [0, 0, 0]; for (const p of l.marks) for (let a = 0; a < 3; a++) s[a] += p[a]/n; let best = l.marks[0], d = Infinity; for (const p of l.marks) { const q = Math.hypot(p[0]-s[0], p[1]-s[1], p[2]-s[2]); if (q < d) { d = q; best = p; } } return best; },
+  moved(p) { const c = this.c, r = c.study.m.readers(p); if (r.at[0] < 0) return p; const o = p.slice(), k = this.much; for (let j = 0; j < 8; j++) for (let a = 0; a < 3; a++) if (r.at[j] >= 0) o[a] += k*r.w[j]*c.mixed.u[3*r.at[j]+a]; return o; },
+  overlay(c) {
+    const q = this.c; if (!q || !q.result) return; const first = q.spec.loads.reduce((s, l) => Math.max(s, norm(l.force)), 1e-9);
+    q.force.forEach((f0, i) => {
+      const f = scale(f0, this.scale), n = norm(f); if (n < 1e-9 && !norm(q.spec.loads[i].force)) return; const at = scale(this.moved(this.base(i)), MM), a = onScreen(c, at), dir = n > 1e-9 ? scale(f, 1/n) : [0, 0, -1];
+      const long = Math.min(130, 74*Math.sqrt(n/first)), b1 = onScreen(c, add(at, scale(dir, cam.size*0.1))), d = [b1[0]-a[0], b1[1]-a[1]], l = Math.hypot(...d)/(cam.size*0.1*c.f/a[2]), b = l > 0.05 ? [a[0]+d[0]/Math.hypot(...d)*long*l, a[1]+d[1]/Math.hypot(...d)*long*l] : a;
+      arrow(a, b); mark("text", {x: b[0]+18, y: b[1]+9}, show(n)+" N"); const e = Math.hypot(b[0]-a[0], b[1]-a[1]) || 1, tip = mark("circle", {class: "tip", cx: b[0]+(b[0]-a[0])/e*11, cy: b[1]+(b[1]-a[1])/e*11+(b === a ? 11 : 0), r: 7}); tip.onpointerdown = e => { e.preventDefault(); e.stopPropagation(); tip.setPointerCapture(e.pointerId); this.pull = {i, a, first}; };
+      tip.onpointermove = e => { if (!this.pull) return; const box = canvas.getBoundingClientRect(), v = view(), x = e.clientX-box.left-this.pull.a[0], y = e.clientY-box.top-this.pull.a[1], l = Math.min(130, Math.hypot(x, y)-11); q.force[this.pull.i] = l < 8 ? [0, 0, 0] : scale(unit(add(scale(v.right, x), scale(v.up, -y))), this.pull.first*(l/74)**2/this.scale); this.settle(); };
+      tip.onpointerup = tip.onpointercancel = () => { this.pull = null; again(); };
+    });
+    if (this.show !== "moves") { const w = onScreen(c, scale(this.moved(this.lower.where), MM)); mark("circle", {class: "ring", cx: w[0], cy: w[1], r: 11}); mark("text", {x: w[0]+16, y: w[1]-10}, "would break here first"); }
+  },
+  press(x, y) {                                            // a new place for the push
+    if (!this.moving) return; const c = this.c, v = view(), d = rayAt(v, x, y), best = hitMesh(scale(v.eye, 1000), d, c.V, c.I, {t: Infinity}); if (!best.hit) return;
+    const p = add(scale(v.eye, 1000), scale(d, best.t)), i = this.moving-1, l = c.s.loads[i], n = dot(best.n, d) > 0 ? scale(best.n, -1) : best.n, r = Math.max(0.03*c.size, 2.2*Math.max(...c.study.m.d));
+    l.where = {sphere: {centre: p, radius: r}, facing: n, within_deg: 60}; delete l.at; c.force[i] = scale(n, -(norm(c.force[i]) || norm(c.spec.loads[i].force) || 10)); this.aimAt(0); this.solve();
+  },
+  aimAt(i) { this.moving = i; const n = this.c.s.loads.length; $("move").setAttribute("aria-pressed", !!i); $("move").textContent = !i ? "Push somewhere else" : n > 1 ? "Click a new place for "+this.c.s.loads[i-1].name : "Click the part"; canvas.classList.toggle("pick", !!i); }
+};
+function holding() {
+  if (S.stress.length > 1) S.stress.forEach((s, k) => $("cases").append(make("button", s.title, {onclick: () => { hold.open(k); hold.look(); again(); }}))); $("cases").hidden = S.stress.length < 2;
+  $("force").oninput = () => { hold.scale = Math.max(0, (Math.exp(+$("force").value*Math.log(1+3*hold.range))-1)/3); hold.settle(); };
+  $("bend").oninput = () => { hold.bend = +$("bend").value; hold.tell(); again(); };
+  $("move").onclick = () => hold.aimAt(((hold.moving || 0)+1) % (hold.c.s.loads.length+1));
+  $("back").onclick = () => { const c = hold.c, moved = JSON.stringify(c.s.loads) !== JSON.stringify(c.spec.loads); c.s = JSON.parse(JSON.stringify(c.spec)); c.force = c.s.loads.map(l => l.force.slice()); hold.scale = 1; hold.aimAt(0); if (moved) hold.solve(); else hold.settle(); };
+}
+const cams = {};
+function turnTo(mode) {
+  const was = st.mode; st.mode = mode; const t = mode === "try"; drop(); $("t-try").setAttribute("aria-selected", t); $("t-hold").setAttribute("aria-selected", !t); $("a-try").hidden = $("doing").hidden = $("speed").hidden = !t; $("a-hold").hidden = t; $("legend").hidden = t || !hold.c || !hold.c.result; $("limits").hidden = t; canvas.classList.remove("loose");
+  if (t) $("busy").hidden = true; else { told(); if (hold.k < 0) hold.open(0); hold.offer(); if (hold.c.job) hold.work(); }
+  const keep = {}; for (const k of ["az", "el", "dist", "at", "moved", "slope", "size", "own", "shape"]) keep[k] = cam[k]; if (was !== mode || !world) cams[was] = keep;
+  if (cams[mode] && was !== mode) { Object.assign(cam, cams[mode]); refit(); } else if (!t) { cam.slope = 0; cam.moved = [0, 0, 0]; hold.look(); }
+  wake();
+}
+
+if (!gl) sorry("This browser cannot draw 3D here (it has no WebGL 2). Open the file in a current Chrome, Edge, Firefox or Safari.");
+else try {
+  ready(); const c = S.camera || {}; cam.az = c.azimuth ?? 30; cam.el = c.elevation ?? 18;
+  if (st.mode === "try") { setUp(); trying(); frameAll(spread()); if (c.look_at) cam.at = scale(c.look_at, MM); if (c.distance) cam.dist = c.distance*MM; }
+  if (S.stress.length) holding();
+  $("tabs").hidden = !(world && S.stress.length); $("a-try").hidden = !world;
+  if (world) { $("t-try").setAttribute("aria-selected", true); $("t-hold").setAttribute("aria-selected", false); $("limits").hidden = true; } else turnTo("hold");
+  $("t-try").onclick = () => { if (st.mode !== "try") turnTo("try"); }; $("t-hold").onclick = () => { if (st.mode !== "hold") turnTo("hold"); };
+  new ResizeObserver(() => { refit(); again(); }).observe(canvas); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", again); again();
+} catch (e) { console.error(e); sorry("This could not be started: "+e.message); }
+</script>
+</body>
+</html>
