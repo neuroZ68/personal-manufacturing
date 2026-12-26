@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.1 · 2026-12-25
+
+Dragging a size is quick again, and stays quick. 0.8.0 said that the model follows a slider in a fraction of a second. That held for a simple box. On the two larger examples it did not, and each new size took longer than the one before.
+
+| In the browser, on an Apple M4 | 0.8.0 | 0.8.1 |
+|---|---|---|
+| Six-part box | 0.13 to 0.18 s | 0.09 s |
+| Tablet stand | 1.1 s, and 2.6 s after six sizes | 0.5 to 0.6 s |
+| Whale in the waves, 26 parts | 5.5 s, and 14 s after three sizes | 1.5 to 1.6 s |
+
+- **The cause.** To answer a question about a new shape, the solid kernel first goes through everything its model holds. `solids.py` drew the whole design in one model and left the shapes of earlier sizes in it. Now each part has a small model of its own, and one that is out of date is cleared whole.
+- **Checks give way.** A drag that began while the checks of the last size were running had to wait for them. The worker now leaves them off as soon as a newer size arrives, and keeps what it has drawn.
+- **Less work for each size.** Joins and cuts use every processor core. A part that only moved keeps its triangles. A hole no longer measures a whole part to know how long to be.
+- **The same shapes.** Both examples were built with the old and the new code: every volume, box, overlap, gap and check agrees. A few curved faces have some triangles more or fewer, so the whale's print plate is laid out a little differently.
+- **Not tried on Windows or Linux yet with the solid kernel.** The timings and the shape tests are from one Mac.
+
 ## 0.8.0 · 2026-12-25
 
 A live workbench for every platform without a 3D design tool of its own. Until now an agent on Codex or elsewhere drew a part, exported it and handed over a page. The person saw the design when it was finished. Now they watch it being made and join in.

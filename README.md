@@ -50,7 +50,7 @@ And the person watches it being designed. This is the skill's own workbench, on 
 
 <a href="#with-claude-3d-builds-or-without-it"><img src="examples/whale-in-the-waves/workbench.gif" alt="The workbench page while a teal box, gears, a deck of waves and a blue whale appear step by step; then the box is cut open and one turn of the crank moves two gears and lifts the whale three times; then the toy comes apart into its parts" width="100%"></a>
 
-<p align="center"><sub><b>One sentence in, a toy out.</b> "You turn a crank on the side and a whale bobs up and down out of the waves", <a href="examples/whale-in-the-waves/">designed by an agent that had only this skill</a>: made in 93 steps, then cut open for one turn of the crank, then pulled apart. Designed and checked, not yet printed.</sub></p>
+<p align="center"><sub><b>One message in, a toy out.</b> "You turn a crank on the side and a whale bobs up and down out of the waves", <a href="examples/whale-in-the-waves/">designed by an agent that had only this skill</a>: made in 93 steps, then cut open for one turn of the crank, then pulled apart. Designed and checked, not yet printed.</sub></p>
 
 On any platform the person can try the design before it is made, in a browser, with the physics inside the page:
 
@@ -255,7 +255,7 @@ Where a platform has no such tool, the skill does both halves itself. `workbench
 </tr>
 </table>
 
-- **The person joins in while it is being made.** They drag a size and the model follows in a fraction of a second. They click a face and write "a bit wider here", and the agent receives the note with the part, the step, the line that drew it and the sizes behind it.
+- **The person joins in while it is being made.** They drag a size and the model follows: in about 0.1 s for a simple box, half a second for the tablet stand and 1.5 s for the 26-part whale, on an Apple M4. They click a face and write "a bit wider here", and the agent receives the note with the part, the step, the line that drew it and the sizes behind it.
 - **It checks itself at every change.** Overlaps, gaps, collisions along a movement, plastic that would start in the air, and every "must" the agent wrote down are measured again each time anybody changes anything.
 - **It is tried before it is made.** Physics, cloth and a stress test are on the same page, in [its Try it tab](#try-it-before-you-make-it).
 - **It ends in files.** Print plates for any of 94 printers, STL and STEP, outlines at true size for parts cut from wood or card, a parts list, the steps of assembly, and the whole page as one file that opens anywhere without the program.

@@ -90,11 +90,13 @@ Needs: pip install gmsh numpy manifold3d
 """
 
 import argparse
+import contextlib
 import hashlib
 import math
 import os
 import re
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from soft_shapes import Soft, blob, kept, limb, melt, pebble, skin  # noqa: E402
@@ -107,8 +109,10 @@ FINE = 0.03                    # mm a facet may stray from a true curve, for loo
 PRINT = 0.008                  # the same for files to print from
 AROUND = 32                    # facets a full turn has at least; three times as many in a file to print from
 EPS = 0.004                    # mm to either side of a surface, to see on which side the material is
-KEEP = 60                      # so many shapes are always held for reuse
-PILE = 4                       # and this many times what the last run used
+HOLD = 4                       # runs of a design for which a part that is no longer drawn is held, so that a size dragged back is quick
+PILE = 3                       # a room is cleared once it holds so many times what it held after its first run
+DEAR = 4.0                     # work, in milliseconds, above which a finished shape is carried to another room and not made again there
+CORNERS = 6000000              # triangles held for reuse
 PLAIN = {"Line", "Circle", "Plane", "Cylinder", "Cone", "Sphere", "Torus"}       # what the kernel measures exactly
 AXES = {"x": (1.0, 0.0, 0.0), "y": (0.0, 1.0, 0.0), "z": (0.0, 0.0, 1.0)}
 
@@ -197,14 +201,49 @@ def say(v):
 
 # ---- the kernel
 
+class Draw(object):
+    """How a shape is made. It is made when somebody asks for it, in the room that needs it."""
+    __slots__ = ("key", "label", "line", "make", "of", "work", "flat", "nothing", "shift")
+
+    def __init__(self, key, label, line, make, of=(), work=0.1, flat=False, nothing=None, shift=None):
+        self.key, self.label, self.line, self.make, self.of, self.flat = key, label, line, make, tuple(of), flat
+        self.shift = shift                                     # (another, x, y, z): this is that one, moved so far and not turned
+        self.work = min(work + sum(o.work for o in self.of), 1e9)
+        self.nothing = nothing or "%s: no solid came out of it" % label
+
+    def still(self):
+        """What this was moved from, and how far in all."""
+        d, far = self, [0.0, 0.0, 0.0]
+        while d.shift:
+            far = [a + b for a, b in zip(far, d.shift[1:])]
+            d = d.shift[0]
+        return d, far
+
+
+class Room(object):
+    """A gmsh model of its own for one part and what that part was made from.
+
+    To answer a question about a new shape the kernel first goes through everything its model holds. With one model for a
+    whole design, and the shapes of earlier sizes still in it, that took longer with each size somebody tried.
+    """
+    count = 0
+
+    def __init__(self, gmsh):
+        Room.count += 1
+        self.name, self.memo, self.fresh, self.first, self.run = "room %d" % Room.count, {}, False, None, 0
+        gmsh.model.add(self.name)
+
+
 class Kernel(object):
-    """The one OpenCASCADE model everything is drawn in, and what was drawn there before."""
+    """OpenCASCADE, the rooms things are drawn in, and what is known of shapes drawn before."""
 
     def __init__(self):
-        self.gmsh, self.memo, self.meshes, self.boxes, self.fresh = None, {}, {}, {}, False
+        self.gmsh, self.room, self.rooms, self.side = None, None, [], None
+        self.where = {}                                       # key of a shape: the room it is at home in
+        self.known, self.meshes, self.picked, self.corners = {}, {}, {}, 0
         self.design = None                                    # path of the file whose lines the steps name
         self.about = None                                     # called with (label, line) before a step is worked out
-        self.made, self.used = 0, set()
+        self.made, self.runs, self.making = 0, 0, False
 
     def start(self):
         if self.gmsh is None:
@@ -214,56 +253,186 @@ class Kernel(object):
                 raise ShapeError("solids.py draws with the gmsh package, which this Python does not have (%s). "
                                  "Install it with: pip install gmsh numpy manifold3d" % ex)
             gmsh.initialize(["gmsh", "-noenv"], interruptible=False)
-            for name, value in (("General.Terminal", 0), ("General.Verbosity", 0), ("Geometry.OCCUnionUnify", 1),
+            for name, value in (("General.Terminal", 0), ("General.Verbosity", 0), ("Geometry.OCCUnionUnify", 1), ("Geometry.OCCParallel", 1),
+                                ("Geometry.OCCExportOnlyVisible", 1),
                                 ("Mesh.MeshOnlyVisible", 1), ("Mesh.MeshSizeExtendFromBoundary", 0),
                                 ("Mesh.MeshSizeFromPoints", 0), ("Mesh.MeshSizeFromCurvature", AROUND), ("Mesh.Algorithm", 6)):
                 gmsh.option.setNumber(name, value)
             gmsh.option.setString("Geometry.OCCTargetUnit", "MM")
-            gmsh.model.add("design")
             self.gmsh = gmsh
+        if self.room is None:
+            self._new()
         return self.gmsh.model.occ
 
+    # -- rooms
+    def _new(self):
+        self.room = Room(self.gmsh)
+        self.room.run = self.runs
+        self.rooms.append(self.room)
+        return self.room
+
+    def enter(self, room):
+        if room is not self.room:
+            self.gmsh.model.setCurrent(room.name)
+            self.room = room
+
+    def _clear(self, rooms):
+        for room in rooms:
+            self.gmsh.model.setCurrent(room.name)
+            self.gmsh.model.remove()
+        if rooms:
+            gone = set(rooms)
+            self.rooms = [r for r in self.rooms if r not in gone]
+            self.where = dict((k, r) for k, r in self.where.items() if r not in gone)
+            self.picked = dict((k, v) for k, v in self.picked.items() if v[0] not in gone)
+            self.side = None if self.side in gone else self.side
+            self.room = None
+
     def empty(self):
-        """Forget every shape. Solids made before are no longer usable."""
-        if self.gmsh is not None:
-            self.gmsh.clear()
-            self.gmsh.model.add("design")
-        self.memo.clear()
+        """Forget every shape. A solid somebody still holds is made again when it is asked for."""
+        self._clear(list(self.rooms))
+        self.known.clear()
         self.meshes.clear()
-        self.boxes.clear()
-        self.used.clear()
-        self.fresh = False
+        self.corners = 0
 
     def tidy(self):
-        """Between two runs of a design: start clean once most of what is held is no longer in use, because every shape held slows the kernel."""
-        if len(self.memo) > max(KEEP, PILE * len(self.used)):
-            self.empty()
-        self.used.clear()
+        """Between two runs of a design: clear the rooms nobody uses any more, and those where shapes of earlier sizes pile up."""
+        self.runs += 1
+        self._clear([r for r in self.rooms if r.run < self.runs - HOLD or (r.first is not None and len(r.memo) > PILE * r.first + 12)])
+        for r in self.rooms:
+            if r.first is None:
+                r.first = len(r.memo)
+        if len(self.known) > 100000:
+            self.known.clear()
 
-    def keep(self, key, label, line, make):
-        """The tags for `key`: found, or made now."""
-        if key not in self.memo:
-            occ = self.start()
+    @contextlib.contextmanager
+    def aside(self):
+        """In here shapes are looked at together: parts from different rooms are carried into one that is no part's home."""
+        self.start()
+        if self.side is None:
+            self.side = self._new()
+        self.enter(self.side)
+        held, self.making = self.making, True
+        try:
+            yield self.gmsh.model
+        finally:
+            self.making = held
+
+    def _home(self, draw):
+        """The room a shape belongs in: where it is, else where the shape it was begun from is, else a new one."""
+        d = draw
+        while d is not None:
+            if d.key in self.where:
+                return self.where[d.key]
+            d = d.of[0] if d.of else None
+        return self._new()
+
+    # -- shapes
+    def tags(self, draw):
+        """The kernel's numbers for a shape: found, or made now. While another shape is being made they are those of its room."""
+        self.start()
+        if not self.making:
+            self.enter(self._home(draw))
+        room = self.room
+        room.run = self.runs
+        if draw.key not in room.memo:
+            self._draw(draw, room, self.making)
+        return room.memo[draw.key]
+
+    def sure(self, draw):
+        """Make it now, so that what cannot be made is told at its own line. Nothing to do for what was made before."""
+        if draw.key not in self.known:
+            self.tags(draw)
+
+    def fact(self, draw, name, work):
+        """Something measured once for each shape."""
+        facts = self.known.setdefault(draw.key, {})
+        if name not in facts:
+            facts[name] = work()
+        return facts[name]
+
+    def hold(self, known, mesh):
+        """Keep triangles for the next run; the oldest go first."""
+        self.meshes[known] = mesh
+        self.corners += len(mesh["triangles"])
+        while self.corners > CORNERS and len(self.meshes) > 1:
+            self.corners -= len(self.meshes.pop(next(iter(self.meshes)))["triangles"])
+
+    def _draw(self, draw, room, lent):
+        """Make a shape and all that it needs. What it was begun from is at home here; anything else is lent to this room."""
+        todo = [(draw, lent)]
+        while todo:
+            d, lent = todo[-1]
+            if d.key in room.memo:
+                todo.pop()
+                continue
+            if lent and d.work > DEAR:                         # it stays in a room of its own, for the next run
+                away = self._home(d)
+                if away is not room:
+                    held, self.making = self.making, False
+                    try:
+                        got = self._carry(d, away, room)
+                    finally:
+                        self.making = held
+                        self.enter(room)
+                    if got:
+                        room.memo[d.key] = got
+                        continue
+                self.enter(room)
+            need = [(o, lent or k > 0) for k, o in enumerate(d.of) if o.key not in room.memo]
+            if need:
+                todo += reversed(need)
+                continue
             if self.about:
-                self.about(label, line)
+                self.about(d.label, d.line)
+            held, self.making = self.making, True
             try:
-                tags = make(occ)
-            except ShapeError:
+                tags = tuple(d.make(self.gmsh.model.occ))
+                if not tags:
+                    raise ShapeError(d.nothing)
+            except ShapeError as ex:
+                ex.line = getattr(ex, "line", None) or d.line
                 raise
             except Exception as ex:
-                raise ShapeError("%s: the solid kernel could not do it (%s)" % (label, str(ex).strip().split("\n")[0] or type(ex).__name__))
-            self.memo[key] = tuple(tags)
+                wrong = ShapeError("%s: the solid kernel could not do it (%s)" % (d.label, str(ex).strip().split("\n")[0] or type(ex).__name__))
+                wrong.line = d.line
+                raise wrong
+            finally:
+                self.making = held
+                room.fresh = False
+            room.memo[d.key] = tags
+            if not lent:
+                self.where.setdefault(d.key, room)
+            self.known.setdefault(d.key, {})
             self.made += 1
-            self.fresh = False
-        self.used.add(key)
-        return self.memo[key]
+
+    def _carry(self, draw, away, room):
+        """A finished shape from another room, as an exact file. None when it does not arrive whole."""
+        self.enter(away)
+        away.run = self.runs
+        if draw.key not in away.memo:
+            self._draw(draw, away, False)
+        tags, dim, model = away.memo[draw.key], 2 if draw.flat else 3, self.model()
+        handle, path = tempfile.mkstemp(suffix=".brep")
+        os.close(handle)
+        try:
+            model.setVisibility(model.getEntities(), 0)
+            model.setVisibility([(dim, t) for t in tags], 1, recursive=True)
+            self.gmsh.write(path)
+            model.setVisibility(model.getEntities(), 1)
+            self.enter(room)
+            got = tuple(t for d, t in self.gmsh.model.occ.importShapes(path) if d == dim)
+        finally:
+            os.remove(path)
+        room.fresh = False
+        return got if len(got) == len(set(tags)) else None
 
     def model(self):
-        """The gmsh model with everything drawn so far in it."""
+        """The gmsh model of this room with everything drawn so far in it."""
         self.start()
-        if not self.fresh:
+        if not self.room.fresh:
             self.gmsh.model.occ.synchronize()
-            self.fresh = True
+            self.room.fresh = True
         return self.gmsh.model
 
     def line(self):
@@ -403,7 +572,7 @@ def _unknown(self, name):
         raise AttributeError(name)
     kind = type(self)
     raise NoSuchName("a %s shape has no .%s. It has: %s%s" % (kind.__name__.lower(), name, ", ".join(
-        "." + n for n in sorted(vars(kind)) if not n.startswith("_")),
+        "." + n for n in sorted(vars(kind)) if not n.startswith("_") and n != "tags"),
         ". To round a corner of a flat shape: polygon(points, r=2), rect(x, y, r=2)" if kind is Flat and name in ("round", "fillet") else ""))
 
 
@@ -411,28 +580,47 @@ class Solid(object):
     """An exact solid, with the steps that made it."""
     __getattr__ = _unknown
 
-    def __init__(self, tags, key, steps):
-        self.tags, self.key, self.steps = tuple(tags), key, steps
+    def __init__(self, draw, steps):
+        self.draw, self.key, self.steps = draw, draw.key, steps
+
+    @property
+    def tags(self):
+        return K.tags(self.draw)
 
     # -- what it measures
     def _box(self):
+        d, far = self.draw.still()
+        if d is not self.draw:
+            lo, hi = Solid(d, [])._box()
+            return tuple(a + b for a, b in zip(lo, far)), tuple(a + b for a, b in zip(hi, far))
+        return K.fact(d, "box", self._measure)
+
+    def _reach(self):
+        """At least as far as from corner to corner: the kernel's own box, which it knows without looking closer."""
+        d = self.draw.still()[0]
+
+        def work():
+            occ, boxes = K.start(), []
+            for t in K.tags(d):
+                boxes.append(occ.getBoundingBox(3, t))
+            return math.dist([min(b[k] for b in boxes) for k in range(3)], [max(b[k + 3] for b in boxes) for k in range(3)])
+        return K.fact(d, "reach", work)
+
+    def _measure(self):
         """The corners of the smallest box around it. The kernel's own box is too large, by millimetres at times, round a
         curve that it holds by control points; there the triangles say where the solid ends."""
-        if self.key in K.boxes:
-            return K.boxes[self.key]
-        occ = K.start()
-        boxes = [occ.getBoundingBox(3, t) for t in self.tags]
+        tags, occ = self.tags, K.start()
+        boxes = [occ.getBoundingBox(3, t) for t in tags]
         lo, hi = [min(b[k] for b in boxes) for k in range(3)], [max(b[k + 3] for b in boxes) for k in range(3)]
         model = K.model()
-        faces = set(f for t in self.tags for f in _faces(occ, t))
+        faces = set(f for t in tags for f in _faces(occ, t))
         if (set(model.getType(2, f) for f in faces) - PLAIN
                 or set(model.getType(1, abs(int(c))) for f in faces for loop in occ.getCurveLoops(f)[1] for c in loop) - PLAIN):
-            p = tessellate(self.tags, FINE, self.key)["points"]
+            p = self.triangles()["points"]
             a, b = p.min(axis=0).tolist(), p.max(axis=0).tolist()
             lo = [m if m - k > 2 * FINE else k for k, m in zip(lo, a)]
             hi = [m if k - m > 2 * FINE else k for k, m in zip(hi, b)]
-        K.boxes[self.key] = tuple(lo), tuple(hi)
-        return K.boxes[self.key]
+        return tuple(lo), tuple(hi)
 
     @property
     def lo(self):
@@ -454,11 +642,13 @@ class Solid(object):
 
     @property
     def volume(self):
-        return sum(K.start().getMass(3, t) for t in self.tags)
+        d = self.draw.still()[0]
+        return K.fact(d, "volume", lambda: sum(K.start().getMass(3, t) for t in K.tags(d)))
 
     @property
     def pieces(self):
-        return len(self.tags)
+        d = self.draw.still()[0]
+        return K.fact(d, "pieces", lambda: len(K.tags(d)))
 
     def __repr__(self):
         return "<Solid %s mm, %s mm3>" % (" x ".join(say(s) for s in self.size), say(self.volume))
@@ -466,25 +656,21 @@ class Solid(object):
     # -- one more step
     def _next(self, kind, label, args, make, tool=None, names=(), inner=None):
         line = K.line()
-        key = _key(kind, self.key, args)
-        tags = K.keep(key, label, line, make)
-        if not tags:
-            raise ShapeError("%s: nothing is left of the solid" % label)
-        step = {"kind": kind, "label": label, "line": line, "names": sorted(names_of(args) | set(names)), "key": key,
-                "tool": tool.key if tool is not None else None, "place": ONE, "tags": tags, "tool_tags": tool.tags if tool is not None else None,
-                "inner": inner}
-        return Solid(tags, key, self.steps + [step])
+        draw = Draw(_key(kind, self.key, args), label, line, make, [self.draw] + ([tool.draw] if tool is not None else []), 10.0,
+                    nothing="%s: nothing is left of the solid" % label)
+        if kind != "join":                                     # joining always works; the rest is tried here, at the line that asks for it
+            K.sure(draw)
+        step = {"kind": kind, "label": label, "line": line, "names": sorted(names_of(args) | set(names)), "key": draw.key, "draw": draw,
+                "tool": tool.key if tool is not None else None, "tool_draw": tool.draw if tool is not None else None, "place": ONE, "inner": inner}
+        return Solid(draw, self.steps + [step])
 
-    def _placed(self, args, matrix, do):
+    def _placed(self, args, matrix, do, shift=None):
         """Moved as a whole: no step of its own, and every earlier step goes along."""
-        key = _key("place", self.key, args)
-
         def make(occ):
             got = occ.copy([(3, t) for t in self.tags])
             do(occ, got)
             return [t for d, t in got if d == 3]
-        tags = K.keep(key, "Move", K.line(), make)
-        return Solid(tags, key, [dict(s, place=_after(matrix, s["place"])) for s in self.steps])
+        return Solid(Draw(_key("place", self.key, args), "Move", K.line(), make, [self.draw], shift=shift and (self.draw,) + shift), [dict(s, place=_after(matrix, s["place"])) for s in self.steps])
 
     def _mix(self, others, kind, label=None):
         others = [o for one in others for o in (one if isinstance(one, (list, tuple)) else [one])]
@@ -534,13 +720,13 @@ class Solid(object):
         steps = list(self.steps)
         if steps:
             steps[-1] = dict(steps[-1], label=str(label))
-        return Solid(self.tags, self.key, steps)
+        return Solid(self.draw, steps)
 
     def hole(self, d, at=(0, 0, 0), along="-z", depth=None, head=None, cone=None, roof=False):
         d = _num(d, "the hole's diameter", above=0)
         way = _way(along)
         places = [_place(p) for p in at] if isinstance(at, (list, tuple)) and at and isinstance(at[0], (list, tuple)) else [_place(at)]
-        reach = 2.0 * math.sqrt(sum(s * s for s in self.size)) + max(max(abs(float(c)) for c in p) for p in places) + 10.0
+        reach = 2.0 * self._reach() + max(max(abs(float(c)) for c in p) for p in places) + 10.0
         if depth is not None:
             depth = _num(depth, "the hole's depth", above=0)
         tools = []
@@ -572,9 +758,9 @@ class Solid(object):
     # -- edges
     def edges(self, which="all", near=None, within=None):
         """The chosen edges, as Edge objects."""
-        model = K.model()
+        volumes, model = self.tags, K.model()
         occ = K.gmsh.model.occ
-        tags = sorted(set(abs(int(c)) for t in self.tags for f in _faces(occ, t) for loop in occ.getCurveLoops(f)[1] for c in loop))
+        tags = sorted(set(abs(int(c)) for t in volumes for f in _faces(occ, t) for loop in occ.getCurveLoops(f)[1] for c in loop))
         found = [e for e in (Edge(t, model) for t in tags) if e.length > 1e-7 and not _is_seam(model, e.tag)]
         if within is not None:
             lo, hi = [_place(p, "within") for p in within]
@@ -625,13 +811,19 @@ class Solid(object):
             return self                                        # a slider at zero
         label = "%s %s mm" % ("Round" if kind == "round" else "Bevel", say(size))
         told = edges if isinstance(edges, str) or edges is None else "by function"
-        chosen = self.edges(edges, near, within)
+        asked = None if callable(edges) else (self.key, edges, _key(near, within))
+        if asked is None or asked not in K.picked:
+            chosen = self.edges(edges, near, within)
+            room = K.room
+            if asked is not None:
+                K.picked[asked] = room, chosen
+        else:
+            room, chosen = K.picked[asked]
         if not chosen:
             raise ShapeError("%s: no edge fits %r" % (label, told if near is None and within is None else (told, near, within)))
-        tags = [e.tag for e in chosen]
 
         def make(occ):
-            out = []
+            out, tags = [], [e.tag for e in (chosen if K.room is room else self.edges(edges, near, within))]       # another room, other numbers
             for t in self.tags:
                 own = set(abs(int(c)) for f in _faces(occ, t) for loop in occ.getCurveLoops(f)[1] for c in loop)
                 mine = [c for c in tags if c in own]
@@ -674,11 +866,11 @@ class Solid(object):
         wall = _num(wall, "the wall", above=0)
         sides = [] if open is None else [open] if isinstance(open, str) else list(open)
         ways = [_way(s, "open") for s in sides]
-        model = K.model()
 
         def make(occ):
-            out = []
-            for t in self.tags:
+            out, tags = [], self.tags
+            model = K.model()
+            for t in tags:
                 off = []
                 for w in ways:
                     flat = []
@@ -711,7 +903,7 @@ class Solid(object):
         v = tuple(float(_num(c, "move")) for c in (x, y, z))
         if not any(v):
             return self
-        out = self._placed(["move", v], tuple(tuple(ONE[r][:3]) + (v[r],) for r in range(3)), lambda occ, got: occ.translate(got, *v))
+        out = self._placed(["move", v], tuple(tuple(ONE[r][:3]) + (v[r],) for r in range(3)), lambda occ, got: occ.translate(got, *v), v)
         return out._touched(names_of(x, y, z))
 
     def _touched(self, names):
@@ -755,7 +947,7 @@ class Solid(object):
 
     # -- out
     def triangles(self, fine=FINE):
-        return tessellate(self.tags, fine, self.key)
+        return triangles_of(self.draw, fine)
 
     def write(self, path):
         """A .step, .brep or .stl file of this solid."""
@@ -768,8 +960,7 @@ class Solid(object):
 
 def _bundle(solids):
     """Several solids held together as one tool, not joined."""
-    tags = [t for s in solids for t in s.tags]
-    return Solid(tags, _key("bundle", [s.key for s in solids]), [])
+    return Solid(Draw(_key("bundle", [s.key for s in solids]), "Several solids", K.line(), lambda occ: [t for s in solids for t in s.tags], [s.draw for s in solids]), [])
 
 
 def _shares(a, b):
@@ -786,7 +977,7 @@ def _faces(occ, volume):
 
 def _outside(occ, volumes, box):
     """Do some volumes leave this box? The box the kernel gives for a rounded solid can be too large, so look closer."""
-    K.fresh = False
+    K.room.fresh = False
     model = K.model()
     for c in set(abs(int(c)) for v in volumes for f in _faces(occ, v) for loop in occ.getCurveLoops(f)[1] for c in loop):
         lo, hi = model.getParametrizationBounds(1, c)
@@ -830,14 +1021,14 @@ def _inner(model, volumes, e):
     return sum(model.isInside(3, v, ring) for v in volumes) > 8
 
 
-def _solid(kind, label, args, make, names=()):
+def _solid(kind, label, args, make, names=(), of=(), work=0.1, sure=False):
+    """The first step of a solid. sure: this kind can fail in the kernel, so it is tried at once."""
     line = K.line()
-    key = _key(kind, args)
-    tags = K.keep(key, label, line, make)
-    if not tags:
-        raise ShapeError("%s: no solid came out of it" % label)
-    return Solid(tags, key, [{"kind": kind, "label": label, "line": line, "names": sorted(names_of(args) | set(names)), "key": key, "tool": None,
-                              "place": ONE, "tags": tags, "tool_tags": None, "inner": None}])
+    draw = Draw(_key(kind, args), label, line, make, of, work)
+    if sure:
+        K.sure(draw)
+    return Solid(draw, [{"kind": kind, "label": label, "line": line, "names": sorted(names_of(args) | set(names)), "key": draw.key, "draw": draw, "tool": None,
+                         "tool_draw": None, "place": ONE, "inner": None}])
 
 
 def box(x, y, z, at=(0, 0, 0), centre="xy"):
@@ -880,7 +1071,7 @@ def torus(d, thick, at=(0, 0, 0), along="z"):
         t = [(3, occ.addTorus(0, 0, 0, float(d) / 2, float(thick) / 2))]
         _stand(occ, t, w, at)
         return [t[0][1]]
-    return _solid("torus", "Ring %s mm" % say(d), [d, thick, at, w], make)
+    return _solid("torus", "Ring %s mm" % say(d), [d, thick, at, w], make, sure=True)
 
 
 def _degrees(a):
@@ -921,8 +1112,12 @@ class Flat(object):
     """A flat shape in the x-y plane, waiting to be pulled out or turned."""
     __getattr__ = _unknown
 
-    def __init__(self, tags, key, names, label):
-        self.tags, self.key, self.names, self.label = tuple(tags), key, frozenset(names), label
+    def __init__(self, draw, names, label):
+        self.draw, self.key, self.names, self.label = draw, draw.key, frozenset(names), label
+
+    @property
+    def tags(self):
+        return K.tags(self.draw)
 
     def _mix(self, other, kind):
         if not isinstance(other, Flat):
@@ -931,11 +1126,10 @@ class Flat(object):
         def make(occ):
             do = {"join": occ.fuse, "cut": occ.cut, "common": occ.intersect}[kind]
             return [t for d, t in do([(2, t) for t in self.tags], [(2, t) for t in other.tags], removeObject=False, removeTool=False)[0] if d == 2]
-        key = _key("flat", kind, self.key, other.key)
-        tags = K.keep(key, self.label, K.line(), make)
-        if not tags:
-            raise ShapeError("nothing is left of the flat shape")
-        return Flat(tags, key, self.names | other.names, self.label)
+        draw = Draw(_key("flat", kind, self.key, other.key), self.label, K.line(), make, [self.draw, other.draw], 5.0, True, "nothing is left of the flat shape")
+        if kind != "join":
+            K.sure(draw)
+        return Flat(draw, self.names | other.names, self.label)
 
     def __add__(self, other):
         return self._mix(other, "join")
@@ -950,13 +1144,11 @@ class Flat(object):
         return self._mix(other, "common")
 
     def _placed(self, args, do):
-        key = _key("flat place", self.key, args)
-
         def make(occ):
             got = occ.copy([(2, t) for t in self.tags])
             do(occ, got)
             return [t for d, t in got if d == 2]
-        return Flat(K.keep(key, self.label, K.line(), make), key, self.names | names_of(args), self.label)
+        return Flat(Draw(_key("flat place", self.key, args), self.label, K.line(), make, [self.draw], flat=True), self.names | names_of(args), self.label)
 
     def move(self, x=0, y=0):
         if isinstance(x, (list, tuple)):
@@ -979,17 +1171,16 @@ class Flat(object):
 
     @property
     def size(self):
-        boxes = [K.start().getBoundingBox(2, t) for t in self.tags]
+        boxes = K.fact(self.draw, "box", lambda: [K.start().getBoundingBox(2, t) for t in self.tags])
         return tuple(max(b[k + 3] for b in boxes) - min(b[k] for b in boxes) for k in range(2))
 
     @property
     def area(self):
-        return sum(K.start().getMass(2, t) for t in self.tags)
+        return K.fact(self.draw, "area", lambda: sum(K.start().getMass(2, t) for t in self.tags))
 
 
-def _flat(kind, label, args, make, names=()):
-    key = _key("flat", kind, args)
-    return Flat(K.keep(key, label, K.line(), make), key, names_of(args) | set(names), label)
+def _flat(kind, label, args, make, names=(), work=0.1):
+    return Flat(Draw(_key("flat", kind, args), label, K.line(), make, (), work, True, "%s: nothing to draw" % label), names_of(args) | set(names), label)
 
 
 def circle(d, at=(0, 0)):
@@ -1027,7 +1218,7 @@ def gear(teeth, module=1.5, play=0.15, pressure=20):
         for q, w in reversed(side):
             points.append((q * math.cos(mid + w), q * math.sin(mid + w)))
     out = polygon(points)
-    return Flat(out.tags, out.key, out.names | names_of([teeth, module, play]), "Gear of %d teeth" % n)
+    return Flat(out.draw, out.names | names_of([teeth, module, play]), "Gear of %d teeth" % n)
 
 
 def polygon(points, r=0):
@@ -1037,38 +1228,39 @@ def polygon(points, r=0):
         raise ShapeError("polygon wants three or more points (x, y) or (x, y, r)")
     corner = [(float(_num(p[0], "x")), float(_num(p[1], "y")), float(_num(p[2] if len(p) == 3 else r, "r", low=0))) for p in points]
 
+    n, ends = len(corner), []                                  # of each corner: where its arc begins and ends, the arc's centre, how far that is from the point
+    for k in range(n):
+        a, b, c = corner[k - 1], corner[k], corner[(k + 1) % n]
+        u, v = (a[0] - b[0], a[1] - b[1]), (c[0] - b[0], c[1] - b[1])
+        lu, lv = math.hypot(*u), math.hypot(*v)
+        if lu < 1e-9 or lv < 1e-9:
+            raise ShapeError("polygon: two points at (%s, %s) are the same" % (say(b[0]), say(b[1])))
+        u, v = (u[0] / lu, u[1] / lu), (v[0] / lv, v[1] / lv)
+        half = 0.5 * math.acos(max(-1.0, min(1.0, u[0] * v[0] + u[1] * v[1])))
+        if b[2] < 1e-9 or abs(half - math.pi / 2) < 1e-6:
+            ends.append((b[:2], None, None, 0.0, lv))
+            continue
+        back = b[2] / math.tan(half)
+        mid = (u[0] + v[0], u[1] + v[1])
+        m = math.hypot(*mid)
+        centre = (b[0] + mid[0] / m * b[2] / math.sin(half), b[1] + mid[1] / m * b[2] / math.sin(half))
+        ends.append(((b[0] + u[0] * back, b[1] + u[1] * back), (b[0] + v[0] * back, b[1] + v[1] * back), centre, back, lv))
+    left = [ends[k][4] - ends[k][3] - ends[(k + 1) % n][3] for k in range(n)]
+    for k in range(n):
+        if left[k] < -1e-6:
+            raise ShapeError("polygon: the corner radii are too large for the %s mm side after point %d" % (say(ends[k][4]), k + 1))
+
     def make(occ):
-        n, ends = len(corner), []
-        for k in range(n):
-            a, b, c = corner[k - 1], corner[k], corner[(k + 1) % n]
-            u, v = (a[0] - b[0], a[1] - b[1]), (c[0] - b[0], c[1] - b[1])
-            lu, lv = math.hypot(*u), math.hypot(*v)
-            if lu < 1e-9 or lv < 1e-9:
-                raise ShapeError("polygon: two points at (%s, %s) are the same" % (say(b[0]), say(b[1])))
-            u, v = (u[0] / lu, u[1] / lu), (v[0] / lv, v[1] / lv)
-            half = 0.5 * math.acos(max(-1.0, min(1.0, u[0] * v[0] + u[1] * v[1])))
-            if b[2] < 1e-9 or abs(half - math.pi / 2) < 1e-6:
-                p = occ.addPoint(b[0], b[1], 0)
-                ends.append((p, p, None, 0.0, lv))
-                continue
-            back = b[2] / math.tan(half)
-            mid = (u[0] + v[0], u[1] + v[1])
-            m = math.hypot(*mid)
-            centre = (b[0] + mid[0] / m * b[2] / math.sin(half), b[1] + mid[1] / m * b[2] / math.sin(half))
-            ends.append((occ.addPoint(b[0] + u[0] * back, b[1] + u[1] * back, 0), occ.addPoint(b[0] + v[0] * back, b[1] + v[1] * back, 0),
-                         occ.addPoint(centre[0], centre[1], 0), back, lv))
+        spots = [[p and occ.addPoint(p[0], p[1], 0) for p in e[:3]] for e in ends]
         curves = []
         for k in range(n):
-            here, there = ends[k], ends[(k + 1) % n]
-            if here[2] is not None:
-                curves.append(occ.addCircleArc(here[0], here[2], here[1]))
-            left = here[4] - here[3] - there[3]
-            if left < -1e-6:
-                raise ShapeError("polygon: the corner radii are too large for the %s mm side after point %d" % (say(here[4]), k + 1))
-            if left > 1e-6:
-                curves.append(occ.addLine(here[1], there[0]))
+            a, b, centre = spots[k]
+            if centre:
+                curves.append(occ.addCircleArc(a, centre, b))
+            if left[k] > 1e-6:
+                curves.append(occ.addLine(b or a, spots[(k + 1) % n][0]))
         return [occ.addPlaneSurface([occ.addCurveLoop(curves)])]
-    return _flat("polygon", "Outline of %d points" % len(points), [points, r], make)
+    return _flat("polygon", "Outline of %d points" % len(points), [points, r], make, work=0.02 * n)
 
 
 def rect(x, y, r=0, at=(0, 0)):
@@ -1079,7 +1271,7 @@ def rect(x, y, r=0, at=(0, 0)):
         r = min(x, y) / 2 - 1e-6
     a, b, cx, cy = float(x) / 2, float(y) / 2, float(at[0]), float(at[1])
     out = polygon([(cx - a, cy - b), (cx + a, cy - b), (cx + a, cy + b), (cx - a, cy + b)], float(r))
-    return Flat(out.tags, out.key, names_of(x, y, r, at), "Rectangle %s x %s" % (say(x), say(y)))
+    return Flat(out.draw, names_of(x, y, r, at), "Rectangle %s x %s" % (say(x), say(y)))
 
 
 def slot(length, d, at=(0, 0)):
@@ -1088,7 +1280,7 @@ def slot(length, d, at=(0, 0)):
     if length <= d + 1e-6:
         return circle(d, at)
     out = rect(length, d, d / 2.0, at)
-    return Flat(out.tags, out.key, names_of(length, d, at), "Slot %s x %s" % (say(length), say(d)))
+    return Flat(out.draw, names_of(length, d, at), "Slot %s x %s" % (say(length), say(d)))
 
 
 def regular(sides, across, r=0):
@@ -1097,7 +1289,7 @@ def regular(sides, across, r=0):
     far = float(across) / 2 / math.cos(math.pi / sides)
     turn = -math.pi / 2 + math.pi / sides
     out = polygon([(far * math.cos(turn + 2 * math.pi * k / sides), far * math.sin(turn + 2 * math.pi * k / sides)) for k in range(sides)], float(r))
-    return Flat(out.tags, out.key, names_of(across, r), "%d sides, %s across" % (sides, say(across)))
+    return Flat(out.draw, names_of(across, r), "%d sides, %s across" % (sides, say(across)))
 
 
 FONT_FOLDERS = ("/System/Library/Fonts", "/System/Library/Fonts/Supplemental", "/Library/Fonts", "~/Library/Fonts", "/usr/share/fonts",
@@ -1196,7 +1388,7 @@ def letters(text, size, font=None, centre=True, spacing=0.0):
     shift = -0.5 * (min(p[0] for q in loops for p in q) + max(p[0] for q in loops for p in q)) if centre else 0.0
     moved = [[[(p[0] + shift, p[1]) for p in q] for q in path] for path in paths]
     key = [str(text), size, os.path.basename(path_), bool(centre), spacing]
-    return _flat("letters", "Text \u201c%s\u201d" % text, key, lambda occ: _filled(occ, moved))
+    return _flat("letters", "Text \u201c%s\u201d" % text, key, lambda occ: _filled(occ, moved), work=10.0)
 
 
 def _filled(occ, paths):
@@ -1260,7 +1452,7 @@ def drawing(path, width=None, height=None, only=None):
         if len(faces) > 1 and len(groups) > 1:
             faces = [x for x in occ.fuse(faces[:1], faces[1:])[0] if x[0] == 2]
         return [f for _, f in faces]
-    return _flat("drawing", "Drawing %s" % os.path.basename(path), [hashlib.blake2b(data, digest_size=10).hexdigest(), width, height, only], make)
+    return _flat("drawing", "Drawing %s" % os.path.basename(path), [hashlib.blake2b(data, digest_size=10).hexdigest(), width, height, only], make, work=10.0)
 
 
 def mesh(what, item=None):
@@ -1320,7 +1512,7 @@ def extrude(flat, h, at=(0, 0, 0), along="z"):
         got = [x for x in occ.extrude(faces, *[float(h) * c for c in w]) if x[0] == 3]
         occ.translate(got, *[float(c) for c in at])
         return [t for _, t in got]
-    return _solid("extrude", "%s, %s high" % (flat.label, say(h)), [flat.key, h, at, w], make, flat.names)
+    return _solid("extrude", "%s, %s high" % (flat.label, say(h)), [flat.key, h, at, w], make, flat.names, [flat.draw])
 
 
 def revolve(flat, degrees=360, at=(0, 0, 0), along="z"):
@@ -1333,7 +1525,7 @@ def revolve(flat, degrees=360, at=(0, 0, 0), along="z"):
         got = [x for x in occ.revolve(faces, 0, 0, 0, 0, 0, 1, math.radians(min(a, 360.0))) if x[0] == 3]
         _stand(occ, got, w, at)
         return [t for _, t in got]
-    return _solid("revolve", "Turned shape" if a >= 360 else "Turned shape, %s degrees" % say(a), [flat.key, a, at, w], make, flat.names)
+    return _solid("revolve", "Turned shape" if a >= 360 else "Turned shape, %s degrees" % say(a), [flat.key, a, at, w], make, flat.names, [flat.draw], sure=True)
 
 
 def loft(sections, at=(0, 0, 0), smooth=False):
@@ -1363,7 +1555,7 @@ def loft(sections, at=(0, 0, 0), smooth=False):
             b = occ.getBoundingBox(2, face[0][1])
             mids.append((0.5 * (b[0] + b[3]), 0.5 * (b[1] + b[4])))
         outlines = [[abs(int(c)) for c in occ.getCurveLoops(f)[1][0]] for f in faces]
-        occ.synchronize()
+        K.room.fresh = False
         if len(set(len(o) for o in outlines)) > 1:             # each corner of one outline has to meet a point of every other
             corners = []
             for o, mid in zip(outlines, mids):
@@ -1375,7 +1567,7 @@ def loft(sections, at=(0, 0, 0), smooth=False):
                 rays = [(1, occ.addLine(occ.addPoint(mid[0], mid[1], z), occ.addPoint(mid[0] + far * math.cos(a), mid[1] + far * math.sin(a), z))) for a in corners]
                 parts = occ.fragment([(1, c) for c in o], rays)[1][:len(o)]
                 outlines[k] = [t for got in parts for d, t in got if d == 1 and occ.getMass(1, t) > 1e-6]
-            occ.synchronize()
+            K.room.fresh = False
         loops, first = [], None
         for o, mid in zip(outlines, mids):
             ends, order = told(o), []
@@ -1391,7 +1583,8 @@ def loft(sections, at=(0, 0, 0), smooth=False):
         if len(set(len(o) for o in outlines)) > 1:
             raise ShapeError("Shape through %d outlines: their corners could not be matched. Give the outlines the same number of corners" % len(sections))
         return [t for d, t in occ.addThruSections(loops, -1, True, not smooth) if d == 3]
-    return _solid("loft", "Shape through %d outlines" % len(sections), [[(f.key, h) for f, h in sections], at, bool(smooth)], make, set(n for f, _ in sections for n in f.names))
+    return _solid("loft", "Shape through %d outlines" % len(sections), [[(f.key, h) for f, h in sections], at, bool(smooth)], make, set(n for f, _ in sections for n in f.names),
+                  [f.draw for f, _ in sections], 20.0, True)
 
 
 def pipe(d, points, bend=0, inner=0):
@@ -1440,7 +1633,7 @@ def pipe(d, points, bend=0, inner=0):
         if inner:
             out = occ.cut(out, rod(float(inner)))[0]
         return [t for dim, t in out if dim == 3]
-    return _solid("pipe", "%s %s mm along %d points" % ("Tube" if inner else "Rod", say(d), len(points)), [d, points, bend, inner], make)
+    return _solid("pipe", "%s %s mm along %d points" % ("Tube" if inner else "Rod", say(d), len(points)), [d, points, bend, inner], make, work=10.0, sure=True)
 
 
 def load(path):
@@ -1453,7 +1646,7 @@ def load(path):
         raise ShapeError("load() reads .step and .brep files. Give an STL file to d.part() as it is")
     with open(path, "rb") as fh:
         mark = hashlib.blake2b(fh.read(), digest_size=10).hexdigest()
-    return _solid("load", "From %s" % os.path.basename(path), [mark], lambda occ: [t for d, t in occ.importShapes(path) if d == 3])
+    return _solid("load", "From %s" % os.path.basename(path), [mark], lambda occ: [t for d, t in occ.importShapes(path) if d == 3], work=30.0, sure=True)
 
 
 def hardware(name, at=(0, 0, 0), along="z", cutter=False, spin=0, **options):
@@ -1463,9 +1656,7 @@ def hardware(name, at=(0, 0, 0), along="z", cutter=False, spin=0, **options):
     Its z axis, as hardware.py draws it, is turned to `along`: a screw's head looks that way, and
     its thread goes the other. spin turns it about that axis first, in degrees.
     """
-    import contextlib
     import io
-    import tempfile
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import hardware as catalogue
     at, w = _place(at), _way(along)
@@ -1493,7 +1684,7 @@ def hardware(name, at=(0, 0, 0), along="z", cutter=False, spin=0, **options):
             got = [x for x in occ.fuse(got[:1], got[1:])[0] if x[0] == 3]
         return [t for _, t in got]
     label = ("Room for " if cutter else "") + str(name)
-    out = _solid("hardware", label, [str(name), bool(cutter), sorted(options.items())], make)       # read once, then put in every place
+    out = _solid("hardware", label, [str(name), bool(cutter), sorted(options.items())], make, work=50.0, sure=True)       # read once, then put in every place
     if spin:
         out = out.turn(_num(spin, "spin"))
     turn = _upright(w)
@@ -1524,8 +1715,23 @@ def _pieces(length, bend, fine):
     return max(4, int(math.ceil(n / 4.0 - 1e-6)) * 4) if full else max(2, int(math.ceil(n - 1e-6)))
 
 
+def triangles_of(draw, fine=FINE):
+    known = K.meshes.get((draw.key, round(fine, 6)))
+    if known is not None:
+        return known
+    d, far = draw.still()
+    if d is draw:
+        return tessellate(K.tags(draw), fine, draw.key)
+    m = triangles_of(d, fine)
+    out = dict(m, points=m["points"] + far, faces=[dict(f, on=f["on"] and [a + b for a, b in zip(f["on"], far)]) for f in m["faces"]])
+    for f in out["faces"]:
+        f.pop("tag", None)                                     # the kernel's number of the face it was moved from
+    K.hold((draw.key, round(fine, 6)), out)
+    return out
+
+
 def tessellate(tags, fine=FINE, key=None):
-    """Triangles of some volumes.
+    """Triangles of some volumes of the room that is open.
 
     Returns {"points": N x 3, "triangles": M x 3, "face": M, "faces": [...]}:
     closed, turned outward, with the number of the face each triangle lies on.
@@ -1604,7 +1810,7 @@ def tessellate(tags, fine=FINE, key=None):
                 still = False
         if still:
             break
-    corner, line = {}, {}
+    corner, line, whole = {}, {}, {}
 
     def rest(faces):
         """Hand some faces to the kernel's mesher, and take over the points it put on their rims."""
@@ -1643,6 +1849,8 @@ def tessellate(tags, fine=FINE, key=None):
 
     def along(c):
         """The points on a curve, both ends included, in the order of its own parameter."""
+        if c in whole:
+            return whole[c]
         if c not in line:
             lo, hi = model.getParametrizationBounds(1, c)
             n = cut[c]
@@ -1658,7 +1866,8 @@ def tessellate(tags, fine=FINE, key=None):
                 first = np.array(model.getValue(1, c, [model.getParametrizationBounds(1, c)[0][0]]))
                 if np.linalg.norm(first - a) > np.linalg.norm(first - b):
                     a, b = b, a
-        return np.vstack([a, line[c], b])
+        whole[c] = np.vstack([a, line[c], b])
+        return whole[c]
 
     def strip(f):
         a, b = [along(c) for c in pairs[f]]
@@ -1727,28 +1936,30 @@ def tessellate(tags, fine=FINE, key=None):
         import manifold3d
         rings = []
         for loop in loops[f]:
-            todo = [(c, along(c)) for c in loop]
-            ring = [todo.pop(0)[1]]
+            todo = [(tuple(p[0].tolist()), tuple(p[-1].tolist()), p) for p in (along(c) for c in loop)]      # both ends as plain numbers, which are quick to compare
+            first = todo.pop(0)
+            ring, tip = [first[2]], first[1]
             while todo:
-                tip = ring[-1][-1]
-                for k, (c, p) in enumerate(todo):
-                    if np.array_equal(p[0], tip) or np.array_equal(p[-1], tip):
-                        ring.append(p if np.array_equal(p[0], tip) else p[::-1])
+                for k, (a, b, p) in enumerate(todo):
+                    if a == tip or b == tip:
+                        ring.append(p if a == tip else p[::-1])
+                        tip = b if a == tip else a
                         todo.pop(k)
                         break
                 else:
-                    if len(ring) == 1 and not np.array_equal(ring[0][0], ring[0][-1]):
-                        ring[0] = ring[0][::-1]                # the first piece lay the other way round
-                        tip2 = ring[0][-1]
-                        if any(np.array_equal(p[0], tip2) or np.array_equal(p[-1], tip2) for _, p in todo):
+                    if len(ring) == 1 and first[0] != first[1] and tip == first[1]:
+                        ring[0], tip = first[2][::-1], first[0]        # the first piece lay the other way round
+                        if any(tip in (a, b) for a, b, _ in todo):
                             continue
                     return None
             rings.append(np.vstack([p[:-1] for p in ring]))
-        n = np.array(model.getNormal(f, [0.0, 0.0]))
-        a = np.eye(3)[int(np.argmin(np.abs(n)))]
-        u = np.cross(n, a)
-        u /= np.linalg.norm(u)
-        v = np.cross(n, u)
+        n = [float(c) for c in model.getNormal(f, [0.0, 0.0])]
+        k = min(range(3), key=lambda i: abs(n[i]))
+        u = [0.0, 0.0, 0.0]                                    # n x the axis that lies furthest from it
+        u[(k + 1) % 3], u[(k + 2) % 3] = n[(k + 2) % 3], -n[(k + 1) % 3]
+        size = math.sqrt(sum(c * c for c in u))
+        u = np.array([c / size for c in u])
+        v = np.array([n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]])
         plan = [np.column_stack([r @ u, r @ v]) for r in rings]
         area = [0.5 * float(np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1])) for p in plan]
         big = max(range(len(area)), key=lambda k: abs(area[k]))
@@ -1775,6 +1986,7 @@ def tessellate(tags, fine=FINE, key=None):
     if late:                                                   # rare: a rim the short ways do not cover. All of it by the mesher then
         corner.clear()
         line.clear()
+        whole.clear()
         patches = rest(sorted(loops))
     points, triangles, owner, faces, base = [], [], [], [], 0
     for v, own in volumes:
@@ -1785,12 +1997,12 @@ def tessellate(tags, fine=FINE, key=None):
         base += len(p)
         normal = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
         for k, f in enumerate(own):
-            faces.append(dict(_told(np, model, f, kinds[f], p, t[w == k], normal[w == k]), tag=f))
+            mine = t[w == k]
+            q = p[mine[int(np.argmax(np.linalg.norm(normal[w == k], axis=1)))]].mean(axis=0) if len(mine) else None
+            faces.append(dict(_told(np, model, f, kinds[f], p, mine, normal[w == k]), tag=f, on=None if q is None else model.getClosestPoint(2, f, q.tolist())[0].tolist()))
     out = {"points": np.vstack(points), "triangles": np.vstack(triangles).astype(np.uint32), "face": np.concatenate(owner).astype(np.uint32), "faces": faces}
     if known:
-        if len(K.meshes) > 4000:
-            K.meshes.clear()
-        K.meshes[known] = out
+        K.hold(known, out)
     return out
 
 
@@ -1949,7 +2161,6 @@ _ORIGINS = {}
 def _origins(solid, mesh):
     """The way to the step behind each face: its place in the list of steps, then in the list of the tool that step used."""
     import numpy as np
-    model = K.model()
     p, t = np.asarray(mesh["points"]), np.asarray(mesh["triangles"], dtype=np.int64)
     normal = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]])
     area = np.linalg.norm(normal, axis=1)
@@ -1965,15 +2176,16 @@ def _origins(solid, mesh):
         n = r @ n
         return r @ (q - s), n / np.linalg.norm(n)
 
-    def on(tags, q, n):
+    def on(draw, q, n):
         """Material on one side of the point and none on the other."""
+        tags, model = K.tags(draw), K.model()
         out, inside = (q + EPS * n).tolist(), (q - EPS * n).tolist()
         return any(model.isInside(3, v, inside) for v in tags) and not any(model.isInside(3, v, out) for v in tags)
 
     def source(steps, q, n):
         at = 0
         for k in range(len(steps) - 1, 0, -1):
-            if not on(steps[k - 1]["tags"], *into(steps[k - 1]["place"], q, n)):
+            if not on(steps[k - 1]["draw"], *into(steps[k - 1]["place"], q, n)):
                 at = k
                 break
         step = steps[at]
@@ -1981,7 +2193,7 @@ def _origins(solid, mesh):
             q2, n2 = into(step["place"], q, n)
             for sign in (1.0, -1.0):
                 last = step["inner"][-1]
-                if on(last["tags"], *into(last["place"], q2, sign * n2)):
+                if on(last["draw"], *into(last["place"], q2, sign * n2)):
                     return (at,) + source(step["inner"], q2, sign * n2)
         return (at,)
     out = []
@@ -1993,8 +2205,7 @@ def _origins(solid, mesh):
             out.append(None)
             continue
         i = order[a:b][int(np.argmax(area[order[a:b]]))]
-        q = np.array(model.getClosestPoint(2, face["tag"], p[t[i]].mean(axis=0).tolist())[0])
-        out.append(source(solid.steps, q, normal[i] / (area[i] or 1.0)))
+        out.append(source(solid.steps, np.array(face["on"]), normal[i] / (area[i] or 1.0)))
     return out
 
 
@@ -2017,17 +2228,39 @@ def write_stl(path, points, triangles, note="solids.py, mm"):
         fh.write(rows.tobytes())
 
 
+def common(a, b):
+    """What two solids share: (volume, middle of the largest place, its triangles, its key), or None."""
+    with K.aside():
+        try:
+            both = a & b
+        except ShapeError as ex:
+            if "nothing is left" in str(ex):
+                return None
+            raise
+        occ, tags = K.start(), both.tags
+        most = max(tags, key=lambda t: occ.getMass(3, t))      # the middle of the largest place, not of all of them
+        return both.volume, list(occ.getCenterOfMass(3, most)), both.triangles(), both.key
+
+
+def gap(a, b):
+    """How far apart two solids are, and the middle of the shortest way between them."""
+    with K.aside():
+        occ, one, two = K.start(), a.tags, b.tags
+        best = min((occ.getDistance(3, s, 3, t) for s in one for t in two), key=lambda r: r[0])
+    return best[0], [0.5 * (best[1 + k] + best[4 + k]) for k in range(3)]
+
+
 def write_exact(named, path):
     """One STEP or BREP file with some (name, Solid) in it; in a STEP file each solid carries its name."""
-    model = K.model()
-    order = [(name, t) for name, s in named for t in s.tags]
-    K.gmsh.option.setNumber("Geometry.OCCExportOnlyVisible", 1)
-    model.setVisibility(model.getEntities(), 0)
-    model.setVisibility([(3, t) for _, t in order], 1, recursive=True)
-    try:
-        K.gmsh.write(path)
-    finally:
-        model.setVisibility(model.getEntities(), 1)
+    with K.aside():
+        order = [(name, t) for name, s in named for t in s.tags]
+        model = K.model()
+        model.setVisibility(model.getEntities(), 0)
+        model.setVisibility([(3, t) for _, t in order], 1, recursive=True)
+        try:
+            K.gmsh.write(path)
+        finally:
+            model.setVisibility(model.getEntities(), 1)
     if path.lower().endswith((".step", ".stp")):
         with open(path, "r", encoding="latin-1") as fh:
             text = fh.read()

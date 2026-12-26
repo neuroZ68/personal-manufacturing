@@ -221,6 +221,54 @@ class ShapeTest(unittest.TestCase):
         solids.box(11, 12, 13).round(1.5, "|z")
         self.assertEqual(solids.K.made, before)
 
+    def test_trying_many_sizes_does_not_pile_up(self):
+        """For each new shape the kernel goes through all that its open model holds, so what earlier sizes left behind made each next one slower."""
+        held = []
+        for w in range(40, 52):
+            solids.K.tidy()
+            for n in range(10):                                # ten parts, all of which follow the size
+                plate = solids.box(w, 30, 6 + n).round(3, "|z").hole(4, at=[(-8, 0, 0), (8, 0, 0)])
+                plate.triangles()
+                held.append(len(plate.tags) and len(solids.K.gmsh.model.occ.getEntities()))
+            solids.box(40, 30, 3).hole(4).hole(2, at=(0, 5 + 0.2 * (w - 40), 3)).round(0.5, ">z").triangles()       # begun the same way each time
+        self.assertLess(max(held), 2 * held[0])
+        self.assertLess(len(solids.K.rooms), 150)
+        before = solids.K.made                                 # a size dragged back
+        solids.box(47, 30, 6).round(3, "|z").hole(4, at=[(-8, 0, 0), (8, 0, 0)]).triangles()
+        self.assertEqual(solids.K.made, before)
+
+    def test_a_solid_outlives_the_room_it_was_drawn_in(self):
+        def look(s):
+            return [round(c, 4) for c in [s.volume] + list(s.lo + s.hi)] + [len(s.triangles()["triangles"])]
+        a = (solids.box(30, 20, 10).round(2, "|z") + solids.cylinder(8, 20)).hollow(1.5).bevel(0.4, "<z outer")
+        b = solids.extrude(solids.rect(8, 8) - solids.circle(4), 30, at=(0, 0, -5))
+        both, seen, far = (a & b).volume, look(a), solids.gap(a, b.move(40))
+        self.assertAlmostEqual(solids.common(a, b)[0], both, places=4)
+        solids.K.empty()
+        self.assertEqual(look(a), seen)
+        self.assertAlmostEqual(solids.common(a, b)[0], both, places=4)
+        self.assertIsNone(solids.common(a, b.move(100)))
+        self.assertAlmostEqual(solids.gap(a, b.move(40))[0], far[0], places=5)
+        self.assertAlmostEqual(far[0], 21, places=5)
+        with solids.K.aside():                                 # drawn there from the start, where every edge has another number
+            solids.K.where.clear()
+            occ, tags = solids.K.start(), a.tags
+            self.assertAlmostEqual(sum(occ.getMass(3, t) for t in tags), a.volume, places=4)
+
+    def test_what_only_moved_is_not_drawn_again(self):
+        a = solids.sphere(20).hole(6, at=(0, 0, 20))
+        m, before = a.triangles(), solids.K.made
+        b = a.move(5, 0, 1).move(0, -3, 0)
+        n = b.triangles()
+        self.assertEqual((solids.K.made, b.volume, b.pieces), (before, a.volume, 1))
+        self.assertLess(abs(n["points"] - m["points"] - [5, -3, 1]).max(), 1e-9)
+        for got, was, far in zip(b.lo + b.hi, a.lo + a.hi, (5, -3, 1) * 2):
+            self.assertAlmostEqual(got - was, far, places=6)
+        middle = solids.K.gmsh.model.occ.getCenterOfMass(3, b.tags[0])
+        self.assertAlmostEqual(middle[0], 5, places=5)
+        made = solids.origins(b, n)
+        self.assertEqual(sorted(set(s["label"].split()[0] for s in made)), ["Ball", "Hole"])
+
     def test_the_size_of_a_rounded_solid_is_true(self):
         bar = solids.extrude(solids.circle(10) - solids.rect(10, 4, at=(0, -5)), 20)
         for s in (bar.bevel(1, ">z"), bar.round(1, ">z"), bar.bevel(0.6, "#z")):       # an arc in two pieces, which the kernel measures 2 mm too large
@@ -452,6 +500,31 @@ class ExampleTest(unittest.TestCase):
                 b.checks()
                 self.assertEqual([c["label"] for c in b.state["checks"] if not c["ok"]], [])
                 self.assertEqual(sum(1 for p in b.state["parts"] if not p["bought"] and not p["context"]), parts)
+
+
+@needs
+class HandTest(Folder):
+    def test_checks_give_way_to_a_newer_size(self):
+        self.design("""
+            import bench_build, time
+            bench_build.Build.faces = lambda b: [time.sleep(0.02) for k in range(1500)] and {}
+            w = d.size("width", 20, 10, 40, 1, "Width")
+            d.part("Hook", box(w, 30, 6))
+        """)
+        os.makedirs(workbench.bench(self.dir))
+        hand = workbench.Hand(self.dir, 60)
+        self.addCleanup(hand.end)
+        hand.leave()                                           # nothing to leave yet
+        self.assertTrue(hand.ask({"do": "run", "values": {}})["state"]["ok"])
+        pid, hand_left = hand.proc.pid, threading.Timer(0.5, hand.leave)
+        hand_left.start()
+        start = time.time()
+        self.assertEqual(hand.ask({"do": "faces"}).get("left"), True)
+        self.assertLess(time.time() - start, 15)               # they would take 30 s
+        hand.leave()
+        state = hand.ask({"do": "run", "values": {"width": 26}})["state"]
+        self.assertEqual((state["ok"], state["parts"][0]["hi"][0], hand.proc.pid), (True, 13.0, pid))
+        self.assertIn("patch", hand.ask({"do": "checks"}))
 
 
 @needs

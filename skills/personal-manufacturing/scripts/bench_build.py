@@ -218,7 +218,7 @@ def pack(mesh):
     """The bytes the page reads: a header, then points, triangles and the face of each triangle."""
     import numpy as np
     head = json.dumps({"points": int(len(mesh["points"])), "triangles": int(len(mesh["triangles"])),
-                       "faces": [dict((k, v) for k, v in f.items() if k != "tag") for f in mesh["faces"]]}, separators=(",", ":")).encode("ascii")
+                       "faces": [dict((k, v) for k, v in f.items() if k not in ("tag", "on")) for f in mesh["faces"]]}, separators=(",", ":")).encode("ascii")
     head += b" " * (-len(head) % 4)
     return (b"BNCH" + struct.pack("<I", len(head)) + head + np.asarray(mesh["points"], dtype="<f4").tobytes()
             + np.asarray(mesh["triangles"], dtype="<u4").tobytes() + np.asarray(mesh["face"], dtype="<u4").tobytes())
@@ -637,7 +637,7 @@ class Build(object):
         try:
             mesh = mesh_of(shape, solids.FINE, self.folder)
         except (ShapeError, DesignError) as ex:
-            raise DesignError("%s: %s" % (p["name"], ex), p["line"])
+            raise DesignError("%s: %s" % (p["name"], ex), getattr(ex, "line", None) or p["line"])
         exact = isinstance(shape, Solid)
         key = shape.key if exact else hashlib.blake2b(np.asarray(mesh["points"]).tobytes() + np.asarray(mesh["triangles"]).tobytes(), digest_size=10).hexdigest()
         lo, hi = mesh["points"].min(axis=0), mesh["points"].max(axis=0)
@@ -761,17 +761,12 @@ class Build(object):
         import motion_sweep
         if a["exact"] and b["exact"]:
             try:
-                both = a["shape"] & b["shape"]
-            except ShapeError as ex:
-                if "nothing is left" in str(ex):
+                both = solids.common(a["shape"], b["shape"])
+                if both is None or both[0] <= 1e-4:
                     return 0.0, None, None
-                both = None
-            if both is not None:
-                if both.volume <= 1e-4:
-                    return 0.0, None, None
-                occ = K.start()                                # the middle of the largest place, not of all of them
-                most = max(both.tags, key=lambda t: occ.getMass(3, t))
-                return both.volume, [round(c, 2) for c in occ.getCenterOfMass(3, most)], self._keep(both.triangles(), both.key)
+                return both[0], [round(c, 2) for c in both[1]], self._keep(both[2], both[3])
+            except ShapeError:                                 # the kernel could not: ask the triangles
+                pass
         m = motion_sweep.measure_pair(self._manifold(a), self._manifold(b), TOUCH, 0.01, False)
         if m["solid"] is None:
             return 0.0, None, None
@@ -780,9 +775,8 @@ class Build(object):
 
     def _distance(self, a, b):
         if a["exact"] and b["exact"]:
-            occ = K.start()
-            best = min((occ.getDistance(3, s, 3, t) for s in a["shape"].tags for t in b["shape"].tags), key=lambda r: r[0])
-            return best[0], [round(0.5 * (best[1 + k] + best[4 + k]), 2) for k in range(3)]
+            far, at = solids.gap(a["shape"], b["shape"])
+            return far, [round(c, 2) for c in at]
         import motion_sweep
         m = motion_sweep.measure_pair(self._manifold(a), self._manifold(b), 0.0, 50.0, True)
         if m["clearance_mm"] is None:
@@ -898,9 +892,9 @@ class Build(object):
             if not p["exact"] or p["bought"] or p["context"]:
                 continue
             for s in p["shape"].steps:
-                self._keep(solids.tessellate(s["tags"], solids.FINE, s["key"]), s["key"])
+                self._keep(solids.triangles_of(s["draw"]), s["key"])
                 if s["tool"]:
-                    self._keep(solids.tessellate(s["tool_tags"], solids.FINE, s["tool"]), s["tool"])
+                    self._keep(solids.triangles_of(s["tool_draw"]), s["tool"])
         return {"stages": True}
 
     # -- then: can it be printed

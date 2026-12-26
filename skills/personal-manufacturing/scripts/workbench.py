@@ -53,6 +53,7 @@ without a visitor.
 Needs: pip install gmsh numpy manifold3d (about 130 MB). Text needs fonttools.
 """
 
+import _thread
 import argparse
 import base64
 import hashlib
@@ -61,6 +62,7 @@ import os
 import queue
 import re
 import secrets
+import signal
 import socket
 import subprocess
 import sys
@@ -295,20 +297,43 @@ def last_step(folder):
 
 
 def worker(folder):
-    """The warm process: one request a line in, one answer a line out."""
+    """The warm process: one request a line in, one answer a line out. Checks leave off when they are told that something newer waits."""
     out = os.fdopen(os.dup(1), "w", encoding="utf-8")
     os.dup2(2, 1)                                              # whatever a design or the kernel prints must not mix with the answers
+    signal.signal(signal.SIGINT, signal.default_int_handler)   # it can be switched off in a process started in the background
     maker = Maker(folder)
     follow(folder)
-    for line in sys.stdin:
-        req = json.loads(line)
+    todo, lock, at = queue.Queue(), threading.Lock(), [None]
+
+    def listen():
+        for line in sys.stdin:
+            req = json.loads(line)
+            if req["do"] != "leave":
+                todo.put(req)
+                continue
+            with lock:
+                if at[0] == req["id"]:
+                    _thread.interrupt_main()
+        todo.put(None)
+    threading.Thread(target=listen, daemon=True).start()
+    while True:
+        req = todo.get()
+        if req is None:
+            return 0
         try:
-            answer = maker.do(req)
-        except Exception as ex:
-            answer = {"error": "%s%s" % ("" if type(ex).__name__ in ("ShapeError", "DesignError", "TryError", "BenchError") else type(ex).__name__ + ": ", ex)}
+            with lock:
+                at[0] = req.get("id") if req["do"] in PHASES else None
+            try:
+                answer = maker.do(req)
+            except Exception as ex:
+                answer = {"error": "%s%s" % ("" if type(ex).__name__ in ("ShapeError", "DesignError", "TryError", "BenchError") else type(ex).__name__ + ": ", ex)}
+            with lock:
+                at[0] = None
+            time.sleep(0)                                      # a call to leave that came at the last moment arrives here
+        except KeyboardInterrupt:
+            at[0], answer = None, {"left": True}
         out.write(json.dumps(dict(answer, id=req.get("id"))) + "\n")
         out.flush()
-    return 0
 
 
 def tried(folder, given_up=lambda: False, limit=300):
@@ -339,6 +364,17 @@ class Hand(object):
     def __init__(self, folder, limit):
         self.folder, self.limit, self.proc, self.lock, self.n = folder, limit, None, threading.Lock(), 0
         self.began, self.dropped = None, False
+        self.pen, self.phase = threading.Lock(), None          # phase: the number of the request while it is at checks
+
+    def leave(self):
+        """Have it leave off the checks it is at, because a newer size has come. What it has drawn stays warm."""
+        with self.pen:
+            if self.phase is not None:
+                try:
+                    self.proc.stdin.write((json.dumps({"do": "leave", "id": self.phase}) + "\n").encode("utf-8"))
+                    self.proc.stdin.flush()
+                except (OSError, ValueError):
+                    pass                                       # it has just ended; whoever waits for its answer sees that
 
     def drop(self):
         """Give up what it is at, because something newer has come."""
@@ -358,13 +394,17 @@ class Hand(object):
             clock = threading.Timer(self.limit, lambda p=self.proc: (late.append(1), p.kill()))
             clock.start()
             try:
-                self.proc.stdin.write((json.dumps(dict(req, id=self.n)) + "\n").encode("utf-8"))
-                self.proc.stdin.flush()
+                with self.pen:
+                    self.proc.stdin.write((json.dumps(dict(req, id=self.n)) + "\n").encode("utf-8"))
+                    self.proc.stdin.flush()
+                    self.phase = self.n if req["do"] in PHASES else None
                 line = self.proc.stdout.readline()
             except OSError:
                 line = b""
             finally:
                 clock.cancel()
+                with self.pen:
+                    self.phase = None
                 self.began = None
             if line:
                 return json.loads(line.decode("utf-8"))
@@ -385,6 +425,11 @@ class Hand(object):
                 self.proc.wait(5)
             except (OSError, subprocess.TimeoutExpired):
                 pass
+            for pipe in (self.proc.stdin, self.proc.stdout):
+                try:
+                    pipe.close()
+                except OSError:
+                    pass
             self.proc = None
 
 
@@ -448,6 +493,8 @@ class Bench(object):
             mine = self.want
             if self.hand.began and time.time() - self.hand.began > 6 and self.at_work != self.marked:
                 self.hand.drop()                               # what it has been at for so long is out of date
+            else:
+                self.hand.leave()
             self.waiting += bool(wait)
             self.wake.notify_all()
             while wait and (self.full if full else self.done) < mine and not self.stop:
@@ -496,6 +543,8 @@ class Bench(object):
                     if self.want != mine or self.stop:
                         break
                     got = self.hand.ask({"do": name, "by_colour": self.by_colour})
+                    if got.get("left"):
+                        break
                     if got.get("patch") is None:
                         self.state["trouble"] = "%s: %s" % (name, got.get("error"))
                         self.send("patch", {"n": mine, "trouble": self.state["trouble"]})
